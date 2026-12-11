@@ -19,7 +19,7 @@ No caminho validado de decodificação, o código verifica comprimento, tamanho 
 
 ### Descoberta de serviço
 
-A especificação opcional de endpoints usa registros `A`/`AAAA` para endereços e `HTTPS`/SVCB para porta e parâmetros de conexão. O alvo pode ser o próprio registro, outra chave PKARR ou um domínio ICANN; neste último caso a resolução recorre ao DNS convencional. A assinatura autentica o registro publicado sob a chave PKARR, mas não define autorização de operações da aplicação nem substitui a autenticação do canal até o serviço. O fallback para ICANN também introduz uma dependência de resolução externa convencional. [Descoberta e algoritmo de resolução](https://github.com/Pubky/pkarr/blob/345230027f17b94a322df385d8ce7b3dac294de3/design/endpoints.md#L2-L25)
+A especificação opcional de endpoints usa registros `A`/`AAAA` para endereços e `HTTPS`/SVCB para porta e parâmetros de conexão. O alvo pode ser o próprio registro, outra chave PKARR ou um domínio ICANN; neste último caso a resolução recorre ao DNS convencional. A assinatura autentica o registro publicado sob a chave PKARR, mas por si só não define autorização de operações da aplicação nem autentica o canal. P19 identificou uma feature TLS RPK opcional que pode vincular o endpoint do servidor à chave do registro; veja [A00-P19](A00-P19-PKARR-TLS-ENDPOINT-AUTH-REVIEW-2026-12-11.md). O fallback para ICANN também introduz uma dependência de resolução externa convencional. [Descoberta e algoritmo de resolução](https://github.com/Pubky/pkarr/blob/345230027f17b94a322df385d8ce7b3dac294de3/design/endpoints.md#L2-L25)
 
 ### Frescor, atualização e rede
 
