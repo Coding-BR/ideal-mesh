@@ -55,6 +55,7 @@
 - P42 seguiu o valor para Snow 0.10.0: o perfil não seleciona zeroização, e os trechos de DH/HKDF mantêm arrays sem limpeza explícita. Questão de higiene a revisar com o backend Ring; sem recuperação de memória demonstrada, build ou adoção.
 - P43 seguiu ChaChaPoly até Ring 0.17.14: os tipos Rust examinados armazenam a chave em array clonável sem `Drop`/zeroização explícitos; a substituição no Snow também não mostra limpeza explícita. Lacuna de higiene estática, sem prova de recuperação, vulnerabilidade confirmada, build ou adoção.
 - P44 detalhou a ACL do FIPS: default-allow é documentado, allowlist estrita requer `ALL` em `peers.deny`, e uma falha de leitura na inicialização publica ACL vazia até retry. Risco operacional condicional; testes/build não executados, sem adoção.
+- Correção de precisão P44: o retry ACL ocorre no tick do rx loop; o primeiro tick do Tokio pode ser imediato, mas dials estáticos são iniciados durante `Node::start` e o `select!` favorece filas anteriores. Testes `Node` fazem reload explícito e não cobrem essa sequência; a duração da janela inicial permanece sem medição.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
