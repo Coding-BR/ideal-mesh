@@ -69,6 +69,7 @@
 - docs/analysis/A00-P56-FIPS-CRYPTO-FFI-DISPATCH-REVIEW-2026-12-11.md: confirma buffer de 64 bytes compatível com o callback ECDH personalizado e registra que o comentário FIPS cita AVX-512 ausente no dispatch Ring 0.17.14; sem vulnerabilidade confirmada.
 - docs/analysis/A00-P57-FIPS-RUSTABLES-NETLINK-ALIGNMENT-REVIEW-2026-12-11.md: segue `rustables` no gateway FIPS e identifica casts de `Vec<u8>`/`&[u8]` para cabeçalhos C sem checagem da base alinhada; risco condicional de UB, sem reprodução no FIPS.
 - docs/analysis/A00-P58-FIPS-TUN-FD-SETSIZE-REVIEW-2026-12-11.md: reader TUN macOS/FreeBSD chama `FD_SET` sem limitar os descritores a 1024; a implementação fixada de `libc` pode entrar em panic para FD alto, degradando o TUN sem memória corrompida demonstrada.
+- docs/analysis/A00-P59-FIPS-MESH-TO-TUN-QUEUE-REVIEW-2026-12-11.md: segue dados de sessão FSP autenticada até a fila mesh→TUN; `std::sync::mpsc::channel()` não tem capacidade máxima, ao contrário do knob que limita só TUN→Node.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
