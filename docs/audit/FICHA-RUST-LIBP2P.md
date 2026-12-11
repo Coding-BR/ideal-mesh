@@ -31,6 +31,7 @@
 - [P36 — auxiliares AWS-LC](../analysis/A00-P36-NATIVE-HELPER-SOURCE-REVIEW-2026-12-11.md): AWS_LC_SYS_NO_PREGENERATED_SRC força CMake e habilita Go/Perl; no caminho pregenerado, as flags desligam ambos. O perfil não tem fips/bindgen, e os overrides efetivos P25 não foram preservados.
 - [P37 — geradores AWS-LC](../analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md): o Go lê arquivos .errordata locais e escreve err_data.c no diretório de build; Perl é condicional e gera assembly no diretório CMake. A busca lexical não achou marcadores diretos de rede, sem execução ou comprovação do egress.
 - [P38 — unsafe/FFI no perfil Linux](../analysis/A00-P38-RUST-LIBP2P-UNSAFE-FFI-REVIEW-2026-12-11.md): no código próprio do perfil noise,quic não apareceram blocos unsafe; extern C está em WebSys/WASM e há unsafe em benchmark. FFI transitiva de aws-lc-sys, ring e libc permanece sem revisão.
+- [P39 — caminhos FFI transitivos](../analysis/A00-P39-RUST-LIBP2P-TRANSITIVE-FFI-MAP-2026-12-11.md): o perfil fixa ring-resolver em Noise e ring + rustls-aws-lc-rs em QUIC; aws-lc-rs usa aws-lc-sys. Foram localizados wrappers unsafe/FFI e implementações Send/Sync, mas contratos por função, aliasing, ABI e concorrência não foram auditados.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

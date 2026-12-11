@@ -94,3 +94,5 @@ Atualização de 11/12/2026: [P36 revisa os auxiliares nativos de AWS-LC e jemal
 Atualização de 11/12/2026: [P37 revisa os geradores Go/Perl do AWS-LC](../analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md): o Go usa entrada .errordata local e a saída vai à árvore CMake; a triagem de 75 arquivos Perl não encontrou marcadores de rede/processo no código pesquisado. O caminho é condicional e nada foi executado.
 
 Atualização de 11/12/2026: [P38 examina unsafe/FFI no rust-libp2p](../analysis/A00-P38-RUST-LIBP2P-UNSAFE-FFI-REVIEW-2026-12-11.md): no checkout fixado, os extern C encontrados ficam em WebSys/WASM; a ocorrência unsafe está em benchmark. O código próprio do perfil Linux noise,quic não mostrou blocos unsafe; dependências transitivas não foram auditadas.
+
+Atualização de 11/12/2026: [P39 mapeia as rotas FFI transitivas do rust-libp2p](../analysis/A00-P39-RUST-LIBP2P-TRANSITIVE-FFI-MAP-2026-12-11.md): Noise usa snow/ring; QUIC combina ring e rustls/AWS-LC. Os bindings e contratos C ainda não foram revisados por função; sem nota ou adoção.
