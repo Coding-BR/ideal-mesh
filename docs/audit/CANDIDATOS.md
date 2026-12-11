@@ -58,3 +58,5 @@ Atualização de 11/12/2026: P18 [confere licença e empacotamento dos crates PK
 Atualização de 11/12/2026: P19 [rastreia a autenticação TLS de endpoint PKARR](../analysis/A00-P19-PKARR-TLS-ENDPOINT-AUTH-REVIEW-2026-12-11.md): feature RPK opcional vincula a chave do servidor aos registros HTTPS/SVCB assinados. Autentica somente o servidor e não cobre autorização; ciclo de chave, cliente bilateral e runtime permanecem sem prova. Sem nota ou adoção.
 
 Atualização de 11/12/2026: P20 [examina armazenamento da chave PKARR](../analysis/A00-P20-PKARR-KEY-STORAGE-REVIEW-2026-12-11.md): arquivo hexadecimal sem criptografia, `0600` posterior à gravação em Unix, sem setter ACL Windows; os manifests diretos não mostram `zeroize` explícito. Feature unificada, persistência segura, rotação e recuperação não foram demonstradas. Sem nota ou adoção.
+
+Atualização de 11/12/2026: P21 [confere a feature efetiva `zeroize` no perfil PKARR `full`](../analysis/A00-P21-PKARR-ZEROIZE-FEATURE-REVIEW-2026-12-11.md): a árvore do crate publicado mostra `ed25519-dalek 3.0.0` sem `zeroize`; não foi resolvido o workspace completo com todos os membros/targets. Sem nota ou adoção.

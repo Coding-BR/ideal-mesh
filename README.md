@@ -30,7 +30,8 @@
 - docs/analysis/A00-P17-PKARR-SIGNED-NAMES-REVIEW-2026-12-11.md: nomes DNS derivados de chave, registros assinados, descoberta de endpoints e limites de resolução do PKARR.
 - docs/analysis/A00-P18-PKARR-LICENSE-PACKAGING-REVIEW-2026-12-11.md: licença declarada e presença de LICENSE nos crates Rust publicados de PKARR.
 - docs/analysis/A00-P19-PKARR-TLS-ENDPOINT-AUTH-REVIEW-2026-12-11.md: vínculo opcional de Raw Public Key Ed25519 entre registro PKARR e servidor TLS.
-- docs/analysis/A00-P20-PKARR-KEY-STORAGE-REVIEW-2026-12-11.md: formato do segredo, permissões de arquivo por sistema operacional e zeroização ainda não comprovada.
+- docs/analysis/A00-P20-PKARR-KEY-STORAGE-REVIEW-2026-12-11.md: formato do segredo, permissões de arquivo e follow-up sobre zeroização.
+- docs/analysis/A00-P21-PKARR-ZEROIZE-FEATURE-REVIEW-2026-12-11.md: árvore Cargo do pacote PKARR `full`, sem `zeroize`; escopo e limites da verificação.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
