@@ -32,6 +32,7 @@
 - P19 rastreou a feature TLS RPK opcional do PKARR: a chave Ed25519 do servidor é conferida contra endpoints publicados por registro assinado. O helper não autentica o cliente; ciclo de chaves, autorização e runtime seguem pendentes. Sem nota, adoção ou mudança arquitetural.
 - P20 examinou armazenamento da chave PKARR: segredo hexadecimal sem criptografia, `0600` após escrita em Unix e nenhum setter ACL Windows no helper; ativação efetiva de `zeroize` e ciclo de chave seguem sem prova. Sem nota, adoção ou mudança arquitetural.
 - P21 consultou `cargo tree` no crate publicado PKARR `full`: `ed25519-dalek 3.0.0` aparece sem `zeroize`; membros relay/JS não declaram dalek diretamente. A árvore completa de todos os membros/targets não foi executada. Sem nota, adoção ou mudança arquitetural.
+- P22 separou atualização assinada, TTL local e persistência DHT: outra chave cria outro TLD; endpoint pode apontar para outra chave, mas não fornece migração ou revogação interoperável. Sem nota, adoção ou mudança arquitetural.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
