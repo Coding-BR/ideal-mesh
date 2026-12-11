@@ -30,6 +30,8 @@ Atualização de 11/12/2026: fontes fixadas para leitura estática de Iroh `v1.6
 
 Atualização de 11/12/2026: revisão estática de identidade, autenticação de peers e persistência de chaves nos mesmos commits está em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md). Um caminho de erro do Veilid interpola a chave secreta se as chaves persistidas não corresponderem; alcance adicional não foi rastreado. Sem notas ou adoção.
 
+Atualização de 11/12/2026: [A00-P12-VEILID-PEER-AUTH-BOOTSTRAP](../analysis/A00-P12-VEILID-PEER-AUTH-BOOTSTRAP-2026-12-11.md) rastreia assinatura de peer info e envelope, validação do remetente RPC e confiança inicial de bootstrap. A lista vazia de chaves de bootstrap permite registros sem autenticação do emissor; sem notas ou adoção.
+
 ## Evidência documental consultada
 - https://github.com/jmcorgan/fips — descrição de rede Rust e transportes.
 - https://github.com/freenet/freenet-core — plataforma P2P para serviços.

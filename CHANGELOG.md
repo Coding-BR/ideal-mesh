@@ -22,6 +22,7 @@
 - Ampliado P9 para sete crates em cinco candidatos: Iroh `iroh`/`iroh-relay` incluem `LICENSE-BSD3` e deixam os arquivos MIT/Apache da raiz fora da lista; Veilid `veilid-core`/`veilid-server` incluem `LICENSE.md`. O aviso BSD3 aponta código derivado de Tailscale; sem mapeamento completo de headers ou conclusão jurídica.
 - Fixadas fontes de Iroh v1.6.0 e Veilid v0.5.8 e registrados os papéis distintos, manifests e caminhos Rustls. Iroh usa rustls 0.23.46; Veilid usa 0.23.43 no perfil padrão de `veilid-core`, sem `prefer-post-quantum` ativo nessa seleção. Sem classificação de vulnerabilidade ou nota.
 - Revisadas identidade, persistência e autenticação estática de peers em Iroh e Veilid. Confirmados bind efêmero por padrão no Iroh, persistência cifrada da identidade interna do Veilid, VLD0 ativo e uma mensagem de erro do Veilid que inclui a chave secreta quando o par persistido não corresponde. A exposição posterior depende do tratamento do erro pelo chamador; sem nota ou aprovação.
+- Seguido o caminho de assinatura do Veilid: NodeInfo assinado pela chave derivada no ID, envelope assinado/cifrado e associação ao peer info em RPC. Registrada exceção provisória de bootstrap e o requisito de configurar chaves para autenticar os registros; sem revisão de eclipse/Sybil, nota ou aprovação.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
