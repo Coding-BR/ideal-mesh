@@ -8,6 +8,7 @@
 - P54 registrou desvio estático no handshake Noise do FIPS: transcript `h` não é enviado como AAD, com interop padrão pendente; sem bypass demonstrado ou mudança de arquitetura.
 - P55 mapeou `unsafe`/FFI do FIPS e registrou divergência de contrato no `recvmsg_x` Darwin privado e limite de retorno sem validação; sem falha em runtime ou mudança de arquitetura.
 - P56 seguiu ECDH e ChaCha20-Poly1305 do FIPS até os wrappers nativos: o callback ECDH escreve 64 bytes no buffer de 64 bytes fornecido; o comentário de dispatch cita AVX-512, que não aparece no Ring 0.17.14 fixado. Sem vulnerabilidade confirmada ou mudança de arquitetura.
+- P57 rastreou `rustables 0.8.8` no gateway FIPS: os offsets Netlink são alinhados, mas casts `unsafe` de buffers de bytes para cabeçalhos C não validam a base. Risco condicional de soundness; sem desalinhamento, exploração ou mudança de arquitetura demonstrados.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

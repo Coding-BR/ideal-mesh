@@ -67,6 +67,7 @@
 - docs/analysis/A00-P54-FIPS-NOISE-TRANSCRIPT-BINDING-REVIEW-2026-12-11.md: identifica desvio do Noise no handshake FIPS (AAD vazio), risco de incompatibilidade e uso separado do hash como epoch local; sem bypass demonstrado.
 - docs/analysis/A00-P55-FIPS-UNSAFE-FFI-DARWIN-REVIEW-2026-12-11.md: mapeia fronteiras `unsafe`/FFI e identifica assinatura `const` divergente do `recvmsg_x` privado do XNU e uma validação ausente de contagem; sem falha reproduzida.
 - docs/analysis/A00-P56-FIPS-CRYPTO-FFI-DISPATCH-REVIEW-2026-12-11.md: confirma buffer de 64 bytes compatível com o callback ECDH personalizado e registra que o comentário FIPS cita AVX-512 ausente no dispatch Ring 0.17.14; sem vulnerabilidade confirmada.
+- docs/analysis/A00-P57-FIPS-RUSTABLES-NETLINK-ALIGNMENT-REVIEW-2026-12-11.md: segue `rustables` no gateway FIPS e identifica casts de `Vec<u8>`/`&[u8]` para cabeçalhos C sem checagem da base alinhada; risco condicional de UB, sem reprodução no FIPS.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.

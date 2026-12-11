@@ -1,0 +1,3 @@
+# A00 — Netlink e alinhamento no `rustables` do FIPS
+
+Adiciona P57 à ficha FIPS. O gateway usa `Batch` de `rustables 0.8.8` para codificar e enviar regras nftables; o cleanup também usa o parser da dependência. O writer e o parser convertem `Vec<u8>` e slices em referências aos cabeçalhos UAPI sem validar alinhamento da base, embora Rust exija alinhamento para dereference tipado. O padding alinha offsets, não a alocação inteira. Isso deixa uma condição potencial de UB para alocador que só respeite o alinhamento de `u8`; não foi demonstrado desalinhamento no alocador padrão do perfil FIPS, nem gatilho remoto ou exploração. Revisão estática, sem build/testes/Miri/runtime. Sem mudança de arquitetura.
