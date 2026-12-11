@@ -34,4 +34,5 @@ Este é um ponto de fila distinto de P59: P59 trata `TunTx` mesh→TUN; P63 trat
 - Revisão estática somente no commit FIPS indicado; nenhuma alteração upstream.
 - Não foram executados build, testes, fuzzing, benchmark ou runtime.
 - A consequência depende do balanço de produção/consumo em runtime; apenas a ausência de backpressure e de capacidade no canal estático foi confirmada.
+- A fila anterior transport→Node é bounded por contagem, mas sua capacidade e validação local estão detalhadas em [P64](A00-P64-FIPS-TRANSPORT-INGRESS-QUEUE-REVIEW-2026-12-11.md); isso não dá capacidade finita ao canal de fallback aqui analisado.
 - Sem mudança de arquitetura: ADRs, snapshots e topologia mantidos.

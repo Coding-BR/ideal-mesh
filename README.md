@@ -74,6 +74,7 @@
 - docs/analysis/A00-P61-FIPS-DATAGRAM-INGRESS-MTU-REVIEW-2026-12-11.md: UDP e Ethernet usam buffers de recepção com folga de 100 bytes sem checar o MTU local; combinado a P60, isso alcança também ingressos por datagrama.
 - docs/analysis/A00-P62-FIPS-MMP-INGRESS-BACKPRESSURE-REVIEW-2026-12-11.md: MMP mede e sinaliza congestionamento, enquanto os rate limits encontrados protegem handshake/session setup; nenhum limita `DataPacket` autenticado nem a fila mesh→TUN descrita em P59.
 - docs/analysis/A00-P63-FIPS-DECRYPT-FALLBACK-QUEUE-REVIEW-2026-12-11.md: no Unix com decrypt workers, resultados FMP autenticados retêm buffers em `unbounded_channel` até o `rx_loop`; o limite da fila de entrada dos workers não limita a fila de retorno.
+- docs/analysis/A00-P64-FIPS-TRANSPORT-INGRESS-QUEUE-REVIEW-2026-12-11.md: a fila transport→Node é bounded por mensagens (default 1024) e readers aguardam espaço, mas não há limite por bytes nem validação para capacidade zero/alta que pode causar panic no start.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
