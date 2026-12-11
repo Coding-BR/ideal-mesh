@@ -20,6 +20,7 @@
 - P66 verificou a retenção do lado produtor TCP: reader bloqueado em `send().await` mantém um frame e seu slot inbound; o deadline cobre a leitura, não a espera do canal. O limite é por instância e configurável; sem runtime ou medição.
 - P67 mapeou buffers TCP de 2 MiB receive/send por socket e o total nominal de 1 GiB para 256 slots inbound; SO ajusta valores e não há orçamento agregado. `socket2` também narrow-casta tamanhos `usize` a `c_int`.
 - P68 estendeu o orçamento UDP: fast path default cria um socket por peer e reaplica buffers de 2 MiB; 128 peers mais o socket wildcard somam 516 MiB nos valores passados aos setters, sem ser teto efetivo ou memória medida. O setter por peer não verifica o valor efetivo; BPF macOS ignora os knobs Ethernet.
+- P69 mapeou 50 KiB de buffers de payload por drain UDP conectado (6,25 MiB para 128 peers) e achou que o stop via self-pipe não interrompe `blocking_send` já bloqueado; a liberação pode esperar capacidade no canal, sem prova de vazamento permanente.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

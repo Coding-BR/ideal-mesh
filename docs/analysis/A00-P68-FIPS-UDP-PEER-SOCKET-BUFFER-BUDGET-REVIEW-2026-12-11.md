@@ -19,3 +19,5 @@ Complementar P67: verificar se os buffers UDP são aplicados apenas ao socket co
 O orçamento UDP cresce com os peers que ativam sockets conectados; medir apenas o socket wildcard não representa essa frota. Os 516 MiB são a soma dos argumentos configurados para um caso default, não um teto garantido nem consumo real; privilégios, `rmem_max`/`wmem_max`, comportamento do kernel e número efetivo de peers mudam os valores reais. Em Ethernet, o significado dos knobs difere entre AF_PACKET Linux e BPF macOS.
 
 Para uma integração própria, incluir sockets por peer e sockets de interface no orçamento agregado; validar tamanhos antes da conversão para `c_int`; ler e registrar valores efetivos também nos sockets conectados; e explicitar que o buffer BPF do macOS não é controlado por esses campos. Esta revisão não reproduziu pressão de memória e não altera o upstream.
+
+P69 examina a memória de usuário dos drains UDP por peer e o encerramento sob backpressure: [ciclo de vida do drain UDP](A00-P69-FIPS-UDP-PEER-DRAIN-LIFECYCLE-REVIEW-2026-12-11.md).
