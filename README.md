@@ -37,6 +37,7 @@
 - docs/analysis/A00-P23-GATE-READINESS-REVIEW-2026-12-11.md: mapa das entregas A00 concluídas, parciais e pendentes; priorização por papel.
 - docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md e docs/analysis/sbom/: snapshots CycloneDX de três perfis Linux dos comparadores primários; geração ainda não reprodutível byte a byte, gate permanece pendente.
 - docs/analysis/A00-P26-UPDATE-TELEMETRY-2026-12-11.md: atualização, telemetria e metadados enviados nos comparadores primários; links fixados por SHA e limites estáticos.
+- docs/analysis/A00-P27-BUILD-INSTALL-SCRIPT-REVIEW-2026-12-11.md: pré-revisão estática de build/install; 44/56/28 alvos transitivos ainda pendentes e divergência de assinatura no bootstrap shell Freenet.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
