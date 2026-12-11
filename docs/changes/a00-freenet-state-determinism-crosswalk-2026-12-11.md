@@ -1,0 +1,3 @@
+# A00 — cruzamento de estado e determinismo Freenet/Ideal Mesh
+
+Adiciona P48 para cruzar os requisitos de privacidade, autorização por capacidade e proteção de estado do Ideal Mesh com a arquitetura de contratos do Freenet. Esclarece que o Freenet documenta a proibição futura do relógio em contratos replicados e permite relógio em delegates privados; aleatoriedade host e política de leitura/confidencialidade de estado continuam decisões em aberto para o Ideal Mesh. Não confirma vulnerabilidade nem decide adoção. Revisão estática; nenhum build, teste ou runtime executado. Sem mudança de arquitetura ou snapshots.
