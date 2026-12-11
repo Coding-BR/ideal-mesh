@@ -57,6 +57,7 @@
 - docs/analysis/A00-P44-FIPS-ACL-INGRESS-REVIEW-2026-12-11.md: semântica default-allow, recuperação da ACL inicial pelo tick e relação com dials de startup; revisão estática, sem execução.
 - docs/analysis/A00-P45-FREENET-APP-GRANT-LIFECYCLE-REVIEW-2026-12-11.md: ciclo de vida dos grants Freenet, gates locais, persistência, revogação e semântica ainda não provada para operação já encaminhada.
 - docs/analysis/A00-P46-FREENET-WASM-EXECUTION-BOUNDS-REVIEW-2026-12-11.md: limites WASM do Freenet, interrupção por época, memória por instância e limites do timeout para chamadas host síncronas.
+- docs/analysis/A00-P47-FREENET-WASM-HOST-API-PERMISSION-REVIEW-2026-12-11.md: imports host WASM, verificação de caller, escopo de segredos, leitura de estado, mensagens e permissões ainda dependentes de política.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.

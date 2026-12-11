@@ -58,6 +58,7 @@
 - Correção de precisão P44: o retry ACL ocorre no tick do rx loop; o primeiro tick do Tokio pode ser imediato, mas dials estáticos são iniciados durante `Node::start` e o `select!` favorece filas anteriores. Testes `Node` fazem reload explícito e não cobrem essa sequência; a duração da janela inicial permanece sem medição.
 - P45 aprofundou grants nativos do Freenet: token aleatório e hash persistido, consentimento e uso local, revogação de conexões, falta de TTL para grants persistidos e dúvida sobre operação já encaminhada durante revogação. Revisão estática; testes não executados, sem vulnerabilidade confirmada ou adoção.
 - P46 revisou estaticamente limites WASM do Freenet: interrupção por época, cota de memória individual, cap separado para funções host e lacunas do backstop para trabalho síncrono que não retorna. Revisão sem build/teste; nenhuma vulnerabilidade confirmada ou adoção.
+- P47 mapeou os imports host WASM do Freenet e seus gates por instância, delegate e usuário; registrou leitura local de estado sem allowlist explícita, relógio ainda aceito com aviso, origem de mensagens e limites de criação. Revisão estática, sem nota ou adoção.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
