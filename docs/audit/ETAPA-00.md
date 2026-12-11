@@ -56,3 +56,5 @@ Atualização de 11/12/2026 — P26: [revisão estática de update e telemetria]
 Atualização de 11/12/2026 — P27: [pré-revisão de build/install](../analysis/A00-P27-BUILD-INSTALL-SCRIPT-REVIEW-2026-12-11.md) identificou 44/56/28 alvos `custom-build` nos perfis primários e a exceção do instalador shell Freenet sem OpenSSL 3. Os scripts transitivos e CI ainda precisam de leitura antes de qualquer build; nada foi executado. Gate permanece PENDENTE.
 
 Atualização de 11/12/2026 — P28: [triagem heurística dos scripts de build](../analysis/A00-P28-BUILD-SCRIPT-STATIC-SCREEN-2026-12-11.md) prioriza toolchains nativas; todos os scripts transitivos ainda exigem leitura e laboratório, sem build executado. Gate permanece PENDENTE.
+
+Atualização de 11/12/2026 — P29: [leitura direcionada de scripts nativos](../analysis/A00-P29-NATIVE-BUILD-TOOLCHAINS-2026-12-11.md) confirma recursos e ramos condicionais em oito crates prioritárias. Os demais scripts, workflows e toolchains por alvo ainda precisam de revisão; nenhum build foi executado. Gate permanece PENDENTE.

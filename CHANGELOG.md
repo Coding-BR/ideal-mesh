@@ -39,6 +39,7 @@
 - P26 revisou estaticamente update e telemetria: Freenet consulta GitHub e envia eventos por HTTP externo por padrão; FIPS mantém métricas no control socket; libp2p deixa atualização/exportação ao consumidor e não ativa `metrics` no perfil. Sem runtime, build, testes, pontuação ou adoção.
 - P27 fez pré-revisão estática de build/install e contou 44/56/28 alvos `custom-build` nos perfis. No bootstrap shell Freenet, falta OpenSSL 3 faz o script avisar e continuar sem autenticar a assinatura Ed25519; instalador não executado. Revisão transitiva e gate seguem pendentes.
 - P28 triou marcadores em 128 alvos de build: destacou Bindgen/libclang, D-Bus/pkg-config e C nativo no FIPS; jemalloc/zstd/Wasmtime no Freenet; AWS-LC/CMake e ring em libp2p. Leitura individual e laboratório continuam pendentes; sem build/teste.
+- P29 leu oito crates nativas prioritárias: confirmou Bindgen/D-Bus no FIPS, C e ramos condicionais de Zstd/LZMA/jemalloc no Freenet, e seleção condicional de `cc`/CMake ou AWS-LC sistêmico. O restante dos scripts e a validação em laboratório seguem pendentes; sem execução.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
