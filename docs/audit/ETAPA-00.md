@@ -60,3 +60,5 @@ Atualização de 11/12/2026 — P28: [triagem heurística dos scripts de build](
 Atualização de 11/12/2026 — P29: [leitura direcionada de scripts nativos](../analysis/A00-P29-NATIVE-BUILD-TOOLCHAINS-2026-12-11.md) confirma recursos e ramos condicionais em oito crates prioritárias. Os demais scripts, workflows e toolchains por alvo ainda precisam de revisão; nenhum build foi executado. Gate permanece PENDENTE.
 
 Atualização de 11/12/2026 — P30: [revisão estática de workflows CI](../analysis/A00-P30-CI-WORKFLOW-REVIEW-2026-12-11.md) registra os comandos declarados e identifica limites de actions mutáveis e jobs que usam credenciais. Não consultamos os resultados/configurações reais dos serviços; revisão humana pendente e gate permanece PENDENTE.
+
+Atualização de 11/12/2026 — P31: [fronteira das chaves de assinatura Freenet](../analysis/A00-P31-RELEASE-SIGNING-BOUNDARY-2026-12-11.md) distingue o caminho de tag do dry-run manual, que compila com as chaves disponíveis no ambiente. O fixture bloqueia nomes instaláveis, mas refs e permissões efetivas precisam de confirmação humana; gate permanece PENDENTE.
