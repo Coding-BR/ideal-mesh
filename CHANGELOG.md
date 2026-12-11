@@ -42,6 +42,7 @@
 - P29 leu oito crates nativas prioritárias: confirmou Bindgen/D-Bus no FIPS, C e ramos condicionais de Zstd/LZMA/jemalloc no Freenet, e seleção condicional de `cc`/CMake ou AWS-LC sistêmico. O restante dos scripts e a validação em laboratório seguem pendentes; sem execução.
 - P30 leu workflows selecionados nos SHAs fixados: registrou CI multi-alvo e gate de action pins no FIPS, toolchain/release/signing no Freenet, e cobertura por features/ações mutáveis no libp2p. Segredos e políticas externas requerem revisão humana; nenhum workflow ou teste foi executado.
 - P31 separou a assinatura normal por tag da validação manual Freenet: o signer é compilado antes dos segredos no release, mas o dispatch manual os mantém no ambiente durante `cargo build`. O manifesto de teste é restrito a fixture não instalável; nenhuma exfiltração foi observada ou testada.
+- P32 pesquisou rede/download nos 128 scripts `custom-build` dos três perfis: não encontrou cliente HTTP/TCP, `curl`, `wget` ou fetch remoto; Git lê metadados locais. A busca não valida ferramentas invocadas nem prova build offline.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

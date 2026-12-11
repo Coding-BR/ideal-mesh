@@ -25,6 +25,8 @@
 
 ## Requisitos Ideal Mesh
 
+- [P32 — scripts de build](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md): nos 44 alvos `custom-build` do perfil, a busca não encontrou cliente HTTP/TCP nem downloader; os comandos Git do build raiz leem hash/estado local. Ferramentas chamadas e rede indireta não foram validadas.
+
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|
 | Transporte/IP | Malha, peers, Noise IK, tunelamento e integrações de SO | API upstream declarada instável; cobertura, interoperabilidade e desempenho sem medição |

@@ -26,6 +26,8 @@
 
 ## Requisitos Ideal Mesh
 
+- [P31 — fronteira de assinatura](../analysis/A00-P31-RELEASE-SIGNING-BOUNDARY-2026-12-11.md) e [P32 — scripts de build](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md): no release por tag o signer é compilado antes das chaves; no dispatch manual, a etapa de `cargo build` herda as chaves, embora só assine fixtures não instaláveis. Nos 56 scripts do perfil não foram encontrados downloads/rede diretos; ferramentas invocadas permanecem sem validação.
+
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|
 | Serviços distribuídos | Contratos WASM, estado e delegates | Não substitui fundação de rede IP/transporte |

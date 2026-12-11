@@ -25,6 +25,8 @@
 
 ## Requisitos Ideal Mesh
 
+- [P32 — scripts de build](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md): nos 28 alvos `custom-build` do perfil não foram encontrados clientes de rede ou downloads; menções de `git submodule update` no AWS-LC são mensagens de erro. Isso não verifica CMake, compiladores ou wrappers.
+
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|
 | Motor de transporte | Composição modular e baseline Rust | Sem roteamento IP/daemon/política pronta; aplicação precisa escolher e integrar componentes |

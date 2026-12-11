@@ -42,6 +42,7 @@
 - docs/analysis/A00-P29-NATIVE-BUILD-TOOLCHAINS-2026-12-11.md: leitura direcionada de oito crates confirma recursos e ramos condicionais dos perfis; não é resultado de build.
 - docs/analysis/A00-P30-CI-WORKFLOW-REVIEW-2026-12-11.md: workflows dos três SHAs fixados, cobertura declarada, ações externas e limites de credenciais; sem execução ou status de runs.
 - docs/analysis/A00-P31-RELEASE-SIGNING-BOUNDARY-2026-12-11.md: distingue assinatura de release por tag e validação manual Freenet; registra a exposição potencial durante o build e os controles do fixture.
+- docs/analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md: triagem estática dos 128 scripts transitivos não encontrou download/rede direta; wrappers e ferramentas externas permanecem fora da prova.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
