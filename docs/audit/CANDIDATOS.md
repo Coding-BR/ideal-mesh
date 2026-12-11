@@ -68,3 +68,5 @@ Atualização de 11/12/2026: [P23 confere a prontidão do gate A00](../analysis/
 Atualização de 11/12/2026: existem fichas parciais estruturadas para [FIPS](FICHA-FIPS.md), [rust-libp2p](FICHA-RUST-LIBP2P.md) e [Freenet](FICHA-FREENET.md). Elas consolidam evidência já revisada; build, testes negativos, interop, benchmarks, SBOM abrangente, notas e revisão humana ainda não estão concluídos.
 
 Atualização de 11/12/2026: [P25 registra três snapshots CycloneDX de perfis Linux](../analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md) para FIPS, Freenet e rust-libp2p. O gerador ainda não é versionado/reproduzível byte a byte; escopo é parcial, sem notas ou adoção.
+
+Atualização de 11/12/2026: [P26 revisa atualização e telemetria](../analysis/A00-P26-UPDATE-TELEMETRY-2026-12-11.md). Freenet consulta GitHub e envia telemetria por HTTP externo por padrão; FIPS usa consulta local de métricas; rust-libp2p delega update/exportação ao consumidor. Sem pontuação ou adoção.
