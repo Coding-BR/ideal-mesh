@@ -152,3 +152,5 @@ Atualização de 11/12/2026: [P69 segue o ciclo de vida dos drains UDP](../analy
 Atualização de 11/12/2026: [P70 compara os buffers dos caminhos UDP](../analysis/A00-P70-FIPS-CONNECTED-UDP-TRUNCATION-REVIEW-2026-12-11.md): wildcard usa `mtu + 100`, fast path conectado usa 1600 bytes fixos e não consulta `MSG_TRUNC`. A diferença pode ampliar a folga no default ou truncar datagramas com MTU maior; efeito no SO não foi testado.
 
 Atualização de 11/12/2026: [P71 revisa MTU no envio por worker UDP](../analysis/A00-P71-FIPS-UDP-WORKER-MTU-REVIEW-2026-12-11.md): no Unix, o caminho FMP envia pelo descritor raw sem a guarda `send_async` e retorna sucesso ao chamador antes do syscall. Uma falha posterior não aciona o sinal de MTU previsto para o forwarding; efeito de rede segue sem reprodução.
+
+Atualização de 11/12/2026: [P72 compara MTU local e MTU de rota na API nativa](../analysis/A00-P72-FIPS-NATIVE-API-PATH-MTU-REVIEW-2026-12-11.md): `max_payload` é fixado por flow a partir do MTU dos transports locais; o caminho TUN também verifica a estimativa PMTU por sessão, mas o envio nativo e seu flush pendente não a consultam. Efeito em rede não reproduzido.

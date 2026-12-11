@@ -23,6 +23,7 @@
 - P69 mapeou 50 KiB de buffers de payload por drain UDP conectado (6,25 MiB para 128 peers) e achou que o stop via self-pipe não interrompe `blocking_send` já bloqueado; a liberação pode esperar capacidade no canal, sem prova de vazamento permanente.
 - P70 encontrou divergência de recepção UDP: o wildcard aloca `mtu + 100`, mas o fast path usa 1600 bytes fixos e ignora indicadores `MSG_TRUNC`; a consequência depende do MTU configurado e do SO, sem validação de runtime.
 - P71 encontrou que o envio FMP por worker Unix/UDP ignora a guarda de MTU de `send_async` e retorna antes do syscall; eventual falha não aciona o `MtuExceeded` que o forwarding usa para avisar a origem. Efeito no SO não testado.
+- P72 encontrou diferença na API nativa: `max_payload` é derivado do MTU local e fica fixo no flow, enquanto o TUN usa o MTU de rota aprendido por sessão. O efeito em rotas menores não foi medido.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

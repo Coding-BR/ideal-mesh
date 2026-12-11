@@ -127,3 +127,5 @@ Atualização de 11/12/2026 — P69: [ciclo de vida do drain UDP por peer](../an
 Atualização de 11/12/2026 — P70: [truncagem no receive UDP conectado](../analysis/A00-P70-FIPS-CONNECTED-UDP-TRUNCATION-REVIEW-2026-12-11.md) encontra buffer fixo 1600 no fast path versus `mtu + 100` no wildcard e ausência de checagem explícita de `MSG_TRUNC`; sem teste de runtime, gate A00 pendente.
 
 Atualização de 11/12/2026 — P71: [MTU no envio UDP por worker](../analysis/A00-P71-FIPS-UDP-WORKER-MTU-REVIEW-2026-12-11.md) confirma estaticamente que o caminho FMP Unix/UDP despacha ao descritor raw sem a guarda de `send_async`; o `Ok` assíncrono não permite ao forwarding emitir `MtuExceeded` se o syscall falhar depois. TUN/API nativa têm guardas próprias; efeito de SO não testado. Gate A00 pendente.
+
+Atualização de 11/12/2026 — P72: [MTU por rota na API nativa](../analysis/A00-P72-FIPS-NATIVE-API-PATH-MTU-REVIEW-2026-12-11.md) encontra `max_payload` local e fixo por flow, sem a redução por sessão que o caminho TUN aplica após PathMtuNotification. Datagrama pendente também é enviado sem nova consulta; efeito de rede não verificado. Gate A00 pendente.
