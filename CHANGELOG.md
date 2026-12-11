@@ -61,6 +61,7 @@
 - P47 mapeou os imports host WASM do Freenet e seus gates por instância, delegate e usuário; registrou leitura local de estado sem allowlist explícita, relógio ainda aceito com aviso, origem de mensagens e limites de criação. Revisão estática, sem nota ou adoção.
 - P48 cruzou os requisitos de privacidade e capacidades do Ideal Mesh com contratos e delegates do Freenet; esclareceu a política de relógio e deixou confidencialidade do estado, aleatoriedade e escopo de grants como decisões abertas. Revisão estática, sem nota ou adoção.
 - P49 rastreou `freenet_rand` até `rand::rng()` 0.9.4; não encontrou seed por contrato nem verificação equivalente à do relógio nos caminhos de conformance examinados. Divergência é risco condicional, sem uso implantado demonstrado ou vulnerabilidade confirmada.
+- P50 confirmou no whitepaper que estado de contrato é público e replicado; a leitura local sem ACL por origem é compatível com esse modelo, e conteúdo privado exige cifragem E2EE na aplicação. O padrão de sincronização privada ainda não está implementado; sem adoção.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
