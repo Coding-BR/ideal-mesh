@@ -26,6 +26,7 @@
 - Cruzadas as evidências P11/P12 com SECURITY.md, SPEC v0.8/v0.9 e requisitos históricos de identidade, serviços e chaves. Persistem N/D em E2EE por relays, anti-downgrade, IPC, Mesh Names e ciclos de rotação/revogação; o erro Veilid que contém a chave é risco à exigência de segredos redigidos se for propagado a logs/diagnósticos. O chamador não foi rastreado. Sem mudança de requisitos ou arquitetura.
 - P14 rastreou identidade de peer, transporte seguro, política de ingresso e persistência em FIPS/Freenet/rust-libp2p. Identidade de serviço, revogação/recuperação e E2EE por relays continuam N/D; plaintext de libp2p é explicitamente inseguro para testes. Sem nota ou adoção.
 - P15 revisou IPC e API local: acesso administrativo FIPS depende de grupo no Unix e é somente loopback no Windows; Freenet mantém API em loopback por padrão e exige hosted mode/token para isolamento por usuário; rust-libp2p delega controle local ao consumidor. Sem notas.
+- P16 complementou identidade de serviço/autorização: FIPS usa alias local para ACL de peer; Freenet tem grant de usuário por contrato, durável/revogável e restrito ao cliente local; rust-libp2p entrega PeerId ao consumidor, que define a política. Grants Ideal Mesh e registros assinados continuam N/D; sem nota, adoção ou mudança arquitetural.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
