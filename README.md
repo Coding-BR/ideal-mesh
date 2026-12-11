@@ -61,6 +61,7 @@
 - docs/analysis/A00-P48-IDEMESH-FREENET-STATE-DETERMINISM-CROSSWALK-2026-12-11.md: cruza estado compartilhado/privado, determinismo, relógio, aleatoriedade host e autorização por capacidade; sem decisão de adoção.
 - docs/analysis/A00-P49-FREENET-WASM-RNG-DETERMINISM-REVIEW-2026-12-11.md: rastreia o RNG host exposto ao WASM e a ausência de validação determinística equivalente à do relógio nos caminhos examinados.
 - docs/analysis/A00-P50-FREENET-CONTRACT-STATE-CONFIDENTIALITY-REVIEW-2026-12-11.md: confirma no whitepaper e no caminho GET que estado de contrato Freenet é público; conteúdo privado exige cifragem na aplicação.
+- docs/analysis/A00-P51-RIVER-PRIVATE-ROOM-E2EE-IMPLEMENTATION-REVIEW-2026-12-11.md: verifica no River a cifragem de payload antes da publicação Freenet, a distribuição híbrida do segredo e os limites de metadados, forward secrecy e custódia local.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
