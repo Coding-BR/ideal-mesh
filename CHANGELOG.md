@@ -19,6 +19,7 @@
 - Varredura nominal recursiva da fonte extraída dos 1.354 crate/versões registry únicos do P4: 1.250 com nomes de licença/aviso correspondentes e 104 sem correspondência; 88 registros de workspace ficaram fora da varredura. Conteúdo não lido; sem análise de compatibilidade.
 - Mapeados os 88 membros locais aos manifests nos SHAs P0; arquivos de nome correspondente existem nas três raízes de repositório, em duas pastas de pacote Freenet e na pasta do pacote FIPS; os três caminhos `license-file` de Freenet apontam a arquivos existentes. Sem verificar conteúdo ou inclusão no pacote publicado.
 - Listados sem build os arquivos de publicação dos crates principais: FIPS inclui `LICENSE`, Freenet inclui `LICENSE.md`, enquanto a lista do crate libp2p não contém nome de licença/aviso. O manifest do libp2p declara MIT; sem conclusão jurídica.
+- Fixadas fontes de Iroh v1.6.0 e Veilid v0.5.8 e registrados os papéis distintos, manifests e caminhos Rustls. Iroh usa rustls 0.23.46; Veilid usa 0.23.43 no perfil padrão de `veilid-core`, sem `prefer-post-quantum` ativo nessa seleção. Sem classificação de vulnerabilidade ou nota.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

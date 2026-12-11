@@ -26,6 +26,8 @@ Atualização de 11/12/2026: há leitura estática parcial, apenas nos commits d
 | [Dissent](https://github.com/Kaakati/dissent) | P2 | A confirmar | Comunicação em grupo | Referência de aplicação; confirmar existência e maturidade. |
 | [Lightning P2P](https://github.com/Kerim-Sabic/lightning-p2p) | P2 | A confirmar | Transferência e mensagens | Confirmar existência e maturidade; evitar duplicação do transporte. |
 
+Atualização de 11/12/2026: fontes fixadas para leitura estática de Iroh `v1.6.0` (`n0-computer/iroh`, commit `9432590936f1bb9b7ad6d3933d5584c0da1478fd`) e Veilid `v0.5.8` (`veilid/veilid` no GitLab, commit `759da70be95497cfaa2e0bb8c122b16c8cac449e`). A triagem de papéis, manifests e grafo TLS está em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); sem notas ou adoção.
+
 ## Evidência documental consultada
 - https://github.com/jmcorgan/fips — descrição de rede Rust e transportes.
 - https://github.com/freenet/freenet-core — plataforma P2P para serviços.
