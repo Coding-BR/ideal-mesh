@@ -21,6 +21,7 @@
 - docs/analysis/A00-P8-WORKSPACE-LICENSE-FILE-REVIEW-2026-12-11.md e A00-P8-WORKSPACE-LICENSE-FILES-2026-12-11.csv: checagem nominal de manifests e arquivos dos 88 membros locais nos commits auditados.
 - docs/analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md: arquivos que Cargo seleciona para sete crates em cinco candidatos.
 - docs/analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md: commits, papéis, manifests e triagem TLS inicial de Iroh e Veilid.
+- docs/analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md: identidade de peer, persistência de chaves, crypto kinds ativos e achado estático de exposição em erro do Veilid.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
