@@ -17,6 +17,7 @@
 - Cruzadas licenças com os grafos Linux padrão do FIPS/Freenet e perfil Noise+QUIC do libp2p; FIPS Linux alcança Rustables GPL e tun WTFPL, Freenet alcança dependências LGPL. Sem decisão jurídica ou nota.
 - Conferidos manifests e arquivos convencionais de licença de sete crates nos perfis Linux: as declarações coincidem com P4; somente freenet-stdlib trouxe LICENSE.md nesta amostra. Sem inferência pela ausência de arquivo e sem conclusão jurídica.
 - Varredura nominal recursiva da fonte extraída dos 1.354 crate/versões registry únicos do P4: 1.250 com nomes de licença/aviso correspondentes e 104 sem correspondência; 88 registros de workspace ficaram fora da varredura. Conteúdo não lido; sem análise de compatibilidade.
+- Mapeados os 88 membros locais aos manifests nos SHAs P0; arquivos de nome correspondente existem nas três raízes de repositório, em duas pastas de pacote Freenet e na pasta do pacote FIPS; os três caminhos `license-file` de Freenet apontam a arquivos existentes. Sem verificar conteúdo ou inclusão no pacote publicado.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

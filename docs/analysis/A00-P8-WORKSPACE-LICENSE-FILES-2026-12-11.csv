@@ -1,0 +1,89 @@
+candidate,release,commit,name,version,declaration_status,license_expression,license_file_declared,manifest_path,workspace_root_matching_files,package_root_matching_files,declared_license_file,declared_file_exists,declared_file_path,source_scan_status
+FIPS,v0.5.3,f4a5b4a8e61e340e6be7551608109a5c399f8353,fips-mesh,0.5.3,expression,MIT,False,Cargo.toml,LICENSE,LICENSE,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,fdev,0.3.338,license-file,,True,crates/fdev/Cargo.toml,LICENSE.md,LICENSE.md,LICENSE.md,true,crates/fdev/LICENSE.md,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet,0.2.176,license-file,,True,crates/core/Cargo.toml,LICENSE.md,LICENSE.md,LICENSE.md,true,crates/core/LICENSE.md,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet-macros,0.1.0,expression,MIT OR Apache-2.0,False,crates/freenet-macros/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet-ping-app,0.1.11,missing,,False,apps/freenet-ping/app/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet-ping-contract,0.1.11,missing,,False,apps/freenet-ping/contracts/ping/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet-ping-types,0.1.11,missing,,False,apps/freenet-ping/types/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet-release-agent,0.1.0,expression,MIT OR Apache-2.0,False,crates/release-agent/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet-release-sign,0.1.0,expression,MIT OR Apache-2.0,False,crates/release-sign/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,freenet-website-contract,0.1.0,license-file,,True,crates/website-contract/Cargo.toml,LICENSE.md,,../../LICENSE.md,true,LICENSE.md,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,netcheck,0.1.0,missing,,False,crates/netcheck/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,replay-harness,0.1.0,expression,MIT OR Apache-2.0,False,crates/replay-harness/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,test-contract-delta-trap,0.1.0,missing,,False,tests/test-contract-delta-trap/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,test-contract-integration,0.1.11,missing,,False,tests/test-contract-integration/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,test-contract-mock-aligned,0.1.0,missing,,False,tests/test-contract-mock-aligned/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,test-contract-requires-related,0.1.0,missing,,False,tests/test-contract-requires-related/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,test-contract-update-nochange,0.1.0,missing,,False,tests/test-contract-update-nochange/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,test-contract-update-validates,0.1.0,missing,,False,tests/test-contract-update-validates/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,test-contract-update-validates-off,0.1.0,missing,,False,tests/test-contract-update-validates-off/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+Freenet core,v0.2.176,b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac,topology-sim,0.1.0,expression,MIT OR Apache-2.0,False,crates/topology-sim/Cargo.toml,LICENSE.md,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,autonat-example,0.1.0,expression,MIT or Apache-2.0,False,examples/autonat/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,autonatv2,0.1.0,expression,MIT or Apache-2.0,False,examples/autonatv2/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,browser-webrtc-example,0.1.0,expression,MIT,False,examples/browser-webrtc/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,chat-example,0.1.0,expression,MIT,False,examples/chat/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,dcutr-example,0.1.0,expression,MIT,False,examples/dcutr/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,distributed-key-value-store-example,0.1.0,expression,MIT,False,examples/distributed-key-value-store/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,file-sharing-example,0.1.0,expression,MIT,False,examples/file-sharing/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,gen-proto,0.0.0,expression,MIT,False,misc/gen-proto/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,hole-punching-tests,0.1.0,expression,MIT,False,hole-punching-tests/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,identify-example,0.1.0,expression,MIT,False,examples/identify/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,interop-tests,0.1.0,expression,MIT,False,interop-tests/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,ipfs-kad-example,0.1.0,expression,MIT,False,examples/ipfs-kad/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,ipfs-private-example,0.1.0,expression,MIT,False,examples/ipfs-private/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,keygen,0.1.0,expression,MIT,False,misc/keygen/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p,0.57.1,expression,MIT,False,libp2p/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-allow-block-list,0.7.0,expression,MIT,False,misc/allow-block-list/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-autonat,0.16.0,expression,MIT,False,protocols/autonat/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-connection-limits,0.7.0,expression,MIT,False,misc/connection-limits/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-core,0.44.0,expression,MIT,False,core/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-dcutr,0.15.0,expression,MIT,False,protocols/dcutr/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-dns,0.45.0,expression,MIT,False,transports/dns/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-floodsub,0.48.0,expression,MIT,False,protocols/floodsub/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-gossipsub,0.50.0,expression,MIT,False,protocols/gossipsub/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-identify,0.48.0,expression,MIT,False,protocols/identify/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-identity,0.3.0,expression,MIT,False,identity/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-kad,0.49.0,expression,MIT,False,protocols/kad/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-mdns,0.49.0,expression,MIT,False,protocols/mdns/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-memory-connection-limits,0.6.0,expression,MIT,False,misc/memory-connection-limits/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-metrics,0.18.0,expression,MIT,False,misc/metrics/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-mplex,0.44.0,expression,MIT,False,muxers/mplex/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-muxer-test-harness,0.1.0,expression,MIT,False,muxers/test-harness/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-noise,0.47.0,expression,MIT,False,transports/noise/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-peer-store,0.1.0,expression,MIT,False,misc/peer-store/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-perf,0.4.0,expression,MIT,False,protocols/perf/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-ping,0.48.0,expression,MIT,False,protocols/ping/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-plaintext,0.44.0,expression,MIT,False,transports/plaintext/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-pnet,0.27.0,expression,MIT,False,transports/pnet/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-quic,0.14.0,expression,MIT,False,transports/quic/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-relay,0.22.0,expression,MIT,False,protocols/relay/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-rendezvous,0.18.0,expression,MIT,False,protocols/rendezvous/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-request-response,0.30.0,expression,MIT,False,protocols/request-response/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-server,0.13.0,expression,MIT,False,misc/server/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-stream,0.5.0-alpha,expression,MIT,False,protocols/stream/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-swarm,0.48.0,expression,MIT,False,swarm/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-swarm-derive,0.36.0,expression,MIT,False,swarm-derive/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-swarm-test,0.7.0,expression,MIT,False,swarm-test/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-tcp,0.45.0,expression,MIT,False,transports/tcp/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-tls,0.7.0,expression,MIT,False,transports/tls/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-uds,0.44.0,expression,MIT,False,transports/uds/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-upnp,0.7.0,expression,MIT,False,protocols/upnp/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-webrtc,0.10.0-alpha,expression,MIT,False,transports/webrtc/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-webrtc-utils,0.5.0,expression,MIT,False,misc/webrtc-utils/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-webrtc-websys,0.5.0,expression,MIT,False,transports/webrtc-websys/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-websocket,0.46.0,expression,MIT,False,transports/websocket/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-websocket-websys,0.6.0,expression,MIT,False,transports/websocket-websys/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-webtransport-websys,0.6.0,expression,MIT,False,transports/webtransport-websys/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,libp2p-yamux,0.48.0,expression,MIT,False,muxers/yamux/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,metrics-example,0.1.0,expression,MIT,False,examples/metrics/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,multistream-select,0.14.0,expression,MIT,False,misc/multistream-select/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,ping-example,0.1.0,expression,MIT,False,examples/ping/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,prost-codec,0.4.0,expression,MIT,False,misc/prost-codec/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,quickcheck-ext,0.1.0,expression,Unlicense/MIT,False,misc/quickcheck-ext/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,relay-server-example,0.1.0,expression,MIT,False,examples/relay-server/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,rendezvous-example,0.1.0,expression,MIT,False,examples/rendezvous/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,rw-stream-sink,0.5.0,expression,MIT,False,misc/rw-stream-sink/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,stream-example,0.1.0,expression,MIT,False,examples/stream/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,upnp-example,0.1.0,expression,MIT,False,examples/upnp/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
+rust-libp2p,v0.57.1,2fed78f074af91e0c7440eedd08b8f898ad4a3fe,webtransport-tests,0.1.0,expression,MIT,False,wasm-tests/webtransport-tests/Cargo.toml,LICENSE,,,,,manifest_mapped_and_scanned
