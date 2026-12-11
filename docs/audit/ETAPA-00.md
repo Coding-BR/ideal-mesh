@@ -48,3 +48,5 @@ Pontuar 0–5 por critério: 0 = incompatível comprovado, 1 = insuficiente, 2 =
 
 ## Saídas obrigatórias e gate A00
 Inventário com SHAs, licenças e SBOM; fichas; matriz com evidências; relatório de benchmarks e testes negativos; atlas de dependências propostas; ADR de seleção com plano de fallback; registro de riscos, revisão humana e critérios de aceite. Gate atual: PENDENTE. Não existe auditoria concluída nem runtime implementado. A aprovação autoriza somente protótipo de laboratório; cada fase posterior mantém seus próprios gates.
+
+Atualização de 11/12/2026 — P25: há snapshots estáticos CycloneDX para três perfis Linux dos comparadores primários, documentados em `docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md`. A saída é parcial; conversor não versionado, schema não validado por ferramenta independente, notices e demais candidatos/perfis continuam pendentes. O gate permanece PENDENTE.

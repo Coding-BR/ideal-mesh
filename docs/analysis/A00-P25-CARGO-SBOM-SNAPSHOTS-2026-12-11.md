@@ -1,0 +1,46 @@
+# A00 P25 — SBOMs estáticos dos comparadores primários
+
+Data: 11/12/2026
+
+Estado: parcial. Foram produzidos três snapshots CycloneDX 1.6 para perfis de dependência Linux fixados. Eles ampliam o inventário P4–P9, mas não fecham o SBOM completo pedido pelo gate A00. Nenhum candidato foi selecionado ou integrado.
+
+## Fontes e perfis
+
+| Candidato / papel | Commit auditado | Perfil e alvo | Pacotes (inclui raiz) | Arestas normal/build | Checksums SHA-256 do Cargo.lock | SHA-256 do Cargo.lock |
+|---|---|---|---:|---:|---:|---|
+| FIPS / rede | `f4a5b4a8e61e340e6be7551608109a5c399f8353` | defaults; `x86_64-unknown-linux-gnu` | 304 | 700 | 303/304 | `aec140884fa4c7cd956dd91af13903e2442c4855d1d510c1ca5a995d0efc48f2` |
+| Freenet / serviços | `b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac` | defaults; `x86_64-unknown-linux-gnu` | 406 | 1.172 | 405/406 | `1c5d4e44ad640fc1964bc5cd96d536c31aaaab3e90a7b051c4388b1e589cf2e0` |
+| rust-libp2p / baseline de transporte | `2fed78f074af91e0c7440eedd08b8f898ad4a3fe` | sem defaults, `noise,quic`; `x86_64-unknown-linux-gnu` | 205 | 494 | 194/205 | `e7b2d559a241f6e11e6b7ae48b215f825a8b74f465ca39e1709041ada0034099` |
+
+Os checksums de dependências foram copiados do campo `checksum` do lockfile fixado quando presente. Eles não representam uma nova verificação dos arquivos `.crate` baixados nesta rodada; raízes e pacotes sem checksum mantêm essa ausência. O SHA-256 do lockfile identifica o arquivo usado no perfil.
+
+## Artefatos
+
+- [FIPS — Linux defaults](sbom/A00-P25-FIPS-LINUX-DEFAULT.cdx.json)
+- [Freenet — Linux defaults](sbom/A00-P25-FREENET-LINUX-DEFAULT.cdx.json)
+- [rust-libp2p — Linux sem defaults, Noise + QUIC](sbom/A00-P25-RUST-LIBP2P-LINUX-NO-DEFAULT-NOISE-QUIC.cdx.json)
+
+Cada BOM registra o commit upstream, o perfil, o alvo, o hash do lockfile, a origem da aresta e as dependências Cargo. A declaração `license` de Cargo foi preservada literalmente como nome de licença CycloneDX e propriedade `cargo:license-declaration`; não foi reinterpretada como expressão SPDX. Um `license_file` declarado é registrado pelo nome do arquivo. Esses campos vêm dos manifests e não comprovam conteúdo, inclusão na distribuição nem compatibilidade jurídica. P4–P9 permanecem as evidências complementares de licenças/arquivos.
+
+## Método e reprodução
+
+Os clones de leitura estavam limpos e nos commits acima. Resolução de metadados e árvores usou Cargo offline e lockado; não houve `build`, teste, benchmark ou execução de binários dos candidatos. `cargo metadata` sem filtro de plataforma foi usado somente como catálogo de manifests/licenças; seu grafo de resolução não foi usado, pois a unificação de features de workspace pode ampliar o perfil. As arestas vieram de `cargo tree` invocado no pacote e alvo específicos.
+
+Com `<clone>` apontando para o clone fixado de cada candidato, a coleta foi:
+
+```sh
+cargo metadata --offline --locked --manifest-path <manifest-do-pacote> --format-version 1
+cargo tree --offline --locked --manifest-path <manifest-do-pacote> --package <pacote@versão> --target x86_64-unknown-linux-gnu --edges normal,build --prefix depth --format "{p}"
+```
+
+Para FIPS, `<manifest-do-pacote>` é `fips/Cargo.toml` e o pacote é `fips-mesh@0.5.3`. Para Freenet, use `freenet-core/crates/core/Cargo.toml` e `freenet@0.2.176`. Para rust-libp2p, use `rust-libp2p/libp2p/Cargo.toml`, `libp2p@0.57.1`, acrescentando `--no-default-features --features noise,quic` ao comando `cargo tree`. O alvo foi sempre Linux x86-64. A seleção exclui dependências `dev` e inclui arestas `normal` e `build`.
+
+O catálogo Cargo foi associado às linhas de profundidade do `cargo tree` por nome/versão; todos os 304/406/205 pacotes tiveram mapeamento único. As arestas repetidas foram deduplicadas, refs foram verificadas contra os componentes e não restaram refs pendentes. Isto é uma checagem estrutural dos JSONs; o schema CycloneDX não foi validado com ferramenta independente.
+
+Os snapshots foram emitidos por uma conversão temporária com biblioteca padrão, não incluída no repositório. Assim, commits, lockfiles e comandos fixam a coleta, mas a geração byte a byte ainda não é reproduzível a partir do repositório sozinho; o timestamp também identifica esta geração. O gate exige um gerador auditável/nativo e uma reprodução independente antes de considerar esta saída concluída. Não foi adicionada dependência ou ferramenta Python ao projeto.
+
+## Limites e continuação
+
+Este recorte cobre apenas os três comparadores primários e um perfil Linux de cada um. Não cobre todos os candidatos, targets, features, artefatos publicados, licenças/avisos completos, nem builds, testes negativos, interoperabilidade ou hardware. A varredura não substitui avaliação de `unsafe`/FFI nem revisão humana. Matriz continua N/D; não há parecer de licença, nota, adoção ou mudança arquitetural. A00 permanece PENDENTE.
+
+Próximo trabalho indicado: fechar as fichas com origem, fluxo de update, telemetria, FFI e notices; depois tornar a geração nativa e repetível e ampliar o inventário aos perfis e candidatos que forem definidos, ainda sem aprovar adoção.

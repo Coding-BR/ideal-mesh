@@ -66,3 +66,5 @@ Atualização de 11/12/2026: P22 [avalia rotação e revogação de identidade P
 Atualização de 11/12/2026: [P23 confere a prontidão do gate A00](../analysis/A00-P23-GATE-READINESS-REVIEW-2026-12-11.md): evidencia as saídas concluídas, parciais e pendentes; prioriza concluir as fichas de FIPS, rust-libp2p e Freenet sem misturar papéis. O gate permanece PENDENTE.
 
 Atualização de 11/12/2026: existem fichas parciais estruturadas para [FIPS](FICHA-FIPS.md), [rust-libp2p](FICHA-RUST-LIBP2P.md) e [Freenet](FICHA-FREENET.md). Elas consolidam evidência já revisada; build, testes negativos, interop, benchmarks, SBOM abrangente, notas e revisão humana ainda não estão concluídos.
+
+Atualização de 11/12/2026: [P25 registra três snapshots CycloneDX de perfis Linux](../analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md) para FIPS, Freenet e rust-libp2p. O gerador ainda não é versionado/reproduzível byte a byte; escopo é parcial, sem notas ou adoção.

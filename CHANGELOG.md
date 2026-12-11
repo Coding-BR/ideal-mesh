@@ -35,6 +35,7 @@
 - P22 separou atualização assinada, TTL local e persistência DHT: outra chave cria outro TLD; endpoint pode apontar para outra chave, mas não fornece migração ou revogação interoperável. Sem nota, adoção ou mudança arquitetural.
 - P23 conferiu as saídas do gate: revisões e licenças seguem parciais; faltam fichas completas, SBOM abrangente, laboratório/testes negativos, benchmarks, atlas de dependências, ADR de seleção e revisão humana. Matriz permanece N/D; sem código ou arquitetura alterados.
 - P24 consolidou fichas parciais para FIPS, rust-libp2p e Freenet, preservando os papéis de rede, transporte e serviços; lacunas e riscos permanecem explícitos. Sem notas, build/teste de candidatos, adoção ou mudança arquitetural.
+- P25 gerou snapshots CycloneDX dos perfis Linux padrão de FIPS/Freenet e Noise+QUIC de rust-libp2p (304/406/205 pacotes). Coleta offline/locked, sem build ou teste dos candidatos; conversor não versionado, notices e escopo A00 seguem incompletos. Matriz N/D e sem adoção.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
