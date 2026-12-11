@@ -10,6 +10,7 @@
 - docs/analysis/BASELINE.md: análise inicial, estado real e próximas etapas.
 - docs/analysis/G0-A00-START-2026-12-11.md: resultados G0 e triagem A00.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
+- docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
@@ -27,7 +28,7 @@ cargo run --locked -p mesh-architecture -- diff 0.8 0.9
 cargo run --locked -p mesh-architecture -- atlas
 cargo run --locked -p mesh-architecture -- receipt 0.9 x86_64 caminho/relatorio.json
 ```
-O recibo exige Git limpo e relatório existente; é local e não assinado, não comprova a autenticidade do relatório. O workspace fixa Rust 1.100.1 em rust-toolchain.toml e versiona Cargo.lock; as dependências ainda exigem download inicial ou cache. G0 passou em 11/12/2026 no contêiner oficial rust:1.100.1-slim (Linux x86_64): formatação, 6 testes, validação de 9 snapshots, diff v0.8→v0.9 e geração do atlas. No Windows, cargo test parou porque link.exe não está instalado. Veja docs/analysis/G0-A00-START-2026-12-11.md. A A00 tem triagem documental e leitura estática parcial em docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md; a auditoria completa, decisão e runtime de rede continuam pendentes.
+O recibo exige Git limpo e relatório existente; é local e não assinado, não comprova a autenticidade do relatório. O workspace fixa Rust 1.100.1 em rust-toolchain.toml e versiona Cargo.lock; as dependências ainda exigem download inicial ou cache. G0 passou em 11/12/2026 no contêiner oficial rust:1.100.1-slim (Linux x86_64): formatação, 6 testes, validação de 9 snapshots, diff v0.8→v0.9 e geração do atlas. No Windows, cargo test parou porque link.exe não está instalado. Veja docs/analysis/G0-A00-START-2026-12-11.md. A A00 tem triagem documental e leitura estática parcial em docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md; a triagem P1 está em docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md; o mapeamento completo do alcance, a decisão e o runtime de rede continuam pendentes.
 
 ## Estrutura futura (não criada)
 ```

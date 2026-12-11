@@ -10,6 +10,7 @@
 ## Continuidade A00 — 11/12/2026 (sem release)
 
 - Registrada leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p, com diferenças de papel, riscos observados e limites da evidência.
+- Consultados os lockfiles no OSV e mapeados caminhos normais/opcionais selecionados; advisories são indicadores, não prova de exploração ou alcance em runtime.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
