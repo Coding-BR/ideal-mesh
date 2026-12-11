@@ -21,3 +21,5 @@ O `Cargo.lock` fixa `socket2 0.6.5` ([entrada fixada](https://github.com/jmcorga
 O default configura limites de buffers por socket, mas o total solicitado cresce com o número de conexões e instâncias. O número “1 GiB” é somente uma soma nominal dos dois parâmetros padrão por 256 conexões inbound de uma instância; não representa reserva ou consumo real do kernel. A ausência de validação também deixa configurações `usize` fora da faixa de `c_int` serem repassadas à biblioteca.
 
 Para uma integração própria, definir orçamento agregado de sockets por instância e por nó; validar tamanhos dentro da faixa representável antes dos setters; e, nos alvos suportados, consultar e registrar os valores efetivos retornados pelo SO. Condição de pressão de memória, limites do kernel, comportamento por plataforma e configurações oversized não foram reproduzidos. Nenhuma alteração upstream ou de arquitetura foi feita.
+
+P68 estende o cálculo aos sockets UDP conectados por peer e compara os knobs Ethernet Linux/macOS: [buffers UDP por peer e diferenças Ethernet](A00-P68-FIPS-UDP-PEER-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md).

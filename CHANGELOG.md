@@ -19,6 +19,7 @@
 - P65 ampliou a verificação aos três buffers configuráveis (packet/TUN/DNS): nenhum valida zero ou teto operacional antes de criar canal Tokio; saturação espera o produtor, com capacidade apenas por contagem.
 - P66 verificou a retenção do lado produtor TCP: reader bloqueado em `send().await` mantém um frame e seu slot inbound; o deadline cobre a leitura, não a espera do canal. O limite é por instância e configurável; sem runtime ou medição.
 - P67 mapeou buffers TCP de 2 MiB receive/send por socket e o total nominal de 1 GiB para 256 slots inbound; SO ajusta valores e não há orçamento agregado. `socket2` também narrow-casta tamanhos `usize` a `c_int`.
+- P68 estendeu o orçamento UDP: fast path default cria um socket por peer e reaplica buffers de 2 MiB; 128 peers mais o socket wildcard somam 516 MiB nos valores passados aos setters, sem ser teto efetivo ou memória medida. O setter por peer não verifica o valor efetivo; BPF macOS ignora os knobs Ethernet.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

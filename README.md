@@ -78,6 +78,7 @@
 - docs/analysis/A00-P65-FIPS-CONFIGURABLE-CHANNELS-REVIEW-2026-12-11.md: a ausência de validação de capacidade alcança os três `node.buffers` (packet/TUN/DNS); todos criam canais Tokio bounded sem orçamento por bytes.
 - docs/analysis/A00-P66-FIPS-TCP-SENDER-RETENTION-REVIEW-2026-12-11.md: em saturação, readers TCP mantêm um frame enquanto aguardam `packet_channel`; o timeout de leitura não cobre essa espera e o slot inbound fica ocupado até o envio resolver.
 - docs/analysis/A00-P67-FIPS-TCP-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md: sockets TCP pedem 2 MiB para receive e send; 256 conexões totalizam 1 GiB em limites nominais por instância, antes dos ajustes do SO. Sem medição de memória efetiva.
+- docs/analysis/A00-P68-FIPS-UDP-PEER-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md: o fast path UDP abre sockets por peer com buffers de 2 MiB receive/send; 128 peers mais o socket wildcard somam 516 MiB nos valores passados aos setters, sem ser teto efetivo ou memória medida. Ethernet Linux aplica seus knobs; BPF macOS usa buffer fixo e ignora os valores.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
