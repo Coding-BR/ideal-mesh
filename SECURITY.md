@@ -1,0 +1,7 @@
+# Segurança desde o primeiro commit
+
+Não é software seguro para produção ainda. Criptografia autenticada e identidade verificável em todas as conexões privadas; sem fallback silencioso para plaintext. Usar bibliotecas revisadas e algoritmos padronizados; proteção contra replay e downgrade; renovação e revogação de chaves. Segredos no armazenamento local apropriado, não em logs. Separar identidade de rede, chaves de conteúdo e financeiras. Não prometer anonimato: metadados, IP, destinatários, dispositivos comprometidos e análise de tráfego permanecem riscos. Uma VPN protege até o nó de saída, e HTTPS protege conteúdo até o destino. Um ISP ou governo pode observar, bloquear ou interferir em tráfego; testes e auditorias não garantem invulnerabilidade futura.
+
+Mínimo privilégio, módulos opcionais isolados, compartilhamento de recursos opt-in, sem controle remoto de máquina por padrão. Carteira em processo separado e autorização financeira fora da IA. Sem recursos financeiros reais antes de revisão especializada. Sem operação de máquinas sem intertravamentos físicos, operador e autorização local.
+
+Atualizações assinadas, versionamento monotônico, revisão independente, SBOM, hashes e proveniência. Nenhuma coleta central obrigatória. O mapa do projeto descreve código e contratos, não participantes, IPs, pagamentos ou sessões. Definir canal de divulgação responsável de vulnerabilidades antes do primeiro release público. Bloquear lançamento se qualquer gate crítico falhar.

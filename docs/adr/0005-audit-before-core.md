@@ -1,0 +1,4 @@
+# ADR-0005 — Auditoria comparativa antes do núcleo
+Estado: aceito como processo; seleção técnica pendente. Data: 2026-12-10.
+
+Contexto: projetos existentes podem reduzir trabalho duplicado, mas diferem em licenças, ameaças e modelo de rede. Decisão: inserir gate A00 antes do runtime e da importação de código; comparar FIPS, Freenet e rust-libp2p, com candidatos complementares no inventário. Rust nativo permanece obrigatório; Go/Python apenas referências. Não escolher um fork ou dependência sem evidência. Consequências: maior esforço inicial, menor risco de reconstrução; nenhum fornecedor ou moeda obrigatória. Alternativa rejeitada: integrar todos os repositórios de imediato. Reversão: registrar novo ADR com justificativa e revisão, sem apagar este histórico. Referências: docs/audit/ETAPA-00.md e CANDIDATOS.md.

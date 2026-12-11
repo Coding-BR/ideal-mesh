@@ -1,0 +1,55 @@
+# Análise inicial e prontidão do repositório
+
+Data: 11/12/2026  
+Estado: preparação documental concluída; runtime de rede inexistente; gate A00 pendente.
+
+## Objetivo, escopo e aceite
+
+**Objetivo:** registrar uma leitura de entrada do pacote v0.9 e estabelecer o fluxo de contribuição antes de iniciar implementação.
+
+**Escopo:** organização documental, inventário do estado real, riscos de início e preparação do repositório GitHub. Nenhuma arquitetura de produção, dependência ou código externo foi escolhido ou integrado.
+
+**Interfaces afetadas:** README, instruções de agentes, especificação v0.9, ADRs, snapshots JSON, ferramenta Cargo de governança, workflow de arquitetura e repositório remoto.
+
+**Critérios de aceite desta preparação:**
+- repositório local e remoto públicos criados;
+- estado inicial e fluxo de contribuição documentados;
+- nenhuma capacidade de rede apresentada como implementada;
+- nenhum teste ou build declarado sem execução;
+- próxima etapa indicada sem ultrapassar os gates normativos.
+
+## Mapa do projeto
+
+1. **Normativo:** docs/SPEC-v0.9.md, docs/adr/0004-native-rust.md, docs/adr/0005-audit-before-core.md, AGENTS.md e SECURITY.md.
+2. **Auditoria A00:** docs/audit/ contém processo, inventário de 19 candidatos, matriz, ficha-modelo e critérios de saída.
+3. **Histórico de arquitetura:** nove snapshots de design, de v0.1 a v0.9, com 8 a 21 nós; todos os nós estão marcados planned. Os snapshots são histórico de projeto, não histórico Git nem evidência de runtime.
+4. **Ferramenta de governança:** o único membro do workspace Cargo é tools/mesh-architecture, com validação/diff de snapshots, geração do atlas, recibo local e seis testes unitários inline.
+5. **Produto de rede:** daemon, identidade, transporte, SDK, módulos, aplicativos e adaptadores continuam planejados. Nenhum núcleo de rede foi implementado.
+
+## Constatações verificáveis
+
+- O gate A00 está explicitamente **PENDENTE**. As notas da matriz são N/D; não há seleção técnica autorizada nem importação de código upstream.
+- O pacote informa que a ferramenta Rust ainda não foi validada. Neste ambiente, rustc e cargo estão instalados na versão 1.100.1, mas build e testes não foram executados nesta preparação.
+- Não existe Cargo.lock nem arquivo rust-toolchain.toml. Os manifests declaram faixas semver (serde_json = "1" e sha2 = "0.10"), portanto a resolução não está congelada.
+- O workflow local em .github/workflows/architecture.yml executa testes e validações, mas o GitHub recusou seu envio porque a autenticação atual não tem o escopo workflow. O branch público inicial ficará sem esse arquivo até a reautorização; a cópia local foi preservada.
+- A varredura heurística de nomes e conteúdo não encontrou padrões comuns de chaves ou tokens. Isso não equivale a uma auditoria completa de segredos.
+- Não foi encontrado arquivo de licença. O remoto está sendo criado como público a pedido do proprietário. Não foi encontrado arquivo de licença; visibilidade pública não concede licença de uso. Revisar a licença antes de aceitar contribuições ou publicar releases.
+- O documento PDF v0.9 tem 63 páginas: o adendo A00 abre o arquivo e o restante preserva o histórico v0.8. O Markdown v0.9 continua sendo a referência normativa para esta análise.
+
+## Riscos e limites
+
+- **Precisão de status:** mapas e snapshots descrevem intenção. Não devem ser citados como prova de funcionalidades implementadas.
+- **Dependências e builds:** falta lockfile e toolchain fixada; dependências, licenças, segurança e reprodutibilidade ainda não foram auditadas.
+- **CI:** o workflow pode gerar resultados automaticamente no GitHub; a configuração atual não fixa versões de ação/toolchain nem usa lockfile.
+- **Segurança do produto:** identidade, criptografia, atualização, isolamento, transporte e operações com dinheiro ou máquinas não foram implementados nem avaliados.
+- **Escopo desta leitura:** revisão documental e leitura estática do crate candidato; sem teste, build, benchmark, auditoria de upstream ou verificação funcional.
+
+## Sequência recomendada
+
+1. **G0 — governança local:** revisar o workflow e os comandos; executar validação/build/testes em ambiente apropriado; corrigir problemas encontrados; fixar toolchain e dependências e versionar Cargo.lock.
+2. **A00 — seleção por evidências:** verificar projetos oficiais, mantenedores, SHAs, licenças e código; preencher fichas e matriz; documentar lacunas, benchmark/testes e reversão.
+3. **Revisão humana:** aprovar a decisão técnica em ADR. N/D permanece desconhecido; reputação ou documentação promocional não substitui evidência.
+4. **G1 — laboratório:** só após aprovação do A00, iniciar protótipo de identidade e transporte autenticados, desativado por padrão e com dados sintéticos.
+
+Não iniciar a etapa 4 por inferência deste baseline. A aprovação humana do gate permanece necessária.
+

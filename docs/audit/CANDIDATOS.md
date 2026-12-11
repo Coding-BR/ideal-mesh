@@ -1,0 +1,37 @@
+# Inventário de projetos candidatos — v0.9
+
+Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum foi auditado, compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
+
+| Projeto | Prioridade | Linguagem | Área | Questão de auditoria |
+|---|---|---|---|---|
+| [Freenet](https://github.com/freenet/freenet-core) | P0 | Rust | Serviços distribuídos e estado de aplicações | Identidade, persistência, contratos, dependências de bootstrap; não confundir com roteador IP. |
+| [FIPS](https://github.com/jmcorgan/fips) | P0 | Rust | Roteamento IP e transportes heterogêneos | Auditar endereçamento, roteamento, NAT, mobilidade, ARM64 e possibilidade de reutilizar o núcleo. |
+| [Veilid](https://veilid.com/documentation/) | P0 | Rust | Framework P2P, privacidade e daemon | Obter repositório oficial pelo site; analisar metadados, modelo de confiança e bootstrap. |
+| [Iroh](https://github.com/n0-computer/iroh) | P0 | Rust | Conectividade P2P e transferência | Identidade, relays configuráveis, descoberta, interoperabilidade e comparação com libp2p. |
+| [rust-libp2p](https://github.com/libp2p/rust-libp2p) | P0 | Rust | Motor de rede modular de referência | DHT, relay, NAT, QUIC, TCP; baseline para comparar as alternativas. |
+| [Pubky / PKARR](https://github.com/pubky/pkarr) | P0 | Rust | Resolução de nomes por chaves públicas | Registros assinados, dependência DHT/relays, expiração e conflitos de nomes amigáveis. |
+| [Reticulum](https://github.com/markqvist/Reticulum) | P0 | Python (referência) | Redes físicas e comunicação intermitente | Referência de protocolo apenas; avaliar licença e interoperabilidade, sem runtime Python obrigatório. |
+| [Reticulum Rust](https://github.com/jrl290/Reticulum-rust) | P0 | Rust (candidato) | Implementação alternativa | Confirmar procedência, cobertura do protocolo e compatibilidade; não presumir paridade. |
+| [Autonomi](https://github.com/WithAutonomi) | P0 | Rust | Armazenamento e economia de recursos | Examinar dependência de token, rede externa, incentivos e disponibilidade; uso opcional. |
+| [Nym](https://github.com/nymtech/nym) | P1 | Rust | Privacidade e metadados | Modelo de adversário, latência, incentivos e dependências; não prometer anonimato. |
+| [Holochain](https://github.com/holochain/holochain) | P1 | Rust | Aplicações distribuídas | Modelo de estado, regras de validação e licença CAL; compatibilidade jurídica e técnica. |
+| [Anywherelan](https://github.com/anywherelan/awl) | P1 | Go (referência) | VPN comunitária | Referência de comportamento; não importar runtime Go para o núcleo. |
+| [ShadowMesh](https://github.com/Antismart/shadowmesh) | P2 | A confirmar | Hospedagem distribuída | Confirmar identidade do projeto, código, licença e maturidade antes de qualquer teste. |
+| [Veil Network](https://github.com/veilnetwork/veil) | P2 | Rust (candidato) | Overlay e criptografia híbrida | Verificar padrões, dependências e auditorias; sem reutilização automática. |
+| [Proximity Internet Mesh](https://github.com/astervia/proximity-internet-mesh) | P2 | A confirmar | Compartilhamento de conexão | Confirmar existência, manutenção, licenças e funcionamento real. |
+| [GhostWire](https://github.com/Phantomojo/GhostWire-secure-mesh-communication) | P2 | A confirmar | Comunicação mesh | Confirmar existência, manutenção, licenças e funcionamento real. |
+| [GhostMesh](https://github.com/NeyorDEV/ghostmesh) | P2 | A confirmar | Rede mesh | Confirmar existência, manutenção, licenças e funcionamento real. |
+| [Dissent](https://github.com/Kaakati/dissent) | P2 | A confirmar | Comunicação em grupo | Referência de aplicação; confirmar existência e maturidade. |
+| [Lightning P2P](https://github.com/Kerim-Sabic/lightning-p2p) | P2 | A confirmar | Transferência e mensagens | Confirmar existência e maturidade; evitar duplicação do transporte. |
+
+## Evidência documental consultada
+- https://github.com/jmcorgan/fips — descrição de rede Rust e transportes.
+- https://github.com/freenet/freenet-core — plataforma P2P para serviços.
+- https://freenet.org/build/manual/components/overview/ — arquitetura do núcleo.
+- https://veilid.com/documentation/ e https://veilid.com/documentation/networking/ — framework e nós.
+- https://github.com/pubky/pkarr e https://pubky.org/pkarr/ — registros assinados por chave.
+- https://github.com/markqvist/Reticulum — implementação de referência Python.
+- https://github.com/holochain/holochain — framework Rust.
+- https://github.com/veilnetwork/veil — overlay anunciado em Rust.
+
+A consulta documental não substitui leitura de código, análise de licença ou teste. Não inferir datas de release, capacidades ou segurança a partir de snippets. Demais links são candidatos herdados do levantamento anterior.

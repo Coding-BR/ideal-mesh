@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "version": "0.5",
+  "kind": "design",
+  "commit": null,
+  "change": "IA interoperável, navegação e comércio por agentes.",
+  "nodes": [
+    {
+      "id": "ai",
+      "label": "Mesh AI",
+      "detail": "MCP, A2A, UCP, AP2",
+      "x": 610,
+      "y": 65,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "wallet",
+      "label": "Wallet / Pay / Coin",
+      "detail": "Autocustódia e ativos opcionais",
+      "x": 900,
+      "y": 65,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "send",
+      "label": "Mesh Send / Share",
+      "detail": "QR, arquivos, distribuição",
+      "x": 30,
+      "y": 187,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "web",
+      "label": "Mesh Web / Market",
+      "detail": "Sites, catálogo, serviços",
+      "x": 320,
+      "y": 187,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "core",
+      "label": "Mesh Core / meshd",
+      "detail": "Núcleo Rust modular",
+      "x": 30,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "identity",
+      "label": "Identidade / política",
+      "detail": "Chaves, permissões, isolamento",
+      "x": 320,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "discovery",
+      "label": "Descoberta / roteamento",
+      "detail": "DHT, mDNS, relays voluntários",
+      "x": 610,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "transport",
+      "label": "Transporte / sessões",
+      "detail": "QUIC, TCP, TLS, HTTP/3, MASQUE*",
+      "x": 900,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "vpn",
+      "label": "Mesh VPN",
+      "detail": "Túnel / saída opt-in",
+      "x": 30,
+      "y": 431,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "resilience",
+      "label": "Resiliência",
+      "detail": "Redes restritivas, testes",
+      "x": 320,
+      "y": 431,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "physical",
+      "label": "Enlaces físicos",
+      "detail": "Wi-Fi, Ethernet, BLE, rádio",
+      "x": 610,
+      "y": 431,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "storage",
+      "label": "Storage / Sync / Compute",
+      "detail": "Recursos voluntários",
+      "x": 320,
+      "y": 553,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "security",
+      "label": "Segurança e atualização",
+      "detail": "Auditoria, releases assinados",
+      "x": 610,
+      "y": 553,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "devices",
+      "label": "Dispositivos participantes",
+      "detail": "PC, ARM64, roteador, MCU",
+      "x": 900,
+      "y": 553,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    }
+  ],
+  "edges": [
+    {
+      "from": "send",
+      "to": "core"
+    },
+    {
+      "from": "core",
+      "to": "identity"
+    },
+    {
+      "from": "core",
+      "to": "discovery"
+    },
+    {
+      "from": "core",
+      "to": "transport"
+    },
+    {
+      "from": "vpn",
+      "to": "core"
+    },
+    {
+      "from": "resilience",
+      "to": "transport"
+    },
+    {
+      "from": "physical",
+      "to": "transport"
+    },
+    {
+      "from": "storage",
+      "to": "core"
+    },
+    {
+      "from": "security",
+      "to": "core"
+    },
+    {
+      "from": "devices",
+      "to": "physical"
+    },
+    {
+      "from": "devices",
+      "to": "transport"
+    }
+  ]
+}

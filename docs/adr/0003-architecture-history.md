@@ -1,0 +1,3 @@
+# ADR-0003 — Arquitetura verificável e histórico imutável
+Status: ferramentas iniciais implementadas no kit; integração CI proposta.
+Decisão: snapshots JSON versionados com IDs estáveis, atlas SVG derivado, ADRs append-only e recibos por build. Proposta não equivale a implementação; status planned / experimental / implemented / verified exige evidência correspondente. Registros públicos excluem dados operacionais de usuários. O snapshot não contém o hash de seu próprio commit futuro; recibo externo associa commit e hash do snapshot. Consequência: revisar diffs e atestações; o validador estrutural não prova que a arquitetura reflete o código, isso exige revisão e testes.

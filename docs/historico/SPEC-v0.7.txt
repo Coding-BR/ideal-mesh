@@ -1,0 +1,490 @@
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+Ideal Mesh
+Documento fundador final de planejamento • protocolo universal Rust-first • edição 0.7
+Uma nova infraestrutura digital
+Comunicação entre pessoas, máquinas, aplicações e IA. Serviços descentralizados, hospedagem
+comunitária, pagamentos opcionais, identidades verificáveis e segurança por padrão.
+Produto principal
+Protocolo aberto + daemon/firmware + SDK. Não um aplicativo monolítico.
+Execução
+Nos próprios dispositivos: PC, smartphone, roteador e microcontroladores
+compatíveis.
+Internet
+Sobre redes IP existentes ou enlaces físicos disponíveis. Sem VPS
+obrigatória.
+Visibilidade
+Atlas vetorial 2D, histórico versionado, ADRs e recibos de construção.
+Segurança
+Criptografia autenticada e menor privilégio desde o primeiro incremento;
+nenhuma garantia de anonimato absoluto.
+Status
+Documento normativo e kit inicial de governança. Não há daemon, rede,
+moeda ou hospedagem implementados.
+Como usar: a seção normativa v0.7 prevalece sobre qualquer proposta divergente do anexo v0.6. O anexo
+mantém as especificações e referências anteriores para rastreabilidade; não é uma confirmação de
+capacidades. O atlas e o kit ZIP acompanham a edição.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 01
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+01. Contrato fundador
+Requisitos não negociáveis e limites explícitos.
+O núcleo é uma infraestrutura
+O protocolo descreve identidade, descoberta, sessões, endereçamento, publicação de serviços,
+transporte, políticas e formatos versionados. O daemon meshd fornece essas capacidades ao
+sistema local; o firmware Edge implementa um subconjunto interoperável. Aplicações podem ser
+criadas por qualquer pessoa.
+Independência por padrão
+Nenhuma dependência obrigatória de VPS, cadastro central, nuvem, blockchain, IA ou Coolify. O
+primeiro contato com a rede requer ao menos um peer acessível, convite ou descoberta local.
+Relays e armazenamento intermediário são voluntários e limitados. Sem enlace físico não há
+comunicação.
+Compatibilidade e liberdade
+Rust-first para código próprio de produção, com adaptadores mínimos exigidos pelo sistema
+operacional. SDKs em outras linguagens são permitidos. Protocolo público, testes de
+conformidade, versionamento e decisões de licenciamento documentadas; licença proposta
+Apache-2.0/MIT para núcleo, a confirmar após análise de dependências.
+Segurança antes da expansão
+Nenhum usuário real deve depender de uma funcionalidade experimental. Não haverá publicação
+automática de IP residencial, exposição de máquinas, compartilhamento de armazenamento ou
+autorização de pagamentos. Ativar por consentimento explícito e revogável.
+O que não se promete
+Nenhum software garante que governos ou outros adversários não observem metadados,
+bloqueiem rotas, comprometam endpoints ou correlacionem tráfego. A meta é confidencialidade,
+integridade, minimização de exposição, resiliência e evolução verificáveis. Não prometer
+invisibilidade futura.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 02
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+02. Arquitetura de referência
+Camadas estáveis, com módulos opcionais fora da fronteira crítica do daemon.
+Aplicações independentes
+Web, chat, marketplace, IA, automação, carteiras
+SDK / API / IPC
+Contratos versionados e autorização por capacidade
+Módulos isolados
+Names, Host, Send, Share, VPN, Sync, Wallet, Pay
+meshd — núcleo Rust
+Identidade, políticas, descoberta, sessão, roteamento
+Adaptadores de plataforma
+TUN, sockets, Wi-Fi, BLE, CoAP, gateways
+Rede de participantes
+Enlaces IP e físicos; relays e armazenamento opt-in
+Fronteiras de confiança
+A carteira assina fora do daemon e de qualquer IA. O navegador e conteúdo remoto não recebem
+privilégios nativos. Plugins não recebem acesso ao host nem ao socket Docker por padrão. O nó de
+saída VPN é uma fronteira distinta do destino final. O adaptador de máquinas não substitui
+intertravamentos locais.
+O mapa vetorial externo mostra dependências lógicas e diferenças históricas. Não representa tráfego,
+endereços, transações ou topologia real dos participantes.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 03
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+03. meshd, SDK e módulos
+O serviço local é o ponto de integração, não a interface gráfica.
+meshd
+Conexões, identidade de dispositivo, descoberta, transporte, limites e
+política. Sem lógica comercial ou assinatura financeira.
+IPC local
+Unix socket, named pipe ou mecanismo equivalente. Autenticação do
+processo, ACL, autorização por operação e limites de taxa. Sem listener
+público padrão.
+SDK
+API Rust de referência, bindings FFI e contratos para outras linguagens. Sem
+acesso direto a chaves do daemon.
+Plugins
+Processo isolado ou WASM/WASI quando adequado; interface de
+capacidades explícitas e revogáveis. Sem filesystem ou rede ampla por
+padrão.
+Módulos
+Manifesto versionado: id, versão, compatibilidade, permissões,
+dependências e assinatura de distribuição.
+Administração
+meshctl local: estado, permissões, diagnóstico redigido, configuração,
+revogação e desligamento.
+Contratos iniciais (propostos)
+identity.info, peer.connect, peer.list, service.publish, service.resolve, stream.open, content.offer,
+policy.grant, policy.revoke e event.subscribe. Definir schemas, códigos de erro, limites,
+cancelamento e testes de compatibilidade antes de estabilizar. Não são endpoints já disponíveis.
+Ciclo de execução
+Iniciar com o SO quando autorizado; recuperar estado; negociar capacidades; reconectar com
+backoff; aplicar limites de memória e energia; parar limpidamente e invalidar permissões
+temporárias. Android/iOS exigem APIs e permissões próprias; não garantir atividade ininterrupta.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 04
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+04. Comunicação universal
+Perfis de capacidade e transportes interoperáveis.
+Full
+PC x86-64/ARM64 e smartphone de referência Snapdragon 8 Elite Gen 5;
+Rust nativo, QUIC/TCP, SDK e módulos compatíveis.
+Router
+Linux/OpenWrt, mini PC; encaminhamento autorizado, relay, limitação de
+banda e disponibilidade.
+Edge
+ESP32-S3/C6 e MCU compatíveis; Rust embarcado quando suportado,
+CBOR/CoAP e segurança padronizada. Implementa subconjunto, não toda a
+pilha.
+Legacy
+Arduino UNO, GRBL, CLP e interfaces antigas por gateway. Sem acesso
+remoto direto a atuadores por padrão.
+Transportes
+QUIC/TLS 1.3 e TCP autenticado como base; HTTP/3 para serviços web, MASQUE como opção
+experimental para túneis, IPv6 quando disponível. mDNS e DHT para descoberta; relay voluntário
+quando necessário. Wi-Fi Direct/Aware, Ethernet, BLE e LoRa via adaptadores conforme hardware.
+Não presumir acesso a aceleradores privados do SoC.
+Redes sem internet pública
+Rede local por IP, enlaces comunitários e comunicação intermitente com store-and-forward;
+estudar Bundle Protocol v7. Não transportar dados sensíveis em broadcast sem proteção.
+Diferentes enlaces têm limites de latência, alcance e banda. LoRa não é substituto para streaming
+ou downloads grandes.
+Metas mensuráveis
+Medir consumo em repouso, CPU, memória, vazão, latência p50/p95, reconexão, perda de pacotes
+e bateria. Comparar ARM64/x86-64 e Edge; registrar hardware/OS e condições. Metas anteriores
+são hipóteses, não garantias.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 05
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+05. Mesh Names — endereçamento
+Domínios alternativos e identidade de serviço sem DNS público obrigatório.
+Identidade canônica
+Cada serviço terá identificador derivado de chave pública e registro assinado. Apelidos amigáveis,
+como idealcreative.mesh.alt, são conveniência; o namespace é ilustrativo. RFC 9476 reserva
+.alt para namespaces não DNS, sem atribuir exclusividade ao Ideal Mesh.
+Registro de serviço (proposta)
+Campos: schema/version, service_id, owner_key_id, nome, capacidades, endpoints ou referências
+de peers, sequência monotônica, validade, política de acesso e assinatura. Validar assinatura,
+expiração, formato, tamanho e política antes de aceitar. Cache local com validade; registros
+antigos não podem sobrescrever atualizações válidas.
+Resolução e conflitos
+Resolver no cliente Mesh/SDK, consultar cache e peers autorizados, verificar a identidade
+esperada. Começar com nomes autocertificantes, apelidos locais e contatos confiáveis. Para
+nomes globais exclusivos, definir consenso/governança, disputa, transferência e recuperação em
+ADR separado. DHT não resolve propriedade exclusiva sozinha. Não encaminhar .alt a
+resolvedores DNS públicos.
+Revogação e rotação
+Separar chaves de identidade e serviço. Planejar transição assinada, recuperação, expiração e
+tratamento de chaves comprometidas; não prometer revogação instantânea em partições. Mostrar
+identidade verificável ao usuário e indicar mudanças de chave.
+Segurança de navegação
+O navegador comum não resolve esses nomes nativamente. Usar cliente Mesh ou bridge local com
+escopo restrito; HTTPS público mantém PKI convencional. Nomes alternativos não recebem
+automaticamente certificados WebPKI; autenticar serviço pelo protocolo Mesh, sem desativar
+validação TLS nem instalar uma CA universal.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 06
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+06. Mesh Host + Coolify
+Hospedagem distribuída usando aplicações e ferramentas existentes.
+Cliente Mesh / agente
+Resolve nome e valida identidade
+meshd remoto
+Conexão autenticada e autorização
+Mesh Host
+Registro de serviços e proxy restrito
+Coolify / Docker
+Container web e rede interna
+Aplicação + dados
+Banco de dados não exposto automaticamente
+Publicação proposta
+O operador instala Coolify e meshd em equipamento próprio. Implanta a aplicação como já faz
+hoje, cria destino interno e seleciona explicitamente o serviço e a porta permitidos. Mesh Host
+publica o registro assinado. O cliente resolve o serviço, estabelece sessão autenticada e solicita
+somente a rota autorizada. O adaptador pode trabalhar com proxy existente ou rede Docker
+isolada, conforme a instalação.
+Fronteira operacional
+Não expor dashboard, SSH, banco de dados ou API administrativa por padrão. Não exigir acesso ao
+socket Docker; integração de provisionamento futura usa credencial de escopo mínimo. Não
+publicar automaticamente todos os containers. TLS e autenticação do app permanecem
+responsabilidades próprias quando necessárias.
+Coolify é opcional; aplicações convencionais em C#, PHP, JS ou Rust permanecem compatíveis mediante
+adaptador. Hospedagem pública DNS pode coexistir, mas é um caminho distinto.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 07
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+07. Disponibilidade e publicação
+Conteúdo estático, serviços dinâmicos e internet convencional são casos diferentes.
+Site estático
+Manifesto de conteúdo assinado, blocos verificados, cache voluntário e
+replicação autorizada. Funciona enquanto houver fontes alcançáveis.
+Site dinâmico
+Requisições ao host ativo. Replicação de banco e estado é responsabilidade
+da aplicação; não ocorre automaticamente.
+Publicação privada
+ACL do serviço e autenticação de cliente; não anunciar metadados privados
+globalmente.
+Publicação pública
+Catálogo voluntário e registros de serviço assinados. Limitar spam e abuso;
+política de moderação independente por aplicação.
+Internet convencional
+Gateway opcional; IP de saída pode ser observado. HTTPS até o site continua
+necessário.
+Falhas
+Reconectar, usar fontes alternativas autorizadas, expirar cache e informar
+indisponibilidade. Nunca redirecionar a serviço não autenticado.
+Critérios de aceitação do adaptador
+Publicar um site de demonstração em um computador com Coolify sem VPS; acessá-lo de outro
+dispositivo autorizado; revogar a publicação; simular desligamento; testar tentativa de acessar
+banco, dashboard e host; verificar ausência de fallback inseguro e de vazamento de metadados
+privados.
+Recursos de longo prazo
+Catálogos distribuídos, busca local/federada, assinaturas de manifestos, backups, sincronização e
+alta disponibilidade. Não misturar publicação de serviço com execução remota arbitrária de
+código.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 08
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+08. Segurança, privacidade e evolução
+Proteção de dados desde a primeira comunicação, com limites claros.
+Modelo de ameaças
+Considerar observadores passivos e ativos, peers/relays maliciosos, sites hostis, DNS falso,
+spam/Sybil, roubo de dispositivo, atualização comprometida e abuso de permissões. Adversários
+estatais podem ter capacidade ampla de observação e bloqueio; não existe garantia de não
+rastreabilidade.
+Base criptográfica
+Usar protocolos autenticados e bibliotecas revisadas, TLS 1.3/Noise conforme transporte e E2EE no
+nível de aplicação onde houver intermediários. Negociar versões com proteção contra downgrade,
+validar identidades, rejeitar replay, usar chaves efêmeras quando apropriado e separar segredos
+por função. Nunca desenvolver primitivas próprias. Dados privados não trafegam em claro.
+Privacidade operacional
+Minimizar dados coletados; telemetria remota desligada por padrão; logs locais redigidos e
+retenção limitada. Mapas públicos mostram apenas arquitetura, não conexões ou identidades
+reais. Criptografia protege conteúdo, não elimina automaticamente IP, horários, tamanhos ou
+relações observáveis. Dispositivos comprometidos e contrapartes ainda podem revelar conteúdo.
+Resiliência e longo prazo
+Transportes substituíveis e testes de disponibilidade em laboratórios autorizados; registrar
+resultados sem prometer indetectabilidade. Agilidade criptográfica, inventário de dependências,
+auditorias periódicas e atualização assinada. ML-KEM e esquemas híbridos só após biblioteca e
+interoperabilidade verificadas. Revisar ameaças a cada release e anualmente.
+Gate de segurança
+Falha de autenticação, integridade, isolamento, revogação aplicável, vazamento ou atualização
+bloqueia release público. Auditoria independente antes de dados sensíveis, dinheiro real ou
+controle de máquinas.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 09
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+09. Conteúdo, IA e economia
+Serviços opcionais independentes do núcleo; sem dinheiro real no primeiro MVP.
+Send / Share
+QR de pareamento/convite com validade, transferência autenticada,
+manifesto e verificação de blocos; compartilhamento público só por opção.
+Chat / Sync
+Mensagens, grupos, mailbox, sincronização e canais por aplicativos
+externos. Avaliar MLS para grupos; entrega offline exige armazenamento
+consentido.
+Wallet / Pay
+Autocustódia; processo isolado; USDT/USDC, BTC e outros por adaptadores
+de rede. Confirmação depende da blockchain. Nunca fornecer seed à IA.
+Coin
+Pesquisa futura, não requisito. Consenso e emissão a definir; assinatura
+offline não equivale à liquidação final. Partições e gasto duplo são
+limitações.
+Market / IA
+Catálogos e propostas assinadas, MCP/A2A/UCP/AP2/x402 quando
+compatíveis. Política de autorização e limites verificados fora do modelo.
+Compute / IoT
+Recursos opt-in; sandbox; controle de máquinas sujeito a aprovação e
+intertravamentos físicos.
+Comércio privado e responsável
+Minimizar exposição de dados financeiros, preservar comprovantes locais e autorização verificável.
+Blockchains públicas são analisáveis, stablecoins podem ter controle do emissor, e anonimato
+absoluto não é assegurável. Avaliar segurança, licenças, obrigações legais e tributárias antes de
+lançamento.
+Separação de privilégios
+Sites e IA podem propor uma transação; carteira mostra rede, valor, taxa e destinatário, e o
+usuário autoriza em canal confiável. Escopo de autorização limitado, expirável e revogável.
+Conteúdo remoto não pode aumentar permissões.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 10
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+10. História da arquitetura
+Reconstrução das decisões de planejamento; não confundir com commits ou releases reais.
+v0.1
+VPN comunitária P2P, referência inicial Go/Anywherelan.
+v0.2
+Rust no núcleo; expansão para internet alternativa e rede física.
+v0.3
+Rust-first, arquivos QR/P2P e resistência à censura como requisito.
+v0.4
+Protocolos modernos, pagamentos opcionais, autocustódia e moeda futura.
+v0.5
+IA, navegador, comércio automatizado e autorizações.
+v0.6
+Comunicação universal, hardware, SDK e perfis Edge/Legacy.
+v0.7
+Daemon como fronteira, SDK, módulos independentes, Mesh Names, Mesh
+Host/Coolify e governança visual.
+Diferenças v0.6 → v0.7
+O atlas registra quatro novos blocos explícitos (aplicações externas, governança, hospedagem e
+nomes), três blocos alterados (núcleo, SDK e segurança) e seis novas conexões lógicas. Não há
+remoção nesta comparação. As simplificações do mapa são de planejamento, não análise do
+código.
+Leitura do atlas
+Selecione duas versões, veja blocos adicionados, alterados e removidos, amplie ou arraste o
+desenho e selecione blocos para inspecionar dependências. Exportação SVG/JSON sem servidor ou
+CDN. Para novos snapshots, atualizar fonte JSON e regenerar visualização.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 11
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+11. Construção por agentes de IA
+Histórico e rastreabilidade obrigatórios desde o primeiro commit.
+1. Inspecionar
+Requisitos, código, ADR e último snapshot
+2. Planejar
+Escopo, risco, contratos, testes e rollback
+3. Implementar
+Incremento mínimo com segurança por padrão
+4. Verificar
+Testes, dependências, evidências e revisão
+5. Registrar
+Diff, ADR, snapshot, atlas e relatório
+6. Construir / liberar
+Proveniência, artefatos e gate humano
+Registros obrigatórios
+Todo PR possui relatório de mudança: objetivo, arquivos, interfaces, antes/depois, impacto,
+evidências, testes executados e não executados, risco e rollback. Mudanças de arquitetura exigem
+snapshot imutável com IDs estáveis e ADR; alterações sem impacto registram essa condição. Cada
+build candidato tem recibo e vínculo ao commit efetivo e hash do snapshot.
+Status de componente: planned, experimental, implemented, verified. Não promover status sem evidência. O
+atlas é derivado; não é prova de que o código faz o que o mapa mostra. Revisão humana e validação
+independente são obrigatórias para releases críticos.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 12
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+12. Repositório e automação
+Estrutura proposta para o workspace Cargo e kit entregue.
+crates/
+mesh-protocol, identity, transport, discovery, policy, routing, platform, sdk,
+edge; dependências unidirecionais.
+apps/
+meshd e meshctl; interfaces gráficas independentes, fora do núcleo.
+modules/
+names, host, send, share, vpn, wallet, pay, ai, web, sync, chat, storage,
+compute; isolation.
+adapters/
+coolify, android, ios, openwrt e industrial; interfaces específicas de
+plataforma.
+architecture/
+snapshots/*.json, atlas.html, SVG e formato de dados.
+docs/
+adr, changes, protocol, threat-model, guias e contratos.
+tests/
+interop, security, hardware, network, benchmarks; testes de governança
+separados.
+tools/ e CI
+Validador de snapshots, diff, gerador do atlas, recibo local e workflow
+exemplo.
+Kit disponibilizado
+AGENTS.md, SECURITY.md, CHANGELOG.md, três ADRs, registro v0.7, sete snapshots, atlas,
+ferramenta Python provisória para documentação e cinco testes unitários. Nenhum runtime Rust
+foi criado. A ferramenta de documentação pode ser migrada para Rust no futuro.
+Cadeia de software
+Cargo.lock para binários, inventário/SBOM, análise de licenças, fuzzing, compilação por alvo,
+proveniência de builds e assinaturas. Recibo local não é atestação assinada; a CI futura deve
+produzir evidência independente e evitar circularidade de hashes.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 13
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+13. Roadmap e portas de qualidade
+Não liberar recursos avançados antes da base validada.
+M0 — fundação
+Git, Cargo, ADRs, threat model, CI, atlas e contratos mínimos. Build limpo e
+verificação de dependências.
+M1 — LAN segura
+Dois PCs e smartphone; identidade e sessão autenticada, descoberta local,
+rejeição de peer inválido e testes de replay.
+M2 — rede ampla
+Conexões entre redes, NAT, relay voluntário e desconexão/reconexão; sem
+VPS própria obrigatória, sem promessa universal.
+M3 — Send/Share
+QR de autorização, integridade, retomada, limites e múltiplas fontes; testar
+arquivos grandes.
+M4 — Names/Host
+Identidade de serviço, resolução local e distribuída, publicação Coolify,
+revogação e isolamento do host.
+M5 — Edge/VPN
+Arduino ESP32, gateway e túnel opt-in; verificar permissões, proteção de
+rede privada, vazamentos e limites.
+M6 — SDK/ecossistema
+Conformidade independente, APIs estáveis, aplicativos e IA; wallet/pay
+apenas sandbox/testnet até auditoria.
+M7 — pesquisa
+Moeda nativa, redes físicas de maior escala, resiliência e criptografia futura.
+Gates próprios.
+Critério comum: não marcar etapa como concluída até teste reproduzível, relatório, snapshot atualizado e
+revisão. A ordem pode mudar por ADR explícito. Nenhuma data ou capacidade de produção é garantida.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 14
+
+
+IDEAL MESH  /  ESPECIFICAÇÃO NORMATIVA
+v0.7 • 10 DEZ 2026
+14. Referências e entrega
+Referências normativas adicionais e guia do anexo histórico.
+IETF RFC 9476 — namespace .alt
+https://www.rfc-editor.org/rfc/rfc9476.html
+IETF RFC 9484 — proxy de IP por HTTP
+https://www.rfc-editor.org/rfc/rfc9484.html
+Coolify — networking
+https://coolify.io/docs/core/networking-in-coolify
+Coolify — custom proxy
+https://coolify.io/docs/core/networking/proxy/custom/overview
+Android — VPN
+https://developer.android.com/develop/connectivity/vpn
+Apple — Network Extension
+https://developer.apple.com/documentation/networkextension/
+SLSA — build provenance
+https://slsa.dev/spec/v1.2/build-provenance
+Rust libp2p — implementação
+https://github.com/libp2p/rust-libp2p
+IETF RFC 9420 — MLS
+https://www.rfc-editor.org/rfc/rfc9420.html
+IETF RFC 9171 — Bundle Protocol
+https://www.rfc-editor.org/rfc/rfc9171.html
+NIST FIPS 203 — ML-KEM
+https://csrc.nist.gov/pubs/fips/203/final
+Anexo histórico integral
+A partir da próxima página: documento v0.6 preservado, 43 páginas. Seus números de página
+originais são mantidos. Em caso de divergência, prevalecem as 15 páginas normativas v0.7. As
+referências antigas permanecem como histórico, sem nova verificação integral.
+PROJETO FUNDADOR  •  PLANEJAMENTO, NÃO SOFTWARE AUDITADO
+v0.7 / 15

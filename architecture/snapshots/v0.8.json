@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "version": "0.8",
+  "kind": "design",
+  "commit": null,
+  "change": "Rust nativo obrigatório em todo código próprio, inclusive ferramentas de governança; visualizador nativo planejado. HTML/SVG são exportações documentais.",
+  "nodes": [
+    {
+      "id": "apps",
+      "label": "Aplicações externas",
+      "detail": "Navegador, mensagens, comércio",
+      "x": 30,
+      "y": 65,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "sdk",
+      "label": "SDK / API / IPC",
+      "detail": "Contrato público e permissões",
+      "x": 320,
+      "y": 65,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "ai",
+      "label": "Mesh AI",
+      "detail": "MCP, A2A, UCP, AP2",
+      "x": 610,
+      "y": 65,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "wallet",
+      "label": "Wallet / Pay / Coin",
+      "detail": "Autocustódia e ativos opcionais",
+      "x": 900,
+      "y": 65,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "send",
+      "label": "Mesh Send / Share",
+      "detail": "QR, arquivos, distribuição",
+      "x": 30,
+      "y": 187,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "web",
+      "label": "Mesh Web / Market",
+      "detail": "Sites, catálogo, serviços",
+      "x": 320,
+      "y": 187,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "names",
+      "label": "Mesh Names",
+      "detail": "Namespace mesh.alt proposto",
+      "x": 610,
+      "y": 187,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "host",
+      "label": "Mesh Host",
+      "detail": "Adaptador Coolify / Docker",
+      "x": 900,
+      "y": 187,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "core",
+      "label": "Mesh Core / meshd",
+      "detail": "Serviço Rust nativo, sem VM obrigatória",
+      "x": 30,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "identity",
+      "label": "Identidade / política",
+      "detail": "Chaves, permissões, isolamento",
+      "x": 320,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "discovery",
+      "label": "Descoberta / roteamento",
+      "detail": "DHT, mDNS, relays voluntários",
+      "x": 610,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "transport",
+      "label": "Transporte / sessões",
+      "detail": "QUIC, TCP, TLS, HTTP/3, MASQUE*",
+      "x": 900,
+      "y": 309,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "vpn",
+      "label": "Mesh VPN",
+      "detail": "Túnel / saída opt-in",
+      "x": 30,
+      "y": 431,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "resilience",
+      "label": "Resiliência",
+      "detail": "Redes restritivas, testes",
+      "x": 320,
+      "y": 431,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "physical",
+      "label": "Enlaces físicos",
+      "detail": "Wi-Fi, Ethernet, BLE, rádio",
+      "x": 610,
+      "y": 431,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "edge",
+      "label": "Perfis Edge / Legacy",
+      "detail": "Arduino, IoT, gateways",
+      "x": 900,
+      "y": 431,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "governance",
+      "label": "Governança da construção",
+      "detail": "Cargo, ADR, diff, atlas nativo planejado",
+      "x": 30,
+      "y": 553,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "storage",
+      "label": "Storage / Sync / Compute",
+      "detail": "Recursos voluntários",
+      "x": 320,
+      "y": 553,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "security",
+      "label": "Segurança e atualização",
+      "detail": "E2EE, isolamento, cadeia de build",
+      "x": 610,
+      "y": 553,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    },
+    {
+      "id": "devices",
+      "label": "Dispositivos participantes",
+      "detail": "PC, ARM64, roteador, MCU",
+      "x": 900,
+      "y": 553,
+      "w": 260,
+      "h": 70,
+      "status": "planned"
+    }
+  ],
+  "edges": [
+    {
+      "from": "apps",
+      "to": "sdk"
+    },
+    {
+      "from": "sdk",
+      "to": "core"
+    },
+    {
+      "from": "ai",
+      "to": "sdk"
+    },
+    {
+      "from": "wallet",
+      "to": "sdk"
+    },
+    {
+      "from": "send",
+      "to": "core"
+    },
+    {
+      "from": "web",
+      "to": "sdk"
+    },
+    {
+      "from": "web",
+      "to": "names"
+    },
+    {
+      "from": "names",
+      "to": "discovery"
+    },
+    {
+      "from": "host",
+      "to": "web"
+    },
+    {
+      "from": "host",
+      "to": "core"
+    },
+    {
+      "from": "core",
+      "to": "identity"
+    },
+    {
+      "from": "core",
+      "to": "discovery"
+    },
+    {
+      "from": "core",
+      "to": "transport"
+    },
+    {
+      "from": "vpn",
+      "to": "core"
+    },
+    {
+      "from": "resilience",
+      "to": "transport"
+    },
+    {
+      "from": "physical",
+      "to": "transport"
+    },
+    {
+      "from": "edge",
+      "to": "physical"
+    },
+    {
+      "from": "edge",
+      "to": "core"
+    },
+    {
+      "from": "governance",
+      "to": "core"
+    },
+    {
+      "from": "storage",
+      "to": "core"
+    },
+    {
+      "from": "security",
+      "to": "core"
+    },
+    {
+      "from": "devices",
+      "to": "physical"
+    },
+    {
+      "from": "devices",
+      "to": "transport"
+    }
+  ]
+}
