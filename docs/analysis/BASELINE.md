@@ -1,6 +1,7 @@
 # Análise inicial e prontidão do repositório
 
-Data: 11/12/2026  
+Data: 11/12/2026
+Esta linha de base descreve o bootstrap; veja a rodada G0/A00 para os resultados posteriores.
 Estado: preparação documental concluída; runtime de rede inexistente; gate A00 pendente.
 
 ## Objetivo, escopo e aceite

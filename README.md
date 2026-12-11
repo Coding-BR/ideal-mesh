@@ -8,6 +8,7 @@
 - `AGENTS.md` e `SECURITY.md`: instruções obrigatórias para IA.
 - CONTRIBUTING.md: fluxo de contribuição e gates.
 - docs/analysis/BASELINE.md: análise inicial, estado real e próximas etapas.
+- docs/analysis/G0-A00-START-2026-12-11.md: resultados G0 e triagem A00.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
@@ -18,13 +19,14 @@ Leia `docs/audit/ETAPA-00.md` e `docs/audit/CANDIDATOS.md`; preencha as fichas e
 
 ## Primeira execução em ambiente com Rust stable (edição 2024)
 ```sh
-cargo test --workspace
-cargo run -p mesh-architecture -- check
-cargo run -p mesh-architecture -- diff 0.8 0.9
-cargo run -p mesh-architecture -- atlas
-cargo run -p mesh-architecture -- receipt 0.9 x86_64 caminho/relatorio.json
+cargo fmt --all -- --check
+cargo test --locked --workspace
+cargo run --locked -p mesh-architecture -- check
+cargo run --locked -p mesh-architecture -- diff 0.8 0.9
+cargo run --locked -p mesh-architecture -- atlas
+cargo run --locked -p mesh-architecture -- receipt 0.9 x86_64 caminho/relatorio.json
 ```
-O recibo exige Git limpo e relatório existente; é local e não assinado, não comprova a autenticidade do relatório. As dependências Cargo necessitam download inicial ou cache. Nenhum teste Rust foi executado nesta preparação. Em 11/12/2026, rustc/cargo 1.100.1 estavam instalados no ambiente; isso não valida o build nem a ferramenta. Antes de avançar, G0 deve compilar, corrigir, testar, formatar, fixar toolchain/dependências e versionar Cargo.lock. Não declarar que a ferramenta já funciona.
+O recibo exige Git limpo e relatório existente; é local e não assinado, não comprova a autenticidade do relatório. O workspace fixa Rust 1.100.1 em rust-toolchain.toml e versiona Cargo.lock; as dependências ainda exigem download inicial ou cache. G0 passou em 11/12/2026 no contêiner oficial rust:1.100.1-slim (Linux x86_64): formatação, 6 testes, validação de 9 snapshots, diff v0.8→v0.9 e geração do atlas. No Windows, cargo test parou porque link.exe não está instalado. Veja docs/analysis/G0-A00-START-2026-12-11.md. A auditoria A00 e o runtime de rede continuam pendentes.
 
 ## Estrutura futura (não criada)
 ```

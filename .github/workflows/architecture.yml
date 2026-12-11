@@ -6,11 +6,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: rustup update stable
-      - run: cargo test --workspace
-      - run: cargo run -p mesh-architecture -- check
-      - run: cargo run -p mesh-architecture -- diff 0.8 0.9
-      - run: cargo run -p mesh-architecture -- atlas
-# Before production: pin actions/toolchain/dependencies, commit Cargo.lock,
-# require review and signed build provenance.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo test --locked --workspace
+      - run: cargo run --locked -p mesh-architecture -- check
+      - run: cargo run --locked -p mesh-architecture -- diff 0.8 0.9
+      - run: cargo run --locked -p mesh-architecture -- atlas

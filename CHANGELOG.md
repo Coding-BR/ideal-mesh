@@ -1,4 +1,11 @@
 # Histórico de decisões (propostas; não releases de software)
+
+## Preparação G0 / A00 — 11/12/2026 (sem release)
+
+- G0 validado com Rust 1.100.1: toolchain e Cargo.lock fixados; formatação, seis testes e comandos de governança passaram em contêiner Linux x86_64.
+- CI agora usa checkout imutável e Cargo com --locked.
+- A00 começou com triagem documental de FIPS, Freenet e rust-libp2p; sem seleção ou código integrado.
+- Sem mudança arquitetural; snapshots mantidos.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
 - 0.3: Rust-first, Send/Share, resiliência.
