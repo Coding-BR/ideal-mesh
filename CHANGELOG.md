@@ -17,6 +17,7 @@
 - P63 seguiu o retorno dos decrypt workers: embora a fila de entrada seja limitada a 32768 mensagens, eventos autenticados levam `Vec<u8>` a um canal `unbounded_channel` consumido pelo `rx_loop`. Possível pressão de memória se a produção dos workers superar o consumo; condição não reproduzida e limitada ao pool Unix ativo.
 - P64 rastreou a fila transport→Node: capacidade por mensagens, default 1024, e readers usam `send().await`; a configuração não valida zero ou valores maiores que o máximo do Tokio, que podem causar panic no start. O limite não inclui bytes nem filas downstream P63/P59.
 - P65 ampliou a verificação aos três buffers configuráveis (packet/TUN/DNS): nenhum valida zero ou teto operacional antes de criar canal Tokio; saturação espera o produtor, com capacidade apenas por contagem.
+- P66 verificou a retenção do lado produtor TCP: reader bloqueado em `send().await` mantém um frame e seu slot inbound; o deadline cobre a leitura, não a espera do canal. O limite é por instância e configurável; sem runtime ou medição.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

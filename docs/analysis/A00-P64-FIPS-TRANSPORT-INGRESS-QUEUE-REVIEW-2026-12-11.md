@@ -32,4 +32,5 @@ Este limite de entrada não mitiga as filas downstream separadas registradas em 
 - Não foram executados build, testes, fuzzing, benchmark ou runtime.
 - O canal de loopback de testes e buffers internos de cada transporte não são abrangidos por este relatório.
 - P65 amplia a verificação de capacidade para os outros canais configuráveis TUN e DNS: [canais configuráveis](A00-P65-FIPS-CONFIGURABLE-CHANNELS-REVIEW-2026-12-11.md).
+- P66 verifica frames já lidos por readers TCP que aguardam `send().await` fora da contagem da fila: [retenção nos senders TCP](A00-P66-FIPS-TCP-SENDER-RETENTION-REVIEW-2026-12-11.md).
 - Sem mudança de arquitetura: ADRs, snapshots e topologia mantidos.
