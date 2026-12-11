@@ -80,6 +80,7 @@
 - docs/analysis/A00-P67-FIPS-TCP-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md: sockets TCP pedem 2 MiB para receive e send; 256 conexões totalizam 1 GiB em limites nominais por instância, antes dos ajustes do SO. Sem medição de memória efetiva.
 - docs/analysis/A00-P68-FIPS-UDP-PEER-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md: o fast path UDP abre sockets por peer com buffers de 2 MiB receive/send; 128 peers mais o socket wildcard somam 516 MiB nos valores passados aos setters, sem ser teto efetivo ou memória medida. Ethernet Linux aplica seus knobs; BPF macOS usa buffer fixo e ignora os valores.
 - docs/analysis/A00-P69-FIPS-UDP-PEER-DRAIN-LIFECYCLE-REVIEW-2026-12-11.md: drains UDP conectados alocam 50 KiB em buffers por peer; `blocking_send` pode atrasar sua saída e a liberação do fd sob saturação do canal.
+- docs/analysis/A00-P70-FIPS-CONNECTED-UDP-TRUNCATION-REVIEW-2026-12-11.md: o receive conectado usa 1600 bytes fixos contra `mtu + 100` no wildcard; não verifica `MSG_TRUNC`, podendo divergir conforme MTU e plataforma.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.

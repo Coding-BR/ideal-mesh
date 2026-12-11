@@ -19,3 +19,5 @@ Seguir P68 no ciclo de vida do fast path UDP conectado: buffers de usuário por 
 No caso normal, o self-pipe encerra o drain parado em `poll`, e a remoção do peer libera os campos que o possuíam. Sob saturação, `blocking_send` cria um atraso condicional de cleanup: o sinal de parada não cancela a espera de capacidade. A revisão não prova uma thread ou fd permanentemente vazado; a latência depende do progresso do consumidor do canal ou do fechamento dele.
 
 Para uma integração própria, considerar `try_send` com política explícita de descarte, ou um envio que possa ser cancelado pelo sinal de parada; também incluir os 50 KiB de batch por peer conectado no orçamento de memória de usuário. Reproduzir o caso de canal cheio durante roaming, remoção e shutdown exige teste/runtime, não executado nesta etapa. P69 complementa P64–P68; nenhuma alteração upstream ou de arquitetura foi feita.
+
+P70 compara o buffer de 1600 bytes do drain com `mtu + 100` do wildcard e revisa a detecção de datagramas truncados: [limite e truncagem no receive UDP conectado](A00-P70-FIPS-CONNECTED-UDP-TRUNCATION-REVIEW-2026-12-11.md).

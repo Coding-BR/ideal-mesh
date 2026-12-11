@@ -123,3 +123,5 @@ Atualização de 11/12/2026 — P67: [buffers TCP por socket](../analysis/A00-P6
 Atualização de 11/12/2026 — P68: [UDP por peer e buffers Ethernet](../analysis/A00-P68-FIPS-UDP-PEER-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md) soma 516 MiB nos valores passados aos setters UDP para 128 peers e um socket wildcard; isso não é teto efetivo nem alocação medida. O fast path não verifica o resultado efetivo; Ethernet BPF macOS ignora as configurações. Gate A00 pendente.
 
 Atualização de 11/12/2026 — P69: [ciclo de vida do drain UDP por peer](../analysis/A00-P69-FIPS-UDP-PEER-DRAIN-LIFECYCLE-REVIEW-2026-12-11.md) estima 50 KiB de buffers de payload por peer conectado (6,25 MiB no cap default de 128). O sinal de teardown não interrompe `blocking_send` sob fila cheia; duração real não medida. Gate A00 pendente.
+
+Atualização de 11/12/2026 — P70: [truncagem no receive UDP conectado](../analysis/A00-P70-FIPS-CONNECTED-UDP-TRUNCATION-REVIEW-2026-12-11.md) encontra buffer fixo 1600 no fast path versus `mtu + 100` no wildcard e ausência de checagem explícita de `MSG_TRUNC`; sem teste de runtime, gate A00 pendente.
