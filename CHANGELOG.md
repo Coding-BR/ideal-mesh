@@ -27,6 +27,7 @@
 - P14 rastreou identidade de peer, transporte seguro, política de ingresso e persistência em FIPS/Freenet/rust-libp2p. Identidade de serviço, revogação/recuperação e E2EE por relays continuam N/D; plaintext de libp2p é explicitamente inseguro para testes. Sem nota ou adoção.
 - P15 revisou IPC e API local: acesso administrativo FIPS depende de grupo no Unix e é somente loopback no Windows; Freenet mantém API em loopback por padrão e exige hosted mode/token para isolamento por usuário; rust-libp2p delega controle local ao consumidor. Sem notas.
 - P16 complementou identidade de serviço/autorização: FIPS usa alias local para ACL de peer; Freenet tem grant de usuário por contrato, durável/revogável e restrito ao cliente local; rust-libp2p entrega PeerId ao consumidor, que define a política. Grants Ideal Mesh e registros assinados continuam N/D; sem nota, adoção ou mudança arquitetural.
+- P17 revisou PKARR `v9.0.0` no SHA fixado: nomes DNS derivados de chave, registros assinados, descoberta opcional de endpoints, TTL/cache e alternativas DHT/relay. Nomes humanos globais, grants por operação, recuperação/revogação de chave e operação dos relays continuam sem avaliação; sem nota, adoção ou mudança arquitetural.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

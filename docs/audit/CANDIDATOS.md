@@ -50,3 +50,5 @@ Atualização de 11/12/2026: P14 [mapeia identidade, autenticação de peers e b
 
 Atualização de 11/12/2026: P15 [revisa control socket e API local](../analysis/A00-P15-LOCAL-CONTROL-REVIEW-2026-12-11.md): no FIPS o socket Unix usa grupo/permissões, Windows aceita qualquer usuário local; Freenet usa loopback e hosted mode com token; rust-libp2p delega IPC ao aplicativo. Sem nota.
 Atualização de 11/12/2026: P16 [analisa identidade de serviço e autorização](../analysis/A00-P16-SERVICE-IDENTITY-AUTH-REVIEW-2026-12-11.md): acl FIPS opera sobre peer; Freenet demonstra grant local por aplicação, revogável; rust-libp2p delega política ao consumidor. Sem nota ou adoção.
+
+Atualização de 11/12/2026: P17 [revisa nomes assinados e endpoints PKARR](../analysis/A00-P17-PKARR-SIGNED-NAMES-REVIEW-2026-12-11.md): chave Ed25519 como TLD e registros DNS assinados; TTL/cache e resolução via DHT/relays. Nomes humanos globais, grants por operação, recuperação de chave e operação de relays não avaliados. Sem nota ou adoção.

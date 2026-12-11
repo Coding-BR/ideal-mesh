@@ -27,6 +27,7 @@
 - docs/analysis/A00-P14-IDENTITY-AUTH-FIPS-FREENET-LIBP2P-2026-12-11.md: autenticação, autorização de peer, plaintext e persistência de identidade nos três candidatos P0.
 - docs/analysis/A00-P15-LOCAL-CONTROL-REVIEW-2026-12-11.md: limites do control socket/API local e políticas de acesso no FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P16-SERVICE-IDENTITY-AUTH-REVIEW-2026-12-11.md: aliases/ACL de peer no FIPS, grants nativos por aplicação no Freenet e responsabilidade de autorização do consumidor no rust-libp2p.
+- docs/analysis/A00-P17-PKARR-SIGNED-NAMES-REVIEW-2026-12-11.md: nomes DNS derivados de chave, registros assinados, descoberta de endpoints e limites de resolução do PKARR.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
