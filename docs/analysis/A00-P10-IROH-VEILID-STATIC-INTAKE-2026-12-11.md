@@ -24,7 +24,7 @@ Iroh mantém no `Cargo.lock` `rustls 0.23.46`. O `cargo tree --locked --target x
 
 Veilid mantém `rustls 0.23.43` no lockfile. No perfil padrão de `veilid-core`, `cargo tree` mostrou o caminho `veilid-core → futures-rustls → rustls` e as features `ring`, `logging` e `std`; `prefer-post-quantum` não apareceu nesse grafo. A versão é anterior a 0.23.46, mas, para o requisito específico analisado em P2/P3, o perfil consultado não demonstrou a feature de pré-condição. Isso não prova ausência de exposição em outros pacotes, features, configurações ou alvos e não é diagnóstico de vulnerabilidade.
 
-No metadata dos manifests, Iroh declara MIT/Apache-2.0 e possui `LICENSE-MIT` e `LICENSE-APACHE` na raiz. A fonte também contém `iroh/LICENSE-BSD3` e `iroh-relay/LICENSE-BSD3`; seu escopo e conteúdo não foram conferidos nesta rodada. Veilid declara MPL-2.0 nos dez pacotes e possui arquivo `LICENSE` na raiz e arquivos `LICENSE.md` em alguns pacotes. Conteúdo e inclusão nos crates publicados ainda precisam de checagem específica, como em P9.
+No metadata dos manifests, Iroh declara MIT/Apache-2.0 e possui `LICENSE-MIT` e `LICENSE-APACHE` na raiz. Também há `iroh/LICENSE-BSD3` e `iroh-relay/LICENSE-BSD3`; P9 confirma que ambos entram nas listas dos crates correspondentes. O primeiro identifica partes derivadas de Tailscale em `./src/socket**`; o mapeamento completo para headers/arquivos não foi feito. Veilid declara MPL-2.0 nos dez pacotes e possui arquivo `LICENSE` na raiz e arquivos `LICENSE.md` em alguns pacotes; P9 confirma `LICENSE.md` nas listas de `veilid-core` e `veilid-server`.
 
 ## Limites e próximos passos
 
