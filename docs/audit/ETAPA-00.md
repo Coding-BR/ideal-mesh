@@ -58,3 +58,5 @@ Atualização de 11/12/2026 — P27: [pré-revisão de build/install](../analysi
 Atualização de 11/12/2026 — P28: [triagem heurística dos scripts de build](../analysis/A00-P28-BUILD-SCRIPT-STATIC-SCREEN-2026-12-11.md) prioriza toolchains nativas; todos os scripts transitivos ainda exigem leitura e laboratório, sem build executado. Gate permanece PENDENTE.
 
 Atualização de 11/12/2026 — P29: [leitura direcionada de scripts nativos](../analysis/A00-P29-NATIVE-BUILD-TOOLCHAINS-2026-12-11.md) confirma recursos e ramos condicionais em oito crates prioritárias. Os demais scripts, workflows e toolchains por alvo ainda precisam de revisão; nenhum build foi executado. Gate permanece PENDENTE.
+
+Atualização de 11/12/2026 — P30: [revisão estática de workflows CI](../analysis/A00-P30-CI-WORKFLOW-REVIEW-2026-12-11.md) registra os comandos declarados e identifica limites de actions mutáveis e jobs que usam credenciais. Não consultamos os resultados/configurações reais dos serviços; revisão humana pendente e gate permanece PENDENTE.

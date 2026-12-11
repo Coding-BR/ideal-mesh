@@ -76,3 +76,5 @@ Atualização de 11/12/2026: [P27 fez a pré-revisão de build/install](../analy
 Atualização de 11/12/2026: [P28 triou os alvos transitivos de build](../analysis/A00-P28-BUILD-SCRIPT-STATIC-SCREEN-2026-12-11.md) e destacou requisitos de CMake, C, Bindgen/libclang e pkg-config. Busca heurística, sem revisão individual ou execução.
 
 Atualização de 11/12/2026: [P29 leu oito crates de build prioritárias](../analysis/A00-P29-NATIVE-BUILD-TOOLCHAINS-2026-12-11.md) e confirmou pré-requisitos e escolhas condicionais de ferramentas nativas. Cobertura incompleta; sem build, pontuação ou adoção.
+
+Atualização de 11/12/2026: [P30 revisa workflows selecionados nos SHAs fixados](../analysis/A00-P30-CI-WORKFLOW-REVIEW-2026-12-11.md): a definição de CI e release sugere controles diferentes por projeto, mas actions, secrets, políticas externas e resultados reais continuam sem auditoria completa. Sem nota ou adoção.
