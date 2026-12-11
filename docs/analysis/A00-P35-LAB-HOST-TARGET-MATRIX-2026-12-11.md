@@ -1,0 +1,34 @@
+# A00 P35 — matriz host/alvo e plano de bancada
+
+Data: 11/12/2026.
+
+## Objetivo e estado
+
+Converter as matrizes declaradas pelos três candidatos e os achados P29–P34 em uma proposta reproduzível de bancada isolada. Escopo documental: nenhum build, script, teste ou candidato foi executado. A primeira rodada planejada cobre somente os três perfis Linux P25; os alvos adicionais permanecem separados por projeto e não são evidência de compatibilidade.
+
+## Matriz derivada de P25 e dos workflows fixados
+
+| Candidato / perfil de referência | Host → alvo no P25 | Alvos adicionais declarados nas fontes fixadas | Leitura para a bancada |
+|---|---|---|---|
+| FIPS `v0.5.3`, defaults | Linux x86_64 → `x86_64-unknown-linux-gnu` | CI nativo em Linux x86_64, Linux ARM64, macOS e Windows; pacote macOS para `aarch64-apple-darwin` e `x86_64-apple-darwin`; Android via Linux com `aarch64-linux-android` e `armv7-linux-androideabi`; OpenWrt musl para `aarch64-unknown-linux-musl` e `x86_64-unknown-linux-musl`. | Primeiro perfil P25. A CI principal usa build nativo no runner Windows sem declarar um `--target`; não assumir uma tripla além da que o runner/toolchain efetivamente fornece. Android e OpenWrt exigem SDK/toolchain por alvo. |
+| Freenet `v0.2.176`, defaults | Linux x86_64 → `x86_64-unknown-linux-gnu` | Linux musl `x86_64-unknown-linux-musl` em `ubuntu-24.04`; `aarch64-unknown-linux-musl` em runner ARM64; `aarch64-apple-darwin` nativo ARM64 e `x86_64-apple-darwin` cross em macOS; `x86_64-pc-windows-msvc`; `wasm32-unknown-unknown` declarado no toolchain. | Primeiro perfil P25. Separar musl, Windows e WASM: compilador C, plataforma e recursos diferem. O workflow Freenet constrói `freenet` e `fdev` em invocações distintas para evitar unificação da feature `testing`. |
+| rust-libp2p `v0.57.1`, sem defaults, `noise,quic` | Linux x86_64 → `x86_64-unknown-linux-gnu` | CI declara checks para `wasm32-unknown-unknown`, `wasm32-unknown-emscripten`, `wasm32-wasip1`, `x86_64-apple-darwin` e `x86_64-pc-windows-msvc`. | Primeiro perfil P25, com combinação exata de features. A matriz cross do workflow usa `--all-features`, portanto não valida por si só o perfil P25 `noise,quic`. |
+
+As linhas adicionais representam declarações YAML/manifests nos SHAs P25; não consultamos resultados de jobs nem provamos que executaram ou passaram. Alvos de workflows de release/empacotamento não viram requisitos Ideal Mesh automaticamente. A bancada normativa também pede Linux ARM64 físico, Android em hardware e LAN sem WAN; emulação ou cross-compilação não comprova esses cenários.
+
+## Sequência proposta para um laboratório isolado
+
+1. **Preparação sem executar candidatos:** fixar imagem/VM descartável por digest, SO/arquitetura, commits, toolchains e alvos. Fazer inventário de versões e hashes de `rustc`, Cargo, compiladores C/C++, linker, `pkg-config`, CMake, `make`, shell e toolchains de plataforma necessárias ao perfil. O catálogo de dependências deve estar completo antes de cortar a rede.
+2. **Fonte e área gravável:** abrir cópia temporária do commit fixado em diretório descartável; preservar metadados Git locais necessários a scripts de proveniência. Guardar `CARGO_HOME`, `CARGO_TARGET_DIR`, diretório temporário e logs fora do checkout de origem. Depois da execução, comparar o checkout temporário e registrar arquivos criados/modificados, inclusive `Cargo.lock`.
+3. **Política de processo e ambiente:** negar saída de rede no nível da VM/container/host; usar `CARGO_NET_OFFLINE=true` para que subprocessos Cargo herdem o modo offline; iniciar a compilação principal com `--frozen` (`--locked` + `--offline`). Isolar `HOME` e `CARGO_HOME`; não fornecer tokens, chaves ou credenciais. Deixar `RUSTC_WRAPPER`/`RUSTC_WORKSPACE_WRAPPER` vazios salvo ferramenta aprovada, com caminho e hash registrados.
+4. **Overrides por perfil:** limpar ou fixar explicitamente `CC`, `CXX`, `AR`, `CMAKE`, `PKG_CONFIG`, `CARGO_TARGET_*_LINKER`, `RUSTFLAGS` e overrides já vistos (`JEMALLOC_OVERRIDE`, `ZSTD_SYS_USE_PKG_CONFIG`, `LZMA_API_STATIC`). Manter `FREENET_REGEN_FLATBUFFERS` ausente no perfil padrão; se a regeneração for necessária, tratá-la como ensaio separado em cópia de trabalho, com `flatc` fixado e diff revisado.
+5. **Primeira rodada:** somente `x86_64-unknown-linux-gnu`, com perfil/feature explícitos e dependências previamente presentes no cache isolado. Se faltar crate, índice ou ferramenta, parar e registrar a falta; não permitir que script de candidato baixe ou instale componentes. Abrir novos eixos (ARM64, Windows, macOS, Android, musl ou WASM) apenas após revisar seus subprocessos e preparar toolchain própria.
+6. **Recibo e critério de parada:** para cada rodada futura, registrar SHA upstream, hash de `Cargo.lock`, hash do snapshot de arquitetura, imagem do laboratório, versões/hashes de ferramentas, host/alvo/features, configuração de ambiente, log sem segredos, arquivos alterados e resultado. Falta de isolamento de rede, fonte divergente, toolchain não fixada ou modificação inesperada encerra a rodada sem classificar o candidato como construído.
+
+`--frozen` e `--offline` restringem operações Cargo; a negação de rede no nível do sistema é necessária porque processos externos e scripts não Cargo não obedecem a essas flags. O modo offline pode resolver versões diferentes se a fonte não estiver lockada e a cache local variar; preparar a cache e manter `--locked` na invocação principal reduz essa ambiguidade ([opções de `cargo build`](https://doc.rust-lang.org/cargo/commands/cargo-build.html), [configuração `net.offline`](https://doc.rust-lang.org/cargo/reference/config.html#netoffline)).
+
+Não substituir o `cargo metadata` interno de `tun` por `--no-deps` sem análise: o script procura `wintun-bindings` no array `packages`, enquanto a opção oficial `--no-deps` limita a saída aos membros do workspace ([opções de `cargo metadata`](https://doc.rust-lang.org/cargo/commands/cargo-metadata.html)). O isolamento de rede, cache descartável e inspeção de alterações do P33/P34 são a contenção proposta; nenhuma modificação upstream foi feita.
+
+## Limites e decisão
+
+Esta matriz não seleciona um candidato, não aprova builds e não cobre os 128 scripts linha a linha. Os perfis P25 são somente Linux x86_64; targets adicionais vêm de workflows estáticos, sem resultados. O ambiente deste Windows não é laboratório isolado, por isso nenhum passo de execução foi iniciado. Não houve teste, benchmark, score ou mudança arquitetural; gate A00 permanece PENDENTE.

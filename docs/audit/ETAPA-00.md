@@ -68,3 +68,5 @@ Atualização de 11/12/2026 — P32: [triagem de rede nos scripts de build](../a
 Atualização de 11/12/2026 — P33: [subprocesso Cargo no ramo Windows de `tun`](../analysis/A00-P33-WINDOWS-BUILD-SUBPROCESS-REVIEW-2026-12-11.md) chama `cargo metadata` sem flags de lock/offline e copia DLL empacotada. O FIPS restringe `tun` a Unix; comportamento em cross-compilação e rede não foram observados. Gate PENDENTE.
 
 Atualização de 11/12/2026 — P34: [inventário de subprocessos](../analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md) reconstrói 44/56/28 alvos `custom-build` a partir das árvores P25 e classifica Git local, probes Rust, ferramentas e caminhos condicionais. Nenhum comando foi executado; gate PENDENTE.
+
+Atualização de 11/12/2026 — P35: [matriz host/alvo e plano de bancada](../analysis/A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md) prioriza o alvo Linux x86_64 comum e separa alvos CI declarados de evidência obtida. Define cache isolado, Cargo offline/lockado e bloqueio de rede no SO para futura execução; nenhum build foi iniciado. Gate PENDENTE.

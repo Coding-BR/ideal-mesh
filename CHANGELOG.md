@@ -45,6 +45,7 @@
 - P32 pesquisou rede/download nos 128 scripts `custom-build` dos três perfis: não encontrou cliente HTTP/TCP, `curl`, `wget` ou fetch remoto; Git lê metadados locais. A busca não valida ferramentas invocadas nem prova build offline.
 - P33 leu o ramo Windows de `tun 0.8.14`: há um `cargo metadata` filho sem flags de lock/offline e cópia de DLL de `wintun-bindings`. FIPS seleciona `tun` somente em Unix, então esse ramo não integra seus builds nativos Linux ou Windows analisados; rede e cross-compilação não foram observadas.
 - P34 cruzou o catálogo Cargo com as árvores P25 e revisou marcadores de subprocessos nos 128 alvos `custom-build`: Git local, probes Rust, ferramentas nativas e caminhos opcionais/por alvo. Nenhum subprocesso foi executado; comportamento externo e offline continua sem prova.
+- P35 consolidou matriz host/alvo dos workflows fixados e plano de bancada isolada: `--frozen`, cache Cargo separado, `CARGO_NET_OFFLINE=true`, rede negada no SO, toolchains fixadas e recibos. Plano documental; nenhum build foi autorizado ou executado.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
