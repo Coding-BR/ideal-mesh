@@ -11,6 +11,7 @@
 - P57 rastreou `rustables 0.8.8` no gateway FIPS: os offsets Netlink são alinhados, mas casts `unsafe` de buffers de bytes para cabeçalhos C não validam a base. Risco condicional de soundness; sem desalinhamento, exploração ou mudança de arquitetura demonstrados.
 - P58 revisou o reader TUN macOS/FreeBSD: descritores sem checagem podem exceder `FD_SETSIZE` (1024) e causar panic em `FD_SET` de `libc 0.2.189`; impacto de disponibilidade condicional, sem corrupção de memória ou gatilho remoto demonstrados.
 - P59 seguiu pacotes autenticados FSP até o TUN: `std::sync::mpsc::channel()` mantém fila mesh→TUN sem capacidade finita; possível pressão de memória se a produção superar o consumo, sem reprodução ou acesso por peer não autenticado demonstrados.
+- P60 rastreou pacotes autenticados até o writer TUN: o comprimento IPv6 cabe no campo de 16 bits no caminho TCP revisado, mas o writer não aplica o MTU local a pacotes recebidos; efeito depende da resposta do SO. Sem runtime ou mudança de arquitetura.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
