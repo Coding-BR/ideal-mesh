@@ -142,3 +142,5 @@ Atualização de 11/12/2026: [P64 segue a fila transport→Node](../analysis/A00
 Atualização de 11/12/2026: [P65 amplia a revisão aos canais configuráveis](../analysis/A00-P65-FIPS-CONFIGURABLE-CHANNELS-REVIEW-2026-12-11.md): `packet_channel`, `tun_channel` e `dns_channel` são passados a `tokio::mpsc::channel` sem validação de capacidade. Defaults 1024/1024/64; pressão faz os produtores esperar/bloquear, mas o orçamento é por mensagens, não por bytes.
 
 Atualização de 11/12/2026: [P66 segue os senders TCP sob saturação](../analysis/A00-P66-FIPS-TCP-SENDER-RETENTION-REVIEW-2026-12-11.md): cada reader bloqueado pode reter um frame além dos slots do canal; o timeout de leitura não cobre o send. O cap inbound padrão é 256 por instância e não é orçamento agregado em bytes.
+
+Atualização de 11/12/2026: [P67 estima o orçamento nominal dos sockets TCP](../analysis/A00-P67-FIPS-TCP-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md): receive/send pedem 2 MiB cada por socket; 256 conexões somam 1 GiB de limites solicitados em uma instância. O SO aplica seus próprios limites; não houve medição. Valores `usize` também chegam a setters que narrow-cast para `c_int`.

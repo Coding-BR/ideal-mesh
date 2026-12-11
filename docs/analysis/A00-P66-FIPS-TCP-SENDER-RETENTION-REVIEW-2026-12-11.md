@@ -18,3 +18,5 @@ Complementar P64: verificar se a capacidade de `packet_channel` também cobre fr
 O limite de 1024 itens de `packet_channel` não representa, sozinho, o total de frames retidos na fronteira: conexões inbound podem carregar um frame cada enquanto os sends aguardam. O cap de conexões limita essa retenção por instância nos defaults; valores configurados e número de instâncias alteram o total. Quando a fila permanece cheia, além de reter o frame, o reader mantém ocupado o slot inbound, e o timeout de leitura não o libera.
 
 O impacto é condicional a saturação ou atraso do `rx_loop`; não foi reproduzido. A revisão não estima buffers efetivos do kernel, não soma conexões outbound e não conclui crescimento de memória sem limite. Para uma integração própria, contabilizar mensagens pendentes nos producers e buffers por conexão no orçamento em bytes; definir teto agregado de conexões e política de cancelamento/timeouts para a espera do canal.
+
+P67 detalha os limites de receive/send solicitados em cada socket TCP e suas diferenças entre configuração e uso efetivo do SO: [orçamento dos buffers TCP](A00-P67-FIPS-TCP-SOCKET-BUFFER-BUDGET-REVIEW-2026-12-11.md).
