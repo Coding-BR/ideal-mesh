@@ -32,6 +32,8 @@ Atualização de 11/12/2026: revisão estática de identidade, autenticação de
 
 Atualização de 11/12/2026: [A00-P12-VEILID-PEER-AUTH-BOOTSTRAP](../analysis/A00-P12-VEILID-PEER-AUTH-BOOTSTRAP-2026-12-11.md) rastreia assinatura de peer info e envelope, validação do remetente RPC e confiança inicial de bootstrap. A lista vazia de chaves de bootstrap permite registros sem autenticação do emissor; sem notas ou adoção.
 
+Atualização de 11/12/2026: [A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP](../analysis/A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP-2026-12-11.md) relaciona esses achados com os requisitos normativos; nenhum candidato demonstrou sozinho a pilha completa e a matriz continua N/D.
+
 ## Evidência documental consultada
 - https://github.com/jmcorgan/fips — descrição de rede Rust e transportes.
 - https://github.com/freenet/freenet-core — plataforma P2P para serviços.
