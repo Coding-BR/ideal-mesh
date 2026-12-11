@@ -22,6 +22,7 @@
 - P68 estendeu o orçamento UDP: fast path default cria um socket por peer e reaplica buffers de 2 MiB; 128 peers mais o socket wildcard somam 516 MiB nos valores passados aos setters, sem ser teto efetivo ou memória medida. O setter por peer não verifica o valor efetivo; BPF macOS ignora os knobs Ethernet.
 - P69 mapeou 50 KiB de buffers de payload por drain UDP conectado (6,25 MiB para 128 peers) e achou que o stop via self-pipe não interrompe `blocking_send` já bloqueado; a liberação pode esperar capacidade no canal, sem prova de vazamento permanente.
 - P70 encontrou divergência de recepção UDP: o wildcard aloca `mtu + 100`, mas o fast path usa 1600 bytes fixos e ignora indicadores `MSG_TRUNC`; a consequência depende do MTU configurado e do SO, sem validação de runtime.
+- P71 encontrou que o envio FMP por worker Unix/UDP ignora a guarda de MTU de `send_async` e retorna antes do syscall; eventual falha não aciona o `MtuExceeded` que o forwarding usa para avisar a origem. Efeito no SO não testado.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

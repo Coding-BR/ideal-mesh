@@ -150,3 +150,5 @@ Atualização de 11/12/2026: [P68 segue buffers por peer em UDP](../analysis/A00
 Atualização de 11/12/2026: [P69 segue o ciclo de vida dos drains UDP](../analysis/A00-P69-FIPS-UDP-PEER-DRAIN-LIFECYCLE-REVIEW-2026-12-11.md): 50 KiB de buffers de payload por thread (6,25 MiB em 128 peers). Sob backpressure, `blocking_send` não é interrompido pelo stop via self-pipe; cleanup aguarda capacidade no canal ou fechamento, sem confirmação de vazamento permanente.
 
 Atualização de 11/12/2026: [P70 compara os buffers dos caminhos UDP](../analysis/A00-P70-FIPS-CONNECTED-UDP-TRUNCATION-REVIEW-2026-12-11.md): wildcard usa `mtu + 100`, fast path conectado usa 1600 bytes fixos e não consulta `MSG_TRUNC`. A diferença pode ampliar a folga no default ou truncar datagramas com MTU maior; efeito no SO não foi testado.
+
+Atualização de 11/12/2026: [P71 revisa MTU no envio por worker UDP](../analysis/A00-P71-FIPS-UDP-WORKER-MTU-REVIEW-2026-12-11.md): no Unix, o caminho FMP envia pelo descritor raw sem a guarda `send_async` e retorna sucesso ao chamador antes do syscall. Uma falha posterior não aciona o sinal de MTU previsto para o forwarding; efeito de rede segue sem reprodução.
