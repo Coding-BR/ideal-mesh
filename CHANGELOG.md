@@ -52,6 +52,7 @@
 - P39 cruzou manifests P25 e localizou Ring em Noise/QUIC e AWS-LC via rustls; ambas as rotas incluem wrappers FFI/unsafe. O mapeamento não revisa contratos por função, segurança de memória nem ABI.
 - P40 seguiu os construtores de Noise/QUIC e confirmou AWS-LC no rustls e uma chamada HMAC Ring para stateless reset. `KeyLogFile` pode gravar segredos se `SSLKEYLOGFILE` estiver definido; política por ambiente/plataforma segue pendente. Sem build, teste ou adoção.
 - P41 vinculou Noise XX/SHA256/ChaChaPoly ao `RingResolver` e seguiu o RNG `rand 0.10.3`; no DH, o array de segredo compartilhado `ss` não é explicitamente zerado após cópia para o Snow. Lacuna de higiene a revisar, sem vulnerabilidade confirmada ou execução.
+- P42 seguiu o valor para Snow 0.10.0: o perfil não seleciona zeroização, e os trechos de DH/HKDF mantêm arrays sem limpeza explícita. Questão de higiene a revisar com o backend Ring; sem recuperação de memória demonstrada, build ou adoção.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
