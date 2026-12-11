@@ -12,6 +12,7 @@
 - P58 revisou o reader TUN macOS/FreeBSD: descritores sem checagem podem exceder `FD_SETSIZE` (1024) e causar panic em `FD_SET` de `libc 0.2.189`; impacto de disponibilidade condicional, sem corrupção de memória ou gatilho remoto demonstrados.
 - P59 seguiu pacotes autenticados FSP até o TUN: `std::sync::mpsc::channel()` mantém fila mesh→TUN sem capacidade finita; possível pressão de memória se a produção superar o consumo, sem reprodução ou acesso por peer não autenticado demonstrados.
 - P60 rastreou pacotes autenticados até o writer TUN: o comprimento IPv6 cabe no campo de 16 bits no caminho TCP revisado, mas o writer não aplica o MTU local a pacotes recebidos; efeito depende da resposta do SO. Sem runtime ou mudança de arquitetura.
+- P61 ampliou a análise de MTU para UDP/Ethernet: ambos limitam no envio, mas a recepção usa buffer com folga de 100 bytes e não valida o tamanho contra o MTU local. A checagem FMP só compara campo e frame; efeito TUN segue condicionado a peer autenticado e MTUs assimétricos.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

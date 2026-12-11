@@ -71,6 +71,7 @@
 - docs/analysis/A00-P58-FIPS-TUN-FD-SETSIZE-REVIEW-2026-12-11.md: reader TUN macOS/FreeBSD chama `FD_SET` sem limitar os descritores a 1024; a implementação fixada de `libc` pode entrar em panic para FD alto, degradando o TUN sem memória corrompida demonstrada.
 - docs/analysis/A00-P59-FIPS-MESH-TO-TUN-QUEUE-REVIEW-2026-12-11.md: segue dados de sessão FSP autenticada até a fila mesh→TUN; `std::sync::mpsc::channel()` não tem capacidade máxima, ao contrário do knob que limita só TUN→Node.
 - docs/analysis/A00-P60-FIPS-TUN-INGRESS-MTU-REVIEW-2026-12-11.md: o cast do comprimento IPv6 permanece dentro de 16 bits no caminho TCP revisado; o writer TUN não aplica `tun.mtu` aos pacotes recebidos de peers.
+- docs/analysis/A00-P61-FIPS-DATAGRAM-INGRESS-MTU-REVIEW-2026-12-11.md: UDP e Ethernet usam buffers de recepção com folga de 100 bytes sem checar o MTU local; combinado a P60, isso alcança também ingressos por datagrama.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
