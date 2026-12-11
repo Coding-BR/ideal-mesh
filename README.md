@@ -63,7 +63,7 @@
 - docs/analysis/A00-P50-FREENET-CONTRACT-STATE-CONFIDENTIALITY-REVIEW-2026-12-11.md: confirma no whitepaper e no caminho GET que estado de contrato Freenet é público; conteúdo privado exige cifragem na aplicação.
 - docs/analysis/A00-P51-RIVER-PRIVATE-ROOM-E2EE-IMPLEMENTATION-REVIEW-2026-12-11.md: verifica a cifra do payload no cliente e registra a qualificação de P52 sobre admissão no primeiro armazenamento.
 - docs/analysis/A00-P52-RIVER-PRIVATE-ROOM-STATE-ADMISSION-REVIEW-2026-12-11.md: encontra lacuna condicionada entre filtro de corpo privado no merge River e instalação inicial Freenet; os fluxos normais da UI revisados cifram texto e normalizam PUTs, mas não reaplicam a política do corpo.
-- docs/analysis/A00-P53-FIPS-IDENTITY-KEY-LIFECYCLE-REVIEW-2026-12-11.md: revisa persistência e limpeza da chave FIPS; registra controles positivos por plataforma e limites estáticos no arquivo, configuração e memória.
+- docs/analysis/A00-P53-FIPS-IDENTITY-KEY-LIFECYCLE-REVIEW-2026-12-11.md: revisa persistência e limpeza da chave FIPS; compara pacotes e registra que a configuração NixOS é legível pelo grupo `fips` se contiver `nsec`.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
