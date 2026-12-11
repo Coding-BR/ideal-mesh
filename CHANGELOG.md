@@ -50,6 +50,7 @@
 - P37 leu estaticamente os geradores AWS-LC: Go trabalha sobre arquivos .errordata e stdout; Perl gera assembly em diretório de build. Busca lexical limitada não encontrou chamadas diretas de rede, sem execução ou comprovação de egress.
 - P38 pesquisou o checkout rust-libp2p fixado: extern C aparece em WebSys/WASM e unsafe em benchmark; não foram encontrados blocos unsafe no código próprio do perfil Linux noise,quic. A revisão de FFI transitiva permanece pendente.
 - P39 cruzou manifests P25 e localizou Ring em Noise/QUIC e AWS-LC via rustls; ambas as rotas incluem wrappers FFI/unsafe. O mapeamento não revisa contratos por função, segurança de memória nem ABI.
+- P40 seguiu os construtores de Noise/QUIC e confirmou AWS-LC no rustls e uma chamada HMAC Ring para stateless reset. `KeyLogFile` pode gravar segredos se `SSLKEYLOGFILE` estiver definido; política por ambiente/plataforma segue pendente. Sem build, teste ou adoção.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

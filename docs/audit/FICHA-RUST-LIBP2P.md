@@ -32,6 +32,7 @@
 - [P37 — geradores AWS-LC](../analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md): o Go lê arquivos .errordata locais e escreve err_data.c no diretório de build; Perl é condicional e gera assembly no diretório CMake. A busca lexical não achou marcadores diretos de rede, sem execução ou comprovação do egress.
 - [P38 — unsafe/FFI no perfil Linux](../analysis/A00-P38-RUST-LIBP2P-UNSAFE-FFI-REVIEW-2026-12-11.md): no código próprio do perfil noise,quic não apareceram blocos unsafe; extern C está em WebSys/WASM e há unsafe em benchmark. FFI transitiva de aws-lc-sys, ring e libc permanece sem revisão.
 - [P39 — caminhos FFI transitivos](../analysis/A00-P39-RUST-LIBP2P-TRANSITIVE-FFI-MAP-2026-12-11.md): o perfil fixa ring-resolver em Noise e ring + rustls-aws-lc-rs em QUIC; aws-lc-rs usa aws-lc-sys. Foram localizados wrappers unsafe/FFI e implementações Send/Sync, mas contratos por função, aliasing, ABI e concorrência não foram auditados.
+- [P40 — caminhos de configuração criptográfica](../analysis/A00-P40-RUST-LIBP2P-CRYPTO-CALLPATHS-2026-12-11.md): Noise nativo delega hash/cipher a Ring; QUIC configura rustls com AWS-LC e usa HMAC Ring para stateless reset. Os construtores TLS também configuram `KeyLogFile`, condicionado por `SSLKEYLOGFILE`; política ambiental e ACL por plataforma pendentes. Sem build/testes, negociação observada, nota ou adoção.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

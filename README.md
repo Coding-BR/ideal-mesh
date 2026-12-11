@@ -50,6 +50,7 @@
 - docs/analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md: leitura estática dos geradores Go/Perl do AWS-LC, entradas e saídas locais; nenhum gerador executado.
 - docs/analysis/A00-P38-RUST-LIBP2P-UNSAFE-FFI-REVIEW-2026-12-11.md: varredura estática de unsafe/FFI no código próprio para o perfil Linux noise,quic; dependências transitivas seguem pendentes.
 - docs/analysis/A00-P39-RUST-LIBP2P-TRANSITIVE-FFI-MAP-2026-12-11.md: rastreamento de ring/AWS-LC em Noise/QUIC; segurança das funções e bindings ainda sem auditoria.
+- docs/analysis/A00-P40-RUST-LIBP2P-CRYPTO-CALLPATHS-2026-12-11.md: caminhos de configuração Noise/QUIC e risco condicionado de `SSLKEYLOGFILE`; sem execução ou adoção.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
