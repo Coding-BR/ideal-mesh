@@ -1,0 +1,42 @@
+# Ficha A00 — rust-libp2p
+
+**Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
+
+## Identificação e escopo
+
+- **Projeto / papel:** [rust-libp2p](https://github.com/libp2p/rust-libp2p), biblioteca modular de transportes, multiplexação, Swarm e protocolos P2P. Papel: baseline de transporte. Não fornece sozinho daemon de malha IP, política de produto ou persistência local.
+- **Release / commit auditado:** `v0.57.1`, `2fed78f074af91e0c7440eedd08b8f898ad4a3fe`; revisão datada de 11/12/2026.
+- **Mantenedores observados:** Elena Frank e João Oliveira, conforme README no commit fixado. Processo de segurança precisa de confirmação.
+- **Toolchain/perfil:** workspace declara Rust `1.88`. P1/P5 usaram perfil representativo `--no-default-features --features noise,quic` em Linux; não é configuração escolhida para o Ideal Mesh.
+
+## Licença e dependências
+
+- A facade `libp2p` declara MIT; P9 encontrou `LICENSE` na raiz do workspace (P8), mas nenhum nome de licença/aviso na lista do pacote Cargo `libp2p 0.57.1`. Confirmar conteúdo e deveres da distribuição final; isto não conclui violação.
+- Perfil Noise+QUIC Linux: 205 pacotes e nenhuma licença de interesse (GPL/LGPL/MPL/WTFPL/CDLA/AGPL) no filtro consultado (P5). P1 consultou 623 pares crate/versão e encontrou 39 correspondências OSV no lockfile, incluindo dependências fora do perfil de biblioteca.
+- Não existe SBOM abrangente. As licenças e avisos dos membros transitivos, bindings e demais perfis/alvos precisam ser consolidados.
+
+## Arquitetura, interfaces e confiança
+
+- A aplicação escolhe transportes, segurança, muxer, discovery e comportamentos. Kademlia, relay, AutoNAT e mDNS são composição opcional; não foi fixada uma topologia ou serviço externo obrigatório para Ideal Mesh.
+- Peer ID deriva da chave pública. Noise XX e TLS autenticam a identidade de peer nos perfis revisados; o Swarm verifica o Peer ID de destino. O builder pode receber uma identidade existente, mas não persiste automaticamente a identidade gerada. Armazenamento, ACL, backup, recuperação, rotação e revogação cabem ao consumidor.
+- A feature `plaintext` existe em `full`; o handshake não assina identidade nem cifra o canal, e o crate o descreve como inseguro/para testes. O perfil privado deve excluí-la explicitamente e falhar fechado. A biblioteca não define identidade de serviço ou autorização de aplicação.
+- Não há daemon/control API local equivalente aos demais candidatos. IPC e autorização local ficam com o aplicativo. Uma busca P0 encontrou `extern "C"` em transportes WebSys; revisão de `unsafe`/FFI completa permanece pendente.
+- P2 encontrou um caminho potencial no cliente QUIC/Rustls associado a RUSTSEC-2026-0349, sob condições da negociação e do peer; `snow 0.10.0`/RUSTSEC-2026-0626 também exige revisão. `quinn-udp` depende de alvo. `zip` do lockfile foi localizado em membro de teste, não na biblioteca analisada. Não se confirmou exploração.
+
+## Requisitos Ideal Mesh
+
+| Critério | Evidência parcial | Lacuna |
+|---|---|---|
+| Motor de transporte | Composição modular e baseline Rust | Sem roteamento IP/daemon/política pronta; aplicação precisa escolher e integrar componentes |
+| Autenticação de peer | Noise/TLS vinculam chave e Peer ID no perfil seguro | Configuração incorreta, plaintext e destino não verificado precisam de teste negativo |
+| Identidade/autorização | Peer ID fornecido ao comportamento | Identidade de serviço, grants, IPC e autorização por operação são responsabilidade do consumidor |
+| Portabilidade | Rust nativo e diversos transports | Perfil de alvos, FFI WebSys, ARM64 e comportamento por SO pendentes |
+| Licença/manutenção | MIT declarada; mantenedores observados | Lista de arquivos do crate e avisos de distribuição exigem revisão |
+
+## Verificações, riscos e decisão
+
+- **Executado:** leituras estáticas P0/P2/P14–P16, OSV/grafo de metadados P1/P5 e lista de pacote P9. **Não executado:** scripts/build upstream, testes, testes negativos, fuzzing, interop, benchmark ou hardware.
+- **Riscos prioritários:** composição insegura de features; caminhos TLS/Noise nos advisories citados; persistência e controle local fora da biblioteca; licenças/avisos por pacote; cobertura `unsafe`/FFI.
+- **Pontuação:** todos os critérios N/D. Nenhum veto final ou aprovação decidido.
+- **Decisão:** pendente; baseline de transporte para comparação, sem aprovação para integração.
+- **ADR/snapshot/rollback:** sem ADR de seleção, snapshot de build ou plano de fallback específico. Evidência parcial: [P0](../analysis/A00-P0-STATIC-REVIEW-2026-12-11.md), [P1](../analysis/A00-P1-OSV-TRIAGE-2026-12-11.md), [P2](../analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md), [P5](../analysis/A00-P5-LICENSE-PROFILE-REVIEW-2026-12-11.md), [P9](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md), [P14](../analysis/A00-P14-IDENTITY-AUTH-FIPS-FREENET-LIBP2P-2026-12-11.md), [P15](../analysis/A00-P15-LOCAL-CONTROL-REVIEW-2026-12-11.md), [P16](../analysis/A00-P16-SERVICE-IDENTITY-AUTH-REVIEW-2026-12-11.md).

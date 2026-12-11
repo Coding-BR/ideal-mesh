@@ -1,0 +1,42 @@
+# Ficha A00 — FIPS
+
+**Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
+
+## Identificação e escopo
+
+- **Projeto / papel:** [FIPS](https://github.com/jmcorgan/fips), daemon e sistema de malha/roteamento IP com transportes heterogêneos, túnel IPv6/TUN, gateway LAN, control socket e API nativa. Papel potencial: fundação de rede; superfície maior que uma biblioteca de transporte.
+- **Release / commit auditado:** `v0.5.3`, `f4a5b4a8e61e340e6be7551608109a5c399f8353`; revisão datada de 11/12/2026.
+- **Mantenedor observado:** Johnathan Corgan, conforme fontes do release P0. Processo de resposta a incidentes precisa de confirmação.
+- **Toolchain/perfil consultado:** P1 registra resolução Cargo com Rust `1.94.1`; lockfile e fontes estão fixados no commit acima. O perfil de produção e a matriz de alvos do Ideal Mesh ainda não foram escolhidos.
+
+## Licença e dependências
+
+- O pacote `fips-mesh 0.5.3` declara MIT; `cargo package --list --no-verify --offline --locked` lista `LICENSE` e `packaging/debian/copyright` (P9).
+- Perfil Linux com features padrão: 304 pacotes, sem declaração SPDX ausente no conjunto consultado. O grafo inclui `rustables`/`rustables-macros` GPL-3.0-or-later, `tun` WTFPL, `option-ext` MPL-2.0 e `webpki-roots` CDLA-Permissive-2.0 (P5). Isso exige revisão de obrigações para a forma de distribuição pretendida; não é parecer jurídico.
+- P1 consultou 448 pares crate/versão do lockfile e encontrou 15 correspondências OSV; P2 mapeou parte do alcance. Não existe SBOM abrangente ou revisão de todos os alvos/arquivos.
+
+## Arquitetura, interfaces e confiança
+
+- O daemon aceita peers por peering manual e descoberta local mDNS; descoberta/NAT via relays Nostr é opcional. A implementação inclui TUN, firewall/netlink e integração com o SO. Não foi confirmado que serviços externos sejam obrigatórios para a operação completa.
+- A identidade é secp256k1/Nostr. Noise IK autentica as chaves estáticas no handshake; ACL aplica política depois da autenticação, mas peers não listados recebem `allow` por padrão.
+- Identidade efêmera é o padrão; arquivo persistente permite continuidade. O segredo é texto hexadecimal, `Identity` é clonável; Unix tenta `0600` e `O_NOFOLLOW`. Windows herda ACL da pasta. Rotação, recuperação e revogação integradas não foram demonstradas.
+- O control socket vem habilitado por padrão e permite comandos mutáveis. Unix usa grupo `fips`/modo `0770`; Windows limita a loopback, sem distinguir usuários locais. A API nativa é separada e desligada por padrão, mas um processo com acesso pode agir pela identidade do nó e receber tráfego.
+- Há revisão parcial dos caminhos Nostr/Negentropy, JSON e `AsyncFd` em P2. A exposição a advisories varia por API/alvo; presença no lockfile não prova exploração. Revisão completa de `unsafe`, FFI, atualização automática, telemetria e todos os caminhos de entrada continua pendente.
+
+## Requisitos Ideal Mesh
+
+| Critério | Evidência parcial | Lacuna |
+|---|---|---|
+| Transporte/IP | Malha, peers, Noise IK, tunelamento e integrações de SO | API upstream declarada instável; cobertura, interoperabilidade e desempenho sem medição |
+| Identidade/autorização | Chave de peer autenticada e ACL | Default allow; política por serviço/operação e ciclo de chave exigem política complementar ou prova |
+| Controle local | Socket Unix protegido por grupo; loopback no Windows | Autorização por usuário/ação incompleta; API nativa exige análise própria |
+| Portabilidade | Rust e múltiplos transports/SO | Alvos, privilégios, ARM64 e Edge precisam de prova |
+| Licença/manutenção | MIT no crate; maintainer identificado | Grafo Linux inclui licenças de interesse; revisar distribuição e processo de segurança |
+
+## Verificações, riscos e decisão
+
+- **Executado:** leituras estáticas P0/P2/P14–P16; OSV e árvores Cargo de metadados P1/P5; listagem de pacote P9. **Não executado:** scripts de build, build/testes upstream, testes negativos, fuzzing, rede, interoperabilidade, benchmark ou hardware.
+- **Riscos prioritários:** superfície privilegiada de TUN/gateway/firewall; segredo e ACL por SO; socket administrativo; API instável; composição de dependências/licenças. Mitigação e proprietário ainda sem definição.
+- **Pontuação:** todos os critérios N/D. Requisitos eliminatórios não avaliados por completo.
+- **Decisão:** pendente. É um comparador de fundação de rede, não aprovado para adaptação ou integração.
+- **ADR/snapshot/rollback:** não há ADR de seleção, snapshot de build ou plano de fallback específico. P0 e relatórios relacionados são a evidência parcial: [P0](../analysis/A00-P0-STATIC-REVIEW-2026-12-11.md), [P1](../analysis/A00-P1-OSV-TRIAGE-2026-12-11.md), [P2](../analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md), [P5](../analysis/A00-P5-LICENSE-PROFILE-REVIEW-2026-12-11.md), [P9](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md), [P14](../analysis/A00-P14-IDENTITY-AUTH-FIPS-FREENET-LIBP2P-2026-12-11.md), [P15](../analysis/A00-P15-LOCAL-CONTROL-REVIEW-2026-12-11.md), [P16](../analysis/A00-P16-SERVICE-IDENTITY-AUTH-REVIEW-2026-12-11.md).

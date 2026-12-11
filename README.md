@@ -10,6 +10,7 @@
 - docs/analysis/BASELINE.md: análise inicial, estado real e próximas etapas.
 - docs/analysis/G0-A00-START-2026-12-11.md: resultados G0 e triagem A00.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
+- docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
 - docs/analysis/A00-P3-UPSTREAM-FIX-REVIEW-2026-12-11.md: comparação dos patches upstream de Rustls e Snow, sem atualizações locais.

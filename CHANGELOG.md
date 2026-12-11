@@ -34,6 +34,7 @@
 - P21 consultou `cargo tree` no crate publicado PKARR `full`: `ed25519-dalek 3.0.0` aparece sem `zeroize`; membros relay/JS não declaram dalek diretamente. A árvore completa de todos os membros/targets não foi executada. Sem nota, adoção ou mudança arquitetural.
 - P22 separou atualização assinada, TTL local e persistência DHT: outra chave cria outro TLD; endpoint pode apontar para outra chave, mas não fornece migração ou revogação interoperável. Sem nota, adoção ou mudança arquitetural.
 - P23 conferiu as saídas do gate: revisões e licenças seguem parciais; faltam fichas completas, SBOM abrangente, laboratório/testes negativos, benchmarks, atlas de dependências, ADR de seleção e revisão humana. Matriz permanece N/D; sem código ou arquitetura alterados.
+- P24 consolidou fichas parciais para FIPS, rust-libp2p e Freenet, preservando os papéis de rede, transporte e serviços; lacunas e riscos permanecem explícitos. Sem notas, build/teste de candidatos, adoção ou mudança arquitetural.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

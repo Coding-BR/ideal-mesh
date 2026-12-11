@@ -1,0 +1,42 @@
+# Ficha A00 — Freenet core
+
+**Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
+
+## Identificação e escopo
+
+- **Projeto / papel:** [Freenet core](https://github.com/freenet/freenet-core), nó P2P para serviços, contratos WASM e estado compartilhado. É comparador de fundação de serviços, não roteador IP nem substituto direto de um motor de transporte.
+- **Release / commit auditado:** `v0.2.176`, `b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac`; revisão datada de 11/12/2026.
+- **Mantenedor:** os arquivos P0 consultados não identificaram lista de mantenedores; processo de segurança/resposta a incidentes está pendente.
+- **Toolchain/perfil:** o manifest do core declara Rust `1.95`; P1 consultou o perfil Linux padrão e recursos opcionais separadamente. O perfil do Ideal Mesh e seus alvos não foram definidos.
+
+## Licença e dependências
+
+- O core aponta `license-file = "LICENSE.md"`; o texto é GNU AGPL versão 3 e o arquivo foi incluído na lista do crate `freenet 0.2.176` (P0/P9). A posição do upstream sobre `freenet-stdlib` LGPL e acesso por protocolo não substitui análise jurídica da distribuição planejada.
+- O perfil Linux padrão alcança 406 pacotes e três componentes LGPL identificados (`freenet-crypto`, `freenet-stdlib`, `pav_regression`), além de MPL/CDLA no grafo consultado; nenhuma declaração SPDX ausente nesse subconjunto (P5). P1 consultou 858 pares crate/versão e encontrou 37 correspondências OSV; a lista completa exige triagem por recurso/chamada.
+- O workspace fixa um fork de `freenet-quinn`/`freenet-quinn-proto`. Não há SBOM abrangente nem reconciliação completa de avisos/arquivos para todos os membros e formatos.
+
+## Arquitetura, interfaces e confiança
+
+- O núcleo executa contratos de terceiros em Wasmtime; limites/interrupções por epoch foram localizados, mas a eficácia sob ataque não foi validada. Defaults incluem `redb`, `trace`, `websocket` e `wasmtime-backend`; `trace-ot` é separado.
+- Auto-update consulta releases do GitHub por padrão em builds limpos e pode ser desativado com `--disable-auto-update`; política, integridade e privacidade do caminho de atualização requerem revisão. Contratos e delegates constituem fronteira de código não confiável.
+- No QUIC, a chave X25519 de transporte autentica o peer via TLS/XEdDSA. Peers conhecidos podem ser fixados à chave esperada; ingresso gateway sem chave conhecida aceita chave autoapresentada e prova de posse, não identidade externa do operador. Chave pode ser efêmera ou persistida como hexadecimal; Unix define modo `0600`; ACL Windows/keystore, recuperação e rotação não foram demonstradas.
+- A API HTTP/WebSocket local faz bind loopback por padrão e pode acessar contratos, identidades e chaves. Hosted mode é opt-in: token e proxy TLS local separam usuários; fora dele, o contexto é single-user. Grants de app são evidência positiva de autorização local, durável e revogável por contrato, mas não credencial geral da malha.
+- P2 limitou parte dos caminhos de Zstd/JSON; os perfis de entrada, recursos, atualização e telemetria não foram cobertos de ponta a ponta. Revisão total de `unsafe`/FFI também pendente.
+
+## Requisitos Ideal Mesh
+
+| Critério | Evidência parcial | Lacuna |
+|---|---|---|
+| Serviços distribuídos | Contratos WASM, estado e delegates | Não substitui fundação de rede IP/transporte |
+| Identidade de peer | Chave de transporte autenticada em QUIC | Gateway pode aceitar chave autoapresentada; identidade do operador/bootstrap não comprovada |
+| Autorização local | App grants associados a contrato, persistentes e revogáveis | Não demonstram política interoperável por operação na malha |
+| Segurança operacional | Wasmtime e limites de corpo local | Eficácia sob adversário, update, proxy/API e custo de recursos sem prova dinâmica |
+| Licença/manutenção | Licença do core declarada AGPL; licença incluída no pacote | Efeito jurídico e governança de fork/mantenedores pendentes |
+
+## Verificações, riscos e decisão
+
+- **Executado:** leitura estática P0/P2/P14–P16, OSV/grafos de metadados P1/P5, listagem do pacote P9. Testes de grants foram lidos, não executados. **Não executado:** scripts/build upstream, testes, fuzzing, rede, interoperabilidade, benchmark ou hardware.
+- **Riscos prioritários:** compatibilidade AGPL e dependências LGPL no perfil normal; update externo ligado por padrão; API local privilegiada; execução de contratos; proveniência/manutenção do fork QUIC; persistência de segredo e bootstrap.
+- **Pontuação:** todos os critérios N/D. Requisitos eliminatórios e distribuição ainda precisam de revisão.
+- **Decisão:** pendente como camada de serviços especializada; não pontuar como alternativa direta a FIPS ou libp2p.
+- **ADR/snapshot/rollback:** sem ADR de seleção, snapshot de build ou plano de fallback específico. Evidência parcial: [P0](../analysis/A00-P0-STATIC-REVIEW-2026-12-11.md), [P1](../analysis/A00-P1-OSV-TRIAGE-2026-12-11.md), [P2](../analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md), [P5](../analysis/A00-P5-LICENSE-PROFILE-REVIEW-2026-12-11.md), [P9](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md), [P14](../analysis/A00-P14-IDENTITY-AUTH-FIPS-FREENET-LIBP2P-2026-12-11.md), [P15](../analysis/A00-P15-LOCAL-CONTROL-REVIEW-2026-12-11.md), [P16](../analysis/A00-P16-SERVICE-IDENTITY-AUTH-REVIEW-2026-12-11.md).
