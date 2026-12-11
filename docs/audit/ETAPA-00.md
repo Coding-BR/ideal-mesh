@@ -64,3 +64,5 @@ Atualização de 11/12/2026 — P30: [revisão estática de workflows CI](../ana
 Atualização de 11/12/2026 — P31: [fronteira das chaves de assinatura Freenet](../analysis/A00-P31-RELEASE-SIGNING-BOUNDARY-2026-12-11.md) distingue o caminho de tag do dry-run manual, que compila com as chaves disponíveis no ambiente. O fixture bloqueia nomes instaláveis, mas refs e permissões efetivas precisam de confirmação humana; gate permanece PENDENTE.
 
 Atualização de 11/12/2026 — P32: [triagem de rede nos scripts de build](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md) cobre os 128 alvos dos três perfis; não encontrou fetch remoto direto, mas wrappers e ferramentas externas seguem sem revisão completa. Sem build e com gate PENDENTE.
+
+Atualização de 11/12/2026 — P33: [subprocesso Cargo no ramo Windows de `tun`](../analysis/A00-P33-WINDOWS-BUILD-SUBPROCESS-REVIEW-2026-12-11.md) chama `cargo metadata` sem flags de lock/offline e copia DLL empacotada. O FIPS restringe `tun` a Unix; comportamento em cross-compilação e rede não foram observados. Gate PENDENTE.

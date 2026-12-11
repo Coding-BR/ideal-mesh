@@ -82,3 +82,5 @@ Atualização de 11/12/2026: [P30 revisa workflows selecionados nos SHAs fixados
 Atualização de 11/12/2026: [P31 rastreia a assinatura Freenet](../analysis/A00-P31-RELEASE-SIGNING-BOUNDARY-2026-12-11.md): o release por tag compila antes de carregar segredos; o fluxo manual os expõe ao `cargo build` enquanto assina apenas fixtures. Branches protegidos e configuração real de acesso ainda precisam de revisão humana.
 
 Atualização de 11/12/2026: [P32 triou aquisição de fontes nos scripts transitivos](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md): não foram encontrados downloads/rede diretos nos scripts dos três perfis. O resultado é heurístico e não cobre wrappers ou programas externos.
+
+Atualização de 11/12/2026: [P33 revisa o subprocesso do ramo Windows de `tun`](../analysis/A00-P33-WINDOWS-BUILD-SUBPROCESS-REVIEW-2026-12-11.md): `cargo metadata` filho não fixa modo offline/lock, mas o FIPS declara `tun` apenas em Unix. Sem execução, nota ou adoção.
