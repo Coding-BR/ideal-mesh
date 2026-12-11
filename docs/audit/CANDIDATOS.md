@@ -52,3 +52,5 @@ Atualização de 11/12/2026: P15 [revisa control socket e API local](../analysis
 Atualização de 11/12/2026: P16 [analisa identidade de serviço e autorização](../analysis/A00-P16-SERVICE-IDENTITY-AUTH-REVIEW-2026-12-11.md): acl FIPS opera sobre peer; Freenet demonstra grant local por aplicação, revogável; rust-libp2p delega política ao consumidor. Sem nota ou adoção.
 
 Atualização de 11/12/2026: P17 [revisa nomes assinados e endpoints PKARR](../analysis/A00-P17-PKARR-SIGNED-NAMES-REVIEW-2026-12-11.md): chave Ed25519 como TLD e registros DNS assinados; TTL/cache e resolução via DHT/relays. Nomes humanos globais, grants por operação, recuperação de chave e operação de relays não avaliados. Sem nota ou adoção.
+
+Atualização de 11/12/2026: P18 [confere licença e empacotamento dos crates PKARR](../analysis/A00-P18-PKARR-LICENSE-PACKAGING-REVIEW-2026-12-11.md): `pkarr 9.0.0` e `pkarr-relay 3.0.0` declaram MIT e os `.crate` publicados contêm `LICENSE` regular. Grafo transitivo e avisos por arquivo ainda não analisados; sem nota ou adoção.
