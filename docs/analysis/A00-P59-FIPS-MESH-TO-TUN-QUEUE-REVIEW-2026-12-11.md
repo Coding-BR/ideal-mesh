@@ -38,4 +38,5 @@ O ADR-0004 exige limites de confiança explícitos e isolamento da fundação de
 - Sem build, testes, fuzzing, benchmark ou runtime; sem medição de memória ou taxa de produção/consumo.
 - Nenhuma conclusão sobre controle de fluxo completo do FSP ou sobre uma exploração remota sem credenciais válidas.
 - Complemento P62: a revisão estática de MMP/ECN e dos rate limits não encontrou cota local de `DataPacket` autenticado, descarte por congestionamento ou backpressure para esta fila; ver [P62](A00-P62-FIPS-MMP-INGRESS-BACKPRESSURE-REVIEW-2026-12-11.md). Isso fecha somente essa lacuna de escopo, sem medir o comportamento de transportes, SO ou embedders.
+- P63 registra outra fronteira independente: a fila worker→`rx_loop` não tem limite e pode reter os buffers recebidos antes do dispatch FSP. P59 continua restrito à fila final `TunTx`.
 - Sem mudança de arquitetura: ADRs, snapshots e topologia mantidos.

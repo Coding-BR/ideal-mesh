@@ -31,4 +31,5 @@ P59 permanece como risco condicional de pressão de memória: uma sessão autent
 - Revisão estática somente no commit FIPS indicado; nenhuma alteração upstream.
 - Não foram executados build, testes, fuzzing, benchmark ou runtime.
 - A revisão cobre os mecanismos MMP/ECN e rate limits identificados no código FIPS; não prova a ausência de política adicional em um embedder ou aplicação que use a biblioteca.
+- A fila intermediária worker→`rx_loop` é uma fronteira separada e está documentada em [P63](A00-P63-FIPS-DECRYPT-FALLBACK-QUEUE-REVIEW-2026-12-11.md).
 - Sem mudança de arquitetura: ADRs, snapshots e topologia mantidos.

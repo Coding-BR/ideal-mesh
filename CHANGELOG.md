@@ -14,6 +14,7 @@
 - P60 rastreou pacotes autenticados até o writer TUN: o comprimento IPv6 cabe no campo de 16 bits no caminho TCP revisado, mas o writer não aplica o MTU local a pacotes recebidos; efeito depende da resposta do SO. Sem runtime ou mudança de arquitetura.
 - P61 ampliou a análise de MTU para UDP/Ethernet: ambos limitam no envio, mas a recepção usa buffer com folga de 100 bytes e não valida o tamanho contra o MTU local. A checagem FMP só compara campo e frame; efeito TUN segue condicionado a peer autenticado e MTUs assimétricos.
 - P62 avaliou MMP/ECN e rate limits como possíveis controles da fila P59: MMP mede, ECN marca, e buckets encontrados cobrem handshake/session setup; nenhum aplica limite local ao fluxo contínuo de `DataPacket` autenticado. P59 permanece condicional, sem reprodução ou mudança de arquitetura.
+- P63 seguiu o retorno dos decrypt workers: embora a fila de entrada seja limitada a 32768 mensagens, eventos autenticados levam `Vec<u8>` a um canal `unbounded_channel` consumido pelo `rx_loop`. Possível pressão de memória se a produção dos workers superar o consumo; condição não reproduzida e limitada ao pool Unix ativo.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
