@@ -53,6 +53,7 @@
 - P40 seguiu os construtores de Noise/QUIC e confirmou AWS-LC no rustls e uma chamada HMAC Ring para stateless reset. `KeyLogFile` pode gravar segredos se `SSLKEYLOGFILE` estiver definido; política por ambiente/plataforma segue pendente. Sem build, teste ou adoção.
 - P41 vinculou Noise XX/SHA256/ChaChaPoly ao `RingResolver` e seguiu o RNG `rand 0.10.3`; no DH, o array de segredo compartilhado `ss` não é explicitamente zerado após cópia para o Snow. Lacuna de higiene a revisar, sem vulnerabilidade confirmada ou execução.
 - P42 seguiu o valor para Snow 0.10.0: o perfil não seleciona zeroização, e os trechos de DH/HKDF mantêm arrays sem limpeza explícita. Questão de higiene a revisar com o backend Ring; sem recuperação de memória demonstrada, build ou adoção.
+- P43 seguiu ChaChaPoly até Ring 0.17.14: os tipos Rust examinados armazenam a chave em array clonável sem `Drop`/zeroização explícitos; a substituição no Snow também não mostra limpeza explícita. Lacuna de higiene estática, sem prova de recuperação, vulnerabilidade confirmada, build ou adoção.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
