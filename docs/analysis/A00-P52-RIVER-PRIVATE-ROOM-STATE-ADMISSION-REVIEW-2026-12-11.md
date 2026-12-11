@@ -1,0 +1,37 @@
+# A00 P52 — admissão de mensagens e invariantes E2EE no contrato River
+
+Data: 11/12/2026.
+
+## Escopo
+
+Leitura estática do River no commit `0086047c94cf6fa01375478508bb668761fd9660` e do Freenet core v0.2.176 no commit `b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac`. A pergunta é se o contrato garante em todos os caminhos de entrada que uma sala privada não armazene corpo de mensagem em claro. Nenhum teste, build ou runtime foi executado. O resultado é uma lacuna de invariância identificada no fluxo de código; impacto operacional não foi reproduzido.
+
+## Regra do River para mensagens privadas
+
+O helper `admissible_in_room` implementa a regra desejada para uma sala privada: um corpo `Private` precisa citar uma versão com registro de segredo assinado pelo proprietário; um corpo `Public` só pode ser um evento. `MessagesV1::apply_delta` usa essa regra tanto ao admitir mensagens novas quanto ao remover mensagens já mantidas. A verificação de assinatura é separada: `MessagesV1::verify` identifica a chave de proprietário/membro e verifica a assinatura da mensagem, sem testar se o corpo é permitido para o modo de privacidade. O próprio comentário do River registra que `verify` não verifica essa admissão. [Verificação de assinatura](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/common/src/room_state/message.rs#L134-L164) · [Aplicação de deltas e filtro](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/common/src/room_state/message.rs#L222-L339) · [Regra de admissão](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/common/src/room_state/message.rs#L362-L391)
+
+O fluxo normal de um estado já existente passa por `update_state`: `UpdateData::State` é integrado via `merge_from`, e o merge re-aplica as regras de admissão. Para mensagens privadas, a UI também impede o envio sem segredo local e escolhe a versão que o dispositivo considera atual; esses são controles de cliente e de transição normal. [Merge do estado completo](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/contracts/room-contract/src/lib.rs#L85-L120) · [Normalização durante merge](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/common/src/room_state.rs#L449-L503) · [Verificação de segredo no cliente](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/ui/src/components/conversation.rs#L200-L240)
+
+## Lacuna em validação e primeiro armazenamento
+
+O `validate_state` do contrato chama `validate_whole_state`. Esse método executa `verify`, calcula `normalized` via `post_apply_cleanup` e compara os bytes serializados para exigir um estado em ponto fixo. A regra `admissible_in_room` aparece no caminho `MessagesV1::apply_delta`; ela não é chamada por `MessagesV1::verify` nem por `post_apply_cleanup`. Logo, a checagem de ponto fixo não equivale a testar a política de corpo privado: um estado canônico com mensagem pública não-evento, assinada por um autor válido e dentro dos limites, pode passar pela validação estática do contrato. [Validação do contrato](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/contracts/room-contract/src/lib.rs#L24-L54) · [Validação por verify + normalização](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/common/src/room_state.rs#L650-L710) · [Limpeza do estado](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/common/src/room_state.rs#L740-L805)
+
+No core Freenet fixado, a instalação de um contrato novo com estado completo segue esta ordem: valida o estado recebido; se a validação retorna `Valid` e o contrato ainda não existe localmente, grava `incoming_state` diretamente no armazenamento. Esse ramo não chama o `update_state` do contrato antes da gravação. Em contraste, o ramo de estado completo sobre contrato existente o converte em `UpdateData::State` e chama `attempt_state_update`, onde o merge River aplica o filtro. [Validação e armazenamento inicial](https://github.com/freenet/freenet-core/blob/b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac/crates/core/src/contract/executor/runtime/executor_impl.rs#L763-L838) · [Estado completo sobre contrato existente](https://github.com/freenet/freenet-core/blob/b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac/crates/core/src/contract/executor/runtime/executor_impl.rs#L930-L1095)
+
+## Condições e impacto
+
+O caso requer uma sala configurada como privada e um `PUT` de estado completo que contenha um corpo público que não seja evento, com assinatura válida do proprietário ou de um membro. O corpo pode então ser admitido pelo `validate_state` River e gravado sem o filtro de `apply_delta` quando o nó está instalando aquele contrato pela primeira vez. Como estado de contrato Freenet é público, o texto desse corpo pode ficar visível aos peers que leiam o estado. [Modelo público de estado de contrato, whitepaper Freenet](https://freenet.org/pdf/freenet-whitepaper.pdf#page=4)
+
+Não é uma falsificação por um outsider sem chave: a assinatura válida exige uma identidade autorizada. Um membro malicioso sempre pode revelar conteúdo que conhece por outros meios; o risco adicional aqui é o contrato não impor a própria regra de estado para um estado de primeira instalação, inclusive diante de cliente modificado, implementação alternativa ou erro no caminho de publicação. O caminho normal da UI cifra o payload, e merges em estados já existentes aplicam o filtro.
+
+Há uma segunda dependência do emissor: para corpo `Private`, o contrato aceita qualquer versão com registro de segredo, não apenas `current_version`. O comentário upstream justifica isso para tolerar receptores atrasados e deixa a confidencialidade pós-rotação no emissor, que deve usar o segredo mais novo que possui. Portanto, o contrato valida existência/assinatura da versão, mas não prova que um emissor usou a versão mais recente. [Regra de versão e sua justificativa](https://github.com/freenet/river/blob/0086047c94cf6fa01375478508bb668761fd9660/common/src/room_state/message.rs#L362-L391)
+
+## Consequência para o Ideal Mesh
+
+P51 continua provando que um cliente pode cifrar a mensagem antes de publicá-la, mas não deve ser lido como garantia de que todo estado aceito pelo contrato respeita E2EE. Para uma implementação Ideal Mesh, a política de privacidade precisa ser aplicada em cada caminho que pode tornar bytes persistentes ou replicáveis, incluindo instalação inicial, PUT/estado completo, merge, migração e recuperação. A admissão de uma mensagem privada deve ser validada no limite de estado; depender apenas do cliente ou de um merge que o primeiro armazenamento contorna não basta.
+
+Também é necessário decidir explicitamente se a aceitação de versões antigas é uma tolerância de sincronização do modelo de sala ou se a política requer versão atual no contrato. Essa decisão afeta convergência de clientes atrasados, revogação e o significado de “mensagem futura” após rotação.
+
+## Resultado e limites
+
+Classificação: lacuna estática de invariância de confidencialidade, condicionada a `PUT` de estado completo na primeira instalação e a uma mensagem assinada não admitida pela política de sala. Não foi confirmada exploração em runtime, não foi atribuído nível de severidade e nenhuma comunicação externa foi feita. Revisão somente de código/documentação nos SHAs fixados; sem teste, build ou execução. A conclusão positiva de P51 fica qualificada por este P52. Gate A00 permanece PENDENTE.

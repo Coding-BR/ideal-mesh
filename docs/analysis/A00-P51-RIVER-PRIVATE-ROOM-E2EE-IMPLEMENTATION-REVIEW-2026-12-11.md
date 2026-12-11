@@ -39,3 +39,7 @@ Uma decisão futura ainda precisa especificar e revisar: formato e autenticaçã
 ## Resultado e limites
 
 Não foi confirmada vulnerabilidade nesta leitura. A implementação River demonstra cifragem E2EE de payload no cliente antes da publicação do estado e distribuição híbrida das chaves de sala, com vazamento explícito de metadados e limites de forward secrecy e custódia local. Revisão estática do commit fixado; sem testes, build, runtime, fuzzing ou auditoria das dependências. Sem mudança de arquitetura ou snapshots do Ideal Mesh. Gate A00 permanece PENDENTE.
+
+## Qualificação posterior — P52
+
+A revisão posterior de admissão do contrato encontrou uma lacuna condicionada no primeiro armazenamento de estado completo: `validate_state` não aplica o predicado que filtra corpos públicos não-evento em salas privadas, enquanto o caminho de instalação inicial do Freenet pode persistir os bytes recebidos sem executar o merge River. Veja [P52 — admissão de estado E2EE](A00-P52-RIVER-PRIVATE-ROOM-STATE-ADMISSION-REVIEW-2026-12-11.md). Assim, P51 confirma a cifragem no cliente normal, não uma garantia de que todo estado persistido pelo contrato respeite essa política.
