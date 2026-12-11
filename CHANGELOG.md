@@ -63,7 +63,7 @@
 - P49 rastreou `freenet_rand` até `rand::rng()` 0.9.4; não encontrou seed por contrato nem verificação equivalente à do relógio nos caminhos de conformance examinados. Divergência é risco condicional, sem uso implantado demonstrado ou vulnerabilidade confirmada.
 - P50 confirmou no whitepaper que estado de contrato é público e replicado; a leitura local sem ACL por origem é compatível com esse modelo, e conteúdo privado exige cifragem E2EE na aplicação. O padrão de sincronização privada ainda não está implementado; sem adoção.
 - P51 verificou no River a cifra AES-GCM do payload no cliente e a distribuição híbrida X25519 + ML-KEM-1024; P52 qualificou a conclusão com uma lacuna de admissão no primeiro armazenamento de estado completo. Metadados e custódia local seguem pendentes; sem adoção.
-- P52 identificou que o merge de salas existentes filtra corpo público não-evento em sala privada, mas a validação do estado completo não aplica esse filtro e o caminho de instalação inicial pode persistir os bytes recebidos diretamente. Lacuna estática condicionada; sem exploração reproduzida.
+- P52 identificou que o merge de salas existentes filtra corpo público não-evento em sala privada, mas a validação do estado completo não aplica esse filtro e a instalação inicial pode persistir os bytes recebidos diretamente. Os fluxos normais da UI revisados cifram texto ou acrescentam evento permitido; o risco fica em estado adulterado/API direta. Lacuna estática, sem exploração reproduzida.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

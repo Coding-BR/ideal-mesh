@@ -62,7 +62,7 @@
 - docs/analysis/A00-P49-FREENET-WASM-RNG-DETERMINISM-REVIEW-2026-12-11.md: rastreia o RNG host exposto ao WASM e a ausência de validação determinística equivalente à do relógio nos caminhos examinados.
 - docs/analysis/A00-P50-FREENET-CONTRACT-STATE-CONFIDENTIALITY-REVIEW-2026-12-11.md: confirma no whitepaper e no caminho GET que estado de contrato Freenet é público; conteúdo privado exige cifragem na aplicação.
 - docs/analysis/A00-P51-RIVER-PRIVATE-ROOM-E2EE-IMPLEMENTATION-REVIEW-2026-12-11.md: verifica a cifra do payload no cliente e registra a qualificação de P52 sobre admissão no primeiro armazenamento.
-- docs/analysis/A00-P52-RIVER-PRIVATE-ROOM-STATE-ADMISSION-REVIEW-2026-12-11.md: encontra lacuna estática entre filtro de corpo privado no merge River e instalação inicial de estado completo no Freenet; escopo condicionado, sem reprodução dinâmica.
+- docs/analysis/A00-P52-RIVER-PRIVATE-ROOM-STATE-ADMISSION-REVIEW-2026-12-11.md: encontra lacuna condicionada entre filtro de corpo privado no merge River e instalação inicial Freenet; os fluxos normais da UI revisados cifram texto e normalizam PUTs, mas não reaplicam a política do corpo.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
