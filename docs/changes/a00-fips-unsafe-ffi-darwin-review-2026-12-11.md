@@ -1,0 +1,3 @@
+# A00 — fronteira `unsafe`/FFI Darwin no FIPS
+
+Adiciona P55 à ficha do FIPS. A varredura textual mapeia usos `unsafe` em rede, TUN, gateway, DNS e IPC. A declaração local de `recvmsg_x` segue o layout privado `msghdr_x` do XNU, mas usa `*const` embora o kernel escreva `msg_datalen`; o wrapper batch genérico também não valida `count <= n` antes de indexar. São discrepância de contrato e lacuna defensiva, sem falha em runtime demonstrada. O kernel marca a interface como privada, então compatibilidade por versão do macOS ainda precisa de prova. Revisão estática; sem build, teste, link ou execução Apple. Sem mudança de arquitetura.

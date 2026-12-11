@@ -6,6 +6,7 @@
 - CI agora usa checkout imutável e Cargo com --locked.
 - A00 começou com triagem documental de FIPS, Freenet e rust-libp2p; sem seleção ou código integrado.
 - P54 registrou desvio estático no handshake Noise do FIPS: transcript `h` não é enviado como AAD, com interop padrão pendente; sem bypass demonstrado ou mudança de arquitetura.
+- P55 mapeou `unsafe`/FFI do FIPS e registrou divergência de contrato no `recvmsg_x` Darwin privado e limite de retorno sem validação; sem falha em runtime ou mudança de arquitetura.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)

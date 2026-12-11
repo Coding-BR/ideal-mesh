@@ -65,6 +65,7 @@
 - docs/analysis/A00-P52-RIVER-PRIVATE-ROOM-STATE-ADMISSION-REVIEW-2026-12-11.md: encontra lacuna condicionada entre filtro de corpo privado no merge River e instalação inicial Freenet; os fluxos normais da UI revisados cifram texto e normalizam PUTs, mas não reaplicam a política do corpo.
 - docs/analysis/A00-P53-FIPS-IDENTITY-KEY-LIFECYCLE-REVIEW-2026-12-11.md: revisa persistência e limpeza da chave FIPS; compara pacotes e registra que a configuração NixOS é legível pelo grupo `fips` se contiver `nsec`.
 - docs/analysis/A00-P54-FIPS-NOISE-TRANSCRIPT-BINDING-REVIEW-2026-12-11.md: identifica desvio do Noise no handshake FIPS (AAD vazio), risco de incompatibilidade e uso separado do hash como epoch local; sem bypass demonstrado.
+- docs/analysis/A00-P55-FIPS-UNSAFE-FFI-DARWIN-REVIEW-2026-12-11.md: mapeia fronteiras `unsafe`/FFI e identifica assinatura `const` divergente do `recvmsg_x` privado do XNU e uma validação ausente de contagem; sem falha reproduzida.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
