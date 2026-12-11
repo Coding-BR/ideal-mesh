@@ -1,0 +1,16 @@
+name: Architecture documentation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable
+      - run: cargo test --workspace
+      - run: cargo run -p mesh-architecture -- check
+      - run: cargo run -p mesh-architecture -- diff 0.8 0.9
+      - run: cargo run -p mesh-architecture -- atlas
+# Before production: pin actions/toolchain/dependencies, commit Cargo.lock,
+# require review and signed build provenance.
