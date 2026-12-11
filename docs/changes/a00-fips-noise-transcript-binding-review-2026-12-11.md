@@ -1,0 +1,3 @@
+# A00 — transcript Noise no handshake FIPS
+
+Adiciona P54 à ficha do FIPS. A implementação mantém o hash `h`, mas chama cifra e decifra com AAD vazio em `encrypt_and_hash`/`decrypt_and_hash`, enquanto o framework Noise exige o `h` corrente como AAD. Isso confirma desvio de protocolo e risco de incompatibilidade com peers conformes; não demonstra bypass de autenticação. Registra o uso separado do handshake hash como epoch local de sessão para confirmação/reenvio de anúncios Bloom e corrige a descrição da ficha para não presumir conformidade integral. Revisão estática; sem build, teste, vetores ou interoperabilidade. Sem mudança de arquitetura.

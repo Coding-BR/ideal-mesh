@@ -5,6 +5,7 @@
 - G0 validado com Rust 1.100.1: toolchain e Cargo.lock fixados; formatação, seis testes e comandos de governança passaram em contêiner Linux x86_64.
 - CI agora usa checkout imutável e Cargo com --locked.
 - A00 começou com triagem documental de FIPS, Freenet e rust-libp2p; sem seleção ou código integrado.
+- P54 registrou desvio estático no handshake Noise do FIPS: transcript `h` não é enviado como AAD, com interop padrão pendente; sem bypass demonstrado ou mudança de arquitetura.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
