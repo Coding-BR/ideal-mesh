@@ -29,6 +29,7 @@
 - [P34 — subprocessos](../analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md): AWS-LC concentra chamadas a ferramentas em helper dinâmico; seleção depende de alvo/features. No perfil Linux Noise+QUIC, P29 não encontrou features `bindgen`/`fips` e o ramo NASM Windows não se aplica. Nenhum subprocesso foi executado.
 - [P35 — matriz e bancada](../analysis/A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md): o perfil P25 permanece Linux x86_64 `noise,quic`; CI declara WASM, Apple e Windows, com `--all-features` em parte da matriz. Ela não valida diretamente a combinação P25 nem oferece evidência de resultado.
 - [P36 — auxiliares AWS-LC](../analysis/A00-P36-NATIVE-HELPER-SOURCE-REVIEW-2026-12-11.md): AWS_LC_SYS_NO_PREGENERATED_SRC força CMake e habilita Go/Perl; no caminho pregenerado, as flags desligam ambos. O perfil não tem fips/bindgen, e os overrides efetivos P25 não foram preservados.
+- [P37 — geradores AWS-LC](../analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md): o Go lê arquivos .errordata locais e escreve err_data.c no diretório de build; Perl é condicional e gera assembly no diretório CMake. A busca lexical não achou marcadores diretos de rede, sem execução ou comprovação do egress.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

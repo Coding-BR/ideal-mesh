@@ -47,6 +47,7 @@
 - P34 cruzou o catálogo Cargo com as árvores P25 e revisou marcadores de subprocessos nos 128 alvos `custom-build`: Git local, probes Rust, ferramentas nativas e caminhos opcionais/por alvo. Nenhum subprocesso foi executado; comportamento externo e offline continua sem prova.
 - P35 consolidou matriz host/alvo dos workflows fixados e plano de bancada isolada: `--frozen`, cache Cargo separado, `CARGO_NET_OFFLINE=true`, rede negada no SO, toolchains fixadas e recibos. Plano documental; nenhum build foi autorizado ou executado.
 - P36 revisou estaticamente CMake/Go do AWS-LC e configure/make do jemalloc, registrando overrides, escrita esperada em diretório temporário e ausência de download direto encontrado na varredura limitada. Ferramentas não executadas; gate A00 segue pendente.
+- P37 leu estaticamente os geradores AWS-LC: Go trabalha sobre arquivos .errordata e stdout; Perl gera assembly em diretório de build. Busca lexical limitada não encontrou chamadas diretas de rede, sem execução ou comprovação de egress.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.

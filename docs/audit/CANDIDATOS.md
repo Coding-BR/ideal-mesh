@@ -90,3 +90,5 @@ Atualização de 11/12/2026: [P34 inventaria subprocessos nos três perfis Linux
 Atualização de 11/12/2026: [P35 documenta a matriz host/alvo e a bancada proposta](../analysis/A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md): Linux x86_64 é o primeiro perfil comum, com ARM64 e demais alvos separados. Política de isolamento planejada; sem build, nota ou adoção.
 
 Atualização de 11/12/2026: [P36 revisa os auxiliares nativos de AWS-LC e jemalloc](../analysis/A00-P36-NATIVE-HELPER-SOURCE-REVIEW-2026-12-11.md): AWS_LC_SYS_NO_PREGENERATED_SRC habilita uma rota Go/Perl condicional; jemalloc grava em OUT_DIR e aceita testes via variável de ambiente. Egress, toolchain efetiva e limites transitivos continuam sem verificação; sem nota ou adoção.
+
+Atualização de 11/12/2026: [P37 revisa os geradores Go/Perl do AWS-LC](../analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md): o Go usa entrada .errordata local e a saída vai à árvore CMake; a triagem de 75 arquivos Perl não encontrou marcadores de rede/processo no código pesquisado. O caminho é condicional e nada foi executado.

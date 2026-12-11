@@ -47,6 +47,7 @@
 - docs/analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md: inventário estático de subprocessos nos 128 alvos `custom-build` dos perfis Linux P25, com condições e limites por plataforma.
 - docs/analysis/A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md: matriz host/alvo declarada nos workflows fixados e política proposta para futura bancada isolada; nenhum build foi executado.
 - docs/analysis/A00-P36-NATIVE-HELPER-SOURCE-REVIEW-2026-12-11.md: revisão estática das rotas AWS-LC/CMake/Go e jemalloc/configure/make; comandos não executados e gate A00 pendente.
+- docs/analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md: leitura estática dos geradores Go/Perl do AWS-LC, entradas e saídas locais; nenhum gerador executado.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
