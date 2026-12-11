@@ -72,3 +72,5 @@ Atualização de 11/12/2026: [P25 registra três snapshots CycloneDX de perfis L
 Atualização de 11/12/2026: [P26 revisa atualização e telemetria](../analysis/A00-P26-UPDATE-TELEMETRY-2026-12-11.md). Freenet consulta GitHub e envia telemetria por HTTP externo por padrão; FIPS usa consulta local de métricas; rust-libp2p delega update/exportação ao consumidor. Sem pontuação ou adoção.
 
 Atualização de 11/12/2026: [P27 fez a pré-revisão de build/install](../analysis/A00-P27-BUILD-INSTALL-SCRIPT-REVIEW-2026-12-11.md). Foram catalogados 44/56/28 alvos `custom-build`; scripts transitivos não foram revisados. O bootstrap shell Freenet pode prosseguir sem validar Ed25519 se OpenSSL 3 faltar; sem build ou instalação.
+
+Atualização de 11/12/2026: [P28 triou os alvos transitivos de build](../analysis/A00-P28-BUILD-SCRIPT-STATIC-SCREEN-2026-12-11.md) e destacou requisitos de CMake, C, Bindgen/libclang e pkg-config. Busca heurística, sem revisão individual ou execução.

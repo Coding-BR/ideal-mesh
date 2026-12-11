@@ -38,6 +38,7 @@
 - P25 gerou snapshots CycloneDX dos perfis Linux padrão de FIPS/Freenet e Noise+QUIC de rust-libp2p (304/406/205 pacotes). Coleta offline/locked, sem build ou teste dos candidatos; conversor não versionado, notices e escopo A00 seguem incompletos. Matriz N/D e sem adoção.
 - P26 revisou estaticamente update e telemetria: Freenet consulta GitHub e envia eventos por HTTP externo por padrão; FIPS mantém métricas no control socket; libp2p deixa atualização/exportação ao consumidor e não ativa `metrics` no perfil. Sem runtime, build, testes, pontuação ou adoção.
 - P27 fez pré-revisão estática de build/install e contou 44/56/28 alvos `custom-build` nos perfis. No bootstrap shell Freenet, falta OpenSSL 3 faz o script avisar e continuar sem autenticar a assinatura Ed25519; instalador não executado. Revisão transitiva e gate seguem pendentes.
+- P28 triou marcadores em 128 alvos de build: destacou Bindgen/libclang, D-Bus/pkg-config e C nativo no FIPS; jemalloc/zstd/Wasmtime no Freenet; AWS-LC/CMake e ring em libp2p. Leitura individual e laboratório continuam pendentes; sem build/teste.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
