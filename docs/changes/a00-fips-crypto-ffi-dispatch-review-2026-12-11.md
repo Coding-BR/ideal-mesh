@@ -1,0 +1,3 @@
+# A00 — wrappers criptográficos e dispatch AEAD no FIPS
+
+Adiciona P56 à ficha do FIPS. O callback personalizado de `shared_secret_point` grava 64 bytes no buffer de 64 bytes alocado pelo wrapper; o header C deixa o comprimento do callback a cargo do chamador, então a suspeita de overflow por limite fixo em 32 bytes não se confirma. O despacho do Ring 0.17.14 usa SSE4.1 com AVX2+BMI2 opcional em x86_64 e NEON em AArch64 little-endian; não foi encontrado ramo AVX-512, embora o comentário FIPS o cite. Divergência documental, sem falha criptográfica confirmada. Revisão estática; sem build, testes, link ou runtime. Sem mudança de arquitetura.
