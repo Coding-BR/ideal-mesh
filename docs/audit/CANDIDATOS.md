@@ -84,3 +84,5 @@ Atualização de 11/12/2026: [P31 rastreia a assinatura Freenet](../analysis/A00
 Atualização de 11/12/2026: [P32 triou aquisição de fontes nos scripts transitivos](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md): não foram encontrados downloads/rede diretos nos scripts dos três perfis. O resultado é heurístico e não cobre wrappers ou programas externos.
 
 Atualização de 11/12/2026: [P33 revisa o subprocesso do ramo Windows de `tun`](../analysis/A00-P33-WINDOWS-BUILD-SUBPROCESS-REVIEW-2026-12-11.md): `cargo metadata` filho não fixa modo offline/lock, mas o FIPS declara `tun` apenas em Unix. Sem execução, nota ou adoção.
+
+Atualização de 11/12/2026: [P34 inventaria subprocessos nos três perfis Linux](../analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md), após cruzar 128 scripts com as árvores P25. Caminhos externos e offline não foram executados ou comprovados; sem nota ou adoção.

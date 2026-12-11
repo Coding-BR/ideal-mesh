@@ -27,6 +27,7 @@
 
 - [P32 — scripts de build](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md): nos 44 alvos `custom-build` do perfil, a busca não encontrou cliente HTTP/TCP nem downloader; os comandos Git do build raiz leem hash/estado local. Ferramentas chamadas e rede indireta não foram validadas.
 - [P33 — subprocesso Windows de `tun`](../analysis/A00-P33-WINDOWS-BUILD-SUBPROCESS-REVIEW-2026-12-11.md): `tun 0.8.14` contém `cargo metadata` filho sem flags de lock/offline. A dependência está sob `cfg(unix)`, portanto não integra builds nativos Windows do FIPS; a interação host/alvo em cross-compilação permanece sem verificação.
+- [P34 — subprocessos do perfil Linux](../analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md): nos 44 alvos, o build raiz consulta Git local; dependências sondam Rust e permitem `RUSTC_WRAPPER`. Os probes FreeBSD/Emscripten são condicionais a outros alvos; nenhum comando foi executado.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

@@ -66,3 +66,5 @@ Atualização de 11/12/2026 — P31: [fronteira das chaves de assinatura Freenet
 Atualização de 11/12/2026 — P32: [triagem de rede nos scripts de build](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md) cobre os 128 alvos dos três perfis; não encontrou fetch remoto direto, mas wrappers e ferramentas externas seguem sem revisão completa. Sem build e com gate PENDENTE.
 
 Atualização de 11/12/2026 — P33: [subprocesso Cargo no ramo Windows de `tun`](../analysis/A00-P33-WINDOWS-BUILD-SUBPROCESS-REVIEW-2026-12-11.md) chama `cargo metadata` sem flags de lock/offline e copia DLL empacotada. O FIPS restringe `tun` a Unix; comportamento em cross-compilação e rede não foram observados. Gate PENDENTE.
+
+Atualização de 11/12/2026 — P34: [inventário de subprocessos](../analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md) reconstrói 44/56/28 alvos `custom-build` a partir das árvores P25 e classifica Git local, probes Rust, ferramentas e caminhos condicionais. Nenhum comando foi executado; gate PENDENTE.

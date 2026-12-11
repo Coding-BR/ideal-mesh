@@ -26,6 +26,7 @@
 ## Requisitos Ideal Mesh
 
 - [P32 — scripts de build](../analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md): nos 28 alvos `custom-build` do perfil não foram encontrados clientes de rede ou downloads; menções de `git submodule update` no AWS-LC são mensagens de erro. Isso não verifica CMake, compiladores ou wrappers.
+- [P34 — subprocessos](../analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md): AWS-LC concentra chamadas a ferramentas em helper dinâmico; seleção depende de alvo/features. No perfil Linux Noise+QUIC, P29 não encontrou features `bindgen`/`fips` e o ramo NASM Windows não se aplica. Nenhum subprocesso foi executado.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

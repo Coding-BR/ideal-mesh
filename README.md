@@ -44,6 +44,7 @@
 - docs/analysis/A00-P31-RELEASE-SIGNING-BOUNDARY-2026-12-11.md: distingue assinatura de release por tag e validação manual Freenet; registra a exposição potencial durante o build e os controles do fixture.
 - docs/analysis/A00-P32-BUILD-SCRIPT-NETWORK-SCREEN-2026-12-11.md: triagem estática dos 128 scripts transitivos não encontrou download/rede direta; wrappers e ferramentas externas permanecem fora da prova.
 - docs/analysis/A00-P33-WINDOWS-BUILD-SUBPROCESS-REVIEW-2026-12-11.md: `tun 0.8.14` chama `cargo metadata` no ramo Windows; a dependência é excluída de builds nativos Windows do FIPS e o comportamento de rede não foi observado.
+- docs/analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md: inventário estático de subprocessos nos 128 alvos `custom-build` dos perfis Linux P25, com condições e limites por plataforma.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
