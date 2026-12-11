@@ -6,6 +6,11 @@
 - CI agora usa checkout imutável e Cargo com --locked.
 - A00 começou com triagem documental de FIPS, Freenet e rust-libp2p; sem seleção ou código integrado.
 - Sem mudança arquitetural; snapshots mantidos.
+
+## Continuidade A00 — 11/12/2026 (sem release)
+
+- Registrada leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p, com diferenças de papel, riscos observados e limites da evidência.
+- Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
 - 0.3: Rust-first, Send/Share, resiliência.

@@ -1,6 +1,6 @@
-# Matriz de avaliação — estado inicial
+# Matriz de avaliação — notas N/D; triagem parcial registrada
 
-Todas as notas N/D; nenhum gate aprovado. Atualizar por evidência, não por reputação.
+Todas as notas continuam N/D; nenhum gate aprovado. Atualizar por evidência, não por reputação. A leitura estática dos commits de release de FIPS v0.5.3, Freenet v0.2.176 e rust-libp2p v0.57.1 está em [A00-P0-STATIC-REVIEW](../analysis/A00-P0-STATIC-REVIEW-2026-12-11.md). Ela compara papéis e registra riscos iniciais, mas não cobre auditoria completa, licenças transitivas, testes, benchmarks nem revisão humana; portanto não justifica notas.
 
 | Candidato | Segurança 25 | Descentralização 20 | Rust 15 | Interop 15 | Desempenho 10 | Licença 10 | Manutenção 5 | Decisão |
 |---|---|---|---|---|---|---|---|---|
