@@ -30,6 +30,7 @@
 - [P34 — subprocessos](../analysis/A00-P34-BUILD-SUBPROCESS-INVENTORY-2026-12-11.md): Git é usado para proveniência local; jemalloc chama `sh configure`/`make`; `freenet-stdlib` pode chamar `flatc` e `cargo fmt` somente com `FREENET_REGEN_FLATBUFFERS`. Nenhuma ferramenta foi executada; comportamento transitivo permanece sem prova.
 - [P35 — matriz e bancada](../analysis/A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md): além do perfil Linux x86_64, CI declara musl x86_64/ARM64, macOS ARM64/x86_64, Windows MSVC e WASM. Toolchains e resultados não foram verificados por build.
 - [P36 — auxiliares de jemalloc](../analysis/A00-P36-NATIVE-HELPER-SOURCE-REVIEW-2026-12-11.md): build.rs copia a fonte para OUT_DIR, passa --with-version e chama sh configure/make; JEMALLOC_SYS_RUN_JEMALLOC_TESTS ativa make tests/make check. Ambiente, wrappers e limites de escrita não foram observados em execução.
+- [P45 — app grants](../analysis/A00-P45-FREENET-APP-GRANT-LIFECYCLE-REVIEW-2026-12-11.md): token bearer forte com hash persistido, aprovação e uso limitados a loopback, revogação que fecha conexões; o grant não expira automaticamente no código revisto e não separa processos do mesmo usuário. Semântica de operação já encaminhada durante revogação permanece sem teste.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|
