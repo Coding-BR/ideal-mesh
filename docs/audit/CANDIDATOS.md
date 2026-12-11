@@ -56,3 +56,5 @@ Atualização de 11/12/2026: P17 [revisa nomes assinados e endpoints PKARR](../a
 Atualização de 11/12/2026: P18 [confere licença e empacotamento dos crates PKARR](../analysis/A00-P18-PKARR-LICENSE-PACKAGING-REVIEW-2026-12-11.md): `pkarr 9.0.0` e `pkarr-relay 3.0.0` declaram MIT e os `.crate` publicados contêm `LICENSE` regular. Grafo transitivo e avisos por arquivo ainda não analisados; sem nota ou adoção.
 
 Atualização de 11/12/2026: P19 [rastreia a autenticação TLS de endpoint PKARR](../analysis/A00-P19-PKARR-TLS-ENDPOINT-AUTH-REVIEW-2026-12-11.md): feature RPK opcional vincula a chave do servidor aos registros HTTPS/SVCB assinados. Autentica somente o servidor e não cobre autorização; ciclo de chave, cliente bilateral e runtime permanecem sem prova. Sem nota ou adoção.
+
+Atualização de 11/12/2026: P20 [examina armazenamento da chave PKARR](../analysis/A00-P20-PKARR-KEY-STORAGE-REVIEW-2026-12-11.md): arquivo hexadecimal sem criptografia, `0600` posterior à gravação em Unix, sem setter ACL Windows; os manifests diretos não mostram `zeroize` explícito. Feature unificada, persistência segura, rotação e recuperação não foram demonstradas. Sem nota ou adoção.
