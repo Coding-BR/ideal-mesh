@@ -48,6 +48,7 @@
 - docs/analysis/A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md: matriz host/alvo declarada nos workflows fixados e política proposta para futura bancada isolada; nenhum build foi executado.
 - docs/analysis/A00-P36-NATIVE-HELPER-SOURCE-REVIEW-2026-12-11.md: revisão estática das rotas AWS-LC/CMake/Go e jemalloc/configure/make; comandos não executados e gate A00 pendente.
 - docs/analysis/A00-P37-AWSLC-GENERATOR-REVIEW-2026-12-11.md: leitura estática dos geradores Go/Perl do AWS-LC, entradas e saídas locais; nenhum gerador executado.
+- docs/analysis/A00-P38-RUST-LIBP2P-UNSAFE-FFI-REVIEW-2026-12-11.md: varredura estática de unsafe/FFI no código próprio para o perfil Linux noise,quic; dependências transitivas seguem pendentes.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.

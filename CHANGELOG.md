@@ -48,6 +48,7 @@
 - P35 consolidou matriz host/alvo dos workflows fixados e plano de bancada isolada: `--frozen`, cache Cargo separado, `CARGO_NET_OFFLINE=true`, rede negada no SO, toolchains fixadas e recibos. Plano documental; nenhum build foi autorizado ou executado.
 - P36 revisou estaticamente CMake/Go do AWS-LC e configure/make do jemalloc, registrando overrides, escrita esperada em diretório temporário e ausência de download direto encontrado na varredura limitada. Ferramentas não executadas; gate A00 segue pendente.
 - P37 leu estaticamente os geradores AWS-LC: Go trabalha sobre arquivos .errordata e stdout; Perl gera assembly em diretório de build. Busca lexical limitada não encontrou chamadas diretas de rede, sem execução ou comprovação de egress.
+- P38 pesquisou o checkout rust-libp2p fixado: extern C aparece em WebSys/WASM e unsafe em benchmark; não foram encontrados blocos unsafe no código próprio do perfil Linux noise,quic. A revisão de FFI transitiva permanece pendente.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
