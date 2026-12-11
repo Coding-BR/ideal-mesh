@@ -62,3 +62,5 @@ Atualização de 11/12/2026: P20 [examina armazenamento da chave PKARR](../analy
 Atualização de 11/12/2026: P21 [confere a feature efetiva `zeroize` no perfil PKARR `full`](../analysis/A00-P21-PKARR-ZEROIZE-FEATURE-REVIEW-2026-12-11.md): a árvore do crate publicado mostra `ed25519-dalek 3.0.0` sem `zeroize`; não foi resolvido o workspace completo com todos os membros/targets. Sem nota ou adoção.
 
 Atualização de 11/12/2026: P22 [avalia rotação e revogação de identidade PKARR](../analysis/A00-P22-PKARR-KEY-ROTATION-REVOCATION-REVIEW-2026-12-11.md): TTL local não revoga dados na DHT, uma nova chave cria outro TLD e encadeamento de endpoint não transfere identidade. Sem nota ou adoção.
+
+Atualização de 11/12/2026: [P23 confere a prontidão do gate A00](../analysis/A00-P23-GATE-READINESS-REVIEW-2026-12-11.md): evidencia as saídas concluídas, parciais e pendentes; prioriza concluir as fichas de FIPS, rust-libp2p e Freenet sem misturar papéis. O gate permanece PENDENTE.

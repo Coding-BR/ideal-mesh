@@ -1,0 +1,36 @@
+# A00 P23 — estado das saídas obrigatórias do gate
+
+Data: 11/12/2026
+
+Estado: conferência documental do repositório e das saídas definidas em `docs/audit/ETAPA-00.md`. Gate permanece PENDENTE; nenhum candidato recebe nota ou aprovação.
+
+## Estado das entregas
+
+| Saída A00 | Situação atual | Evidência / pendência |
+|---|---|---|
+| Governança local (G0) | Concluída no escopo declarado | `G0-A00-START` registra toolchain, formatação, testes da ferramenta de governança e validação de snapshots. Isso não é teste do runtime de rede. |
+| Candidatos e SHAs de referência | Parcial | Existem inventário e revisões estáticas fixadas para FIPS, Freenet, rust-libp2p, Iroh, Veilid e PKARR. O inventário de 19 candidatos não equivale a auditorias concluídas; Reticulum, sua alternativa Rust, Autonomi e prioridades P1/P2 continuam sem a mesma cobertura. |
+| Fichas por candidato | Parcial | Há narrativas de ficha parcial em P0 e intake em P10, mas só existe `FICHA-MODELO.md`; não há fichas preenchidas e completas por candidato. |
+| Licenças, avisos e SBOM | Parcial | P4–P9 cobrem metadados e amostras/arquivos de conjuntos selecionados; P18 cobre dois pacotes PKARR. P0 registra ausência de SBOM. Ainda falta inventário completo e reproduzível dos perfis escolhidos, dependências transitivas, avisos e formatos de distribuição. |
+| Segurança e limites de confiança | Parcial | P0–P23 registram caminhos selecionados de identidade, peers, IPC, autorização, PKARR e armazenamento. Atualização segura, telemetria, `unsafe`/FFI e fluxos completos de entrada permanecem incompletos por candidato. |
+| Builds, testes negativos e interoperabilidade | Pendente | Não foram feitos para os candidatos. Os testes G0 exercitaram a ferramenta local de governança, não a rede. Antes de executar upstream, revisar scripts e preparar o laboratório descartável definido em ETAPA-00. |
+| Benchmarks / ARM64 / hardware | Pendente | Nenhuma medição comparativa da rede foi executada; metas e hardware disponíveis ainda precisam ser registrados. |
+| Atlas de dependências candidatas | Pendente | `architecture/atlas.html` visualiza snapshots da arquitetura planejada do produto; não é um grafo das dependências upstream propostas. |
+| Matriz e pontuação | Em andamento, sem pontuação | A matriz tem N/D em todos os critérios, como exige a regra enquanto faltam evidências relevantes. |
+| ADR de seleção com fallback | Pendente | ADR-0005 aprova o processo de auditoria, mas declara a seleção técnica pendente; ainda não há ADR de decisão de componente nem plano de fallback por decisão. |
+| Registro consolidado de riscos e revisão humana | Parcial / pendente | Riscos estão nos relatórios individuais; a revisão de segurança/licenças por responsáveis humanos e critérios de aceite ainda não foram registrados. |
+
+## Interpretação
+
+O avanço documental melhorou o entendimento de mecanismos específicos, mas não fecha as saídas do gate. A revisão PKARR P17–P22 é de subsistema e não substitui a comparação de fundações de rede/serviços delimitada em ADR-0005. G0 local também não autoriza importar ou executar código externo.
+
+Não atribuir notas por quantidade de relatórios. Manter N/D até haver evidência reproduzível para cada critério aplicável, fechar requisitos eliminatórios e obter revisão humana de segurança e licença. A aprovação A00 autoriza somente protótipo de laboratório.
+
+## Próxima sequência
+
+1. Completar fichas dos três comparadores primários definidos por ADR-0005: FIPS (rede), rust-libp2p (baseline de transporte) e Freenet (serviços), conservando os papéis distintos.
+2. Para cada perfil exato, fechar origem/mantenedor/SHA, `unsafe`/FFI, superfície de atualização e telemetria, limites de confiança, dependências e licença/avisos; produzir SBOM reproduzível.
+3. Revisar scripts de build e dependências antes de qualquer compilação externa. Só então planejar testes negativos, interoperabilidade, benchmarks e ARM64 em laboratório descartável; registrar explicitamente qualquer cenário não executado.
+4. Integrar evidências no atlas de dependências, matriz, registro de riscos e proposta de ADR/fallback; manter revisão humana e aceite pendentes até serem realizados.
+
+Nenhuma arquitetura, dependência ou código foi alterado nesta conferência. Não houve build, teste, benchmark ou pontuação.
