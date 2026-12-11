@@ -13,6 +13,7 @@
 - Consultados os lockfiles no OSV e mapeados caminhos normais/opcionais selecionados; advisories são indicadores, não prova de exploração ou alcance em runtime.
 - Rastreados caminhos de entrada em FIPS, Freenet e rust-libp2p; QUIC/Rustls 0349 e Noise/snow 0626 permanecem focos potenciais, sem exploração confirmada.
 - Comparados os patches upstream de rustls 0.23.46 (0349) e snow 0.10.2 (0626); nenhuma dependência ou lockfile foi atualizado.
+- Inventariados 2.017 registros de metadados de pacote/licença em CSV; 11 declarações ausentes são de membros auxiliares/testes locais do workspace Freenet; sem verificação arquivo a arquivo ou parecer de compatibilidade.
 - Matriz continua N/D; nenhum candidato aprovado, pontuado ou integrado. Sem mudança de arquitetura.
 - 0.1: VPN P2P, infraestrutura voluntária, Go/AWL como referência.
 - 0.2: Rust no núcleo, internet alternativa.
