@@ -25,6 +25,7 @@
 - docs/analysis/A00-P12-VEILID-PEER-AUTH-BOOTSTRAP-2026-12-11.md: assinatura de NodeInfo/envelopes, validação de peers RPC e exceção de confiança no bootstrap do Veilid.
 - docs/analysis/A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP-2026-12-11.md: matriz de rastreabilidade entre identidade/autenticação de Iroh/Veilid e os requisitos normativos Ideal Mesh.
 - docs/analysis/A00-P14-IDENTITY-AUTH-FIPS-FREENET-LIBP2P-2026-12-11.md: autenticação, autorização de peer, plaintext e persistência de identidade nos três candidatos P0.
+- docs/analysis/A00-P15-LOCAL-CONTROL-REVIEW-2026-12-11.md: limites do control socket/API local e políticas de acesso no FIPS, Freenet e rust-libp2p.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.

@@ -47,3 +47,5 @@ Atualização de 11/12/2026: [A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP](../analysi
 A consulta documental não substitui leitura de código, análise de licença ou teste. Não inferir datas de release, capacidades ou segurança a partir de snippets. Demais links são candidatos herdados do levantamento anterior.
 
 Atualização de 11/12/2026: P14 [mapeia identidade, autenticação de peers e bootstrap em FIPS, Freenet e rust-libp2p](../analysis/A00-P14-IDENTITY-AUTH-FIPS-FREENET-LIBP2P-2026-12-11.md); plaintext no libp2p não prova posse de chave nem cifra o canal, e gateway nativo Freenet admite identidade autoapresentada. Sem nota ou adoção.
+
+Atualização de 11/12/2026: P15 [revisa control socket e API local](../analysis/A00-P15-LOCAL-CONTROL-REVIEW-2026-12-11.md): no FIPS o socket Unix usa grupo/permissões, Windows aceita qualquer usuário local; Freenet usa loopback e hosted mode com token; rust-libp2p delega IPC ao aplicativo. Sem nota.
