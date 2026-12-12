@@ -42,6 +42,7 @@
 - P88 revisou as behaviours de limites do rust-libp2p: `ConnectionLimits::default()` não impõe cotas, e o guard opcional de memória amostra uso do processo, falha aberto com zero/última leitura e não reserva ou remove conexões. P25 Noise+QUIC não ativa a feature; sem medição ou adoção.
 - P89 revisou campos representativos da telemetria Freenet: eventos incluem IDs de contratos/transações, chaves de pares e endereços; o endpoint remoto padrão é HTTP. Exposição do canal e decisões de minimização/consentimento registradas; inventário completo e runtime seguem pendentes.
 - P90 revisou estaticamente o updater Freenet: tag/URL de asset, assinatura-set do manifest, checksum, versão extraída e troca Unix/Windows têm gates explícitos. Rollback é best-effort no binário e não cobre o swap `.app`; sem execução ou adoção.
+- P91 revisou a distribuição FIPS: checksums co-publicados não autenticam os assets; OpenWrt publica metadado NIP-94 assinado, enquanto `.ipk`/`.apk` seguem unsigned e a chave pode ser efêmera. Sem vulnerabilidade confirmada, build ou teste.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
