@@ -81,6 +81,7 @@
 - docs/analysis/A00-P155-FREENET-E2E-RUNNER-TELEMETRY-REVIEW-2026-12-12.md: os nós E2E em runners hospedados iniciam com telemetria remota habilitada por default na `v0.2.177`; não observamos tráfego efetivo. Recomenda opt-out explícito no processo de teste.
 - docs/analysis/A00-P156-FREENET-FDEV-UNIX-INSTALLER-VERSION-VALIDATION-REVIEW-2026-12-12.md: instalador shell valida a versão exata de `freenet`, mas não a de `fdev`; o E2E macOS só exige algum semver para `fdev`. Nenhum pacote divergente foi observado.
 - docs/analysis/A00-P157-FREENET-WINDOWS-FDEV-VERSION-GATE-CURRENT-TAG-REVIEW-2026-12-12.md: a fonte v0.2.177 continua igual ao instalador Windows servido/revisado; Authenticode não valida a versão PE de `fdev.exe` e o E2E só aceita qualquer semver. Nenhum replay em instalação observado.
+- docs/analysis/A00-P165-RUSTABLES-IO-SAFETY-DOUBLE-CLOSE-PIN-REVIEW-2026-12-12.md: a issue upstream relata abort por duplo fechamento em `0.8.7`; MR !23 remove a chamada manual e a fonte pinada `0.8.8` não contém o helper. Verificação estática, sem runtime; P148 continua separado.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md, FICHA-FREENET.md e FICHA-RETICULUM-RUST.md: fichas parciais; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.

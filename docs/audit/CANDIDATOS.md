@@ -43,6 +43,8 @@ Atualização de 12/12/2026 — P163: no Freenet v0.2.176, `Config` deriva `Debu
 
 Atualização de 12/12/2026 — P164: no Freenet v0.2.177, `service report` envia apenas após confirmação ou `--yes`; o resumo não detalha todos os campos solicitados (inclui todos os contratos hospedados, IDs de peers conectados, `client_id` e contagens). O destino customizado pode ser HTTP; sem envio, teste ou acesso ao servidor observados. [Relatório](../analysis/A00-P164-FREENET-DIAGNOSTIC-REPORT-PRIVACY-CONSENT-REVIEW-2026-12-12.md).
 
+Atualização de 12/12/2026 — P165: a issue upstream #12 relata abort de IO Safety em `Batch::send` no `rustables 0.8.7`; a MR !23 removeu o fechamento manual do FD. A fonte do `0.8.8` pinado pelo FIPS não contém o helper nem a chamada de fechamento; sem teste/runtime, e P148 permanece um bloqueio distinto. [Relatório](../analysis/A00-P165-RUSTABLES-IO-SAFETY-DOUBLE-CLOSE-PIN-REVIEW-2026-12-12.md).
+
 Atualização de 11/12/2026: [A00-P12-VEILID-PEER-AUTH-BOOTSTRAP](../analysis/A00-P12-VEILID-PEER-AUTH-BOOTSTRAP-2026-12-11.md) rastreia assinatura de peer info e envelope, validação do remetente RPC e confiança inicial de bootstrap. A lista vazia de chaves de bootstrap permite registros sem autenticação do emissor; sem notas ou adoção.
 
 Atualização de 11/12/2026: [A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP](../analysis/A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP-2026-12-11.md) relaciona esses achados com os requisitos normativos; nenhum candidato demonstrou sozinho a pilha completa e a matriz continua N/D.
