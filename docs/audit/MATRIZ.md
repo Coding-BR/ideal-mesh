@@ -1,6 +1,6 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
-P109 adiciona o inventário lexical da árvore própria `unsafe`/FFI do FIPS, sem alterar nenhum critério ou nota. A busca inclui código condicional e testes; a revisão de contratos e dependências segue incompleta.
+P109 adiciona o inventário lexical da árvore própria `unsafe`/FFI do FIPS e P110 revisa um recorte do socket Netlink; nenhum critério ou nota muda. A busca P109 inclui código condicional e testes, e a revisão de contratos e dependências segue incompleta.
 
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
