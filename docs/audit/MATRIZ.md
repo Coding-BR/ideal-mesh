@@ -137,3 +137,5 @@ Todas as notas continuam N/D; nenhum gate aprovado. Atualizar por evidência, n�
 | GhostMesh | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 | Dissent | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 | Lightning P2P | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
+
+P173 revisa os PRs Freenet #6807/#6817: arming após três NotFound conclusivos em 120 s e janela inicial de 10 s com jitter; efeito da cache é por nó/chave. INFO por GET suprimido permanece; o teto do mapa pode ter excedente temporário sob concorrência e não foi validado por teste paralelo. Sem teste executado; notas N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P173-FREENET-NOTFOUND-BACKOFF-REVIEW-2026-12-12.md).
