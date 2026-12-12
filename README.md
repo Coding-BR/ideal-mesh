@@ -67,6 +67,7 @@
 - docs/analysis/A00-P141-RUST-LIBP2P-KADEMLIA-PUT-RECORD-ACK-SEMANTICS-REVIEW-2026-12-12.md: em FilterBoth, o quorum conta ACKs mesmo quando a aplicação descarta os registros; publisher alegado local retorna antes do filtro e também recebe ACK. Sem build, testes ou tráfego.
 - docs/analysis/A00-P142-RUST-LIBP2P-KADEMLIA-GET-VALUE-KEY-BINDING-REVIEW-2026-12-12.md: `GET_VALUE` pode emitir `FoundRecord` sem comparar `Record.key` com a chave consultada; consumidores devem conferir a associação e validar o conteúdo. Sem build, testes ou tráfego.
 - docs/analysis/A00-P143-RUST-LIBP2P-KADEMLIA-SUBSECOND-TTL-REVIEW-2026-12-12.md: TTL positivo abaixo de um segundo pode ser truncado para zero na serialização e decodificado como sem expiração; sem build, testes ou tráfego.
+- docs/analysis/A00-P144-RUST-LIBP2P-KADEMLIA-PUT-VALUE-REQUEST-VALIDATION-REVIEW-2026-12-12.md: `PUT_VALUE` sem `record` pode virar registro vazio, e a chave externa não é comparada à interna. Lacuna de validação, sem bypass demonstrado. Sem build, testes ou tráfego.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
