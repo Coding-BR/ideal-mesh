@@ -22,6 +22,7 @@
 - docs/analysis/A00-P96-FREENET-RESOURCE-TELEMETRY-REVIEW-2026-12-12.md: evento periódico associa ao `peer_id` do nó uso de memória/CPU, tráfego e contadores agregados de falhas no armazenamento de segredos.
 - docs/analysis/A00-P97-FREENET-PER-CONTRACT-TELEMETRY-REVIEW-2026-12-12.md: eventos periódicos associam IDs de contrato e contagens de bytes/envios ou divergências ao `peer_id`; o inventário completo segue pendente.
 - docs/analysis/A00-P98-FREENET-INTEREST-EXPIRATION-TELEMETRY-REVIEW-2026-12-12.md: `interest_expired` liga contrato e peer por entrada expirada; o envelope não contém `peer_id` local e o evento está sujeito ao limite operacional.
+- docs/analysis/A00-P99-FREENET-REFERENCE-PING-PRIVACY-REVIEW-2026-12-12.md: probe externo opcional envia DNS UDP fixo a cada segundo e atribui rollups ao `peer_id`; `true` no arquivo não pode ser desligado com `false` via CLI/env.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
