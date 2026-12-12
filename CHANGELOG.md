@@ -16,6 +16,7 @@
 - P104 revisou o dashboard público fixado: a cópia SQLite guarda JSON completo e define 24 h de retenção padrão; um guia antigo descreve permissão 0640/SSH no bruto, enquanto a UI expõe dados derivados. Retenção real do JSONL, proxy e deployment não verificados.
 - P105 inventariou o catálogo de 79 posições do reporter Freenet e suas guardas de cobertura: tipos ausentes caem em `other`, mas não são rejeitados; esquemas de `event_data` e configuração implantada do collector continuam pendentes. Sem testes/build.
 - P106 mapeou campos de payload por família: IDs/chaves de contrato, peers/endereço, texto de resultado e métricas agregadas por identidade local; o diagnóstico `network_efficiency_v1` está aninhado em `router_snapshot`. Sem build, teste ou verificação do collector.
+- P107 revisou o payload do dashboard: o servidor constrói eventos projetados, mas o WebSocket envia histórico e estado com IDs completos de contrato/transação, hashes e dados de propagação a toda conexão aceita. Filtros client-side não reduzem o envio; proxy/deployment permanecem sem verificação. Sem endpoint, tráfego, build ou teste.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

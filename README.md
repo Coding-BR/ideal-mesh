@@ -30,6 +30,7 @@
 - docs/analysis/A00-P104-FREENET-DASHBOARD-DATA-ACCESS-RETENTION-2026-12-12.md: código do dashboard armazena eventos completos em SQLite com retenção padrão de 24 h; a UI é pública, o acesso ao bruto é descrito como restrito e a retenção do JSONL segue incerta.
 - docs/analysis/A00-P105-FREENET-TELEMETRY-EVENT-CATALOG-COVERAGE-2026-12-12.md: catálogo fixo tem 79 posições e guardas estáticas para nomes/produtores, mas não valida `event_data`; tipos desconhecidos ainda podem ser enviados e contados como `other`.
 - docs/analysis/A00-P106-FREENET-TELEMETRY-PAYLOAD-FIELD-REVIEW-2026-12-12.md: relaciona IDs de peer/contrato, endereços e métricas dos grupos de payload; `network_efficiency_v1` é bloco aninhado no snapshot. O reporter não tem allowlist global de campos.
+- docs/analysis/A00-P107-FREENET-DASHBOARD-PUBLIC-PAYLOAD-REVIEW-2026-12-12.md: o WebSocket projeta eventos, mas envia IDs completos de contrato/transação, hashes e relações/tempos derivados a cada cliente aceito; proxy/deployment e controles adicionais continuam sem verificação.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
