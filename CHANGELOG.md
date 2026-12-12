@@ -4,6 +4,7 @@
 
 - P93 revisou o flake NixOS FIPS: há pin de toolchain, Cargo e inputs; o release note recomenda input `v0.5.3`, mas o lock do consumidor não foi consultado. `doCheck = false` e a cobertura declarada não inclui teste do flake. Nenhum build Nix ou instalação foi executado.
 - P94 revisou a publicação crates.io do FIPS: a execução pública `v0.5.3` passou no SHA auditado e o `.crate` do artefato Actions coincide por SHA-256 com o archive do registry. O workflow não impõe essa comparação para releases futuras; configuração externa do ambiente/token não foi consultada.
+- P95 revisou a precedência da telemetria Freenet: `false` no arquivo prevalece sobre `true` explícito de CLI/env, sem evidência de coleta após opt-out; a assimetria diverge do comentário sobre precedência. Sem builds ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

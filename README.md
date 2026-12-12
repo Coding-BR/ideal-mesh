@@ -18,6 +18,7 @@
 - docs/analysis/A00-P92-FIPS-AUR-SOURCE-AND-PUBLISH-REVIEW-2026-12-11.md: compara o SHA da tag ao commit testado e aguarda os workflows de pacote; aponta janela condicional antes do hash do tarball e guarda de branch ausente no despacho manual `fips-git`.
 - docs/analysis/A00-P93-FIPS-NIXOS-FLAKE-SOURCE-REVIEW-2026-12-12.md: flake fixa toolchain e dependências; release note recomenda input `v0.5.3`, mas o lock do consumidor não foi consultado; pacote Nix desativa testes e não tem instalação coberta no CI declarado.
 - docs/analysis/A00-P94-FIPS-CRATES-IO-PUBLICATION-REVIEW-2026-12-12.md: a execução pública `v0.5.3` passou no SHA auditado e seu `.crate` coincide com o archive do registry; a comparação não é imposta pelo workflow para releases futuras.
+- docs/analysis/A00-P95-FREENET-TELEMETRY-CONFIG-PRECEDENCE-REVIEW-2026-12-12.md: um `false` persistido impede reativação de telemetria por CLI/env; precedência conservadora, sem evidência de coleta após opt-out.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
