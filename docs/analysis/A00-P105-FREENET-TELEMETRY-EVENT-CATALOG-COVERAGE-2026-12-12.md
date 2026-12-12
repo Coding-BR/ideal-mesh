@@ -91,7 +91,7 @@ subscription_root_detected
 contract_directed_connect
 subscription_renewal_outcome
 stranded_recovery
-crate::ring::FLAG_TELEMETRY_EVENT
+broken_invariant_flagged
 join_versions
 auto_update_state
 quic_breaker_start
@@ -99,6 +99,8 @@ native_setup_outcome
 transfer_completed_large
 other
 ```
+
+Na fonte, essa posição é a constante `crate::ring::FLAG_TELEMETRY_EVENT`; seu valor literal no commit auditado é `broken_invariant_flagged`.
 
 Os 13 tipos listados como periódicos fixos são `transport_snapshot`, `resource_utilization`, `router_snapshot`, `shadow_rtt_aggregate`, `shadow_rate_demand`, `shadow_outbound_class`, `shadow_reference_ping`, `shadow_iface_tx`, `broadcast_payload_mix`, `outbound_message_mix`, `interest_heartbeat_cycle`, `subscription_health_snapshot` e `join_versions`.
 
