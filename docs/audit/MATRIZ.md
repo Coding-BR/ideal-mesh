@@ -14,6 +14,8 @@ P118 revisa o socket AF_PACKET Ethernet Linux do FIPS: o FD não recebe `SOCK_CL
 
 P119 revisa a duplicação do FD writer TUN Linux: `dup` desliga `FD_CLOEXEC`; o FD dá acesso à fila de pacotes e pode ser herdado por subprocesso enquanto o writer está ativo. Risco local condicional; posse `File` correta e sem defeito de memória identificado no recorte. Critérios e notas permanecem N/D. [Relatório](../analysis/A00-P119-FIPS-LINUX-TUN-WRITER-FD-REVIEW-2026-12-12.md).
 
+P120 revisa `tun` 0.8.14 no perfil Linux: a criação normal usada pelo FIPS limita nome e marca FDs com CLOEXEC. O ramo público `raw_fd` deixa nome sem limite antes de `request()` copiá-lo em `ifreq`, achado condicional da dependência que não é alcançável pela configuração atual do Ideal Mesh. Critérios e notas permanecem N/D. [Relatório](../analysis/A00-P120-FIPS-TUN-CRATE-LINUX-REVIEW-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.

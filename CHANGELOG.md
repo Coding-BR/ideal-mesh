@@ -29,6 +29,7 @@
 - P117 revisou o envio em lote Linux: storage ancillary do UDP_GSO não garante alinhamento para `cmsghdr` e erro duro/EINTR descarta o restante do flush. Potencial UB não medido nem reproduzido; sem gatilho remoto demonstrado. Sem build ou testes.
 - P118 revisou o socket Ethernet Linux: AF_PACKET sem `SOCK_CLOEXEC` pode ser herdado por subprocesso; conversão do MTU para `u16` pode gerar zero para MTU 65.536. Riscos condicionais locais; sem build ou testes.
 - P119 revisou o FD duplicado do writer TUN Linux: `dup` limpa `FD_CLOEXEC`, então subprocesso pode herdar acesso à fila de pacotes durante o writer ativo. Condição local; sem build ou testes.
+- P120 revisou `tun` 0.8.14: criação normal valida nome e usa CLOEXEC; ramo público `raw_fd` não limita `tun_name` antes da cópia para `ifreq`, defeito condicional da dependência fora do caminho atual do Ideal Mesh. Sem build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)
