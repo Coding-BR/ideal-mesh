@@ -1,5 +1,10 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Continuidade A00 — 12/12/2026 (sem release)
+
+- P93 revisou o flake NixOS FIPS: há pin de toolchain, Cargo e inputs, mas a revisão do input FIPS depende do lockfile do consumidor; `doCheck = false` e a cobertura declarada não inclui teste do flake. Nenhum build Nix ou instalação foi executado.
+- Sem mudança arquitetural; snapshots mantidos.
+
 ## Preparação G0 / A00 — 11/12/2026 (sem release)
 
 - G0 validado com Rust 1.100.1: toolchain e Cargo.lock fixados; formatação, seis testes e comandos de governança passaram em contêiner Linux x86_64.

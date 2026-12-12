@@ -16,6 +16,7 @@
 - docs/analysis/A00-P90-FREENET-UPDATER-ARTIFACT-INSTALL-REVIEW-2026-12-11.md: revisa allowlist de assets, manifest assinado, checksum e troca do binário; rollback varia por plataforma e não foi validado em runtime.
 - docs/analysis/A00-P91-FIPS-RELEASE-ARTIFACT-TRUST-REVIEW-2026-12-11.md: checksums de release são co-publicados; o canal OpenWrt emite NIP-94 assinado, mas os pacotes seguem unsigned e a identidade pode ser efêmera.
 - docs/analysis/A00-P92-FIPS-AUR-SOURCE-AND-PUBLISH-REVIEW-2026-12-11.md: compara o SHA da tag ao commit testado e aguarda os workflows de pacote; aponta janela condicional antes do hash do tarball e guarda de branch ausente no despacho manual `fips-git`.
+- docs/analysis/A00-P93-FIPS-NIXOS-FLAKE-SOURCE-REVIEW-2026-12-12.md: flake fixa toolchain e dependências; consumidor precisa revisar seu próprio lockfile para pin do FIPS, e o pacote Nix desativa testes e não tem instalação validada no CI declarado.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
