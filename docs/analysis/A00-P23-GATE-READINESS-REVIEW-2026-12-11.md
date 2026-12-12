@@ -157,3 +157,7 @@ P123 segue o lado de criação proxy NDP: falha da operação é logada sem retr
 ## Atualização do estado — 12/12/2026 (P124)
 
 P124 revisa o listener DNS do gateway: `serve` só chama `recv_from` novamente depois que `respond` termina, e a espera por resposta upstream tem deadline de 5 s. A task que atende DNS pode atrasar queries subsequentes enquanto aguarda upstream lento; não bloqueia as demais tasks do runtime. O efeito depende de cliente alcançar o listener/encaminhador. Testes-fonte não medem contenção com duas queries e upstream atrasado; script de integração cobre uma resposta `SERVFAIL` quando o daemon está parado. Sem execução; matriz N/D, revisão humana e gate A00 continuam pendentes. [Relatório P124](A00-P124-FIPS-GATEWAY-DNS-HEAD-OF-LINE-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P125)
+
+P125 encontra uma segunda espera serial no caminho DNS: eventos de mapping usam canal limitado de 64 e o handler aguarda espaço antes de responder. O loop consumidor processa cada evento e espera o comando `ip` de proxy NDP, sem timeout local visível no recorte; backlog pode propagar atraso ao DNS se a fila saturar. Efeito condicional a consumidor/subprocesso lento, sem fila cheia ou travamento reproduzidos. Outras tasks Tokio podem executar durante o `await`. Sem build, teste ou comando; matriz N/D e gate A00 seguem pendentes. [Relatório P125](A00-P125-FIPS-GATEWAY-MAPPING-EVENT-BACKPRESSURE-REVIEW-2026-12-12.md).
