@@ -139,3 +139,5 @@ Atualização de 11/12/2026 — P75: [envio UDP no fallback Windows](../analysis
 Atualização de 11/12/2026 — P76: [limites da API nativa](../analysis/A00-P76-FIPS-NATIVE-API-RESOURCE-LIMITS-REVIEW-2026-12-11.md) encontra teto ausente para `backlog` e `max_flows`; `backlog` chega à capacidade de `mpsc::channel` e ao orçamento dos socket pairs. Impacto restrito a configurações altas/API habilitada; sem runtime, gate A00 pendente.
 
 Atualização de 11/12/2026 — P77: [protocolo de comandos da API nativa](../analysis/A00-P77-FIPS-NATIVE-API-COMMAND-PROTOCOL-REVIEW-2026-12-11.md) confirma limite de 8 KiB, validação tipada e gate padrão fechado para debug; não foi identificado bypass no escopo estático. A política de usuários locais e autenticação FSP continuam com revisão própria; gate A00 pendente.
+
+Atualização de 11/12/2026 — P78: [admissão de conexões da API nativa](../analysis/A00-P78-FIPS-NATIVE-API-CONNECTION-ADMISSION-REVIEW-2026-12-11.md) encontra task por conexão sem teto concorrente e leitura sem deadline; as cotas existentes limitam flows, não sessões IPC. Risco condicionado ao socket local e API habilitada; gate A00 pendente.

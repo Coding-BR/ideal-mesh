@@ -164,3 +164,5 @@ Atualização de 11/12/2026: [P75 revisa envio UDP no fallback Windows](../analy
 Atualização de 11/12/2026: [P76 revisa limites da API nativa](../analysis/A00-P76-FIPS-NATIVE-API-RESOURCE-LIMITS-REVIEW-2026-12-11.md): `pending_per_flow` tem teto, mas `backlog` e `max_flows` não; `backlog` dimensiona canal Tokio e buffers de socket, e valor extremo pode causar panic na task local de `listen`. Defaults não afetados; sem runtime.
 
 Atualização de 11/12/2026: [P77 revisa comandos da API nativa](../analysis/A00-P77-FIPS-NATIVE-API-COMMAND-PROTOCOL-REVIEW-2026-12-11.md): leitor limita linha a 8 KiB, comandos usam campos tipados e portas reservadas são recusadas; o gate de debug protege handlers node-wide e vem desligado. Nenhum bypass foi identificado no escopo estático.
+
+Atualização de 11/12/2026: [P78 revisa admissão de conexões da API nativa](../analysis/A00-P78-FIPS-NATIVE-API-CONNECTION-ADMISSION-REVIEW-2026-12-11.md): cada conexão aceita ganha task sem limite de concorrência ou inatividade; `backlog`/`max_flows` contam flows. Condição local, API desativada por padrão; sem runtime.
