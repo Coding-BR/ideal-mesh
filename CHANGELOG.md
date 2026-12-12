@@ -14,6 +14,7 @@
 - P102 revisou a pipeline SDK OpenTelemetry separada: desligada por padrão, com chave pública estável do nó nos lotes e instrumentos agregados sem IDs remotos no código próprio. O bloqueio de HTTP remoto vale quando há credenciais; sem credenciais, métricas ainda podem sair sem TLS. Sem build, testes, nó, tráfego ou revisão do collector.
 - P103 registrou evidência pública de arquivos JSONL rotacionados e volumes históricos do coletor Freenet; retenção, acesso e deployment permanecem sem prova. A projeção de 2,9 TB/dia é de dados majoritariamente v0.2.111 e não se aplica ao rate limit de v0.2.176. Sem build, teste, endpoint ou tráfego.
 - P104 revisou o dashboard público fixado: a cópia SQLite guarda JSON completo e define 24 h de retenção padrão; um guia antigo descreve permissão 0640/SSH no bruto, enquanto a UI expõe dados derivados. Retenção real do JSONL, proxy e deployment não verificados.
+- P105 inventariou o catálogo de 79 posições do reporter Freenet e suas guardas de cobertura: tipos ausentes caem em `other`, mas não são rejeitados; esquemas de `event_data` e configuração implantada do collector continuam pendentes. Sem testes/build.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

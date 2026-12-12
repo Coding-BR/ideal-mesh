@@ -61,7 +61,7 @@
 
 ## Verificações, riscos e decisão
 
-- **Executado:** leitura estática P0/P2/P14–P16/P26/P31/P45–P52/P89/P90/P95–P104, OSV/grafos de metadados P1/P5, listagem do pacote P9. Testes de grants foram lidos, não executados. **Não executado:** scripts/build upstream, testes, fuzzing, rede, interoperabilidade, benchmark ou hardware.
+- **Executado:** leitura estática P0/P2/P14–P16/P26/P31/P45–P52/P89/P90/P95–P105, OSV/grafos de metadados P1/P5, listagem do pacote P9. P105 fecha nomes do catálogo, não esquemas de `event_data` nem a configuração implantada. Testes de grants foram lidos, não executados. **Não executado:** scripts/build upstream, testes, fuzzing, rede, interoperabilidade, benchmark ou hardware.
 - **Riscos prioritários:** compatibilidade AGPL e dependências LGPL no perfil normal; update dependente do GitHub; reporter principal remoto por HTTP ligado por padrão, com identificadores de contrato/transação, relações contrato-peer, chaves de pares, endereços, métricas de recursos/processo e transporte; pipeline SDK OTel separada e opt-in, mas identificável por pubkey e permissiva a HTTP remoto sem credenciais; probes externos opt-in com atribuição persistente a `peer_id` e precedência que impede `false` explícito sobre opção `true` persistida; precedência da telemetria principal favorece `false` persistido e impede reativação explícita por CLI/env; API local privilegiada; execução de contratos; proveniência/manutenção do fork QUIC; persistência de segredo e bootstrap.
 - **Pontuação:** todos os critérios N/D. Requisitos eliminatórios e distribuição ainda precisam de revisão.
 - **Decisão:** pendente como camada de serviços especializada; não pontuar como alternativa direta a FIPS ou libp2p.
