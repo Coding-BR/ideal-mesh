@@ -2,6 +2,8 @@
 
 ## Continuidade A00 — 12/12/2026 (sem release)
 
+- P181 revisou o PR Freenet #6800: WARNs de fechamento QUIC agora carregam endpoint e idade do caminho; regra de fechamento não mudou. O IP passa a aparecer no log local e pode constar num `service report` consentido. O teste novo cobre só o ramo nativo. O PR sinalizou regressões em benchmarks estendidos, sem resultados detalhados disponíveis na página pública; não foram reproduzidos testes ou benchmarks. Nenhuma nota muda, matriz N/D e Gate A00 pendente. [Relatório](docs/analysis/A00-P181-FREENET-QUIC-STALL-CLOSE-LOG-PRIVACY-REVIEW-2026-12-12.md).
+
 - P129 revisou o erro de leitura conntrack no gateway: snapshots indisponíveis viram zero sessões; sem consulta DNS renovando mapping já usado, falha sustentada pode expirar mapping com fluxo ativo após TTL e grace. Erros proc diferentes de `NotFound` não tentam Netlink. Sem reprodução ou tráfego.
 - P130 revisou o custo do snapshot conntrack: a cada tick de 10 s, proc lê o arquivo inteiro e Netlink pede dump IPv6 integral, sem filtro por VIP ou orçamento local. Impacto em CPU, heap e atraso do tick depende da tabela real; sem medição.
 - P131 revisou shutdown durante o tick: a task só observa o watch após terminar o branch atual e o processo espera sua conclusão antes do cleanup de rede/NAT. Atraso depende da leitura e do prazo externo; sem reprodução.
