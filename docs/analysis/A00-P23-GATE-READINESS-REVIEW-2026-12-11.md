@@ -181,3 +181,7 @@ P129 confirma que erro de leitura proc/Netlink e erro da task `spawn_blocking` v
 ## Atualização do estado — 12/12/2026 (P130)
 
 P130 confirma que o tick periódico a cada 10 s lê `/proc/net/nf_conntrack` inteiro e percorre todas as linhas; sem proc, envia dump Netlink de toda a tabela IPv6. O parser guarda destinos e bindings, sem filtro para os VIPs do pool, limite de bytes/entradas ou deadline global. `spawn_blocking` preserva o thread do resolver, mas o tick aguarda o snapshot. O teto do kernel e custo real não foram verificados; sem benchmark/testes; matriz N/D e gate A00 pendentes. [Relatório P130](A00-P130-FIPS-GATEWAY-CONNTRACK-SNAPSHOT-COST-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P131)
+
+P131 observa que o watch de shutdown não cancela o branch atual do tick: a task espera leitura conntrack e possível gravação de estado, e só depois verifica a parada. O processo principal faz `tick_task.await` antes de salvar o estado final e chamar cleanup de proxy NDP/NAT. Se esse await ultrapassar o prazo externo, cleanup pode não começar; a duração real não foi medida. Sem teste, serviço ou kernel; matriz N/D e gate A00 pendentes. [Relatório P131](A00-P131-FIPS-GATEWAY-SHUTDOWN-WAITS-FOR-CONNTRACK-REVIEW-2026-12-12.md).
