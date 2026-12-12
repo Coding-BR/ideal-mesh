@@ -260,3 +260,5 @@ Atualização de 12/12/2026 — P136: [panic no worker NAT](../analysis/A00-P136
 Atualização de 12/12/2026 — P137: [privilégios das unidades systemd/Debian](../analysis/A00-P137-FIPS-SYSTEMD-DAEMON-PRIVILEGE-REVIEW-2026-12-12.md): daemon e gateway não especificam identidade nem bounding set, usando root por padrão; hardening parcial. O gateway é opt-in e a necessidade de rede é documentada. Não se confirmou exploração; gate A00 PENDENTE.
 
 Atualização de 12/12/2026 — P138: [matriz de dependências de privilégio Linux](../analysis/A00-P138-FIPS-LINUX-PRIVILEGE-DEPENDENCY-MATRIX-2026-12-12.md) confirma requisitos diferentes por transporte e operações do gateway, além de dependências em /run/fips e chave 0600. Conta não-root não validada; gate A00 PENDENTE.
+
+Atualização de 12/12/2026 — P139: [Circuit Relay v2 no rust-libp2p](../analysis/A00-P139-RUST-LIBP2P-CIRCUIT-RELAY-ADMISSION-REVIEW-2026-12-12.md) é opcional por feature/composição; o servidor autoanuncia HOP quando há endereço externo confirmado. Os tetos por peer para reservas/circuitos admitem N+1, com tetos globais ativos. Sem build/teste/tráfego, matriz N/D e gate A00 PENDENTE.

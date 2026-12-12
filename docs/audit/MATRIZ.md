@@ -2,6 +2,8 @@
 
 P109 adiciona o inventário lexical da árvore própria `unsafe`/FFI do FIPS, P110 revisa um recorte do socket Netlink, P111 e P113 registram buffers ancillary sem alinhamento expresso em DNS/UDP, e P112 localiza um invariante de lifetime pendente em `rustables::Batch`. Nenhum critério ou nota muda; a revisão de contratos e dependências segue incompleta.
 
+P139 amplia a evidência do baseline rust-libp2p para o servidor Circuit Relay v2: a feature é opcional, mas o anúncio HOP pode seguir endereços externos automaticamente; os tetos de reservas e circuitos por peer permitem um item acima do valor configurado. Evidência estática; nenhuma nota muda e a matriz continua N/D. [Relatório](../analysis/A00-P139-RUST-LIBP2P-CIRCUIT-RELAY-ADMISSION-REVIEW-2026-12-12.md).
+
 P114 revisa a passagem SCM_RIGHTS no FIPS: alinhamento e ownership RAII presentes, MSG_CTRUNC falha fechada; MSG_TRUNC permanece um limite local do accept. Nenhuma falha confirmada; critérios e notas seguem N/D. [Relatório](../analysis/A00-P114-FIPS-UNIX-FD-PASSING-REVIEW-2026-12-12.md).
 
 P115 revisa EINTR nos sockets locais do FIPS: recv/send/sendmsg internos não repetem e podem encerrar fluxo/listener ou writer sob interrupção local. Condição não reproduzida, sem gatilho remoto demonstrado; critérios e notas seguem N/D. [Relatório](../analysis/A00-P115-FIPS-UNIX-SOCKET-EINTR-REVIEW-2026-12-12.md).
