@@ -3,6 +3,7 @@
 ## Continuidade A00 — 12/12/2026 (sem release)
 
 - P129 revisou o erro de leitura conntrack no gateway: snapshots indisponíveis viram zero sessões; sem consulta DNS renovando mapping já usado, falha sustentada pode expirar mapping com fluxo ativo após TTL e grace. Erros proc diferentes de `NotFound` não tentam Netlink. Sem reprodução ou tráfego.
+- P130 revisou o custo do snapshot conntrack: a cada tick de 10 s, proc lê o arquivo inteiro e Netlink pede dump IPv6 integral, sem filtro por VIP ou orçamento local. Impacto em CPU, heap e atraso do tick depende da tabela real; sem medição.
 - P93 revisou o flake NixOS FIPS: há pin de toolchain, Cargo e inputs; o release note recomenda input `v0.5.3`, mas o lock do consumidor não foi consultado. `doCheck = false` e a cobertura declarada não inclui teste do flake. Nenhum build Nix ou instalação foi executado.
 - P94 revisou a publicação crates.io do FIPS: a execução pública `v0.5.3` passou no SHA auditado e o `.crate` do artefato Actions coincide por SHA-256 com o archive do registry. O workflow não impõe essa comparação para releases futuras; configuração externa do ambiente/token não foi consultada.
 - P95 revisou a precedência da telemetria Freenet: `false` no arquivo prevalece sobre `true` explícito de CLI/env, sem evidência de coleta após opt-out; a assimetria diverge do comentário sobre precedência. Sem builds ou testes.

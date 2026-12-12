@@ -177,3 +177,7 @@ P128 confirma que `NatDriver` usa canal Crossbeam unbounded e drena os comandos 
 ## Atualização do estado — 12/12/2026 (P129)
 
 P129 confirma que erro de leitura proc/Netlink e erro da task `spawn_blocking` viram snapshot sem sessões, sem conservar a última amostra. O pool usa zero para todos os mappings; sem consulta DNS que renove mapping já usado, uma falha que dure TTL + grace pode levar à remoção NAT de fluxo ainda ativo. A evidência fica não confiável após três ticks, mas isso não suspende a contagem zero; proc só tenta Netlink em `NotFound`. Cenário não reproduzido, teste-fonte não cobre fluxo ativo durante falha sustentada; matriz N/D e gate A00 pendentes. [Relatório P129](A00-P129-FIPS-GATEWAY-CONNTRACK-READ-FAILURE-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P130)
+
+P130 confirma que o tick periódico a cada 10 s lê `/proc/net/nf_conntrack` inteiro e percorre todas as linhas; sem proc, envia dump Netlink de toda a tabela IPv6. O parser guarda destinos e bindings, sem filtro para os VIPs do pool, limite de bytes/entradas ou deadline global. `spawn_blocking` preserva o thread do resolver, mas o tick aguarda o snapshot. O teto do kernel e custo real não foram verificados; sem benchmark/testes; matriz N/D e gate A00 pendentes. [Relatório P130](A00-P130-FIPS-GATEWAY-CONNTRACK-SNAPSHOT-COST-REVIEW-2026-12-12.md).
