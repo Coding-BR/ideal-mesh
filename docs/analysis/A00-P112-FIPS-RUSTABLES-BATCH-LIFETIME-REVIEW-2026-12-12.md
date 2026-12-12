@@ -27,7 +27,7 @@ Data: 12/12/2026.
 
 ## Resultado e classificação
 
-**Invariante de soundness/lifetime não demonstrado; sem UB ou exploração confirmada.** O pacote cria uma referência mutável de lifetime `'static` para um `Vec` mantido em `Box`, guarda ambos no mesmo `Batch` e não encerra explicitamente o writer antes de `finalize` mover o `Vec` ou de a destruição liberar o box. O comentário da implementação descreve a intenção de manter o buffer vivo, mas a revisão de fonte não valida que a referência já não esteja live no ponto de movimentação/liberação. Pela mesma razão, este relatório não declara que a ordem de campos, sozinha, prova uma falha em execução.
+**Defeito estático de soundness fortemente indicado na superfície segura; sem UB observada em runtime ou exploração confirmada.** A qualificação P148 cruza a ordem de destruição e o caminho público de descarte com as regras de validade de referências da Rust Reference. A superfície segura permite que o `Box<Vec<u8>>` seja liberado antes do campo que guarda a referência, enquanto `finalize` também move o `Vec` com o writer ainda no `self` consumido. Isso exige revisão/correção antes de adoção. A especificação ressalva que a liveness exata de referências em código `unsafe` não tem modelo formal completo; portanto não se afirma reprodução, crash ou exploração observados.
 
 Uma revisão do mantenedor deve estabelecer o invariante com clareza e, se necessário, encerrar o writer antes de mover/liberar o buffer ou substituir a referência persistente por ponteiro cru encapsulado com empréstimos temporários. Miri seria uma verificação complementar, não evidência já obtida. O risco P57 de casts desalinhados continua separado.
 
@@ -49,4 +49,5 @@ Uma revisão do mantenedor deve estabelecer o invariante com clareza e, se neces
 - [Parsing de respostas no pacote `rustables` fixado](https://gitlab.com/rustwall/rustables/-/blob/81e36090615defa5832847dcc54c63c008bc5c2e/rustables/src/query.rs)
 - [Rust Reference: campos de struct são destruídos na ordem de declaração](https://doc.rust-lang.org/reference/destructors.html#operation)
 - [Rust Reference: referência não pode ficar dangling](https://doc.rust-lang.org/reference/behavior-considered-undefined.html#dangling-pointers)
+- [P148 — qualificação da obrigação de soundness na API segura](A00-P148-FIPS-RUSTABLES-BATCH-DROP-SOUNDNESS-QUALIFICATION-2026-12-12.md)
 - [P57 — casts/alinhamento Netlink já registrados](A00-P57-FIPS-RUSTABLES-NETLINK-ALIGNMENT-REVIEW-2026-12-11.md)

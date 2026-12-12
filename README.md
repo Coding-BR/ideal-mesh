@@ -71,6 +71,7 @@
 - docs/analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md: triagem documental de três novos ports Rust de Reticulum, além do projeto WIP já inventariado; inventário passa a 22 candidatos. Sem auditoria de código, licença ou interop.
 - docs/analysis/A00-P146-RNS-RS-STAMP-ENFORCEMENT-DIVERGENCE-REVIEW-2026-12-12.md: rns-rs permite desligar por config os filtros de proof-of-work de anúncios, pedidos de rota e links; divergência intencional para compatibilidade, sem bypass de identidade demonstrado. Sem execução ou teste.
 - docs/analysis/A00-P147-RNS-RS-REMOTE-MANAGEMENT-ACL-REVIEW-2026-12-12.md: lista vazia em `remote_management_allowed` permite `/status` e `/path` sem identidade quando a gestão remota está habilitada; upstream nega nesse caso. O runtime config que muda stamps permanece no RPC local autenticado. Sem execução ou teste.
+- docs/analysis/A00-P148-FIPS-RUSTABLES-BATCH-DROP-SOUNDNESS-QUALIFICATION-2026-12-12.md: qualifica P112 como defeito estático de soundness fortemente indicado: a API segura permite liberar o buffer boxed antes do writer com referência mutável. Sem reprodução dinâmica; revisão/correção upstream e gate A00 pendentes.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md, FICHA-FREENET.md e FICHA-RETICULUM-RUST.md: fichas parciais; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
