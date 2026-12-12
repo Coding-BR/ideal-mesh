@@ -18,6 +18,7 @@
 - P106 mapeou campos de payload por família: IDs/chaves de contrato, peers/endereço, texto de resultado e métricas agregadas por identidade local; o diagnóstico `network_efficiency_v1` está aninhado em `router_snapshot`. Sem build, teste ou verificação do collector.
 - P107 revisou o payload do dashboard: o servidor constrói eventos projetados, mas o WebSocket envia histórico e estado com IDs completos de contrato/transação, hashes e dados de propagação a toda conexão aceita. Filtros client-side não reduzem o envio; proxy/deployment permanecem sem verificação. Sem endpoint, tráfego, build ou teste.
 - P108 inventariou a árvore completa do dashboard no mesmo SHA: não há configuração de proxy/deployment e o único workflow é CI de testes/sintaxe. Isso não prova a ausência de controles externos; a instalação de produção continua sem fonte verificável.
+- P109 indexou lexicalmente a árvore própria `unsafe`/FFI do FIPS: 273 linhas correspondentes em 37 arquivos `src` no SHA v0.5.3 fixado. A busca inclui testes e alvos condicionais e não valida contratos; nenhuma vulnerabilidade nova foi confirmada. Sem build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)
