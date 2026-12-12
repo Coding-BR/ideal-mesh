@@ -137,3 +137,5 @@ Atualização de 11/12/2026 — P74: [retry `WouldBlock` no macOS](../analysis/A
 Atualização de 11/12/2026 — P75: [envio UDP no fallback Windows](../analysis/A00-P75-FIPS-WINDOWS-UDP-ASYNC-SEND-RX-WAIT-REVIEW-2026-12-11.md) rastreia o await de `send_to` até o processamento de pacote no `rx_loop`. Se a escrita ficar pendente, os outros branches do mesmo loop aguardam; duração não medida, gate A00 pendente.
 
 Atualização de 11/12/2026 — P76: [limites da API nativa](../analysis/A00-P76-FIPS-NATIVE-API-RESOURCE-LIMITS-REVIEW-2026-12-11.md) encontra teto ausente para `backlog` e `max_flows`; `backlog` chega à capacidade de `mpsc::channel` e ao orçamento dos socket pairs. Impacto restrito a configurações altas/API habilitada; sem runtime, gate A00 pendente.
+
+Atualização de 11/12/2026 — P77: [protocolo de comandos da API nativa](../analysis/A00-P77-FIPS-NATIVE-API-COMMAND-PROTOCOL-REVIEW-2026-12-11.md) confirma limite de 8 KiB, validação tipada e gate padrão fechado para debug; não foi identificado bypass no escopo estático. A política de usuários locais e autenticação FSP continuam com revisão própria; gate A00 pendente.

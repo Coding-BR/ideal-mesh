@@ -87,6 +87,7 @@
 - docs/analysis/A00-P74-FIPS-MACOS-WOULDBLOCK-RETRY-REVIEW-2026-12-11.md: no macOS, o pacer zera os contadores para `WouldBlock`, então o limite de descarte não alcança esse erro e o envio individual segue em retry com `yield_now()`.
 - docs/analysis/A00-P75-FIPS-WINDOWS-UDP-ASYNC-SEND-RX-WAIT-REVIEW-2026-12-11.md: no Windows, o fallback inline aguarda o `send_to` UDP dentro do processamento de pacote do `rx_loop`; se o socket não estiver pronto, outros branches do mesmo loop podem atrasar.
 - docs/analysis/A00-P76-FIPS-NATIVE-API-RESOURCE-LIMITS-REVIEW-2026-12-11.md: a API nativa limita `pending_per_flow`, mas não põe teto em `backlog`/`max_flows`; `backlog` dimensiona um canal Tokio e buffers por listener, então valores extremos podem falhar durante `listen`.
+- docs/analysis/A00-P77-FIPS-NATIVE-API-COMMAND-PROTOCOL-REVIEW-2026-12-11.md: o parser tem teto de linha, valida portas e limita `inject`; não identifiquei bypass estático. Os comandos de debug têm alcance node-wide, mas estão desligados por padrão.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
