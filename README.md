@@ -57,6 +57,7 @@
 - docs/analysis/A00-P131-FIPS-GATEWAY-SHUTDOWN-WAITS-FOR-CONNTRACK-REVIEW-2026-12-12.md: shutdown aguarda a task do tick, que pode terminar leitura conntrack e gravação pendentes antes de cleanup; atraso além do prazo externo não foi reproduzido.
 - docs/analysis/A00-P132-FIPS-GATEWAY-STARTUP-CONNTRACK-SIGNAL-REVIEW-2026-12-12.md: NAT/rota são instalados antes de até quatro leituras conntrack de startup, sem tratar sinal durante elas; SIGKILL antes do loop pode impedir cleanup. Condicional, sem reprodução.
 - docs/analysis/A00-P133-FIPS-GATEWAY-SEQUENTIAL-NETWORK-CLEANUP-DEADLINE-REVIEW-2026-12-12.md: cleanup percorre serialmente as entradas proxy NDP e a rota antes de iniciar Stop NAT, sem deadline global; exceder o prazo externo pode impedir essa remoção. Duração e estado residual não foram observados.
+- docs/analysis/A00-P134-FIPS-GATEWAY-STARTUP-NAT-ROLLBACK-ERROR-REVIEW-2026-12-12.md: falha ao instalar port-forwards ou rota dispara tentativa de apagar a tabela NAT, mas o resultado do rollback é descartado antes da saída com erro. Estado do kernel não verificado.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.

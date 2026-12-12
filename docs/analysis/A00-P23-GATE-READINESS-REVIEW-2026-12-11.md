@@ -193,3 +193,7 @@ P132 encontra a sondagem de fonte conntrack e três snapshots de aquecimento ap�
 ## Atualização do estado — 12/12/2026 (P133)
 
 P133 encontra uma nova espera após o shutdown normal alcançar a limpeza: cada remoção proxy NDP aguarda `ip` serialmente, a rota vem depois, e só então o gateway chama Stop NAT com timeout de worker de 10 s. Se o tempo agregado exceder o prazo externo restante, o processo pode ser encerrado antes de iniciar o cleanup da tabela; tempos e estado residual não foram observados. P126/P131 cobrem waits anteriores, P127 a confirmação NAT já iniciada. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P133](A00-P133-FIPS-GATEWAY-SEQUENTIAL-NETWORK-CLEANUP-DEADLINE-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P134)
+
+P134 encontra dois caminhos de erro após criar o manager NAT: falha de port-forwards e falha ao adicionar rota. Ambos tentam remover a tabela e ignoram o `Result`; se o rollback também falhar, o processo sai com código 1 sem registrar essa falha secundária nem confirmar o estado. O próximo start pode executar rebuild, mas recuperação não foi verificada. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P134](A00-P134-FIPS-GATEWAY-STARTUP-NAT-ROLLBACK-ERROR-REVIEW-2026-12-12.md).
