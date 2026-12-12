@@ -42,6 +42,7 @@
 - docs/analysis/A00-P116-FIPS-CONNECTED-UDP-DRAIN-REVIEW-2026-12-12.md: dreno UDP conectado por peer encerra worker se recvmmsg retornar EINTR; buffer fixo de 1.600 bytes não segue MTU maior configurável. Parser FMP rejeita comprimento divergente; efeitos condicionais sem bypass confirmado.
 - docs/analysis/A00-P117-FIPS-LINUX-ENCRYPT-WORKER-BATCH-SEND-REVIEW-2026-12-12.md: buffer `cmsghdr` do UDP_GSO não garante alinhamento e pode causar UB se o endereço estiver desalinhado; EINTR/erro duro pode descartar o restante do lote. Riscos condicionais, sem reprodução ou gatilho remoto demonstrado.
 - docs/analysis/A00-P118-FIPS-LINUX-ETHERNET-SOCKET-REVIEW-2026-12-12.md: AF_PACKET sem `SOCK_CLOEXEC` pode ser herdado por subprocesso; MTU acima de 65.535 pode ser truncado na conversão para `u16`. Condições locais, sem falha de memória confirmada.
+- docs/analysis/A00-P119-FIPS-LINUX-TUN-WRITER-FD-REVIEW-2026-12-12.md: o `dup` do FD TUN writer desliga `FD_CLOEXEC`; subprocesso pode herdar a fila de pacotes enquanto o writer estiver ativo. Condição local, sem filho observado ou gatilho remoto demonstrado.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
