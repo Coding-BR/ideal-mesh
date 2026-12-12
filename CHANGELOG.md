@@ -35,6 +35,7 @@
 - P123 revisou falha ao adicionar proxy NDP: o erro é apenas registrado; o mapping existente é reutilizado sem novo evento, então não há retry até outro ciclo de criação. Clientes dependentes do proxy podem perder acesso ao VIP; condição local/topológica. Sem build ou testes.
 - P124 revisou a serialização do listener DNS: a task única aguarda resposta upstream por até 5 s antes do próximo receive; clientes seguintes podem sofrer latência se o upstream estiver lento e o listener estiver acessível. Sem build ou testes.
 - P125 rastreou backpressure de eventos de mapping: DNS aguarda espaço no canal limitado enquanto o consumidor processa operações proxy NDP em série. Fila cheia e subprocesso local lento podem prolongar a resposta; sem reprodução, build ou testes.
+- P126 revisou supervisão durante subprocesso proxy NDP: SIGTERM/SIGINT e término do NAT worker só são tratados depois que o comando retorna; se ultrapassar o prazo externo, o cleanup pode não iniciar. Sem reprodução, build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

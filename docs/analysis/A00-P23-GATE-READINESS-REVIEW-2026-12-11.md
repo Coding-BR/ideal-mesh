@@ -161,3 +161,7 @@ P124 revisa o listener DNS do gateway: `serve` só chama `recv_from` novamente d
 ## Atualização do estado — 12/12/2026 (P125)
 
 P125 encontra uma segunda espera serial no caminho DNS: eventos de mapping usam canal limitado de 64 e o handler aguarda espaço antes de responder. O loop consumidor processa cada evento e espera o comando `ip` de proxy NDP, sem timeout local visível no recorte; backlog pode propagar atraso ao DNS se a fila saturar. Efeito condicional a consumidor/subprocesso lento, sem fila cheia ou travamento reproduzidos. Outras tasks Tokio podem executar durante o `await`. Sem build, teste ou comando; matriz N/D e gate A00 seguem pendentes. [Relatório P125](A00-P125-FIPS-GATEWAY-MAPPING-EVENT-BACKPRESSURE-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P126)
+
+P126 nota que o loop principal espera o comando `ip` antes de voltar a selecionar SIGTERM/SIGINT, término do worker NAT ou encerramento DNS. Cleanup ocorre depois da saída desse loop. systemd configura 15 s e o init OpenWrt 3 s para parada forçada; não foi verificado comportamento real do subprocesso nesses prazos. Risco condicional de cleanup atrasado/omitido, sem regra residual demonstrada. Teste de gateway revisado cobre parada normal, não `ip` pendente. Sem execução; matriz N/D e gate A00 seguem pendentes. [Relatório P126](A00-P126-FIPS-GATEWAY-SHUTDOWN-DURING-IP-COMMAND-REVIEW-2026-12-12.md).

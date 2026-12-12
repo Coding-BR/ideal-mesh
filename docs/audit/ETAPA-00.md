@@ -234,3 +234,5 @@ Atualização de 12/12/2026 — P123: [retry de inclusão proxy NDP](../analysis
 Atualização de 12/12/2026 — P124: [serialização do listener DNS](../analysis/A00-P124-FIPS-GATEWAY-DNS-HEAD-OF-LINE-REVIEW-2026-12-12.md): enquanto a task única espera uma resposta upstream, não lê a próxima datagrama; timeout de até 5 s. O atraso é condicional a upstream lento e listener alcançável. Sem teste, daemon ou tráfego; gate A00 PENDENTE.
 
 Atualização de 12/12/2026 — P125: [backpressure do canal de eventos](../analysis/A00-P125-FIPS-GATEWAY-MAPPING-EVENT-BACKPRESSURE-REVIEW-2026-12-12.md): consultas DNS aguardam a entrega de eventos em fila de 64 itens; consumidor ocupado em subprocesso `ip` pode deixar a fila cheia. Latência condicional, sem teste de saturação ou comando executado; gate A00 PENDENTE.
+
+Atualização de 12/12/2026 — P126: [supervisão durante operação proxy NDP](../analysis/A00-P126-FIPS-GATEWAY-SHUTDOWN-DURING-IP-COMMAND-REVIEW-2026-12-12.md): durante `output().await`, o loop principal não reavalia SIGTERM/SIGINT nem as tasks supervisionadas. Se o comando exceder o prazo do serviço, o cleanup pode não começar; não reproduzido; gate A00 PENDENTE.
