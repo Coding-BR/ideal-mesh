@@ -36,6 +36,7 @@
 - docs/analysis/A00-P110-FIPS-GATEWAY-NETLINK-SOCKET-REVIEW-2026-12-12.md: revisão estática estreita das chamadas libc/Netlink próprias do gateway FIPS; sem discrepância de memória confirmada nesse recorte, com P57 separado.
 - docs/analysis/A00-P111-FIPS-DNS-PKTINFO-ALIGNMENT-REVIEW-2026-12-12.md: buffer ancillary sem alinhamento explícito antes de interpretar `cmsghdr`; potencial UB condicional, sem reprodução, e truncagem não tratada no filtro DNS fail-open.
 - docs/analysis/A00-P112-FIPS-RUSTABLES-BATCH-LIFETIME-REVIEW-2026-12-12.md: separa o `Batch::send` do cleanup e o serializer do rebuild; registra lifetime/aliasing não validado do writer boxed, sem confirmar UB ou exploração.
+- docs/analysis/A00-P113-FIPS-LINUX-UDP-ANCILLARY-AND-TRUNCATION-REVIEW-2026-12-12.md: segundo local de alinhamento ancillary condicional; flags de truncagem UDP não são verificadas antes do encaminhamento, com validações FMP posteriores e sem bypass demonstrado.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
