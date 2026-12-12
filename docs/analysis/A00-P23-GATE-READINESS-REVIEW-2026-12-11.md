@@ -209,3 +209,7 @@ P136 analisa panic depois que o worker NAT inicia: table.apply pode desenrolar a
 ## Atualização do estado — 12/12/2026 (P137)
 
 P137 revisa as unidades systemd/Debian: fips e fips-gateway omitem User/Group e CapabilityBoundingSet; pelo padrão systemd rodam como root e o unit não reduz o conjunto de capabilities. Há hardening parcial (PrivateTmp, ProtectHome e ProtectKernelModules), enquanto ProtectKernelTunables fica desativado. Os comentários documentam TUN/raw para o daemon e CAP_NET_ADMIN para o gateway; nenhum teste de instalação ou exploração foi realizado. A consequência de comprometimento é potencial e condicional. Matriz N/D e gate A00 pendentes. [Relatório P137](A00-P137-FIPS-SYSTEMD-DAEMON-PRIVILEGE-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P138)
+
+P138 mapeia CAP_NET_ADMIN para TUN e operações NAT/conntrack/rota, CAP_NET_RAW para Ethernet AF_PACKET e alternativa por grupo/capabilities documentada para BLE. O socket compartilhado em /run/fips, configurado root:fips 0750, a gestão de permissões do diretório e a chave 0600 em /etc/fips também condicionam uma troca de identidade. O conjunto mínimo não foi estabelecido nem executado; nenhuma conta não-root foi validada. Matriz N/D e gate A00 pendentes. [Relatório P138](A00-P138-FIPS-LINUX-PRIVILEGE-DEPENDENCY-MATRIX-2026-12-12.md).

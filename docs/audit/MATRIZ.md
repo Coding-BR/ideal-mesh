@@ -50,6 +50,8 @@ P136 segue panic após o worker NAT iniciar: panic em apply impede os branches e
 
 P137 revisa a identidade e capabilities nas unidades systemd/Debian: daemon e gateway não definem User/Group ou bounding set e usam root pelo padrão de systemd. Há hardening parcial; gateway opt-in e operações de rede exigem privilégios. Impacto de comprometimento é condicional; sem exploração observada. Critérios e notas N/D. [Relatório](../analysis/A00-P137-FIPS-SYSTEMD-DAEMON-PRIVILEGE-REVIEW-2026-12-12.md).
 
+P138 cruza privilégios por transporte e operação Linux: TUN, NAT/conntrack e rota usam autoridade de rede; Ethernet exige CAP_NET_RAW; BLE tem opção documentada por grupo/capabilities. Chave 0600, sockets no /run/fips root:fips 0750 e caminho de control do gateway são dependências para eventual identidade não-root. Conjunto mínimo e execução não validados; critérios N/D. [Relatório](../analysis/A00-P138-FIPS-LINUX-PRIVILEGE-DEPENDENCY-MATRIX-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.

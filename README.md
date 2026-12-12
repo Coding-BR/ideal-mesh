@@ -61,6 +61,7 @@
 - docs/analysis/A00-P135-FIPS-GATEWAY-NAT-WORKER-STARTUP-CLEANUP-REVIEW-2026-12-12.md: se a criação da thread NAT falha após a tabela e rota serem instaladas, a closure é descartada; o receiver de Stop desaparece e o shutdown não chama o cleanup explícito da tabela. Erro local, estado residual não observado.
 - docs/analysis/A00-P136-FIPS-GATEWAY-NAT-WORKER-PANIC-CLEANUP-REVIEW-2026-12-12.md: panic após início do worker pode pular o cleanup explícito; o teste-fonte confirma a sinalização, não a limpeza. Sem gatilho de produção ou estado do kernel confirmados.
 - docs/analysis/A00-P137-FIPS-SYSTEMD-DAEMON-PRIVILEGE-REVIEW-2026-12-12.md: unidades systemd/Debian executam daemon/gateway como root por padrão e não declaram bounding set de capabilities; hardening parcial, sem exploração demonstrada.
+- docs/analysis/A00-P138-FIPS-LINUX-PRIVILEGE-DEPENDENCY-MATRIX-2026-12-12.md: mapeia TUN, Ethernet/BLE, NAT, conntrack, sockets, chave e logs; a necessidade exata varia por perfil e a execução não-root ainda exige resolver propriedade de /run/fips e /etc/fips.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
