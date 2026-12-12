@@ -149,3 +149,5 @@ Atualização de 11/12/2026 — P80: [lifecycle da API nativa no shutdown](../an
 Atualização de 11/12/2026 — P81: [restart do registry nativo](../analysis/A00-P81-FIPS-NATIVE-REGISTRY-RESTART-REVIEW-2026-12-11.md) encontra `Stopped` elegível a novo start, mas o registry persiste no mesmo objeto; portas antigas podem seguir ocupadas. O caminho de sink/FD não foi reproduzido; gate A00 pendente.
 
 Atualização de 11/12/2026 — P82: [replay window em ARM 32-bit](../analysis/A00-P82-FIPS-REPLAY-WINDOW-32BIT-REVIEW-2026-12-11.md) encontra casts que podem fazer `diff` acima de `2^32` reaparecer dentro de 2048 slots. O workflow declara cross-check armv7 e o script local permite Cortex-A7; requer peer autenticado, sem build ou resultado de CI verificados, gate A00 pendente.
+
+Atualização de 11/12/2026 — P83: [alcance de P82 sob rekey FSP](../analysis/A00-P83-FIPS-REPLAY-WINDOW-REKEY-REACHABILITY-REVIEW-2026-12-11.md) confirma que os defaults reduzem a duração típica do epoch, mas o gatilho de mensagens usa envios locais, não o counter recebido. Configuração pode desativar/adiar os gatilhos; não há teto inbound demonstrado. Sem runtime, gate A00 pendente.

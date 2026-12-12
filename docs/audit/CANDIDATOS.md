@@ -174,3 +174,5 @@ Atualização de 11/12/2026: [P80 revisa lifecycle de shutdown da API nativa](..
 Atualização de 11/12/2026: [P81 revisa restart do registry nativo](../analysis/A00-P81-FIPS-NATIVE-REGISTRY-RESTART-REVIEW-2026-12-11.md): o mesmo Node pode iniciar após `Stopped`, mas o registry não é limpo; listener/flow antigo pode continuar reservando porta. Efeito de sink antigo não demonstrado; sem runtime.
 
 Atualização de 11/12/2026: [P82 revisa a replay window em ARM 32-bit](../analysis/A00-P82-FIPS-REPLAY-WINDOW-32BIT-REVIEW-2026-12-11.md): `u64` narrowing antes do limite de 2048 pode aliasar um counter expirado para dentro da janela. Workflow declara cross-check armv7 e script local permite Cortex-A7; peer autenticado necessário, sem build, artefato ou resultado do CI verificados.
+
+Atualização de 11/12/2026: [P83 verifica o alcance sob rekey FSP](../analysis/A00-P83-FIPS-REPLAY-WINDOW-REKEY-REACHABILITY-REVIEW-2026-12-11.md): defaults rekeyam por idade ou mensagens enviadas localmente; o contador recebido não aciona o gatilho de mensagens. Limites configuráveis sem máximo reduzem a garantia de rotação, sem teto rígido sobre counter inbound.
