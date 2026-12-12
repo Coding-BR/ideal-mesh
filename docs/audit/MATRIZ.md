@@ -8,6 +8,8 @@ P115 revisa EINTR nos sockets locais do FIPS: recv/send/sendmsg internos não re
 
 P116 revisa o dreno UDP conectado Linux do FIPS: recvmmsg sem retry EINTR pode encerrar o worker por peer; o buffer de 1.600 bytes não acompanha MTU configurável maior e não verifica MSG_TRUNC. O parser FMP rejeita comprimentos divergentes; efeitos seguem condicionais, sem bypass confirmado. Critérios e notas permanecem N/D. [Relatório](../analysis/A00-P116-FIPS-CONNECTED-UDP-DRAIN-REVIEW-2026-12-12.md).
 
+P117 revisa o envio em lote Linux do FIPS: o buffer ancillary do UDP_GSO não garante alinhamento de `cmsghdr`, com UB potencial não medido; EINTR/erro duro pode descartar o restante do flush. Os limites e o retorno parcial de `sendmmsg` são tratados no caminho normal. Critérios e notas permanecem N/D. [Relatório](../analysis/A00-P117-FIPS-LINUX-ENCRYPT-WORKER-BATCH-SEND-REVIEW-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.
