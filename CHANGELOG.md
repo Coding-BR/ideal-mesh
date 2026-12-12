@@ -3,6 +3,7 @@
 ## Continuidade A00 — 12/12/2026 (sem release)
 
 - P93 revisou o flake NixOS FIPS: há pin de toolchain, Cargo e inputs; o release note recomenda input `v0.5.3`, mas o lock do consumidor não foi consultado. `doCheck = false` e a cobertura declarada não inclui teste do flake. Nenhum build Nix ou instalação foi executado.
+- P94 revisou a publicação crates.io do FIPS: a checagem empacota e testa o crate, mas o job de publicação recompõe o pacote sem comparar o digest do artefato verificado; configuração externa do ambiente/token não foi consultada.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)
