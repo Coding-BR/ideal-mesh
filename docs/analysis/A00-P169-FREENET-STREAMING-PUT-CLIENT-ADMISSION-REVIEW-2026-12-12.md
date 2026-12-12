@@ -1,0 +1,55 @@
+# A00 P169 — admissão de streaming PUT por cliente no Freenet
+
+Data: 12/12/2026.
+
+## Objetivo, escopo e aceite
+
+Revisar o limite de streaming `PUT` por cliente introduzido pelo [PR #6802](https://github.com/freenet/freenet-core/pull/6802), ligado ao problema #6679 e incluído na release Freenet `v0.2.177`. O recorte acompanha a classificação do payload, admissão/fila, espera de outras operações do mesmo contrato, ciclo de vida do permit e desconexão.
+
+A fonte foi lida em checkout somente leitura, fixado no commit `725d894a545d5c80abed12f53253413d800f336f`. A tag `v0.2.177` aponta ao commit, sem assinatura verificável conforme a verificação registrada em P167. Nenhum código, script, build ou teste upstream foi executado. O aceite é distinguir a proteção por conexão das garantias que exigiriam coordenação do nó e do transporte.
+
+O PR relaciona a mudança a um relato de cliente: cerca de 96 `PUTs` em cinco minutos em nó com saída limitada, streams abandonados e outro publish que só completou após a aba ser fechada. Esse relato é contexto upstream, não uma reprodução feita aqui.
+
+## Evidências estáticas
+
+| Fronteira | Implementação observada | Conclusão limitada |
+|---|---|---|
+| Identidade e estado | `ClientPutAdmission` é estado do `OpManager` de cada nó. A chave é `ClientId`, que a documentação do módulo define como uma conexão da client API, não usuário nem endereço. | A cota é por conexão. Um processo com várias conexões tem uma cota em cada uma; o mecanismo não define fairness global entre conexões. |
+| Limites da fila | Até 4 permits para drivers streaming ativos por conexão e até 64 solicitações aguardando. A próxima é recusada com `OperationError` e instrução para tentar novamente. O registro da conexão só existe enquanto há `PUT` ativo ou aguardando. | São até 68 solicitações pendentes/ativas por conexão nesse mecanismo, sem um teto de contagem global no `ClientPutAdmission`. A tabela de admission limita solicitações por contagem, não por bytes agregados. |
+| Quais payloads contam | A decisão compartilha `client_put_payload_size`: tamanho do estado + código do contrato + parâmetros, com soma saturada. O limite é estritamente `> streaming_threshold` (64 KiB por padrão; configurável). `PUT` pequeno não espera nem consome permit. WASM de debug e parâmetros já recusados não aguardam permit. | Código WASM pode sozinho levar um `PUT` ao caminho streaming. Alterar o threshold altera a fronteira da cota; esta revisão não avalia todos os limites de tamanho de payload da API. |
+| Ponto de admissão | A aquisição acontece no futuro do pedido, executado no `FuturesUnordered` da conexão, antes de registrar listener de subscription ou waiter de resultado. O futuro mantém estado e contrato enquanto aguarda. Não há guarda de shard DashMap mantida durante `.await`. | Uma recusa/espera não deixa listener ou transação de operação registrada. O teto de 64 limita quantos payloads por conexão podem aguardar, mas não calcula memória pelo tamanho retido nem soma bytes em espera. |
+| Ordenação por contrato | GET, UPDATE e SUBSCRIBE da mesma conexão aguardam enquanto houver `PUT` desse mesmo contrato na fila; outras chaves e conexões não são bloqueadas. O hold termina quando o `PUT` é admitido, não quando é armazenado. | Remove a falha adicional de uma consulta ultrapassar um `PUT` ainda na fila, mas não cria ordem mais estrita após a admissão. `PUT` pequeno não é mantido atrás da fila, e `PUT` emitido por delegate/executor não passa por este gate. |
+| Duração do permit | O `ClientPutPermit` é transportado por `start_client_put` dentro do `InflightPutGuard`, que o libera antes da subscription seguinte ou quando o driver termina. | O teto conta drivers, não a vida do stream de transporte. Se um driver concluir localmente enquanto seu stream continua enviando até o transporte concluir/abandonar, podem existir mais de quatro streams no fio por conexão. Relay, broadcast e PUTs de delegate também ficam fora deste gate. |
+| Disconnect e cancelamento | O sweep registra primeiro o disconnect no `Ring`, fecha depois o semáforo e acorda esperas. A aquisição verifica novamente se o cliente já está desconectado para rejeitar uma entrada criada na corrida. `WaitRegistration::drop` desfaz a contagem se o futuro de espera for cancelado. | PUTs em espera terminam em desconexão; PUTs que já obtiveram permit mantêm seu driver/permit até o caminho terminar. Solicitação que o caller deixou de aguardar, mas cuja conexão continua aberta, ainda pode prosseguir. |
+| Tempo e logs | PUT em fila e operações mantidas atrás dele não têm deadline próprio. A transição para fila gera um `info!`; cada recusa por fila cheia também gera um `info!`. | A lista de espera tem limite de quantidade, mas pode esperar por minutos. Não observei rate limit neste callsite de recusa; solicitações repetidamente recusadas podem produzir uma linha por recusa. Logs são sinais, não contadores de telemetria validados. |
+
+O escopo declarado inclui somente `PUTs` streaming originados por conexões de cliente. `PUTs` menores que o threshold, delegates, relay e broadcast não consomem esses permits. O cap não é um limite de banda ou de streams do transporte; tampouco coordena vários `ClientId`s para reservar uma parcela mínima do egress para cada cliente.
+
+## Testes-fonte e limites de verificação
+
+Foram lidos, sem execução, testes de limite 4/64, isolamento entre clientes e `PUTs` pequenos, recusa acima da fila, desconexão durante espera, recusa após disconnect, fronteira de tamanho incluindo código/parâmetros, cancelamento/cleanup e ciclo de vida do permit. O código também fixa por teste-fonte as chamadas de espera nos arms GET/UPDATE/SUBSCRIBE e a passagem do permit para o driver.
+
+As notas da revisão upstream dizem que SUBSCRIBE tem teste comportamental, enquanto a espera GET/UPDATE é coberta por source pin; a ordem concorrente exata dos dois passos do disconnect sweep não foi intercalada no harness. A revisão upstream também não demonstra desempenho sob várias conexões, duração real dos streams, fairness do uplink, memória agregada ou volume de logs. Nada disso foi reproduzido aqui.
+
+## Resultado e limites
+
+O `v0.2.177` reduz o domínio de um único cliente/conexão abrir dezenas de drivers streaming simultâneos: quatro podem adquirir permit e mais 64 aguardam antes de serem recusados. A espera é FIFO pelo semáforo e os futuros de outros contratos/clientes continuam no seu próprio fluxo. A entrada que disparou #6679 é um relato upstream; não foi reproduzida nesta leitura.
+
+O mecanismo não fecha o problema de fairness de saída no nó. O [follow-up #6799](https://github.com/freenet/freenet-core/issues/6799) descreve que várias conexões, cada uma dentro da sua cota, ainda podem compartilhar a banda abaixo do piso de inatividade, além de reafirmar que driver ≠ stream no fio e que relay/broadcast/delegate não são contados. O issue propõe admissão node-wide no ponto de criação do stream e aparece no backlog consultado.
+
+Há outros limites explícitos: a cota espera sem deadline; a quantidade não limita bytes acumulados entre todas as conexões; o permit pode terminar junto com o driver antes do stream; e recusa repetida escreve log `info` por solicitação sem rate limit observado neste caminho. O hold de GET/UPDATE/SUBSCRIBE não espera persistência do PUT e não mantém `PUT` pequeno na fila. Isso restringe a garantia do cap, sem demonstrar por si só falha de segurança ou regressão reproduzível.
+
+Para o Ideal Mesh, é evidência parcial de backpressure por consumidor. Uma política própria de transporte precisaria decidir se o principal de cota é conexão, usuário ou identidade autenticada; impor limites também por nó e por bytes; atrelar permits à vida real dos streams; definir deadlines e cancelamento; e especificar logs para recusas repetidas. Nenhuma nota ou decisão de dependência muda; matriz N/D e Gate A00 PENDENTE.
+
+- Revisão estática da fonte fixada e leitura dos testes-fonte; nenhum teste executado.
+- Sem build, tráfego, harness de desconexão concorrente, simulação de múltiplas conexões ou medição de bandwidth, streams, memória ou logs.
+- A tag `v0.2.177` não tem assinatura verificável nesta checkout.
+- Sem mudança arquitetural no Ideal Mesh; ADRs e snapshots permanecem inalterados.
+
+## Fontes fixadas
+
+- [Release Freenet v0.2.177](https://github.com/freenet/freenet-core/releases/tag/v0.2.177) · [PR #6802, comportamento e testes declarados](https://github.com/freenet/freenet-core/pull/6802) · [issue de fairness node-wide #6799](https://github.com/freenet/freenet-core/issues/6799) · [relato original #6679](https://github.com/freenet/freenet-core/issues/6679)
+- [Admissão por conexão, fila e cancelamento](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events/client_put_admission.rs#L1-L312) · [classificação e aquisição no handler PUT](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events.rs#L921-L1140)
+- [GET/UPDATE/SUBSCRIBE esperam o PUT da mesma chave](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events.rs#L1145-L1160) · [UPDATE](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events.rs#L1415-L1430) · [SUBSCRIBE](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events.rs#L1807-L1820)
+- [Log de fila cheia](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events.rs#L550-L570) · [erro tipado no protocolo existente](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events/error.rs#L14-L30) · [ordem do sweep de disconnect](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events.rs#L220-L250) · [limites/default e soma de payload](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/operations/put/op_ctx_task.rs#L1980-L2000) · [decisão estrita `> threshold`](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/operations.rs#L1145-L1158)
+- [Permit no `InflightPutGuard`](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/node/op_state_manager.rs#L583-L600) · [transferência ao driver](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/operations/put/op_ctx_task.rs#L63-L150) · [release antes da subscription](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/operations/put/op_ctx_task.rs#L443-L562) · [testes integrados do client event handler](https://github.com/freenet/freenet-core/blob/725d894a545d5c80abed12f53253413d800f336f/crates/core/src/client_events.rs#L3795-L4185)
