@@ -1,6 +1,6 @@
 # Ficha A00 — implementações Reticulum em Rust
 
-**Estado:** intake documental parcial; código, interop, licenças e riscos não foram auditados. Sem nota ou adoção. A ficha agrupa candidatos de mesmo protocolo, sem os tratar como um único código-base.
+**Estado:** intake documental e revisão estática de código parcial, incluindo o recorte de stamps P146; a auditoria restante de código, interop, licenças e riscos continua pendente. Sem nota ou adoção. A ficha agrupa candidatos de mesmo protocolo, sem os tratar como um único código-base.
 
 ## Identificação e escopo
 
@@ -19,7 +19,7 @@
 ## Interfaces, confiança e requisitos
 
 - Declarações públicas incluem TCP/serial/Kaonic no Beechat, uma lista ampla de interfaces no Rusticulum, ferramentas/daemon no rsReticulum e daemon/supervisor/sidecars e perfil Edge no rns-rs. Interfaces habilitadas por feature, controles locais, bootstrap/relay, persistência e rede externa obrigatória precisam ser rastreados em código.
-- As quatro fontes dizem derivar ou implementar Reticulum, mas usam baselines e processos de portabilidade diferentes. Conformidade de wire, autenticação, armazenamento e recuperação de chaves, replay/downgrade, atualização e comportamento multi-hop não foram verificados nesta ficha.
+- As quatro fontes dizem derivar ou implementar Reticulum, mas usam baselines e processos de portabilidade diferentes. P146 revisa somente a divergência de configuração de stamps em rns-rs; a conformidade geral de wire, autenticação, armazenamento e recuperação de chaves, replay/downgrade, atualização, comportamento multi-hop e autorização dos runtime keys ainda não foi verificada.
 - Rust nativo e transportes físicos/intermitentes são áreas declaradas relacionadas aos requisitos do Ideal Mesh. Compatibilidade não prova que o projeto fornece roteamento IP, política/ACL, nomes Mesh, IPC autenticado, VPN ou perfil de produção.
 
 ## Build, testes e resultados
@@ -29,9 +29,17 @@
 - **Resultados e artefatos:** nenhum binário, log, recibo ou hash de build produzido.
 - **Riscos e revisão humana:** licenças/proveniência, maturidade, baseline de protocolo, segurança de chave, dependências nativas, FFI/`unsafe` e configuração de daemon pendentes. Sem triagem CVE nesta ficha.
 
+## Comparação parcial de stamps — P146
+
+- A baseline upstream declarada por rns-rs foi conferida contra o tag 1.6.2: o ref aponta ao commit `88bbf939a8e2a3b61f2504d011cfd685c9de290c`. A assinatura SSH do tag não foi validada localmente por falta de `allowedSignersFile`.
+- No rns-rs, `[stamps] enforce_stamps = no` desliga verificações de stamps para anúncios/pedidos de rota e pedidos de link; a referência Python 1.6.2 mantém os defaults `True` e só permite que essa opção os ative. É divergência declarada, não bypass de identidade/criptografia demonstrado.
+- A mudança reduz a proteção de proof-of-work contra abuso de recursos na parte da rede atendida pelo nó; não prova que outros limites de ingresso também sejam desligados. Motivo declarado: compatibilidade de relay com peers antigos sem stamps.
+- Acesso e autorização para mudar `global.stamps_enforced`/`global.lr_stamps_enforced` via runtime config seguem sem revisão. Sem build, teste ou interop executados por esta auditoria.
+- **Relatório:** [A00 P146](../analysis/A00-P146-RNS-RS-STAMP-ENFORCEMENT-DIVERGENCE-REVIEW-2026-12-12.md).
+
 ## Decisão
 
 - **Pontuação:** N/D em todos os critérios; sem vetos/aceites avaliados.
 - **Classificação preliminar:** rsReticulum, Beechat Reticulum-rs e rns-rs permanecem candidatos sem preferência; Rusticulum/jrl290 fica como referência P2 conforme o posicionamento do próprio projeto. Não é decisão de seleção.
 - **ADR, snapshot e rollback:** nenhum atualizado; gate A00 segue pendente.
-- **Relatório de intake:** [A00 P145](../analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md).
+- **Relatórios:** [intake P145](../analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md) e [revisão de stamps P146](../analysis/A00-P146-RNS-RS-STAMP-ENFORCEMENT-DIVERGENCE-REVIEW-2026-12-12.md).

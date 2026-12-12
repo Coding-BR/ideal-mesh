@@ -16,6 +16,8 @@ P144 examina pedidos `PUT_VALUE`: `record` ausente pode virar registro vazio e a
 
 P145 registra três novos ports Rust de Reticulum além do projeto WIP já inventariado e reclassifica Rusticulum/jrl290 como referência P2 conforme o próprio README. É triagem de fontes/manifests, sem revisão de código, licença ou interop; todos os critérios e notas seguem N/D. [Relatório](../analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md) e [ficha parcial](FICHA-RETICULUM-RUST.md).
 
+P146 confirma no código fixado que `rns-rs` permite `enforce_stamps = no`, desligando enforcement para anúncio/pedido de rota e pedido de link; Reticulum 1.6.2 só o liga pela config. Divergência de compatibilidade, com perda condicionada da barreira anti-spam por proof-of-work; não demonstra bypass de identidade. Recorte estático; assinatura SSH do tag não verificada, sem build/teste/interop. Notas permanecem N/D. [Relatório](../analysis/A00-P146-RNS-RS-STAMP-ENFORCEMENT-DIVERGENCE-REVIEW-2026-12-12.md).
+
 P114 revisa a passagem SCM_RIGHTS no FIPS: alinhamento e ownership RAII presentes, MSG_CTRUNC falha fechada; MSG_TRUNC permanece um limite local do accept. Nenhuma falha confirmada; critérios e notas seguem N/D. [Relatório](../analysis/A00-P114-FIPS-UNIX-FD-PASSING-REVIEW-2026-12-12.md).
 
 P115 revisa EINTR nos sockets locais do FIPS: recv/send/sendmsg internos não repetem e podem encerrar fluxo/listener ou writer sob interrupção local. Condição não reproduzida, sem gatilho remoto demonstrado; critérios e notas seguem N/D. [Relatório](../analysis/A00-P115-FIPS-UNIX-SOCKET-EINTR-REVIEW-2026-12-12.md).
