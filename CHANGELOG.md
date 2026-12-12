@@ -38,6 +38,7 @@
 - P84 corrigiu o escopo de P82 para FMP e FSP: ambos usam a `ReplayWindow` genérica; o worker Unix mantém um único estado mutável por sessão FMP, e o decrypt FSP continua no RX. O rekey FMP também usa counter de envio local; nenhuma falha de posse concorrente foi encontrada estaticamente.
 - P85 verificou a fila cheia no registro do decrypt worker: a sessão continua autenticando no caminho inline, mas não há retry por pacote para a mesma chave, apesar da mensagem de log. O efeito encontrado é não usar o offload; desempenho não medido.
 - P86 corrigiu o escopo de P63: além de plaintext autenticado, tentativas AEAD inválidas com receiver index ativo podem gerar relatórios pequenos no canal unbounded antes de autenticar. Transportes UDP/TCP inbound que compartilham o `TransportId` podem, sob volume e índice conhecido, pressionar o shard e descartar jobs válidos; o contador de falhas só gera aviso e não remove o peer. Sem runtime ou medição.
+- P87 encontrou que o reap link-dead do peer remove o estado do Node sem fechar TCP outbound; o reader segue sem deadline e `connect_async` pode reutilizar o socket do pool. Risco condicional de retenção/reuso, limitado por TCP/keepalive e política de retry; sem reprodução.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
