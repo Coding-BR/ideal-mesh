@@ -10,6 +10,8 @@ P141 examina a semântica de `PUT_VALUE`: em `FilterBoth`, o ACK contribui ao qu
 
 P142 examina respostas `GET_VALUE`: o handler pode emitir `FoundRecord` sem comparar `Record.key` com a chave consultada; validar essa associação e o conteúdo cabe ao consumidor. Revisão estática, sem build/testes/tráfego; nenhuma nota muda e a matriz continua N/D. [Relatório](../analysis/A00-P142-RUST-LIBP2P-KADEMLIA-GET-VALUE-KEY-BINDING-REVIEW-2026-12-12.md).
 
+P143 examina TTL subsegundo em registros Kademlia: o encoder pode truncar prazo futuro menor que 1 s a `0`, decodificado como sem expiração; armazenamento ainda depende do TTL local do receptor. Sem build/testes/tráfego; nenhuma nota muda e a matriz continua N/D. [Relatório](../analysis/A00-P143-RUST-LIBP2P-KADEMLIA-SUBSECOND-TTL-REVIEW-2026-12-12.md).
+
 P114 revisa a passagem SCM_RIGHTS no FIPS: alinhamento e ownership RAII presentes, MSG_CTRUNC falha fechada; MSG_TRUNC permanece um limite local do accept. Nenhuma falha confirmada; critérios e notas seguem N/D. [Relatório](../analysis/A00-P114-FIPS-UNIX-FD-PASSING-REVIEW-2026-12-12.md).
 
 P115 revisa EINTR nos sockets locais do FIPS: recv/send/sendmsg internos não repetem e podem encerrar fluxo/listener ou writer sob interrupção local. Condição não reproduzida, sem gatilho remoto demonstrado; critérios e notas seguem N/D. [Relatório](../analysis/A00-P115-FIPS-UNIX-SOCKET-EINTR-REVIEW-2026-12-12.md).
