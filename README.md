@@ -27,6 +27,7 @@
 - docs/analysis/A00-P101-FREENET-TRANSPORT-SNAPSHOT-TELEMETRY-REVIEW-2026-12-12.md: `transport_snapshot` exporta métricas agregadas de transporte por `peer_id` local, sem ID/endereço remoto observado no schema; alta dimensionalidade ainda permite inferir atividade e condições de rede.
 - docs/analysis/A00-P102-FREENET-OTEL-METRICS-EXPORTER-PRIVACY-REVIEW-2026-12-12.md: pipeline SDK separada, opt-in e sem IDs de peers remotos nos instrumentos revisados; envia chave pública do nó, e HTTP remoto sem credenciais ainda passa pelo cliente.
 - docs/analysis/A00-P103-FREENET-TELEMETRY-COLLECTOR-STORAGE-EVIDENCE-2026-12-12.md: relatos públicos documentam arquivos JSONL rotacionados e volume histórico, mas não política de retenção/acesso; a projeção antiga não representa o rate limit do commit auditado.
+- docs/analysis/A00-P104-FREENET-DASHBOARD-DATA-ACCESS-RETENTION-2026-12-12.md: código do dashboard armazena eventos completos em SQLite com retenção padrão de 24 h; a UI é pública, o acesso ao bruto é descrito como restrito e a retenção do JSONL segue incerta.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
