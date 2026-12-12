@@ -27,6 +27,7 @@
 - P73 encontrou diferença no encrypt worker Linux: o retry de `sendmmsg` ignora a flag de descarte e o retorno do pacer; sob backpressure sustentada, uma fila cheia pode bloquear o contexto RX. Sem reprodução de runtime.
 - P74 encontrou que o pacer macOS reinicia os contadores em `WouldBlock` e retorna sem aplicar o limite de descarte; o envio individual pode continuar em retry enquanto o syscall reportar essa condição. Sem reprodução de runtime.
 - P75 encontrou que o fallback Windows aguarda `send_to` UDP dentro do processamento RX; se o socket não estiver pronto, outros eventos do mesmo loop podem atrasar. Sem reprodução de runtime.
+- P76 encontrou que a API nativa não impõe teto a `backlog`/`max_flows`; um `backlog` extremo dimensiona canal/buffers acima da capacidade segura, com risco condicional de panic na task de `listen`. Defaults não afetados; sem reprodução.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
