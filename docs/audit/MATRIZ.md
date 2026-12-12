@@ -1,6 +1,6 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
-P109 adiciona o inventário lexical da árvore própria `unsafe`/FFI do FIPS, P110 revisa um recorte do socket Netlink, P111 e P113 registram buffers ancillary sem alinhamento expresso em DNS/UDP, e P112 localiza um invariante de lifetime pendente em `rustables::Batch`. P158 confirma que `rustables 0.9.0` mantém o padrão e que o pin do FIPS v0.5.3 continua em 0.8.8. Nenhum critério ou nota muda; a revisão de contratos e dependências segue incompleta.
+P109 adiciona o inventário lexical da árvore própria `unsafe`/FFI do FIPS, P110 revisa um recorte do socket Netlink, P111 e P113 registram buffers ancillary sem alinhamento expresso em DNS/UDP, e P112 localiza um invariante de lifetime pendente em `rustables::Batch`. P158 confirma que `rustables 0.9.0` mantém o padrão e que o pin do FIPS v0.5.3 continua em 0.8.8. P159 acrescenta uma verificação de consistência para o atlas gerado, ainda aguardando o CI do novo commit. Nenhum critério ou nota muda; a revisão de contratos e dependências segue incompleta.
 
 P139 amplia a evidência do baseline rust-libp2p para o servidor Circuit Relay v2: a feature é opcional, mas o anúncio HOP pode seguir endereços externos automaticamente; os tetos de reservas e circuitos por peer permitem um item acima do valor configurado. Evidência estática; nenhuma nota muda e a matriz continua N/D. [Relatório](../analysis/A00-P139-RUST-LIBP2P-CIRCUIT-RELAY-ADMISSION-REVIEW-2026-12-12.md).
 

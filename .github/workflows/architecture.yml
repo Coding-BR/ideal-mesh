@@ -13,3 +13,4 @@ jobs:
       - run: cargo run --locked -p mesh-architecture -- check
       - run: cargo run --locked -p mesh-architecture -- diff 0.8 0.9
       - run: cargo run --locked -p mesh-architecture -- atlas
+      - run: git diff --exit-code -- architecture/atlas.html
