@@ -10,9 +10,9 @@ Estado: conferência documental do repositório e das saídas definidas em `docs
 |---|---|---|
 | Governança local (G0) | Concluída no escopo declarado | `G0-A00-START` registra toolchain, formatação, testes da ferramenta de governança e validação de snapshots. Isso não é teste do runtime de rede. |
 | Candidatos e SHAs de referência | Parcial | Existem inventário e revisões estáticas fixadas para FIPS, Freenet, rust-libp2p, Iroh, Veilid e PKARR. O inventário de 19 candidatos não equivale a auditorias concluídas; Reticulum, sua alternativa Rust, Autonomi e prioridades P1/P2 continuam sem a mesma cobertura. |
-| Fichas por candidato | Parcial | Existem FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md com evidência parcial. A ficha FIPS agora cobre P53–P87. Nenhuma fecha todos os perfis de dependência/licença, testes negativos, benchmarks, fallback e revisão humana. |
+| Fichas por candidato | Parcial | Existem FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md com evidência parcial. A ficha FIPS cobre P53–P87; rust-libp2p tem leituras P32–P43 e P88. Nenhuma fecha todos os perfis de dependência/licença, testes negativos, benchmarks, fallback e revisão humana. |
 | Licenças, avisos e SBOM | Parcial | P4–P9 cobrem metadados e amostras/arquivos de conjuntos selecionados; P18 cobre dois pacotes PKARR. P0 registra ausência de SBOM. Ainda falta inventário completo e reproduzível dos perfis escolhidos, dependências transitivas, avisos e formatos de distribuição. |
-| Segurança e limites de confiança | Parcial | P0–P23 registram caminhos selecionados; os relatórios posteriores ampliam segurança, identidade, filas, transportes e lifecycle do FIPS (P44, P53–P87). Atualização segura, telemetria e fluxos completos de entrada permanecem incompletos por candidato. |
+| Segurança e limites de confiança | Parcial | P0–P23 registram caminhos selecionados; os relatórios posteriores ampliam segurança, identidade, filas, transportes e lifecycle do FIPS (P44, P53–P87) e admission control do rust-libp2p (P88). Atualização segura, telemetria e fluxos completos de entrada permanecem incompletos por candidato. |
 | Builds, testes negativos e interoperabilidade | Pendente | Não foram feitos para os candidatos. Os testes G0 exercitaram a ferramenta local de governança, não a rede. Antes de executar upstream, revisar scripts e preparar o laboratório descartável definido em ETAPA-00. |
 | Benchmarks / ARM64 / hardware | Pendente | Nenhuma medição comparativa da rede foi executada; metas e hardware disponíveis ainda precisam ser registrados. |
 | Atlas de dependências candidatas | Pendente | `architecture/atlas.html` visualiza snapshots da arquitetura planejada do produto; não é um grafo das dependências upstream propostas. |
@@ -35,6 +35,6 @@ Não atribuir notas por quantidade de relatórios. Manter N/D até haver evidên
 
 Nenhuma arquitetura, dependência ou código foi alterado nesta conferência. Não houve build, teste, benchmark ou pontuação.
 
-## Atualização do estado — 11/12/2026 (P87)
+## Atualização do estado — 11/12/2026 (P88)
 
-As fichas comparativas agora existem para os três papéis primários, mas continuam parciais. A ficha FIPS foi ampliada até P87, incluindo limpeza de conexões TCP outbound, além das evidências estáticas dos comparadores registradas nos relatórios citados. Isso não fecha as lacunas de dependências/avisos por perfil, SBOM reproduzível, testes negativos, interoperabilidade, benchmarks, critérios de aceite, revisão humana ou decisão com fallback; matriz segue N/D e o gate A00 continua PENDENTE.
+As fichas comparativas agora existem para os três papéis primários, mas continuam parciais. A ficha FIPS foi ampliada até P87; P88 examina resource admission do rust-libp2p e registra que limites exigem composição explícita. As três fichas e os relatórios continuam evidência parcial. Isso não fecha as lacunas de dependências/avisos por perfil, SBOM reproduzível, testes negativos, interoperabilidade, benchmarks, critérios de aceite, revisão humana ou decisão com fallback; matriz segue N/D e o gate A00 continua PENDENTE.
