@@ -37,6 +37,8 @@ Atualização de 12/12/2026 — P160: criadas [ficha parcial Iroh](FICHA-IROH.md
 
 Atualização de 12/12/2026 — P161: o erro Veilid que formata a chave secreta é registrado pelo log do inicializador e retornado por `api_startup`; o caminho ocorre antes do vínculo de rede, sem resposta a peer remoto demonstrada. Os avisos BSD3 dos crates Iroh confirmam conteúdo Tailscale derivado e escopo parcial (`iroh` aponta `src/socket**`); reconciliação de distribuição permanece pendente. Fichas parciais, sem nota ou adoção. [Relatório](../analysis/A00-P161-VEILID-ERROR-PROPAGATION-IROH-NOTICES-2026-12-12.md).
 
+Atualização de 12/12/2026 — P162: no FIPS v0.5.3, `IdentityConfig`/`Config` derivam `Debug` com o `nsec` configurado; consumidor que formatar ou registrar esses objetos pode expor a chave. Não foi localizado log automático de `Config` no trecho de inicialização revisto; `Identity` tem `Debug` redigido. Ficha permanece parcial, sem nota ou adoção. [Relatório](../analysis/A00-P162-FIPS-CONFIG-SECRET-DEBUG-REVIEW-2026-12-12.md).
+
 Atualização de 11/12/2026: [A00-P12-VEILID-PEER-AUTH-BOOTSTRAP](../analysis/A00-P12-VEILID-PEER-AUTH-BOOTSTRAP-2026-12-11.md) rastreia assinatura de peer info e envelope, validação do remetente RPC e confiança inicial de bootstrap. A lista vazia de chaves de bootstrap permite registros sem autenticação do emissor; sem notas ou adoção.
 
 Atualização de 11/12/2026: [A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP](../analysis/A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP-2026-12-11.md) relaciona esses achados com os requisitos normativos; nenhum candidato demonstrou sozinho a pilha completa e a matriz continua N/D.
