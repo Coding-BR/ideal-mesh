@@ -205,3 +205,7 @@ P135 identifica falha local de criação da thread NAT depois da instalação de
 ## Atualização do estado — 12/12/2026 (P136)
 
 P136 analisa panic depois que o worker NAT inicia: table.apply pode desenrolar antes dos branches de Stop/cleanup; a saída fecha nat_exit e é observada pelo gateway, mas o shutdown não consegue enviar Stop ao receiver descartado. O teste-fonte usa FakeTable e não afirma cleanup. Não foi localizado gatilho de panic no NatManager de produção nem observado estado do kernel. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P136](A00-P136-FIPS-GATEWAY-NAT-WORKER-PANIC-CLEANUP-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P137)
+
+P137 revisa as unidades systemd/Debian: fips e fips-gateway omitem User/Group e CapabilityBoundingSet; pelo padrão systemd rodam como root e o unit não reduz o conjunto de capabilities. Há hardening parcial (PrivateTmp, ProtectHome e ProtectKernelModules), enquanto ProtectKernelTunables fica desativado. Os comentários documentam TUN/raw para o daemon e CAP_NET_ADMIN para o gateway; nenhum teste de instalação ou exploração foi realizado. A consequência de comprometimento é potencial e condicional. Matriz N/D e gate A00 pendentes. [Relatório P137](A00-P137-FIPS-SYSTEMD-DAEMON-PRIVILEGE-REVIEW-2026-12-12.md).
