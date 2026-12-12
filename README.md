@@ -12,6 +12,7 @@
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.
+- docs/analysis/A00-P89-FREENET-TELEMETRY-PAYLOAD-REVIEW-2026-12-11.md: payloads observados incluem chaves de contrato, IDs de transação e endereços de pares no canal HTTP padrão; inventário total segue pendente.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.

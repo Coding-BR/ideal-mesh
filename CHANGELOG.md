@@ -40,6 +40,7 @@
 - P86 corrigiu o escopo de P63: além de plaintext autenticado, tentativas AEAD inválidas com receiver index ativo podem gerar relatórios pequenos no canal unbounded antes de autenticar. Transportes UDP/TCP inbound que compartilham o `TransportId` podem, sob volume e índice conhecido, pressionar o shard e descartar jobs válidos; o contador de falhas só gera aviso e não remove o peer. Sem runtime ou medição.
 - P87 encontrou que link-dead, Disconnect remoto e restart autenticado removem o peer do Node sem fechar TCP outbound; o reader segue sem deadline e `connect_async` pode reutilizar o socket do pool. Risco condicional de retenção/reuso, limitado por TCP/keepalive e política de retry; sem reprodução.
 - P88 revisou as behaviours de limites do rust-libp2p: `ConnectionLimits::default()` não impõe cotas, e o guard opcional de memória amostra uso do processo, falha aberto com zero/última leitura e não reserva ou remove conexões. P25 Noise+QUIC não ativa a feature; sem medição ou adoção.
+- P89 revisou campos representativos da telemetria Freenet: eventos incluem IDs de contratos/transações, chaves de pares e endereços; o endpoint remoto padrão é HTTP. Exposição do canal e decisões de minimização/consentimento registradas; inventário completo e runtime seguem pendentes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
