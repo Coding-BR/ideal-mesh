@@ -156,3 +156,5 @@ Atualização de 11/12/2026: [P71 revisa MTU no envio por worker UDP](../analysi
 Atualização de 11/12/2026: [P72 compara MTU local e MTU de rota na API nativa](../analysis/A00-P72-FIPS-NATIVE-API-PATH-MTU-REVIEW-2026-12-11.md): `max_payload` é fixado por flow a partir do MTU dos transports locais; o caminho TUN também verifica a estimativa PMTU por sessão, mas o envio nativo e seu flush pendente não a consultam. Efeito em rede não reproduzido.
 
 Atualização de 11/12/2026: [P73 revisa backpressure do encrypt worker Linux](../analysis/A00-P73-FIPS-LINUX-ENCRYPT-WORKER-BACKPRESSURE-REVIEW-2026-12-11.md): Linux ignora `drop_on_backpressure` e o retorno do pacer; se retry de `sendmmsg` persiste até encher a fila bounded por worker, o dispatch síncrono pode pausar o RX. Duração/impacto não reproduzidos.
+
+Atualização de 11/12/2026: [P74 revisa o retry `WouldBlock` no macOS](../analysis/A00-P74-FIPS-MACOS-WOULDBLOCK-RETRY-REVIEW-2026-12-11.md): o pacer reinicia os contadores e retorna `false` nesse erro, portanto `drop_after` não encerra o envio individual que permanece recebendo `WouldBlock`. Efeito/duração em runtime não reproduzidos.

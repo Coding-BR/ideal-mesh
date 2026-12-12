@@ -131,3 +131,5 @@ Atualização de 11/12/2026 — P71: [MTU no envio UDP por worker](../analysis/A
 Atualização de 11/12/2026 — P72: [MTU por rota na API nativa](../analysis/A00-P72-FIPS-NATIVE-API-PATH-MTU-REVIEW-2026-12-11.md) encontra `max_payload` local e fixo por flow, sem a redução por sessão que o caminho TUN aplica após PathMtuNotification. Datagrama pendente também é enviado sem nova consulta; efeito de rede não verificado. Gate A00 pendente.
 
 Atualização de 11/12/2026 — P73: [backpressure no encrypt worker Linux](../analysis/A00-P73-FIPS-LINUX-ENCRYPT-WORKER-BACKPRESSURE-REVIEW-2026-12-11.md) confirma estaticamente que o retry `sendmmsg` ignora a flag de descarte e o retorno do pacer; dispatch ao canal cheio é síncrono no produtor RX. Impacto depende de pressão sustentada; sem runtime, gate A00 pendente.
+
+Atualização de 11/12/2026 — P74: [retry `WouldBlock` no macOS](../analysis/A00-P74-FIPS-MACOS-WOULDBLOCK-RETRY-REVIEW-2026-12-11.md) identifica que o pacer zera os contadores e retorna `false` para esse erro, então o limite de descarte não encerra o loop de envio individual. Condicional ao syscall persistir; sem runtime, gate A00 pendente.
