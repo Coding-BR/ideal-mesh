@@ -201,3 +201,7 @@ P134 encontra dois caminhos de erro após criar o manager NAT: falha de port-for
 ## Atualização do estado — 12/12/2026 (P135)
 
 P135 identifica falha local de criação da thread NAT depois da instalação de tabela/rota. A tabela e o receiver de comandos estão na closure consumida por `Builder::spawn`; em erro, a closure é descartada. O gateway recebe o fim de `nat_exit`, mas o Stop de shutdown não pode ser enviado, então `NatDriver::shutdown` retorna `WorkerStopped` antes do cleanup explícito. A tabela pode permanecer até start posterior bem-sucedido; nenhum estado do kernel foi observado. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P135](A00-P135-FIPS-GATEWAY-NAT-WORKER-STARTUP-CLEANUP-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P136)
+
+P136 analisa panic depois que o worker NAT inicia: table.apply pode desenrolar antes dos branches de Stop/cleanup; a saída fecha nat_exit e é observada pelo gateway, mas o shutdown não consegue enviar Stop ao receiver descartado. O teste-fonte usa FakeTable e não afirma cleanup. Não foi localizado gatilho de panic no NatManager de produção nem observado estado do kernel. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P136](A00-P136-FIPS-GATEWAY-NAT-WORKER-PANIC-CLEANUP-REVIEW-2026-12-12.md).

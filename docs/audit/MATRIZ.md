@@ -46,6 +46,8 @@ P134 revisa rollback durante startup: após erro de port-forwards ou rota, o gat
 
 P135 segue falha na criação da thread NAT: a tabela já foi instalada e movida para a closure; se `Builder::spawn` retorna erro, o receiver de comandos é descartado. `shutdown` não consegue enviar Stop e retorna antes da exclusão explícita da tabela. Estado residual é possível, não observado; critérios e notas N/D. [Relatório](../analysis/A00-P135-FIPS-GATEWAY-NAT-WORKER-STARTUP-CLEANUP-REVIEW-2026-12-12.md).
 
+P136 segue panic após o worker NAT iniciar: panic em apply impede os branches explícitos de cleanup; o gateway vê nat_exit, mas o Stop falha porque o receiver foi descartado. O teste-fonte não verifica limpeza; gatilho de produção e resíduo não observados. Critérios e notas N/D. [Relatório](../analysis/A00-P136-FIPS-GATEWAY-NAT-WORKER-PANIC-CLEANUP-REVIEW-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.
