@@ -1,6 +1,6 @@
 # Ficha A00 — implementações Reticulum em Rust
 
-**Estado:** intake documental e revisão estática de código parcial, incluindo o recorte de stamps P146; a auditoria restante de código, interop, licenças e riscos continua pendente. Sem nota ou adoção. A ficha agrupa candidatos de mesmo protocolo, sem os tratar como um único código-base.
+**Estado:** intake documental e revisão estática de código parcial, incluindo os recortes de stamps P146 e ACL/runtime config P147; a auditoria restante de código, interop, licenças e riscos continua pendente. Sem nota ou adoção. A ficha agrupa candidatos de mesmo protocolo, sem os tratar como um único código-base.
 
 ## Identificação e escopo
 
@@ -19,7 +19,7 @@
 ## Interfaces, confiança e requisitos
 
 - Declarações públicas incluem TCP/serial/Kaonic no Beechat, uma lista ampla de interfaces no Rusticulum, ferramentas/daemon no rsReticulum e daemon/supervisor/sidecars e perfil Edge no rns-rs. Interfaces habilitadas por feature, controles locais, bootstrap/relay, persistência e rede externa obrigatória precisam ser rastreados em código.
-- As quatro fontes dizem derivar ou implementar Reticulum, mas usam baselines e processos de portabilidade diferentes. P146 revisa somente a divergência de configuração de stamps em rns-rs; a conformidade geral de wire, autenticação, armazenamento e recuperação de chaves, replay/downgrade, atualização, comportamento multi-hop e autorização dos runtime keys ainda não foi verificada.
+- As quatro fontes dizem derivar ou implementar Reticulum, mas usam baselines e processos de portabilidade diferentes. P146/P147 cobrem apenas divergências selecionadas de stamps, ACL remota e controle RPC no rns-rs; wire, autenticação geral, armazenamento/recuperação de chaves, replay/downgrade, atualização e comportamento multi-hop seguem sem revisão completa.
 - Rust nativo e transportes físicos/intermitentes são áreas declaradas relacionadas aos requisitos do Ideal Mesh. Compatibilidade não prova que o projeto fornece roteamento IP, política/ACL, nomes Mesh, IPC autenticado, VPN ou perfil de produção.
 
 ## Build, testes e resultados
@@ -34,12 +34,19 @@
 - A baseline upstream declarada por rns-rs foi conferida contra o tag 1.6.2: o ref aponta ao commit `88bbf939a8e2a3b61f2504d011cfd685c9de290c`. A assinatura SSH do tag não foi validada localmente por falta de `allowedSignersFile`.
 - No rns-rs, `[stamps] enforce_stamps = no` desliga verificações de stamps para anúncios/pedidos de rota e pedidos de link; a referência Python 1.6.2 mantém os defaults `True` e só permite que essa opção os ative. É divergência declarada, não bypass de identidade/criptografia demonstrado.
 - A mudança reduz a proteção de proof-of-work contra abuso de recursos na parte da rede atendida pelo nó; não prova que outros limites de ingresso também sejam desligados. Motivo declarado: compatibilidade de relay com peers antigos sem stamps.
-- Acesso e autorização para mudar `global.stamps_enforced`/`global.lr_stamps_enforced` via runtime config seguem sem revisão. Sem build, teste ou interop executados por esta auditoria.
+- P147 rastreia a autoridade: runtime config pode mudar ambos os keys pelo RPC local; o servidor usa socket Unix local ou TCP loopback e challenge-response HMAC. Não foi encontrada operação de runtime config nos endpoints Reticulum remotos. Permissões OS/gestão de segredo RPC não foram avaliadas. Sem build, teste ou interop.
 - **Relatório:** [A00 P146](../analysis/A00-P146-RNS-RS-STAMP-ENFORCEMENT-DIVERGENCE-REVIEW-2026-12-12.md).
+
+## Gestão remota e autoridade local — P147
+
+- No rns-rs, `remote_management_allowed` só é consultada quando a lista efetiva não está vazia. Com `enable_remote_management = yes` e lista vazia, `/status` e `/path` aceitam requests sem exigir identidade identificada. O Reticulum 1.6.2 usa `ALLOW_LIST`, que só aceita identidade identificada e presente na lista; lista vazia nega todos.
+- Entradas malformadas são ignoradas no parse. Se todas forem inválidas, o port converte a restrição pretendida em lista vazia e mantém o comportamento permissivo. A falha condicional expõe estatísticas de interface, contagem de links e tabelas de caminhos/taxas. Gestão remota é desativada por padrão.
+- `/list` é uma publicação blackhole separada, aberta explicitamente no upstream. Não é a mesma ACL de `/status` e `/path`.
+- **Relatório:** [A00 P147](../analysis/A00-P147-RNS-RS-REMOTE-MANAGEMENT-ACL-REVIEW-2026-12-12.md).
 
 ## Decisão
 
 - **Pontuação:** N/D em todos os critérios; sem vetos/aceites avaliados.
 - **Classificação preliminar:** rsReticulum, Beechat Reticulum-rs e rns-rs permanecem candidatos sem preferência; Rusticulum/jrl290 fica como referência P2 conforme o posicionamento do próprio projeto. Não é decisão de seleção.
 - **ADR, snapshot e rollback:** nenhum atualizado; gate A00 segue pendente.
-- **Relatórios:** [intake P145](../analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md) e [revisão de stamps P146](../analysis/A00-P146-RNS-RS-STAMP-ENFORCEMENT-DIVERGENCE-REVIEW-2026-12-12.md).
+- **Relatórios:** [intake P145](../analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md), [revisão de stamps P146](../analysis/A00-P146-RNS-RS-STAMP-ENFORCEMENT-DIVERGENCE-REVIEW-2026-12-12.md) e [revisão de ACL/runtime config P147](../analysis/A00-P147-RNS-RS-REMOTE-MANAGEMENT-ACL-REVIEW-2026-12-12.md).
