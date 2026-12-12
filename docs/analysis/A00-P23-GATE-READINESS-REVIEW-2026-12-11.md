@@ -197,3 +197,7 @@ P133 encontra uma nova espera após o shutdown normal alcançar a limpeza: cada 
 ## Atualização do estado — 12/12/2026 (P134)
 
 P134 encontra dois caminhos de erro após criar o manager NAT: falha de port-forwards e falha ao adicionar rota. Ambos tentam remover a tabela e ignoram o `Result`; se o rollback também falhar, o processo sai com código 1 sem registrar essa falha secundária nem confirmar o estado. O próximo start pode executar rebuild, mas recuperação não foi verificada. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P134](A00-P134-FIPS-GATEWAY-STARTUP-NAT-ROLLBACK-ERROR-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P135)
+
+P135 identifica falha local de criação da thread NAT depois da instalação de tabela/rota. A tabela e o receiver de comandos estão na closure consumida por `Builder::spawn`; em erro, a closure é descartada. O gateway recebe o fim de `nat_exit`, mas o Stop de shutdown não pode ser enviado, então `NatDriver::shutdown` retorna `WorkerStopped` antes do cleanup explícito. A tabela pode permanecer até start posterior bem-sucedido; nenhum estado do kernel foi observado. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P135](A00-P135-FIPS-GATEWAY-NAT-WORKER-STARTUP-CLEANUP-REVIEW-2026-12-12.md).
