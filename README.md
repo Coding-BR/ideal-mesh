@@ -65,6 +65,7 @@
 - docs/analysis/A00-P139-RUST-LIBP2P-CIRCUIT-RELAY-ADMISSION-REVIEW-2026-12-12.md: Circuit Relay v2 é opcional; o servidor pode autoanunciar HOP após endereço externo confirmado, e limites por peer admitem N+1. Sem build, testes ou tráfego.
 - docs/analysis/A00-P140-RUST-LIBP2P-KADEMLIA-PROVIDER-STORE-ADMISSION-REVIEW-2026-12-12.md: no MemoryStore, a cota descrita para anúncios locais também conta chaves remotas; a expiração remota é limpa por consulta e a saturação por chave pode descartar o provider local retornando Ok. Sem build, testes ou tráfego.
 - docs/analysis/A00-P141-RUST-LIBP2P-KADEMLIA-PUT-RECORD-ACK-SEMANTICS-REVIEW-2026-12-12.md: em FilterBoth, o quorum conta ACKs mesmo quando a aplicação descarta os registros; publisher alegado local retorna antes do filtro e também recebe ACK. Sem build, testes ou tráfego.
+- docs/analysis/A00-P142-RUST-LIBP2P-KADEMLIA-GET-VALUE-KEY-BINDING-REVIEW-2026-12-12.md: `GET_VALUE` pode emitir `FoundRecord` sem comparar `Record.key` com a chave consultada; consumidores devem conferir a associação e validar o conteúdo. Sem build, testes ou tráfego.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
