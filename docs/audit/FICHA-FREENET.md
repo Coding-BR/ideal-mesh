@@ -61,7 +61,7 @@
 
 ## Verificações, riscos e decisão
 
-- **Executado:** leitura estática P0/P2/P14–P16/P26/P31/P45–P52/P89/P90/P95–P107, OSV/grafos de metadados P1/P5, listagem do pacote P9. P105 fecha nomes; P106 agrupa campos e relações, sem impor esquema/allowlist ou verificar o collector implantado; P107 mapeia a projeção e o fluxo WebSocket ao navegador, sem validar proxy/deployment. Testes de grants foram lidos, não executados. **Não executado:** scripts/build upstream, testes, fuzzing, rede, interoperabilidade, benchmark ou hardware.
+- **Executado:** leitura estática P0/P2/P14–P16/P26/P31/P45–P52/P89/P90/P95–P108, OSV/grafos de metadados P1/P5, listagem do pacote P9. P105 fecha nomes; P106 agrupa campos e relações, sem impor esquema/allowlist ou verificar o collector implantado; P107 mapeia a projeção e o fluxo WebSocket; P108 confirma que o repositório do dashboard não contém configuração de deployment. Proxy/host continuam sem prova. Testes de grants foram lidos, não executados. **Não executado:** scripts/build upstream, testes, fuzzing, rede, interoperabilidade, benchmark ou hardware.
 - **Riscos prioritários:** compatibilidade AGPL e dependências LGPL no perfil normal; update dependente do GitHub; reporter principal remoto por HTTP ligado por padrão, com identificadores de contrato/transação, relações contrato-peer, chaves de pares, endereços, métricas de recursos/processo e transporte; pipeline SDK OTel separada e opt-in, mas identificável por pubkey e permissiva a HTTP remoto sem credenciais; probes externos opt-in com atribuição persistente a `peer_id` e precedência que impede `false` explícito sobre opção `true` persistida; precedência da telemetria principal favorece `false` persistido e impede reativação explícita por CLI/env; API local privilegiada; execução de contratos; proveniência/manutenção do fork QUIC; persistência de segredo e bootstrap.
 - **Pontuação:** todos os critérios N/D. Requisitos eliminatórios e distribuição ainda precisam de revisão.
 - **Decisão:** pendente como camada de serviços especializada; não pontuar como alternativa direta a FIPS ou libp2p.
@@ -70,3 +70,7 @@
 ## Atualização do estado — 12/12/2026 (P107)
 
 P107 confirma que o servidor faz uma projeção de eventos para o cliente, em vez de encaminhar diretamente o JSONL completo. Ainda assim, o pacote WebSocket inicial/histórico e os eventos ao vivo incluem IDs completos de contrato e transação, hashes de estado, IDs canônicos de reporter na matriz contrato-peer, pseudônimos baseados em IP nos eventos visuais e relações/temporização de propagação. O handler envia estado/histórico a cada conexão aceita; os limites de capacidade não equivalem a autorização, e o proxy/deployment não foram verificados. Recomenda-se esquema público separado com seleção no servidor. Sem acesso ao endpoint/host, build ou testes; matriz N/D e gate A00 PENDENTE.
+
+## Atualização do estado — 12/12/2026 (P108)
+
+P108 inventaria todos os 74 caminhos da árvore do dashboard no commit fixado, sem truncamento: não há configuração de proxy/deployment e o único workflow executa testes/sintaxe. A UI pode estar implantada por infraestrutura fora desse repositório; por isso, autorização, TLS e reverse proxy reais continuam sem verificação. A00 PENDENTE, matriz N/D.
