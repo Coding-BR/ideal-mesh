@@ -33,6 +33,7 @@
 - P121 revisou cleanup proxy NDP: falha de remoção limpa o tracking antes do erro e não há retry do evento; estado proxy pode permanecer no kernel sem mapping. Condição local; sem build ou testes.
 - P122 revisou cleanup da rota local do pool: erro de remoção limpa a flag e `File exists` no start seguinte não passa a rastrear a rota. Pode haver rota residual após restart; eventual entrega à pilha local depende do firewall/serviços do host. Sem build ou testes.
 - P123 revisou falha ao adicionar proxy NDP: o erro é apenas registrado; o mapping existente é reutilizado sem novo evento, então não há retry até outro ciclo de criação. Clientes dependentes do proxy podem perder acesso ao VIP; condição local/topológica. Sem build ou testes.
+- P124 revisou a serialização do listener DNS: a task única aguarda resposta upstream por até 5 s antes do próximo receive; clientes seguintes podem sofrer latência se o upstream estiver lento e o listener estiver acessível. Sem build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

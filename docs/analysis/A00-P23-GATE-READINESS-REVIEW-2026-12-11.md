@@ -153,3 +153,7 @@ P122 complementa o lifecycle de rede do gateway Linux: erro ao remover a rota lo
 ## Atualização do estado — 12/12/2026 (P123)
 
 P123 segue o lado de criação proxy NDP: falha da operação é logada sem retry; uma reconsulta do mesmo mapping não emite `MappingCreated`, enquanto o retry de NAT é independente e não reaplica NDP. O DNS não aguarda confirmação de NDP. Disponibilidade fica condicionada à topologia e a falha local; sem tráfego ou exploração demonstrados. Matriz N/D, revisão humana e gate A00 seguem pendentes. [Relatório P123](A00-P123-FIPS-GATEWAY-PROXY-NDP-ADD-RETRY-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P124)
+
+P124 revisa o listener DNS do gateway: `serve` só chama `recv_from` novamente depois que `respond` termina, e a espera por resposta upstream tem deadline de 5 s. A task que atende DNS pode atrasar queries subsequentes enquanto aguarda upstream lento; não bloqueia as demais tasks do runtime. O efeito depende de cliente alcançar o listener/encaminhador. Testes-fonte não medem contenção com duas queries e upstream atrasado; script de integração cobre uma resposta `SERVFAIL` quando o daemon está parado. Sem execução; matriz N/D, revisão humana e gate A00 continuam pendentes. [Relatório P124](A00-P124-FIPS-GATEWAY-DNS-HEAD-OF-LINE-REVIEW-2026-12-12.md).
