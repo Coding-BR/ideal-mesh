@@ -9,6 +9,7 @@
 - P97 revisou dois agregados periódicos Freenet: IDs individuais de contrato acompanham contagens de bytes/envios e divergências, ligados ao `peer_id` do nó. O catálogo de eventos não fecha todos os payloads; sem acesso ao collector, builds ou testes.
 - P98 registrou que `interest_expired` emite uma entrada por relação contrato-peer, sem `peer_id` local explícito e sob o rate limit operacional; snapshot vizinho contém somente contagens. Sem acesso ao collector, builds ou testes.
 - P99 revisou o probe DNS externo opcional: UDP para `1.1.1.1:53` a cada segundo, com rollups de RTT ligados ao `peer_id`; `true` persistido não pode ser desligado por `false` via CLI/env. Sem tráfego, builds ou testes.
+- P100 revisou o probe opt-in de TX do host: taxas agregadas por nó incluem interfaces não-loopback e podem superestimar tráfego alheio ao Freenet em hosts com containers. Sem medição, tráfego, builds ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)
