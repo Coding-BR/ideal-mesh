@@ -20,6 +20,7 @@
 - P108 inventariou a árvore completa do dashboard no mesmo SHA: não há configuração de proxy/deployment e o único workflow é CI de testes/sintaxe. Isso não prova a ausência de controles externos; a instalação de produção continua sem fonte verificável.
 - P109 indexou lexicalmente a árvore própria `unsafe`/FFI do FIPS: 273 linhas correspondentes em 37 arquivos `src` no SHA v0.5.3 fixado. A busca inclui testes e alvos condicionais e não valida contratos; nenhuma vulnerabilidade nova foi confirmada. Sem build ou testes.
 - P110 revisou estaticamente o socket Netlink próprio de rebuild do gateway: nove usos `unsafe`, buffers e ACK sem discrepância de memória identificada nesse recorte. `rustables` e o restante do FIPS continuam pendentes. Sem build ou testes.
+- P111 encontrou potencial UB condicional no parser DNS `IPV6_PKTINFO`: o buffer `[u8; 128]` não declara alinhamento de `cmsghdr` antes de formar referência. O endereço não foi medido; `MSG_CTRUNC` também não é tratado, mas nenhum gatilho atual foi demonstrado. Sem build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

@@ -34,6 +34,7 @@
 - docs/analysis/A00-P108-FREENET-DASHBOARD-DEPLOYMENT-SOURCE-REVIEW-2026-12-12.md: a árvore auditada não contém proxy/deployment; o único workflow é de testes e sintaxe. Infraestrutura de produção e controles externos permanecem fora da fonte disponível.
 - docs/analysis/A00-P109-FIPS-UNSAFE-FFI-SURFACE-INVENTORY-2026-12-12.md: inventário lexical encontra 273 linhas `unsafe`/FFI em 37 arquivos `src` do FIPS fixado; inclui testes e alvos condicionais, sem fechar revisão de contratos.
 - docs/analysis/A00-P110-FIPS-GATEWAY-NETLINK-SOCKET-REVIEW-2026-12-12.md: revisão estática estreita das chamadas libc/Netlink próprias do gateway FIPS; sem discrepância de memória confirmada nesse recorte, com P57 separado.
+- docs/analysis/A00-P111-FIPS-DNS-PKTINFO-ALIGNMENT-REVIEW-2026-12-12.md: buffer ancillary sem alinhamento explícito antes de interpretar `cmsghdr`; potencial UB condicional, sem reprodução, e truncagem não tratada no filtro DNS fail-open.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.

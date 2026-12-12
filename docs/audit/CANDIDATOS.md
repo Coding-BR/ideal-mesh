@@ -229,3 +229,5 @@ Atualização de 12/12/2026: [P108 inventaria fontes de deployment do dashboard 
 Atualização de 12/12/2026: [P109 mapeia a superfície `unsafe`/FFI do FIPS](../analysis/A00-P109-FIPS-UNSAFE-FFI-SURFACE-INVENTORY-2026-12-12.md): busca lexical encontra 273 linhas em 37 fontes próprias; inclui testes e código condicional e não valida contratos. Sem vulnerabilidade nova confirmada; revisão completa segue pendente.
 
 Atualização de 12/12/2026: [P110 revisa o socket Netlink próprio do gateway FIPS](../analysis/A00-P110-FIPS-GATEWAY-NETLINK-SOCKET-REVIEW-2026-12-12.md): nove usos `unsafe` e os limites associados não mostraram discrepância de memória na leitura estática. O cleanup via `rustables`, P57 e outras plataformas permanecem fora do recorte.
+
+Atualização de 12/12/2026: [P111 analisa o parser DNS `IPV6_PKTINFO` do FIPS](../analysis/A00-P111-FIPS-DNS-PKTINFO-ALIGNMENT-REVIEW-2026-12-12.md): potencial UB condicional por falta de alinhamento expresso do buffer `cmsghdr`, sem reprodução; `MSG_CTRUNC` pode cair no fail-open se o ifindex faltar, mas não se demonstrou truncagem no socket atual.
