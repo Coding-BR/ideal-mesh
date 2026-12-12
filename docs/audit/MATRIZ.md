@@ -139,3 +139,5 @@ Todas as notas continuam N/D; nenhum gate aprovado. Atualizar por evidência, n�
 | Lightning P2P | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 
 P173 revisa os PRs Freenet #6807/#6817: arming após três NotFound conclusivos em 120 s e janela inicial de 10 s com jitter; efeito da cache é por nó/chave. INFO por GET suprimido permanece; o teto do mapa pode ter excedente temporário sob concorrência e não foi validado por teste paralelo. Sem teste executado; notas N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P173-FREENET-NOTFOUND-BACKOFF-REVIEW-2026-12-12.md).
+
+P174 revisa a recuperação de índices ReDb com chave/valor de tamanho inválido: linhas válidas continuam carregadas e as corrompidas ficam no banco. O reclaim conserva WASM quando uma linha pode referenciá-lo; sem sweep global, pode haver blob órfão após reparo posterior. Erros de leitura do banco continuam falhando o scan; uma falha depois de remover a própria linha malformada faz retry depender do ContractKey recebido. Notas N/D, Gate A00 PENDENTE. [Relatório](../analysis/A00-P174-FREENET-CORRUPTED-INDEX-RECOVERY-REVIEW-2026-12-12.md).
