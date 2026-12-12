@@ -135,7 +135,7 @@ Atualização de 11/12/2026: [P61 compara MTUs de entrada UDP/Ethernet](../analy
 
 Atualização de 11/12/2026: [P62 verifica MMP/ECN e backpressure](../analysis/A00-P62-FIPS-MMP-INGRESS-BACKPRESSURE-REVIEW-2026-12-11.md): MMP mede e relata, ECN marca congestionamento e os rate limits encontrados cobrem handshake/abertura de sessão. Não foi encontrada cota local de `DataPacket` autenticado nem backpressure para a fila mesh→TUN de P59; risco segue condicional e sem reprodução.
 
-Atualização de 11/12/2026: [P63 examina o retorno do decrypt worker](../analysis/A00-P63-FIPS-DECRYPT-FALLBACK-QUEUE-REVIEW-2026-12-11.md): filas de entrada têm limite de 32768 mensagens e descartam no excesso, mas resultados autenticados são enviados com seus buffers para canal Tokio sem limite. Se workers Unix excederem o consumidor RX, a memória pode crescer; sem reprodução ou medição.
+Atualização de 11/12/2026: [P63 examina o retorno do decrypt worker](../analysis/A00-P63-FIPS-DECRYPT-FALLBACK-QUEUE-REVIEW-2026-12-11.md): plaintext autenticado leva `Vec<u8>` ao canal Tokio sem limite; [P86](../analysis/A00-P86-FIPS-DECRYPT-FAILURE-QUEUE-PREAUTH-REVIEW-2026-12-11.md) corrige o escopo porque falhas AEAD também enviam relatórios pequenos após lookup de índice, sob precondições UDP/TCP inbound. Sem reprodução ou medição.
 
 Atualização de 11/12/2026: [P64 segue a fila transport→Node](../analysis/A00-P64-FIPS-TRANSPORT-INGRESS-QUEUE-REVIEW-2026-12-11.md): o canal é bounded por mensagens, default 1024, e os readers aguardam capacidade. O tamanho não é validado; zero ou valor acima do máximo Tokio pode causar panic no start. Sem medição do comportamento dos transports sob saturação.
 
@@ -180,3 +180,5 @@ Atualização de 11/12/2026: [P83 verifica o alcance sob rekey FSP](../analysis/
 Atualização de 11/12/2026: [P84 corrige o escopo FMP/FSP e verifica o decrypt worker](../analysis/A00-P84-FIPS-REPLAY-WINDOW-LAYER-OWNERSHIP-REVIEW-2026-12-11.md): ambos os headers levam counters `u64` à `ReplayWindow` comum. No Unix o worker tem uma autoridade serial por sessão FMP; o decrypt FSP permanece no RX. O rekey FMP também usa counter enviado localmente.
 
 Atualização de 11/12/2026: [P85 verifica o retry de registro do decrypt worker](../analysis/A00-P85-FIPS-DECRYPT-WORKER-REGISTRATION-RETRY-REVIEW-2026-12-11.md): se `RegisterSession` encontra a fila cheia, a sessão segue no decrypt inline; os pacotes seguintes não repetem a tentativa para a mesma chave, apesar do log dizer que haverá retry. Sem impacto de desempenho medido.
+
+Atualização de 11/12/2026: [P86 revisa eventos de falha pré-autenticação](../analysis/A00-P86-FIPS-DECRYPT-FAILURE-QUEUE-PREAUTH-REVIEW-2026-12-11.md): frame UDP/TCP inbound com receiver index ativo pode chegar ao worker antes da AEAD e gerar `DecryptFailure` no canal unbounded. Possível pressão de CPU/fila com índice conhecido e volume sustentado; sem reprodução ou medição.
