@@ -11,7 +11,7 @@
 
 ## Licença e dependências
 
-- Os pacotes do workspace consultados declaram `MIT OR Apache-2.0`. O inventário de empacotamento P9 encontrou `LICENSE-BSD3` nos crates `iroh` e `iroh-relay`; as licenças MIT/Apache da raiz não aparecem nas listas desses pacotes. O arquivo BSD3 aponta partes derivadas de Tailscale. A reconciliação de notices, headers por arquivo e forma final de distribuição permanece pendente; isto não conclui violação nem é parecer jurídico.
+- Os pacotes do workspace consultados declaram `MIT OR Apache-2.0`. O inventário P9 encontrou `LICENSE-BSD3` nos crates `iroh` e `iroh-relay`; os arquivos MIT/Apache da raiz não aparecem nas listas desses pacotes. P161 conferiu o conteúdo: o aviso de `iroh` aponta `src/socket**` como partes derivadas de Tailscale e apresenta condições BSD3; o aviso de `iroh-relay` também registra derivação de Tailscale, sem apontar arquivos específicos. A reconciliação de headers e notices na distribuição completa permanece pendente; isso não conclui violação nem é parecer jurídico. [P161](../analysis/A00-P161-VEILID-ERROR-PROPAGATION-IROH-NOTICES-2026-12-12.md).
 - P10 encontrou `rustls 0.23.46` no lockfile consultado e relacionou a versão à correção examinada em P3. Isso não substitui inventário completo de CVEs, features, alvos, licenças transitivas ou SBOM do perfil de produção.
 
 ## Arquitetura, interfaces e confiança
@@ -30,7 +30,7 @@
 
 ## Verificações, riscos e decisão
 
-- P10/P11/P9 registram triagem de papéis, manifests, identidade, persistência de chaves e conteúdo de pacotes. Não houve build, teste, benchmark, interoperabilidade, inspeção de deployment ou validação do pacote distribuído nesta ficha.
+- P9/P10/P11/P161 registram triagem de papéis, manifests, identidade, persistência de chaves e conteúdo de amostras de pacotes/avisos BSD. Não houve build, teste, benchmark, interoperabilidade, inspeção de deployment ou validação do pacote distribuído nesta ficha.
 - Riscos pendentes: persistência e autorização no integrador; configuração e disponibilidade de relay/descoberta; notices/licenças de distribuição; grafo completo de dependências/features; `unsafe`/FFI; limites de recursos e suporte de plataformas.
 - Testes, benchmarks, SBOM completo, nota por critério e revisão humana: **N/D / pendentes**.
 - **Decisão:** manter como candidato P0 de conectividade para comparação; nenhuma dependência ou código aprovado para adoção.

@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P161 seguiu o erro Veilid com segredo até o log de inicialização e o retorno de `api_startup`, antes do vínculo à rede; nenhum envio a peer remoto foi encontrado. Também conferiu avisos BSD3 incluídos nos crates Iroh, sem concluir conformidade da distribuição completa. Nenhuma nota muda; matriz N/D e gate A00 pendente. [Relatório](../analysis/A00-P161-VEILID-ERROR-PROPAGATION-IROH-NOTICES-2026-12-12.md).
+
 P109 adiciona o inventário lexical da árvore própria `unsafe`/FFI do FIPS, P110 revisa um recorte do socket Netlink, P111 e P113 registram buffers ancillary sem alinhamento expresso em DNS/UDP, e P112 localiza um invariante de lifetime pendente em `rustables::Batch`. P158 confirma que `rustables 0.9.0` mantém o padrão e que o pin do FIPS v0.5.3 continua em 0.8.8. P159 acrescenta ao CI uma verificação de consistência do atlas, aprovada no run `49012670686`. Nenhum critério ou nota muda; a revisão de contratos e dependências segue incompleta.
 
 P139 amplia a evidência do baseline rust-libp2p para o servidor Circuit Relay v2: a feature é opcional, mas o anúncio HOP pode seguir endereços externos automaticamente; os tetos de reservas e circuitos por peer permitem um item acima do valor configurado. Evidência estática; nenhuma nota muda e a matriz continua N/D. [Relatório](../analysis/A00-P139-RUST-LIBP2P-CIRCUIT-RELAY-ADMISSION-REVIEW-2026-12-12.md).

@@ -19,7 +19,7 @@
 
 - A documentação e P10 descrevem UDP, TCP, WebSockets, DHT, RPC, bootstrap por registros DNS TXT substituíveis e relays/nós de suporte. A documentação aponta necessidade operacional de nós de suporte com disponibilidade e recursos; se algum deployment exige infraestrutura pública de terceiros permanece por verificar.
 - A identidade do nó deriva da chave pública. P11 encontrou criação/validação e persistência de chaves em `__veilid_config`/TableStore cifrado, com chave de dispositivo apoiada pelo ProtectedStore. A disponibilidade de hardware/keychain e o fallback menos forte dependem de plataforma/configuração e não foram testados.
-- P11 encontrou um caminho de erro de inicialização que interpola a chave secreta quando o par público/secreto recuperado não corresponde. O consumidor completo do erro não foi rastreado; não foi demonstrado que a chave chegue a log ou interface remota.
+- P11 encontrou um caminho de erro de inicialização que interpola a chave secreta quando o par público/secreto recuperado não corresponde. P161 rastreou a propagação: o registro de componentes formata e registra o erro no log durante a inicialização, e `api_startup` retorna o erro ao chamador. A rede ainda não foi vinculada nesse estágio, então não foi encontrado caminho de resposta de protocolo a peer remoto. Destino do log e eventual exibição, retenção ou encaminhamento do erro pelo integrador permanecem sem revisão. [P161](../analysis/A00-P161-VEILID-ERROR-PROPAGATION-IROH-NOTICES-2026-12-12.md).
 - P12 confirmou que `NodeInfo` e envelopes têm assinaturas verificadas no fluxo normal. Isso prova posse/integridade, não autorização de aplicação. Com `bootstrap_keys` vazia, o bootstrap admite registros sem autenticar o emissor; a resposta posterior ainda precisa apresentar identidade/`NodeInfo` coerente e assinado. A configuração default consultada contém chaves confiáveis.
 - Política de autorização por serviço/operação, IPC, administração local, atualização, telemetria, `unsafe`/FFI e limites de recursos permanecem sem revisão suficiente.
 
@@ -32,8 +32,8 @@
 
 ## Verificações, riscos e decisão
 
-- P10/P11/P12/P9 cobrem intake, identidade/persistência, assinatura de peers/bootstrap e uma amostra de arquivos de licença. Não houve build, teste, benchmark, interoperabilidade ou execução de rede nesta ficha.
-- Riscos pendentes: exposição da chave em mensagens de erro e seus consumidores; bootstrap sem autenticidade quando lista de chaves é vazia; fallback de proteção local por plataforma; dependência operacional de nós de suporte; licença/dependências; autorização de aplicação; `unsafe`/FFI e recuperação de identidade.
+- P9/P10/P11/P12/P161 cobrem intake, identidade/persistência, assinatura de peers/bootstrap, propagação do erro de inicialização e amostras de arquivos de licença. Não houve build, teste, benchmark, interoperabilidade ou execução de rede nesta ficha.
+- Riscos pendentes: segredo em log local e na mensagem devolvida ao integrador, com destino/retenção/diagnóstico não avaliados; bootstrap sem autenticidade quando lista de chaves é vazia; fallback de proteção local por plataforma; dependência operacional de nós de suporte; licença/dependências; autorização de aplicação; `unsafe`/FFI e recuperação de identidade.
 - Testes, benchmarks, SBOM abrangente, nota por critério e revisão humana: **N/D / pendentes**.
 - **Decisão:** manter como candidato P0 a avaliar para serviços/rede distribuída, sem aprovação de adoção.
 
@@ -41,6 +41,7 @@
 
 - [Triagem de Iroh/Veilid — P10](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md)
 - [Identidade, persistência e segredo em erro — P11](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md)
+- [Propagação do erro e alcance de log/API — P161](../analysis/A00-P161-VEILID-ERROR-PROPAGATION-IROH-NOTICES-2026-12-12.md)
 - [Autenticação de peers e bootstrap — P12](../analysis/A00-P12-VEILID-PEER-AUTH-BOOTSTRAP-2026-12-11.md)
 - [Inventário de arquivos de licença em pacotes — P9](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md)
 - [Manifesto `veilid-core` no commit fixado](https://gitlab.com/veilid/veilid/-/blob/759da70be95497cfaa2e0bb8c122b16c8cac449e/veilid-core/Cargo.toml)
