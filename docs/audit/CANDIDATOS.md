@@ -166,3 +166,5 @@ Atualização de 11/12/2026: [P76 revisa limites da API nativa](../analysis/A00-
 Atualização de 11/12/2026: [P77 revisa comandos da API nativa](../analysis/A00-P77-FIPS-NATIVE-API-COMMAND-PROTOCOL-REVIEW-2026-12-11.md): leitor limita linha a 8 KiB, comandos usam campos tipados e portas reservadas são recusadas; o gate de debug protege handlers node-wide e vem desligado. Nenhum bypass foi identificado no escopo estático.
 
 Atualização de 11/12/2026: [P78 revisa admissão de conexões da API nativa](../analysis/A00-P78-FIPS-NATIVE-API-CONNECTION-ADMISSION-REVIEW-2026-12-11.md): cada conexão aceita ganha task sem limite de concorrência ou inatividade; `backlog`/`max_flows` contam flows. Condição local, API desativada por padrão; sem runtime.
+
+Atualização de 11/12/2026: [P79 revisa ordem de replies/FD](../analysis/A00-P79-FIPS-NATIVE-API-FD-REPLY-ORDER-REVIEW-2026-12-11.md): o servidor solta o FD da reply anterior ao receber o próximo comando e confia que o cliente já leu a reply. A biblioteca cliente serializa; pipeline raw pode ameaçar o flow no macOS, sem reprodução.

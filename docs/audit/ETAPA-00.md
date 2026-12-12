@@ -141,3 +141,5 @@ Atualização de 11/12/2026 — P76: [limites da API nativa](../analysis/A00-P76
 Atualização de 11/12/2026 — P77: [protocolo de comandos da API nativa](../analysis/A00-P77-FIPS-NATIVE-API-COMMAND-PROTOCOL-REVIEW-2026-12-11.md) confirma limite de 8 KiB, validação tipada e gate padrão fechado para debug; não foi identificado bypass no escopo estático. A política de usuários locais e autenticação FSP continuam com revisão própria; gate A00 pendente.
 
 Atualização de 11/12/2026 — P78: [admissão de conexões da API nativa](../analysis/A00-P78-FIPS-NATIVE-API-CONNECTION-ADMISSION-REVIEW-2026-12-11.md) encontra task por conexão sem teto concorrente e leitura sem deadline; as cotas existentes limitam flows, não sessões IPC. Risco condicionado ao socket local e API habilitada; gate A00 pendente.
+
+Atualização de 11/12/2026 — P79: [ordem de replies e FD](../analysis/A00-P79-FIPS-NATIVE-API-FD-REPLY-ORDER-REVIEW-2026-12-11.md) encontra confiança não imposta de que cada reply `SCM_RIGHTS` foi lida antes do próximo comando. Só cliente raw em pipeline no macOS alcança a condição; cliente oficial serializa; sem reprodução, gate A00 pendente.

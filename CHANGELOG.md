@@ -30,6 +30,7 @@
 - P76 encontrou que a API nativa não impõe teto a `backlog`/`max_flows`; um `backlog` extremo dimensiona canal/buffers acima da capacidade segura, com risco condicional de panic na task de `listen`. Defaults não afetados; sem reprodução.
 - P77 revisou o protocolo da API nativa: leitor limita linhas a 8 KiB, valida tipos/portas e gateia comandos node-wide de debug, desligados por padrão. Nenhum bypass de parsing foi identificado na leitura estática.
 - P78 encontrou sessões IPC da API sem cota de concorrência ou timeout de inatividade; um processo local autorizado pode deixar tasks/socket abertos. Requer API habilitada; `backlog` e `max_flows` contam flows, não sessões.
+- P79 identificou uma precondição de ordem não imposta para replies com `SCM_RIGHTS`: cliente raw que faz pipeline pode soltar cedo o último FD retido pelo daemon; risco condicional no macOS. A biblioteca cliente serializa a troca; sem reprodução.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
