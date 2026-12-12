@@ -355,3 +355,7 @@ P178 revisa o PR #6791 no commit `725d894a545d5c80abed12f53253413d800f336f`: com
 ## Atualização do estado — 12/12/2026 (P179)
 
 P179 revisa o PR #6797 no Freenet `v0.2.177`: `freenet local` usa `config_dir/local` para config e gateways, sem regravar os arquivos Network; o arquivo compartilhado serve como seed até existir config local. Dois limites condicionais: TOML compartilhado inválido faz o helper de opt-out retornar `false`, podendo deixar telemetria ligada apesar de `telemetry-enabled = false`; e `open`/`service report` não leem `local/config.json` se a inicialização continuar sem conseguir persistir TOML. Testes-fonte lidos, não executados; sem scripts, build ou rede. Nenhuma nota muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P179-FREENET-LOCAL-CONFIG-ISOLATION-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P180)
+
+P180 revisa o PR #6787 em `v0.2.177`: `remove_contract` resolve o WASM pelo hash associado ao ID no índice ReDb, não pelo hash possivelmente divergente da `ContractKey`. O lock compartilhado serializa store/remove no processo; blobs ainda referenciados são preservados e falha ao apagar arquivo deixa a linha válida para retry. Erro de scan depois da remoção antecipada de uma linha própria malformada mantém o limite P174; blobs sob valor corrompido ilegível podem ficar retidos sem sweep global. Testes-fonte lidos, não executados; nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P180-FREENET-INDEXED-WASM-RECLAIM-REVIEW-2026-12-12.md).
