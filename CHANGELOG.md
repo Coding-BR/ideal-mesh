@@ -37,6 +37,7 @@
 - P125 rastreou backpressure de eventos de mapping: DNS aguarda espaço no canal limitado enquanto o consumidor processa operações proxy NDP em série. Fila cheia e subprocesso local lento podem prolongar a resposta; sem reprodução, build ou testes.
 - P126 revisou supervisão durante subprocesso proxy NDP: SIGTERM/SIGINT e término do NAT worker só são tratados depois que o comando retorna; se ultrapassar o prazo externo, o cleanup pode não iniciar. Sem reprodução, build ou testes.
 - P127 revisou o resultado do cleanup NAT: timeout/desconexão retorna `Ok(())`; erro confirmado vira warning sem mudar exit code. O gateway sempre registra “shutdown complete”; estado residual não observado, sem build ou testes.
+- P128 encontrou canal unbounded de comandos NatDriver; backlog pode crescer se a produção de mappings superar rebuilds do worker e também atrasar Stop. Condicional, sem medição, build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

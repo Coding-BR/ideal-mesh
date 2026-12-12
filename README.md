@@ -51,6 +51,7 @@
 - docs/analysis/A00-P125-FIPS-GATEWAY-MAPPING-EVENT-BACKPRESSURE-REVIEW-2026-12-12.md: envio de evento de mapping aguarda espaço no canal de 64 itens; fila cheia e consumidor local lento podem prolongar a resposta DNS.
 - docs/analysis/A00-P126-FIPS-GATEWAY-SHUTDOWN-DURING-IP-COMMAND-REVIEW-2026-12-12.md: loop principal aguarda subprocesso proxy NDP antes de rever sinais e falhas; parada pode exceder o prazo externo antes de iniciar cleanup.
 - docs/analysis/A00-P127-FIPS-GATEWAY-NAT-CLEANUP-TIMEOUT-REVIEW-2026-12-12.md: timeout/desconexão retorna sucesso, erro confirmado vira warning sem ajustar exit code; o gateway sempre registra “shutdown complete”, sem garantir remoção da tabela.
+- docs/analysis/A00-P128-FIPS-GATEWAY-NAT-COMMAND-BACKLOG-REVIEW-2026-12-12.md: NatDriver usa fila unbounded; produtor pode acumular comandos durante rebuild lento, e Stop entra atrás do backlog.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.

@@ -238,3 +238,5 @@ Atualização de 12/12/2026 — P125: [backpressure do canal de eventos](../anal
 Atualização de 12/12/2026 — P126: [supervisão durante operação proxy NDP](../analysis/A00-P126-FIPS-GATEWAY-SHUTDOWN-DURING-IP-COMMAND-REVIEW-2026-12-12.md): durante `output().await`, o loop principal não reavalia SIGTERM/SIGINT nem as tasks supervisionadas. Se o comando exceder o prazo do serviço, o cleanup pode não começar; não reproduzido; gate A00 PENDENTE.
 
 Atualização de 12/12/2026 — P127: [resultado do cleanup NAT](../analysis/A00-P127-FIPS-GATEWAY-NAT-CLEANUP-TIMEOUT-REVIEW-2026-12-12.md): `NatDriver` transforma timeout/desconexão em `Ok(())`; erro confirmado vira warning sem alterar exit code. O gateway sempre registra shutdown concluído, sem confirmar remoção. Persistência no kernel não foi observada; gate A00 PENDENTE.
+
+Atualização de 12/12/2026 — P128: [backlog de comandos NAT](../analysis/A00-P128-FIPS-GATEWAY-NAT-COMMAND-BACKLOG-REVIEW-2026-12-12.md): `NatDriver` usa fila unbounded e drena comandos antes de cada rebuild. Se produção exceder o worker, memória/latência podem crescer e Stop pode aguardar backlog. Efeito condicional, não medido; gate A00 PENDENTE.

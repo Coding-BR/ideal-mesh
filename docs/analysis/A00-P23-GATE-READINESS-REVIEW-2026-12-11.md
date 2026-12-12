@@ -169,3 +169,7 @@ P126 nota que o loop principal espera o comando `ip` antes de voltar a seleciona
 ## Atualização do estado — 12/12/2026 (P127)
 
 P127 verifica o timeout NAT de 10 s: timeout/desconexão em `NatDriver::shutdown` retorna `Ok(())`; erro confirmado vira warning sem alterar exit code. O binário sempre emite “shutdown complete”. Testes de worker cobrem erro/limite, mas não a semântica de log/exit do binário. O comentário prevê substituição da tabela no próximo start, mas uma parada sem restart não confirma remoção. Sem estado do kernel, tráfego ou runtime; não se afirma regra residual ou exposição. Gate A00 segue pendente. [Relatório P127](A00-P127-FIPS-GATEWAY-NAT-CLEANUP-TIMEOUT-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P128)
+
+P128 confirma que `NatDriver` usa canal Crossbeam unbounded e drena os comandos pendentes num `Vec` antes de aplicar um rebuild. O worker pode esperar segundos pelo kernel; `MAPPING_CEILING=1000` limita mappings atuais, não a quantidade histórica de eventos durante churn. Se a produção superar o worker, backlog e memória podem crescer, e Stop usa a mesma fila; taxa/throughput não foram medidos. Teste-fonte cobre nove comandos no batching, não crescimento contínuo. Sem execução; matriz N/D e gate A00 pendentes. [Relatório P128](A00-P128-FIPS-GATEWAY-NAT-COMMAND-BACKLOG-REVIEW-2026-12-12.md).
