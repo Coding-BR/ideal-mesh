@@ -147,3 +147,5 @@ Atualização de 11/12/2026 — P79: [ordem de replies e FD](../analysis/A00-P79
 Atualização de 11/12/2026 — P80: [lifecycle da API nativa no shutdown](../analysis/A00-P80-FIPS-NATIVE-API-SHUTDOWN-LIFECYCLE-REVIEW-2026-12-11.md) encontra `accept_loop` detached e sem cancelamento quando o RX loop retorna. Se o runtime do host permanece vivo, o socket pode sobreviver ao Node e bloquear rebind; API opt-in, sem reprodução, gate A00 pendente.
 
 Atualização de 11/12/2026 — P81: [restart do registry nativo](../analysis/A00-P81-FIPS-NATIVE-REGISTRY-RESTART-REVIEW-2026-12-11.md) encontra `Stopped` elegível a novo start, mas o registry persiste no mesmo objeto; portas antigas podem seguir ocupadas. O caminho de sink/FD não foi reproduzido; gate A00 pendente.
+
+Atualização de 11/12/2026 — P82: [replay window em ARM 32-bit](../analysis/A00-P82-FIPS-REPLAY-WINDOW-32BIT-REVIEW-2026-12-11.md) encontra casts que podem fazer `diff` acima de `2^32` reaparecer dentro de 2048 slots. O workflow declara cross-check armv7 e o script local permite Cortex-A7; requer peer autenticado, sem build ou resultado de CI verificados, gate A00 pendente.

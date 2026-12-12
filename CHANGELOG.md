@@ -33,6 +33,7 @@
 - P79 identificou uma precondição de ordem não imposta para replies com `SCM_RIGHTS`: cliente raw que faz pipeline pode soltar cedo o último FD retido pelo daemon; risco condicional no macOS. A biblioteca cliente serializa a troca; sem reprodução.
 - P80 encontrou o listener nativo em task detached do RX loop, sem cancelamento/JoinHandle supervisionado. Com API habilitada e runtime do host ainda ativo após o Node parar, o socket pode continuar ocupado e impedir novo bind do mesmo caminho; sem reprodução.
 - P81 encontrou que `Stopped` permite restart do mesmo Node, mas o registry nativo não é limpo/recriado no stop/start. Portas podem continuar reservadas por entradas antigas; efeito em sinks/FDs não foi reproduzido.
+- P82 encontrou narrowing de `u64` para `usize` antes do limite da replay window, permitindo alias de counters antigos em ARM 32-bit após salto alto autenticado. O CI declara cross-check armv7 e o script local seleciona Cortex-A7; sucesso dos jobs, build ou artefato ARM32 não foram verificados, sem reprodução.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
