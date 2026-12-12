@@ -2,7 +2,7 @@
 
 Data: 12/12/2026
 
-Estado: leitura estática do workflow, script de empacotamento, `Cargo.toml` e notas do FIPS `v0.5.3`, commit `f4a5b4a8e61e340e6be7551608109a5c399f8353`. Nenhum workflow, build, teste ou publicação foi executado. Configurações reais do GitHub e estado da página no crates.io não foram consultados.
+Estado: leitura estática do workflow, script de empacotamento, `Cargo.toml` e notas do FIPS `v0.5.3`, commit `f4a5b4a8e61e340e6be7551608109a5c399f8353`, mais consulta pontual ao endpoint público do crates.io em 12/12/2026. Nenhum workflow, build, teste ou publicação foi executado. Configurações reais do GitHub não foram consultadas.
 
 ## Conclusão
 
@@ -14,6 +14,8 @@ O script cobre verificações úteis antes da publicação: nome e versão em re
 
 Classificação: gate de publicação com validações de conteúdo e metadados, mas com vínculo incompleto entre o arquivo checado e os bytes publicados. Lacuna estática de cadeia de suprimento; nenhuma vulnerabilidade ou divergência concreta foi confirmada.
 
+Uma consulta ao registry encontrou `fips-mesh 0.5.3` publicado em 16/10/2026 e não marcado como yanked. O endpoint informa SHA-256 `979b7a14266ce32a783e3c1e78ff796b7a6efc165cbacc7ed47d1d95610cab51`; o archive servido pelo endpoint de download tinha 2.321.718 bytes e produziu o mesmo SHA-256. Isso confirma consistência entre a resposta de metadados e os bytes que o registry serviu nesta consulta. Como ambos vêm do mesmo registry, não é uma atestação independente e não prova que sejam os bytes criados/testados pelo job de CI.
+
 ## Evidência observada
 
 - `.github/workflows/crate.yml` dispara em `maint`, tags `v*` e `workflow_dispatch`; o job de checagem envia `target/crate-check/*.crate` como artefato.
@@ -23,6 +25,7 @@ Classificação: gate de publicação com validações de conteúdo e metadados,
 - As limitações estão documentadas no próprio script: decisões dependentes do upload real e arquivos fora de `include` não lidos por build/testes não são cobertos.
 - `Cargo.toml` inclui `/src/**`, `/build.rs`, `/benches/**`, README, licença, changelog e `/packaging/**`; o harness e o restante de `docs/` ficam fora do pacote.
 - As notas `v0.5.3` descrevem o crate como opção para embutir a biblioteca e alertam que `cargo install` não instala serviços, configuração, grupo ou setup DNS necessários ao daemon.
+- Consulta pontual ao API do crates.io confirmou versão `0.5.3`, licença MIT, estado `yanked = false`, data de publicação e checksum; o hash do archive baixado em memória coincidiu com o valor da API.
 
 ## Recomendações para o Ideal Mesh
 
@@ -32,11 +35,12 @@ Classificação: gate de publicação com validações de conteúdo e metadados,
 
 ## Limites
 
-- Apenas os arquivos versionados no commit fixado foram lidos. Não foram consultados workflows executados, logs, releases reais, regras de proteção, configuração do ambiente, escopo efetivo do token, proprietários do crate ou conteúdo publicado no crates.io.
+- Apenas os arquivos versionados no commit fixado e os endpoints públicos da versão `0.5.3` foram consultados. Não foram examinados workflows/logs, regras de proteção, configuração do ambiente, escopo efetivo do token ou propriedade do crate. A coincidência do checksum do registry com o archive servido não o compara ao artefato da CI.
 - Não foram executados `testing/check-crate.sh`, Cargo, build, testes, upload ou publicação.
 - Sem nota de adoção ou mudança de arquitetura/dependências. Gate A00 continua PENDENTE.
 
 ## Referências fixadas
 
 - FIPS `v0.5.3`, commit `f4a5b4a8e61e340e6be7551608109a5c399f8353`: [triggers e job de checagem](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/.github/workflows/crate.yml#L10-L50); [condição, ambiente e comando de publicação](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/.github/workflows/crate.yml#L52-L81); [limites declarados pelo script](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/testing/check-crate.sh#L7-L38); [checagens, empacotamento e teste do crate](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/testing/check-crate.sh#L82-L145); [nome, versão, metadados e lista de inclusão](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/Cargo.toml#L1-L34); [uso e limites de `cargo install`](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/docs/releases/release-notes-v0.5.3.md#L130-L139); [crate para embedding](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/docs/releases/release-notes-v0.5.3.md#L232-L240).
+- [Metadados públicos do `fips-mesh 0.5.3`](https://crates.io/api/v1/crates/fips-mesh/0.5.3); [archive servido pelo registry](https://crates.io/api/v1/crates/fips-mesh/0.5.3/download). SHA-256 comparado em memória em 12/12/2026.
 - [P91 — confiança nos artefatos de release](A00-P91-FIPS-RELEASE-ARTIFACT-TRUST-REVIEW-2026-12-11.md); [P92 — fonte e publicação AUR](A00-P92-FIPS-AUR-SOURCE-AND-PUBLISH-REVIEW-2026-12-11.md); [P93 — fonte e validação do flake NixOS](A00-P93-FIPS-NIXOS-FLAKE-SOURCE-REVIEW-2026-12-12.md).
