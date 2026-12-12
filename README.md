@@ -95,6 +95,7 @@
 - docs/analysis/A00-P82-FIPS-REPLAY-WINDOW-32BIT-REVIEW-2026-12-11.md: casts `u64`→`usize` antes do limite de replay podem aceitar counters antigos após alias em ARM 32-bit; o workflow declara cross-check armv7 e o script local permite Cortex-A7. CI, build e artefatos ARM32 não verificados.
 - docs/analysis/A00-P83-FIPS-REPLAY-WINDOW-REKEY-REACHABILITY-REVIEW-2026-12-11.md: rekey default usa mensagens enviadas localmente ou idade da sessão, sem teto rígido sobre counter recebido; valores grandes/desativação podem adiar a rotação. P82 permanece condicional.
 - docs/analysis/A00-P84-FIPS-REPLAY-WINDOW-LAYER-OWNERSHIP-REVIEW-2026-12-11.md: corrige P82 para counters FMP e FSP; analisa o ownership do replay no worker Unix e o rekey FMP. Não foi identificada concorrência entre janelas no caminho estático.
+- docs/analysis/A00-P85-FIPS-DECRYPT-WORKER-REGISTRATION-RETRY-REVIEW-2026-12-11.md: sob fila cheia, a sessão segue pelo decrypt inline, mas os pacotes seguintes não repetem o registro do worker para a mesma chave; o log de retry não corresponde ao fluxo estático. Efeito de desempenho não medido.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
