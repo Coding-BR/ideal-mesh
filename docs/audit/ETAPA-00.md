@@ -206,3 +206,5 @@ Atualização de 12/12/2026 — P109: [inventário `unsafe`/FFI do FIPS](../anal
 Atualização de 12/12/2026 — P110: [socket Netlink próprio do gateway FIPS](../analysis/A00-P110-FIPS-GATEWAY-NETLINK-SOCKET-REVIEW-2026-12-12.md) tem ponteiros/limites revistos estaticamente e truncagem checada antes do parser; sem discrepância de memória confirmada no recorte. `rustables`, outras fronteiras e o gate A00 continuam pendentes.
 
 Atualização de 12/12/2026 — P111: [parser DNS de `IPV6_PKTINFO` do FIPS](../analysis/A00-P111-FIPS-DNS-PKTINFO-ALIGNMENT-REVIEW-2026-12-12.md) usa storage sem alinhamento explícito antes de criar referência `cmsghdr`; UB é condicional ao endereço real e não foi reproduzido. `MSG_CTRUNC` também não é tratado; sem gatilho atual de truncagem demonstrado. Gate A00 PENDENTE.
+
+Atualização de 12/12/2026 — P112: [ciclo de vida do `Batch` `rustables` no FIPS](../analysis/A00-P112-FIPS-RUSTABLES-BATCH-LIFETIME-REVIEW-2026-12-12.md) localiza o parser no cleanup e distingue-o da serialização no rebuild. O lifetime/aliasing do writer persistido como `'static` requer revisão do mantenedor; sem confirmação dinâmica de UB nem exploração. Gate A00 PENDENTE.
