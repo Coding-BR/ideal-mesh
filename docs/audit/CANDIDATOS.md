@@ -237,3 +237,5 @@ Atualização de 12/12/2026: [P112 rastreia o lifetime do `Batch` `rustables` no
 Atualização de 12/12/2026: [P113 revisa ancillary data e truncagem no UDP Linux do FIPS](../analysis/A00-P113-FIPS-LINUX-UDP-ANCILLARY-AND-TRUNCATION-REVIEW-2026-12-12.md): `cmsghdr` é acessado a partir de storage `u8` sem alinhamento expresso; `MSG_TRUNC`/`MSG_CTRUNC` não são avaliados antes do encaminhamento/contagem. O parser FMP compara comprimentos e autentica frames; sem bypass demonstrado.
 
 Atualização de 12/12/2026: [P114 revisa a passagem SCM_RIGHTS no FIPS](../analysis/A00-P114-FIPS-UNIX-FD-PASSING-REVIEW-2026-12-12.md): storage alinhado, descritores com ownership RAII e erro em MSG_CTRUNC; nenhum vazamento confirmado. MSG_TRUNC não é exposto no accept e continua como robustez residual.
+
+Atualização de 12/12/2026: [P115 revisa EINTR nos sockets locais do FIPS](../analysis/A00-P115-FIPS-UNIX-SOCKET-EINTR-REVIEW-2026-12-12.md): recv/send/sendmsg internos não repetem o errno; chamadas interrompidas podem fechar fluxo/listener, parar o writer ou falhar o handoff. Condição local não reproduzida; sem caminho remoto demonstrado.

@@ -24,6 +24,7 @@
 - P112 rastreou `rustables::Batch` no cleanup do gateway e identificou um invariante de lifetime/aliasing não validado entre writer `'static` e seu buffer boxed durante finalização/destruição. Não confirma UB nem exploração; P57/alinhamento segue separado. Sem build ou testes.
 - P113 revisou o receptor UDP Linux: o cmsg buffer `u8` não expressa alinhamento de `cmsghdr` e o caminho não verifica `MSG_TRUNC`/`MSG_CTRUNC`. O prefixo segue para validações FMP; nenhum bypass foi demonstrado. Sem build ou testes.
 - P114 revisou a passagem SCM_RIGHTS: buffer alinhado, ownership RAII e erro em MSG_CTRUNC; nenhum vazamento confirmado. A flag MSG_TRUNC não chega a accept e permanece robustez residual. Sem build ou testes.
+- P115 encontrou tratamento desigual de EINTR: recv/send/sendmsg internos podem virar fechamento de fluxo/listener ou saída do writer. Risco condicional local, sem reprodução; cliente e fdpass::recv repetem EINTR. Sem build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

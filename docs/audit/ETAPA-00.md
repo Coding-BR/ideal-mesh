@@ -212,3 +212,5 @@ Atualização de 12/12/2026 — P112: [ciclo de vida do `Batch` `rustables` no F
 Atualização de 12/12/2026 — P113: [recepção UDP Linux do FIPS](../analysis/A00-P113-FIPS-LINUX-UDP-ANCILLARY-AND-TRUNCATION-REVIEW-2026-12-12.md) usa cmsg storage sem alinhamento expresso e não inspeciona flags de truncagem antes de encaminhar o comprimento copiado. Validações de tamanho FMP e AEAD vêm depois; nenhum bypass foi demonstrado. Gate A00 PENDENTE.
 
 Atualização de 12/12/2026 — P114: [passagem de descritores SCM_RIGHTS do FIPS](../analysis/A00-P114-FIPS-UNIX-FD-PASSING-REVIEW-2026-12-12.md) usa buffer explicitamente alinhado e fecha descritores recebidos no erro MSG_CTRUNC. Não foi confirmada falha Linux; MSG_TRUNC não chega ao accept, sem gatilho remoto observado. Gate A00 PENDENTE.
+
+Atualização de 12/12/2026 — P115: [EINTR nos sockets locais FIPS](../analysis/A00-P115-FIPS-UNIX-SOCKET-EINTR-REVIEW-2026-12-12.md) não é repetido em recv/send/sendmsg internos; os callpaths podem encerrar fluxo/listener, writer ou handoff. Efeito local condicional, sem reprodução nem gatilho remoto demonstrado. Gate A00 PENDENTE.
