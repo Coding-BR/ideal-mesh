@@ -38,6 +38,8 @@ P130 revisa o custo do snapshot conntrack: proc materializa o arquivo inteiro e 
 
 P131 revisa shutdown enquanto o tick aguarda I/O: a task observa o watch depois de terminar o branch selecionado; o processo aguarda `tick_task` antes do estado final e dos cleanups de rede/NAT. Prazo excedido depende da duração local e não foi reproduzido. Critérios e notas N/D. [Relatório](../analysis/A00-P131-FIPS-GATEWAY-SHUTDOWN-WAITS-FOR-CONNTRACK-REVIEW-2026-12-12.md).
 
+P132 revisa startup depois de instalar NAT e rota: uma sondagem e até três leituras completas conntrack precedem o loop que seleciona SIGTERM/SIGINT. Se o serviço exceder o prazo externo antes de chegar a esse loop, pode ser encerrado sem executar cleanup. Atraso e estado residual não foram observados; critérios e notas N/D. [Relatório](../analysis/A00-P132-FIPS-GATEWAY-STARTUP-CONNTRACK-SIGNAL-REVIEW-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.

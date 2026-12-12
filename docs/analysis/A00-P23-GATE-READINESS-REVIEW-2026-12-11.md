@@ -185,3 +185,7 @@ P130 confirma que o tick periódico a cada 10 s lê `/proc/net/nf_conntrack` int
 ## Atualização do estado — 12/12/2026 (P131)
 
 P131 observa que o watch de shutdown não cancela o branch atual do tick: a task espera leitura conntrack e possível gravação de estado, e só depois verifica a parada. O processo principal faz `tick_task.await` antes de salvar o estado final e chamar cleanup de proxy NDP/NAT. Se esse await ultrapassar o prazo externo, cleanup pode não começar; a duração real não foi medida. Sem teste, serviço ou kernel; matriz N/D e gate A00 pendentes. [Relatório P131](A00-P131-FIPS-GATEWAY-SHUTDOWN-WAITS-FOR-CONNTRACK-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P132)
+
+P132 encontra a sondagem de fonte conntrack e três snapshots de aquecimento após criação da tabela NAT e rota, mas antes da primeira seleção de SIGTERM/SIGINT no loop principal. São até quatro leituras integrais e um save síncrono de estado nessa janela. Se uma parada recebida nela exceder o timeout do pacote, SIGKILL pode ocorrer antes de `net_setup.cleanup()` e `nat_driver.shutdown()`. Prazo/estado de kernel não foram observados; sem reprodução, matriz N/D e gate A00 pendentes. [Relatório P132](A00-P132-FIPS-GATEWAY-STARTUP-CONNTRACK-SIGNAL-REVIEW-2026-12-12.md).

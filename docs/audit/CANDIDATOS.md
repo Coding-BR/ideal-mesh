@@ -271,3 +271,5 @@ Atualização de 12/12/2026: [P129 revisa erro de leitura conntrack](../analysis
 Atualização de 12/12/2026: [P130 revisa o custo do snapshot conntrack](../analysis/A00-P130-FIPS-GATEWAY-CONNTRACK-SNAPSHOT-COST-REVIEW-2026-12-12.md): o gateway lê todas as linhas proc ou percorre o dump IPv6 Netlink a cada tick de 10 s, sem filtrar pelo pool nem impor orçamento local. CPU/heap acompanham a tabela; o efeito em deployment não foi medido.
 
 Atualização de 12/12/2026: [P131 revisa shutdown durante o tick](../analysis/A00-P131-FIPS-GATEWAY-SHUTDOWN-WAITS-FOR-CONNTRACK-REVIEW-2026-12-12.md): o sinal de parada não interrompe awaits do branch atual; o processo aguarda `tick_task` antes do cleanup de rede/NAT. Atraso acima do prazo externo depende do tempo de leitura/gravação e não foi reproduzido.
+
+Atualização de 12/12/2026: [P132 revisa sinal durante startup](../analysis/A00-P132-FIPS-GATEWAY-STARTUP-CONNTRACK-SIGNAL-REVIEW-2026-12-12.md): depois de criar tabela NAT e rota, o processo faz uma sondagem e até três leituras conntrack antes do loop de sinais. Se uma parada superar o prazo externo, cleanup pode não começar; cenário condicional e não reproduzido.
