@@ -10,6 +10,7 @@
 - P98 registrou que `interest_expired` emite uma entrada por relação contrato-peer, sem `peer_id` local explícito e sob o rate limit operacional; snapshot vizinho contém somente contagens. Sem acesso ao collector, builds ou testes.
 - P99 revisou o probe DNS externo opcional: UDP para `1.1.1.1:53` a cada segundo, com rollups de RTT ligados ao `peer_id`; `true` persistido não pode ser desligado por `false` via CLI/env. Sem tráfego, builds ou testes.
 - P100 revisou o probe opt-in de TX do host: taxas agregadas por nó incluem interfaces não-loopback e podem superestimar tráfego alheio ao Freenet em hosts com containers. Sem medição, tráfego, builds ou testes.
+- P101 revisou `transport_snapshot`: séries agregadas identificadas pelo `peer_id` local são configuráveis em 30 s por padrão (0 desativa); não foram encontrados endereços ou IDs remotos no schema, mas as métricas ainda permitem inferir atividade/condições de rede. Sem builds, testes, tráfego ou acesso ao collector.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

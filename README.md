@@ -24,6 +24,7 @@
 - docs/analysis/A00-P98-FREENET-INTEREST-EXPIRATION-TELEMETRY-REVIEW-2026-12-12.md: `interest_expired` liga contrato e peer por entrada expirada; o envelope não contém `peer_id` local e o evento está sujeito ao limite operacional.
 - docs/analysis/A00-P99-FREENET-REFERENCE-PING-PRIVACY-REVIEW-2026-12-12.md: probe externo opcional envia DNS UDP fixo a cada segundo e atribui rollups ao `peer_id`; `true` no arquivo não pode ser desligado com `false` via CLI/env.
 - docs/analysis/A00-P100-FREENET-INTERFACE-TRAFFIC-TELEMETRY-REVIEW-2026-12-12.md: probe opt-in envia taxas agregadas de TX do host associadas ao `peer_id`; em hosts com interfaces virtuais, o valor de tráfego externo ao Freenet pode ser um limite superior.
+- docs/analysis/A00-P101-FREENET-TRANSPORT-SNAPSHOT-TELEMETRY-REVIEW-2026-12-12.md: `transport_snapshot` exporta métricas agregadas de transporte por `peer_id` local, sem ID/endereço remoto observado no schema; alta dimensionalidade ainda permite inferir atividade e condições de rede.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
