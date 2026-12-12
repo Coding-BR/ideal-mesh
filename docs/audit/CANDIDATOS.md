@@ -41,6 +41,8 @@ Atualização de 12/12/2026 — P162: no FIPS v0.5.3, `IdentityConfig`/`Config` 
 
 Atualização de 12/12/2026 — P163: no Freenet v0.2.176, `Config` deriva `Debug`, mas `Secrets` usa formatação manual redigida e Serde pula keypair/cipher/nonce; `SecretArgs` guarda caminhos. O teste-fonte cobre cipher e nonce, sem validar especificamente a keypair. Paths podem aparecer em diagnóstico; ficha parcial, sem nota ou adoção. [Relatório](../analysis/A00-P163-FREENET-CONFIG-SECRET-DEBUG-REDACTION-REVIEW-2026-12-12.md).
 
+Atualização de 12/12/2026 — P164: no Freenet v0.2.177, `service report` envia apenas após confirmação ou `--yes`; o resumo não detalha todos os campos solicitados (inclui todos os contratos hospedados, IDs de peers conectados, `client_id` e contagens). O destino customizado pode ser HTTP; sem envio, teste ou acesso ao servidor observados. [Relatório](../analysis/A00-P164-FREENET-DIAGNOSTIC-REPORT-PRIVACY-CONSENT-REVIEW-2026-12-12.md).
+
 Atualização de 11/12/2026: [A00-P12-VEILID-PEER-AUTH-BOOTSTRAP](../analysis/A00-P12-VEILID-PEER-AUTH-BOOTSTRAP-2026-12-11.md) rastreia assinatura de peer info e envelope, validação do remetente RPC e confiança inicial de bootstrap. A lista vazia de chaves de bootstrap permite registros sem autenticação do emissor; sem notas ou adoção.
 
 Atualização de 11/12/2026: [A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP](../analysis/A00-P13-IDENTITY-AUTH-REQUIREMENTS-MAP-2026-12-11.md) relaciona esses achados com os requisitos normativos; nenhum candidato demonstrou sozinho a pilha completa e a matriz continua N/D.
