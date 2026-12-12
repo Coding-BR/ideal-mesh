@@ -158,3 +158,5 @@ Atualização de 11/12/2026: [P72 compara MTU local e MTU de rota na API nativa]
 Atualização de 11/12/2026: [P73 revisa backpressure do encrypt worker Linux](../analysis/A00-P73-FIPS-LINUX-ENCRYPT-WORKER-BACKPRESSURE-REVIEW-2026-12-11.md): Linux ignora `drop_on_backpressure` e o retorno do pacer; se retry de `sendmmsg` persiste até encher a fila bounded por worker, o dispatch síncrono pode pausar o RX. Duração/impacto não reproduzidos.
 
 Atualização de 11/12/2026: [P74 revisa o retry `WouldBlock` no macOS](../analysis/A00-P74-FIPS-MACOS-WOULDBLOCK-RETRY-REVIEW-2026-12-11.md): o pacer reinicia os contadores e retorna `false` nesse erro, portanto `drop_after` não encerra o envio individual que permanece recebendo `WouldBlock`. Efeito/duração em runtime não reproduzidos.
+
+Atualização de 11/12/2026: [P75 revisa envio UDP no fallback Windows](../analysis/A00-P75-FIPS-WINDOWS-UDP-ASYNC-SEND-RX-WAIT-REVIEW-2026-12-11.md): o caminho inline aguarda `send_to` dentro do processamento RX; se o socket não estiver pronto, os outros branches desse loop ficam sem avançar até o await terminar. Sem runtime.

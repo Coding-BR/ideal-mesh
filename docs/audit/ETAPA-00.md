@@ -133,3 +133,5 @@ Atualização de 11/12/2026 — P72: [MTU por rota na API nativa](../analysis/A0
 Atualização de 11/12/2026 — P73: [backpressure no encrypt worker Linux](../analysis/A00-P73-FIPS-LINUX-ENCRYPT-WORKER-BACKPRESSURE-REVIEW-2026-12-11.md) confirma estaticamente que o retry `sendmmsg` ignora a flag de descarte e o retorno do pacer; dispatch ao canal cheio é síncrono no produtor RX. Impacto depende de pressão sustentada; sem runtime, gate A00 pendente.
 
 Atualização de 11/12/2026 — P74: [retry `WouldBlock` no macOS](../analysis/A00-P74-FIPS-MACOS-WOULDBLOCK-RETRY-REVIEW-2026-12-11.md) identifica que o pacer zera os contadores e retorna `false` para esse erro, então o limite de descarte não encerra o loop de envio individual. Condicional ao syscall persistir; sem runtime, gate A00 pendente.
+
+Atualização de 11/12/2026 — P75: [envio UDP no fallback Windows](../analysis/A00-P75-FIPS-WINDOWS-UDP-ASYNC-SEND-RX-WAIT-REVIEW-2026-12-11.md) rastreia o await de `send_to` até o processamento de pacote no `rx_loop`. Se a escrita ficar pendente, os outros branches do mesmo loop aguardam; duração não medida, gate A00 pendente.

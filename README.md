@@ -85,6 +85,7 @@
 - docs/analysis/A00-P72-FIPS-NATIVE-API-PATH-MTU-REVIEW-2026-12-11.md: a API nativa anuncia e aplica o MTU local dos transports, enquanto o TUN também aplica o MTU aprendido por sessão; flows nativos e datagramas pendentes não acompanham essa redução dinâmica.
 - docs/analysis/A00-P73-FIPS-LINUX-ENCRYPT-WORKER-BACKPRESSURE-REVIEW-2026-12-11.md: o caminho Linux ignora `drop_on_backpressure` e o retorno do pacer no retry `sendmmsg`; sob pressão persistente, a fila de 1024 jobs pode deixar o dispatch síncrono bloquear o RX.
 - docs/analysis/A00-P74-FIPS-MACOS-WOULDBLOCK-RETRY-REVIEW-2026-12-11.md: no macOS, o pacer zera os contadores para `WouldBlock`, então o limite de descarte não alcança esse erro e o envio individual segue em retry com `yield_now()`.
+- docs/analysis/A00-P75-FIPS-WINDOWS-UDP-ASYNC-SEND-RX-WAIT-REVIEW-2026-12-11.md: no Windows, o fallback inline aguarda o `send_to` UDP dentro do processamento de pacote do `rx_loop`; se o socket não estiver pronto, outros branches do mesmo loop podem atrasar.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
