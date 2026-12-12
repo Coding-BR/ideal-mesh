@@ -56,6 +56,7 @@
 - docs/analysis/A00-P130-FIPS-GATEWAY-CONNTRACK-SNAPSHOT-COST-REVIEW-2026-12-12.md: coleta o conntrack integral do namespace a cada 10 s; o ceiling de mappings não limita custo conforme a tabela. Impacto em CPU/heap/tick não medido.
 - docs/analysis/A00-P131-FIPS-GATEWAY-SHUTDOWN-WAITS-FOR-CONNTRACK-REVIEW-2026-12-12.md: shutdown aguarda a task do tick, que pode terminar leitura conntrack e gravação pendentes antes de cleanup; atraso além do prazo externo não foi reproduzido.
 - docs/analysis/A00-P132-FIPS-GATEWAY-STARTUP-CONNTRACK-SIGNAL-REVIEW-2026-12-12.md: NAT/rota são instalados antes de até quatro leituras conntrack de startup, sem tratar sinal durante elas; SIGKILL antes do loop pode impedir cleanup. Condicional, sem reprodução.
+- docs/analysis/A00-P133-FIPS-GATEWAY-SEQUENTIAL-NETWORK-CLEANUP-DEADLINE-REVIEW-2026-12-12.md: cleanup percorre serialmente as entradas proxy NDP e a rota antes de iniciar Stop NAT, sem deadline global; exceder o prazo externo pode impedir essa remoção. Duração e estado residual não foram observados.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.

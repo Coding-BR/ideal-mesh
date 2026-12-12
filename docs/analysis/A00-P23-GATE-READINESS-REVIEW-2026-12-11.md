@@ -189,3 +189,7 @@ P131 observa que o watch de shutdown não cancela o branch atual do tick: a task
 ## Atualização do estado — 12/12/2026 (P132)
 
 P132 encontra a sondagem de fonte conntrack e três snapshots de aquecimento após criação da tabela NAT e rota, mas antes da primeira seleção de SIGTERM/SIGINT no loop principal. São até quatro leituras integrais e um save síncrono de estado nessa janela. Se uma parada recebida nela exceder o timeout do pacote, SIGKILL pode ocorrer antes de `net_setup.cleanup()` e `nat_driver.shutdown()`. Prazo/estado de kernel não foram observados; sem reprodução, matriz N/D e gate A00 pendentes. [Relatório P132](A00-P132-FIPS-GATEWAY-STARTUP-CONNTRACK-SIGNAL-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P133)
+
+P133 encontra uma nova espera após o shutdown normal alcançar a limpeza: cada remoção proxy NDP aguarda `ip` serialmente, a rota vem depois, e só então o gateway chama Stop NAT com timeout de worker de 10 s. Se o tempo agregado exceder o prazo externo restante, o processo pode ser encerrado antes de iniciar o cleanup da tabela; tempos e estado residual não foram observados. P126/P131 cobrem waits anteriores, P127 a confirmação NAT já iniciada. Sem build/testes, matriz N/D e gate A00 pendentes. [Relatório P133](A00-P133-FIPS-GATEWAY-SEQUENTIAL-NETWORK-CLEANUP-DEADLINE-REVIEW-2026-12-12.md).
