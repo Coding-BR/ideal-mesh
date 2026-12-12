@@ -165,3 +165,7 @@ P125 encontra uma segunda espera serial no caminho DNS: eventos de mapping usam 
 ## Atualização do estado — 12/12/2026 (P126)
 
 P126 nota que o loop principal espera o comando `ip` antes de voltar a selecionar SIGTERM/SIGINT, término do worker NAT ou encerramento DNS. Cleanup ocorre depois da saída desse loop. systemd configura 15 s e o init OpenWrt 3 s para parada forçada; não foi verificado comportamento real do subprocesso nesses prazos. Risco condicional de cleanup atrasado/omitido, sem regra residual demonstrada. Teste de gateway revisado cobre parada normal, não `ip` pendente. Sem execução; matriz N/D e gate A00 seguem pendentes. [Relatório P126](A00-P126-FIPS-GATEWAY-SHUTDOWN-DURING-IP-COMMAND-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P127)
+
+P127 verifica o timeout NAT de 10 s: timeout/desconexão em `NatDriver::shutdown` retorna `Ok(())`; erro confirmado vira warning sem alterar exit code. O binário sempre emite “shutdown complete”. Testes de worker cobrem erro/limite, mas não a semântica de log/exit do binário. O comentário prevê substituição da tabela no próximo start, mas uma parada sem restart não confirma remoção. Sem estado do kernel, tráfego ou runtime; não se afirma regra residual ou exposição. Gate A00 segue pendente. [Relatório P127](A00-P127-FIPS-GATEWAY-NAT-CLEANUP-TIMEOUT-REVIEW-2026-12-12.md).

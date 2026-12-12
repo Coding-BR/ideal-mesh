@@ -28,6 +28,8 @@ P125 revisa a entrega de eventos de mapping: DNS aguarda `send().await` em canal
 
 P126 revisa supervisão do gateway: o loop principal não reavalia sinais ou falha do NAT/DNS enquanto aguarda `ip -6 neigh`; se a espera superar o prazo de parada, cleanup pode não iniciar. Efeito condicional, não reproduzido; critérios e notas N/D. [Relatório](../analysis/A00-P126-FIPS-GATEWAY-SHUTDOWN-DURING-IP-COMMAND-REVIEW-2026-12-12.md).
 
+P127 revisa o resultado de cleanup NAT: timeout/desconexão retorna `Ok(())`; erro confirmado vira warning sem mudar exit code; o gateway sempre registra “shutdown complete”. Remoção da tabela não é confirmada nesses caminhos. Estado residual é possível, não observado; P112 sobre `Batch::send` é independente. Critérios e notas N/D. [Relatório](../analysis/A00-P127-FIPS-GATEWAY-NAT-CLEANUP-TIMEOUT-REVIEW-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.

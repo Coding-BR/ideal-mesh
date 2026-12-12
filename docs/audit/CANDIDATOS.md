@@ -261,3 +261,5 @@ Atualização de 12/12/2026: [P124 revisa serialização no listener DNS](../ana
 Atualização de 12/12/2026: [P125 revisa backpressure de eventos de mapping](../analysis/A00-P125-FIPS-GATEWAY-MAPPING-EVENT-BACKPRESSURE-REVIEW-2026-12-12.md): o handler DNS espera `send().await` no canal de 64 eventos. Consumidor serial aguarda subprocesso `ip` sem timeout local no recorte; se a fila saturar, a resposta DNS pode ficar pendente. Efeito condicional; sem reprodução.
 
 Atualização de 12/12/2026: [P126 revisa supervisão durante comando `ip`](../analysis/A00-P126-FIPS-GATEWAY-SHUTDOWN-DURING-IP-COMMAND-REVIEW-2026-12-12.md): o loop só reavalia sinais, término do worker NAT e encerramento DNS após `output().await`. Uma operação proxy NDP que ultrapasse o prazo externo pode atrasar ou impedir cleanup; cenário não reproduzido.
+
+Atualização de 12/12/2026: [P127 revisa resultado do cleanup NAT](../analysis/A00-P127-FIPS-GATEWAY-NAT-CLEANUP-TIMEOUT-REVIEW-2026-12-12.md): timeout/desconexão retornam `Ok(())`; erro confirmado vira warning sem alterar exit code. Gateway sempre registra “shutdown complete”. Estado residual não foi verificado; o próximo start refaz o rebuild.
