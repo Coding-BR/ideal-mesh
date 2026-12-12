@@ -31,6 +31,7 @@
 - P119 revisou o FD duplicado do writer TUN Linux: `dup` limpa `FD_CLOEXEC`, então subprocesso pode herdar acesso à fila de pacotes durante o writer ativo. Condição local; sem build ou testes.
 - P120 revisou `tun` 0.8.14: criação normal valida nome e usa CLOEXEC; ramo público `raw_fd` não limita `tun_name` antes da cópia para `ifreq`, defeito condicional da dependência fora do caminho atual do Ideal Mesh. Sem build ou testes.
 - P121 revisou cleanup proxy NDP: falha de remoção limpa o tracking antes do erro e não há retry do evento; estado proxy pode permanecer no kernel sem mapping. Condição local; sem build ou testes.
+- P122 revisou cleanup da rota local do pool: erro de remoção limpa a flag e `File exists` no start seguinte não passa a rastrear a rota. Pode haver rota residual após restart; eventual entrega à pilha local depende do firewall/serviços do host. Sem build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)

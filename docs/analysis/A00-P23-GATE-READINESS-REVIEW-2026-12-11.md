@@ -145,3 +145,7 @@ P120 fixa a fronteira dependente em `tun` 0.8.14 pelo lockfile: o caminho usado 
 ## Atualização do estado — 12/12/2026 (P121)
 
 P121 encontra perda de tracking no gateway Linux: `remove_proxy_ndp` retira o endereço da lista antes de classificar um retorno não zero do `ip neigh del`. O evento de mapping é consumido uma vez; o handler registra o erro, e `cleanup()` no shutdown revisita somente a lista restante. Uma falha local que deixe a entrada no kernel pode manter anúncio proxy NDP de endereço sem mapping. Não foi observado estado de kernel nem efeito remoto; matriz N/D e gate A00 PENDENTE.
+
+## Atualização do estado — 12/12/2026 (P122)
+
+P122 complementa o lifecycle de rede do gateway Linux: erro ao remover a rota local zera `route_added`, e o próximo start aceita “File exists” sem rastrear a rota. Se ela persistir enquanto a tabela NAT é removida, tráfego do pool pode chegar à pilha local; firewall e serviços efetivos não foram examinados. Isso não comprova exposição ou bypass. Sem build, testes ou tráfego; matriz N/D, revisão humana e gate A00 seguem pendentes. [Relatório P122](A00-P122-FIPS-LINUX-GATEWAY-LOCAL-ROUTE-CLEANUP-REVIEW-2026-12-12.md).

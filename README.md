@@ -45,6 +45,7 @@
 - docs/analysis/A00-P119-FIPS-LINUX-TUN-WRITER-FD-REVIEW-2026-12-12.md: o `dup` do FD TUN writer desliga `FD_CLOEXEC`; subprocesso pode herdar a fila de pacotes enquanto o writer estiver ativo. Condição local, sem filho observado ou gatilho remoto demonstrado.
 - docs/analysis/A00-P120-FIPS-TUN-CRATE-LINUX-REVIEW-2026-12-12.md: `tun` 0.8.14 cria os FDs normais com CLOEXEC; a API pública `raw_fd` aceita nome sem limite antes de cópia em `ifreq`, risco condicional fora da configuração usada pelo Ideal Mesh.
 - docs/analysis/A00-P121-FIPS-LINUX-GATEWAY-PROXY-NDP-CLEANUP-REVIEW-2026-12-12.md: falha de `ip neigh del` pode remover o IP do tracking antes de erro; o evento não é repetido e o cleanup final pode deixar proxy NDP residual no kernel.
+- docs/analysis/A00-P122-FIPS-LINUX-GATEWAY-LOCAL-ROUTE-CLEANUP-REVIEW-2026-12-12.md: falha ao remover a rota local do pool perde o tracking; reinícios podem manter rota `local` sem a tabela NAT.
 - docs/audit/FICHA-FIPS.md, FICHA-RUST-LIBP2P.md e FICHA-FREENET.md: fichas parciais dos comparadores primários; notas continuam N/D.
 - docs/analysis/A00-P1-OSV-TRIAGE-2026-12-11.md: triagem OSV dos lockfiles e caminhos de dependências selecionados.
 - docs/analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md: rastreamento parcial de caminhos de entrada e condições dos advisories.
