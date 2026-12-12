@@ -262,3 +262,5 @@ Atualização de 12/12/2026 — P137: [privilégios das unidades systemd/Debian]
 Atualização de 12/12/2026 — P138: [matriz de dependências de privilégio Linux](../analysis/A00-P138-FIPS-LINUX-PRIVILEGE-DEPENDENCY-MATRIX-2026-12-12.md) confirma requisitos diferentes por transporte e operações do gateway, além de dependências em /run/fips e chave 0600. Conta não-root não validada; gate A00 PENDENTE.
 
 Atualização de 12/12/2026 — P139: [Circuit Relay v2 no rust-libp2p](../analysis/A00-P139-RUST-LIBP2P-CIRCUIT-RELAY-ADMISSION-REVIEW-2026-12-12.md) é opcional por feature/composição; o servidor autoanuncia HOP quando há endereço externo confirmado. Os tetos por peer para reservas/circuitos admitem N+1, com tetos globais ativos. Sem build/teste/tráfego, matriz N/D e gate A00 PENDENTE.
+
+Atualização de 12/12/2026 — P140: [admissão de providers Kademlia](../analysis/A00-P140-RUST-LIBP2P-KADEMLIA-PROVIDER-STORE-ADMISSION-REVIEW-2026-12-12.md) identifica que `max_provided_keys` conta chaves remotas e locais, registros remotos expirados só são removidos por consulta e a lista cheia pode ocultar falha no anúncio local. Sem build/teste/tráfego, matriz N/D e gate A00 PENDENTE.

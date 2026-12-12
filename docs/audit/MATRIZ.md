@@ -4,6 +4,8 @@ P109 adiciona o inventário lexical da árvore própria `unsafe`/FFI do FIPS, P1
 
 P139 amplia a evidência do baseline rust-libp2p para o servidor Circuit Relay v2: a feature é opcional, mas o anúncio HOP pode seguir endereços externos automaticamente; os tetos de reservas e circuitos por peer permitem um item acima do valor configurado. Evidência estática; nenhuma nota muda e a matriz continua N/D. [Relatório](../analysis/A00-P139-RUST-LIBP2P-CIRCUIT-RELAY-ADMISSION-REVIEW-2026-12-12.md).
 
+P140 amplia a evidência do baseline para admissão de providers Kademlia: `max_provided_keys` mistura chaves locais/remotas, entradas expiradas não passam por sweep e um provider local pode ser descartado com retorno Ok se a chave estiver saturada. Evidência estática; nenhuma nota muda e a matriz continua N/D. [Relatório](../analysis/A00-P140-RUST-LIBP2P-KADEMLIA-PROVIDER-STORE-ADMISSION-REVIEW-2026-12-12.md).
+
 P114 revisa a passagem SCM_RIGHTS no FIPS: alinhamento e ownership RAII presentes, MSG_CTRUNC falha fechada; MSG_TRUNC permanece um limite local do accept. Nenhuma falha confirmada; critérios e notas seguem N/D. [Relatório](../analysis/A00-P114-FIPS-UNIX-FD-PASSING-REVIEW-2026-12-12.md).
 
 P115 revisa EINTR nos sockets locais do FIPS: recv/send/sendmsg internos não repetem e podem encerrar fluxo/listener ou writer sob interrupção local. Condição não reproduzida, sem gatilho remoto demonstrado; critérios e notas seguem N/D. [Relatório](../analysis/A00-P115-FIPS-UNIX-SOCKET-EINTR-REVIEW-2026-12-12.md).
