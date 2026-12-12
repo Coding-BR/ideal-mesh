@@ -18,6 +18,7 @@
 - P142 revisou respostas Kademlia `GET_VALUE`: o handler pode emitir `FoundRecord` sem comparar `Record.key` à chave consultada; o consumidor deve validar a associação e o conteúdo. Sem build, testes ou tráfego executados.
 - P143 revisou o TTL de registros Kademlia: tempo positivo restante abaixo de um segundo pode virar `0` por truncamento e ser decodificado como ausência de expiração. Sem build, testes ou tráfego executados.
 - P144 revisou validação de pedidos `PUT_VALUE`: `record` ausente é substituído por registro vazio e a chave externa não é comparada à do registro; efeito limitado, sem bypass demonstrado. Sem build, testes ou tráfego executados.
+- P145 ampliou o inventário A00 para 22 projetos com três ports Rust de Reticulum, fixados por SHA, e reclassificou Rusticulum/jrl290 para referência P2 conforme seu README. Triagem documental; sem auditoria de código/licença/interoperabilidade, nota ou adoção.
 - P93 revisou o flake NixOS FIPS: há pin de toolchain, Cargo e inputs; o release note recomenda input `v0.5.3`, mas o lock do consumidor não foi consultado. `doCheck = false` e a cobertura declarada não inclui teste do flake. Nenhum build Nix ou instalação foi executado.
 - P94 revisou a publicação crates.io do FIPS: a execução pública `v0.5.3` passou no SHA auditado e o `.crate` do artefato Actions coincide por SHA-256 com o archive do registry. O workflow não impõe essa comparação para releases futuras; configuração externa do ambiente/token não foi consultada.
 - P95 revisou a precedência da telemetria Freenet: `false` no arquivo prevalece sobre `true` explícito de CLI/env, sem evidência de coleta após opt-out; a assimetria diverge do comentário sobre precedência. Sem builds ou testes.
@@ -170,4 +171,4 @@
 - 0.7: daemon com APIs, módulos isolados, Mesh Names, Mesh Host, Coolify, histórico/atlas e regras para agentes. Kit documental criado; não há runtime.
 - 0.8: Rust nativo obrigatório em todo código próprio; ferramenta de governança portada como fonte candidata; atlas nativo planejado; kit unificado. Sem compilação Rust nesta entrega.
 
-- 0.9: gate A00 de auditoria comparativa; 19 candidatos, matriz, ficha, critérios de seleção e snapshot. Nenhum núcleo escolhido ou integrado; testes Rust não executados.
+- 0.9: gate A00 de auditoria comparativa; inventário inicial de 19 candidatos, matriz, ficha, critérios de seleção e snapshot. Nenhum núcleo escolhido ou integrado; testes Rust não executados.

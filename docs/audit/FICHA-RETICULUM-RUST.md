@@ -1,0 +1,37 @@
+# Ficha A00 — implementações Reticulum em Rust
+
+**Estado:** intake documental parcial; código, interop, licenças e riscos não foram auditados. Sem nota ou adoção. A ficha agrupa candidatos de mesmo protocolo, sem os tratar como um único código-base.
+
+## Identificação e escopo
+
+- **Papel:** possíveis implementações Rust do protocolo Reticulum; não são equivalentes automaticamente a um daemon de malha IP, VPN ou à arquitetura Ideal Mesh.
+- **Fontes fixadas:** [Rusticulum/jrl290 `d38cbbf`](https://github.com/jrl290/Reticulum-rust/tree/d38cbbfb34320837d0136e4af8bf451a49c13133), [rsReticulum `v1.5.4` / `e4179f5`](https://github.com/ratspeak/rsReticulum/tree/e4179f5f0b54bc6456ce0a6f827b7a91cfe4b0e0), [Beechat Reticulum-rs `bd885f4`](https://github.com/BeechatNetworkSystemsLtd/Reticulum-rs/tree/bd885f42f34d9c8f4fc132fed91e9dca4e211fe4), [rns-rs `61d35c4`](https://github.com/lelloman/rns-rs/tree/61d35c4da50a95753eef6a5a1cfb9cb51bd42813). Consulta em 12/12/2026.
+- **Toolchain declarada:** Rusticulum edition 2021 sem pin encontrado; rsReticulum edition 2024, MSRV 1.89; Beechat raiz edition 2021 e subcrates edition 2024, sem pin encontrado; rns-rs edition 2021 e `rust-toolchain.toml` 1.96.0. Nenhuma foi executada.
+- **Manutenção/proveniência declarada:** Rusticulum diz que está em WIP/refatoração, API instável e não se oferece como alternativa externa; rsReticulum identifica Ratspeak LLC e chama o stack experimental; Beechat lista a empresa como autora; rns-rs declara reimplementação derivada e registra baseline/paridade upstream. Declarações não foram confirmadas por revisão humana.
+
+## Licenças e dependências
+
+- Rusticulum, rsReticulum e rns-rs incluem a licença “Reticulum License”, com condições que exigem avaliação jurídica no contexto de distribuição e dos módulos do Ideal Mesh.
+- Beechat declara `MIT` no manifest e no arquivo LICENSE, embora o README apresente o projeto como implementação do Reticulum. Proveniência, direitos sobre código derivado e compatibilidade precisam de revisão especializada; sem conclusão legal neste intake.
+- rsReticulum, Beechat e rns-rs versionam `Cargo.lock`; Rusticulum não tinha lockfile no commit consultado. A análise dos grafos, avisos e licenças transitivas está pendente.
+- Nenhum SBOM foi gerado para estes candidatos; superfície `unsafe`, FFI e scripts de build não foi revisada integralmente.
+
+## Interfaces, confiança e requisitos
+
+- Declarações públicas incluem TCP/serial/Kaonic no Beechat, uma lista ampla de interfaces no Rusticulum, ferramentas/daemon no rsReticulum e daemon/supervisor/sidecars e perfil Edge no rns-rs. Interfaces habilitadas por feature, controles locais, bootstrap/relay, persistência e rede externa obrigatória precisam ser rastreados em código.
+- As quatro fontes dizem derivar ou implementar Reticulum, mas usam baselines e processos de portabilidade diferentes. Conformidade de wire, autenticação, armazenamento e recuperação de chaves, replay/downgrade, atualização e comportamento multi-hop não foram verificados nesta ficha.
+- Rust nativo e transportes físicos/intermitentes são áreas declaradas relacionadas aos requisitos do Ideal Mesh. Compatibilidade não prova que o projeto fornece roteamento IP, política/ACL, nomes Mesh, IPC autenticado, VPN ou perfil de produção.
+
+## Build, testes e resultados
+
+- Os README/manifests e nomes de workflows foram consultados estaticamente; scripts, comandos e CI não foram revisados linha a linha.
+- **Não executado:** build, testes, fuzzing, scripts, interop com Reticulum Python, benchmark, ARM64/Android/ESP32, hardware ou rede real. As declarações de testes anteriores são autorrelatos dos projetos.
+- **Resultados e artefatos:** nenhum binário, log, recibo ou hash de build produzido.
+- **Riscos e revisão humana:** licenças/proveniência, maturidade, baseline de protocolo, segurança de chave, dependências nativas, FFI/`unsafe` e configuração de daemon pendentes. Sem triagem CVE nesta ficha.
+
+## Decisão
+
+- **Pontuação:** N/D em todos os critérios; sem vetos/aceites avaliados.
+- **Classificação preliminar:** rsReticulum, Beechat Reticulum-rs e rns-rs permanecem candidatos sem preferência; Rusticulum/jrl290 fica como referência P2 conforme o posicionamento do próprio projeto. Não é decisão de seleção.
+- **ADR, snapshot e rollback:** nenhum atualizado; gate A00 segue pendente.
+- **Relatório de intake:** [A00 P145](../analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md).

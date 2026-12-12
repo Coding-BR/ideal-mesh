@@ -22,7 +22,7 @@ Estado: preparação documental concluída; runtime de rede inexistente; gate A0
 ## Mapa do projeto
 
 1. **Normativo:** docs/SPEC-v0.9.md, docs/adr/0004-native-rust.md, docs/adr/0005-audit-before-core.md, AGENTS.md e SECURITY.md.
-2. **Auditoria A00:** docs/audit/ contém processo, inventário de 19 candidatos, matriz, ficha-modelo e critérios de saída.
+2. **Auditoria A00:** docs/audit/ contém processo, inventário atualizado para 22 candidatos por P145, matriz, fichas parciais, ficha-modelo e critérios de saída.
 3. **Histórico de arquitetura:** nove snapshots de design, de v0.1 a v0.9, com 8 a 21 nós; todos os nós estão marcados planned. Os snapshots são histórico de projeto, não histórico Git nem evidência de runtime.
 4. **Ferramenta de governança:** o único membro do workspace Cargo é tools/mesh-architecture, com validação/diff de snapshots, geração do atlas, recibo local e seis testes unitários inline.
 5. **Produto de rede:** daemon, identidade, transporte, SDK, módulos, aplicativos e adaptadores continuam planejados. Nenhum núcleo de rede foi implementado.

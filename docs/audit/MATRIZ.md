@@ -14,6 +14,8 @@ P143 examina TTL subsegundo em registros Kademlia: o encoder pode truncar prazo 
 
 P144 examina pedidos `PUT_VALUE`: `record` ausente pode virar registro vazio e a chave externa não é comparada à chave interna; MemoryStore default aceita a entrada se houver capacidade. Lacuna de parsing, sem bypass demonstrado; sem build/testes/tráfego; matriz permanece N/D. [Relatório](../analysis/A00-P144-RUST-LIBP2P-KADEMLIA-PUT-VALUE-REQUEST-VALIDATION-REVIEW-2026-12-12.md).
 
+P145 registra três novos ports Rust de Reticulum além do projeto WIP já inventariado e reclassifica Rusticulum/jrl290 como referência P2 conforme o próprio README. É triagem de fontes/manifests, sem revisão de código, licença ou interop; todos os critérios e notas seguem N/D. [Relatório](../analysis/A00-P145-RETICULUM-RUST-CANDIDATE-INTAKE-2026-12-12.md) e [ficha parcial](FICHA-RETICULUM-RUST.md).
+
 P114 revisa a passagem SCM_RIGHTS no FIPS: alinhamento e ownership RAII presentes, MSG_CTRUNC falha fechada; MSG_TRUNC permanece um limite local do accept. Nenhuma falha confirmada; critérios e notas seguem N/D. [Relatório](../analysis/A00-P114-FIPS-UNIX-FD-PASSING-REVIEW-2026-12-12.md).
 
 P115 revisa EINTR nos sockets locais do FIPS: recv/send/sendmsg internos não repetem e podem encerrar fluxo/listener ou writer sob interrupção local. Condição não reproduzida, sem gatilho remoto demonstrado; critérios e notas seguem N/D. [Relatório](../analysis/A00-P115-FIPS-UNIX-SOCKET-EINTR-REVIEW-2026-12-12.md).
@@ -95,7 +97,10 @@ Todas as notas continuam N/D; nenhum gate aprovado. Atualizar por evidência, n�
 | rust-libp2p | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 | Pubky / PKARR | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 | Reticulum | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
-| Reticulum Rust | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
+| Rusticulum (jrl290; referência P2) | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
+| rsReticulum | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
+| Reticulum-rs (Beechat) | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
+| rns-rs | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 | Autonomi | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 | Nym | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
 | Holochain | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Pendente |
