@@ -17,13 +17,13 @@ Atualizar o estado de G0 com a execução pública do workflow de arquitetura no
 
 **G0 da ferramenta de governança está validado no runner de CI para o commit `d326cf4`.** Isso acrescenta evidência de formatação, testes do workspace e validação/diff/geração do atlas à preparação anterior.
 
-O resultado não é teste do daemon ou de protocolos de rede: nenhum candidato externo está no workspace Cargo. Não valida comportamento em Windows, macOS, ARM64, hardware real, performance, licenças completas, segurança de upstream ou interoperabilidade. A00 continua PENDENTE, a matriz permanece N/D e ainda não existe decisão de seleção. Nenhuma execução local ou nova execução de workflow foi iniciada nesta revisão; o run foi disparado automaticamente pelo push já publicado.
+O resultado não é teste do daemon ou de protocolos de rede: nenhum candidato externo está no workspace Cargo. Não valida comportamento em Windows, macOS, ARM64, hardware real, performance, licenças completas, segurança de upstream ou interoperabilidade. A00 continua PENDENTE, a matriz permanece N/D e ainda não existe decisão de seleção. A revisão original não iniciou execução local: o run #139 foi disparado automaticamente pelo push de `d326cf4`; o run #140 descrito no follow-up P159 também foi disparado pelo push do commit `3268d28`.
 
-P159 registra a lacuna de consistência do atlas e acrescenta ao workflow uma comparação `git diff --exit-code -- architecture/atlas.html` depois da geração. A validação do novo guard depende da execução de CI disparada por essa alteração; resultado ainda pendente nesta versão do relatório.
+P159 registra a lacuna de consistência do atlas e acrescenta ao workflow uma comparação `git diff --exit-code -- architecture/atlas.html` depois da geração. O [run `49012670686`](https://github.com/Coding-BR/ideal-mesh/actions/runs/49012670686), no commit `3268d28fabc6275745cefc3d32924e559bef980d`, terminou com sucesso; o resumo do job marca como `success` tanto `cargo run ... atlas` quanto o novo diff check. Nesse commit, o atlas gerado estava sincronizado com a cópia versionada.
 
 ## Arquitetura
 
-Sem mudança de arquitetura ou snapshots; o run validou os snapshots existentes e gerou/validou os artefatos conforme o workflow.
+Sem mudança de arquitetura ou snapshots; o run #139 validou a estrutura dos snapshots, e o run `49012670686` verificou a sincronização do artefato HTML gerado.
 
 ## Fontes
 
