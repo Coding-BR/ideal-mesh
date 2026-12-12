@@ -143,3 +143,5 @@ Atualização de 11/12/2026 — P77: [protocolo de comandos da API nativa](../an
 Atualização de 11/12/2026 — P78: [admissão de conexões da API nativa](../analysis/A00-P78-FIPS-NATIVE-API-CONNECTION-ADMISSION-REVIEW-2026-12-11.md) encontra task por conexão sem teto concorrente e leitura sem deadline; as cotas existentes limitam flows, não sessões IPC. Risco condicionado ao socket local e API habilitada; gate A00 pendente.
 
 Atualização de 11/12/2026 — P79: [ordem de replies e FD](../analysis/A00-P79-FIPS-NATIVE-API-FD-REPLY-ORDER-REVIEW-2026-12-11.md) encontra confiança não imposta de que cada reply `SCM_RIGHTS` foi lida antes do próximo comando. Só cliente raw em pipeline no macOS alcança a condição; cliente oficial serializa; sem reprodução, gate A00 pendente.
+
+Atualização de 11/12/2026 — P80: [lifecycle da API nativa no shutdown](../analysis/A00-P80-FIPS-NATIVE-API-SHUTDOWN-LIFECYCLE-REVIEW-2026-12-11.md) encontra `accept_loop` detached e sem cancelamento quando o RX loop retorna. Se o runtime do host permanece vivo, o socket pode sobreviver ao Node e bloquear rebind; API opt-in, sem reprodução, gate A00 pendente.

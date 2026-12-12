@@ -31,6 +31,7 @@
 - P77 revisou o protocolo da API nativa: leitor limita linhas a 8 KiB, valida tipos/portas e gateia comandos node-wide de debug, desligados por padrão. Nenhum bypass de parsing foi identificado na leitura estática.
 - P78 encontrou sessões IPC da API sem cota de concorrência ou timeout de inatividade; um processo local autorizado pode deixar tasks/socket abertos. Requer API habilitada; `backlog` e `max_flows` contam flows, não sessões.
 - P79 identificou uma precondição de ordem não imposta para replies com `SCM_RIGHTS`: cliente raw que faz pipeline pode soltar cedo o último FD retido pelo daemon; risco condicional no macOS. A biblioteca cliente serializa a troca; sem reprodução.
+- P80 encontrou o listener nativo em task detached do RX loop, sem cancelamento/JoinHandle supervisionado. Com API habilitada e runtime do host ainda ativo após o Node parar, o socket pode continuar ocupado e impedir novo bind do mesmo caminho; sem reprodução.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
