@@ -91,6 +91,7 @@
 - docs/analysis/A00-P78-FIPS-NATIVE-API-CONNECTION-ADMISSION-REVIEW-2026-12-11.md: cada conexão aceita ganha uma task sem cota concorrente ou timeout de inatividade. O risco é local, depende de API habilitada e não é coberto pelas cotas de flows.
 - docs/analysis/A00-P79-FIPS-NATIVE-API-FD-REPLY-ORDER-REVIEW-2026-12-11.md: servidor mantém o FD até o próximo comando supondo que a reply anterior já foi lida; a biblioteca cliente serializa, mas cliente raw em pipeline pode violar essa premissa no macOS.
 - docs/analysis/A00-P80-FIPS-NATIVE-API-SHUTDOWN-LIFECYCLE-REVIEW-2026-12-11.md: listener é task detached do RX loop; se o runtime do host continuar após Node parar, a API pode seguir ouvindo e impedir rebind do mesmo socket path.
+- docs/analysis/A00-P81-FIPS-NATIVE-REGISTRY-RESTART-REVIEW-2026-12-11.md: `Stopped` permite reiniciar o mesmo Node, mas o registry de flows/ports não é recriado no stop/start; portas podem permanecer reservadas por entradas antigas.
 - `architecture/atlas.html`: visualização documental offline com zoom, comparação e exportação. HTML/JS é apenas artefato documental; visualizador nativo Rust ainda planejado.
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.

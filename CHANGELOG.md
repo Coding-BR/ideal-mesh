@@ -32,6 +32,7 @@
 - P78 encontrou sessões IPC da API sem cota de concorrência ou timeout de inatividade; um processo local autorizado pode deixar tasks/socket abertos. Requer API habilitada; `backlog` e `max_flows` contam flows, não sessões.
 - P79 identificou uma precondição de ordem não imposta para replies com `SCM_RIGHTS`: cliente raw que faz pipeline pode soltar cedo o último FD retido pelo daemon; risco condicional no macOS. A biblioteca cliente serializa a troca; sem reprodução.
 - P80 encontrou o listener nativo em task detached do RX loop, sem cancelamento/JoinHandle supervisionado. Com API habilitada e runtime do host ainda ativo após o Node parar, o socket pode continuar ocupado e impedir novo bind do mesmo caminho; sem reprodução.
+- P81 encontrou que `Stopped` permite restart do mesmo Node, mas o registry nativo não é limpo/recriado no stop/start. Portas podem continuar reservadas por entradas antigas; efeito em sinks/FDs não foi reproduzido.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
