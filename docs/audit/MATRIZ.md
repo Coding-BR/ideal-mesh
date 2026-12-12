@@ -32,6 +32,8 @@ P127 revisa o resultado de cleanup NAT: timeout/desconexão retorna `Ok(())`; er
 
 P128 revisa a fila downstream de `NatDriver`: Crossbeam `unbounded` recebe comandos enquanto o worker espera/reconstrói nftables e drena tudo em `Vec`; o teto de mappings não limita eventos históricos sob churn. Crescimento e atraso de Stop dependem de throughput local, não medidos. Critérios e notas N/D. [Relatório](../analysis/A00-P128-FIPS-GATEWAY-NAT-COMMAND-BACKLOG-REVIEW-2026-12-12.md).
 
+P129 revisa falhas do leitor conntrack no gateway: erro de snapshot vira amostra vazia, e o pool interpreta zero sessões; sem consulta DNS renovando mapping já usado, se a falha atravessar TTL + grace, um fluxo ativo pode perder seu mapping NAT. Fonte proc só usa Netlink quando está ausente, não em outros erros. Efeito local condicional, sem reprodução; critérios e notas N/D. [Relatório](../analysis/A00-P129-FIPS-GATEWAY-CONNTRACK-READ-FAILURE-REVIEW-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.

@@ -173,3 +173,7 @@ P127 verifica o timeout NAT de 10 s: timeout/desconexão em `NatDriver::shutdown
 ## Atualização do estado — 12/12/2026 (P128)
 
 P128 confirma que `NatDriver` usa canal Crossbeam unbounded e drena os comandos pendentes num `Vec` antes de aplicar um rebuild. O worker pode esperar segundos pelo kernel; `MAPPING_CEILING=1000` limita mappings atuais, não a quantidade histórica de eventos durante churn. Se a produção superar o worker, backlog e memória podem crescer, e Stop usa a mesma fila; taxa/throughput não foram medidos. Teste-fonte cobre nove comandos no batching, não crescimento contínuo. Sem execução; matriz N/D e gate A00 pendentes. [Relatório P128](A00-P128-FIPS-GATEWAY-NAT-COMMAND-BACKLOG-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P129)
+
+P129 confirma que erro de leitura proc/Netlink e erro da task `spawn_blocking` viram snapshot sem sessões, sem conservar a última amostra. O pool usa zero para todos os mappings; sem consulta DNS que renove mapping já usado, uma falha que dure TTL + grace pode levar à remoção NAT de fluxo ainda ativo. A evidência fica não confiável após três ticks, mas isso não suspende a contagem zero; proc só tenta Netlink em `NotFound`. Cenário não reproduzido, teste-fonte não cobre fluxo ativo durante falha sustentada; matriz N/D e gate A00 pendentes. [Relatório P129](A00-P129-FIPS-GATEWAY-CONNTRACK-READ-FAILURE-REVIEW-2026-12-12.md).
