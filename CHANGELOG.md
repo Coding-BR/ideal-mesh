@@ -7,6 +7,7 @@
 - P95 revisou a precedência da telemetria Freenet: `false` no arquivo prevalece sobre `true` explícito de CLI/env, sem evidência de coleta após opt-out; a assimetria diverge do comentário sobre precedência. Sem builds ou testes.
 - P96 complementou o inventário Freenet: evento periódico associa uso de recursos e contadores agregados de falhas de armazenamento de segredos ao `peer_id` do nó. Sem acesso ao collector, builds ou testes.
 - P97 revisou dois agregados periódicos Freenet: IDs individuais de contrato acompanham contagens de bytes/envios e divergências, ligados ao `peer_id` do nó. O catálogo de eventos não fecha todos os payloads; sem acesso ao collector, builds ou testes.
+- P98 registrou que `interest_expired` emite uma entrada por relação contrato-peer, sem `peer_id` local explícito e sob o rate limit operacional; snapshot vizinho contém somente contagens. Sem acesso ao collector, builds ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)
