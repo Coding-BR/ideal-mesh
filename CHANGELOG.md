@@ -27,6 +27,7 @@
 - P115 encontrou tratamento desigual de EINTR: recv/send/sendmsg internos podem virar fechamento de fluxo/listener ou saída do writer. Risco condicional local, sem reprodução; cliente e fdpass::recv repetem EINTR. Sem build ou testes.
 - P116 revisou o dreno UDP conectado por peer: recvmmsg pode encerrar o worker em EINTR e o buffer fixo de 1.600 bytes não acompanha MTU configurável maior. O parser rejeita comprimentos divergentes; sem bypass ou corrupção confirmados. Sem build ou testes.
 - P117 revisou o envio em lote Linux: storage ancillary do UDP_GSO não garante alinhamento para `cmsghdr` e erro duro/EINTR descarta o restante do flush. Potencial UB não medido nem reproduzido; sem gatilho remoto demonstrado. Sem build ou testes.
+- P118 revisou o socket Ethernet Linux: AF_PACKET sem `SOCK_CLOEXEC` pode ser herdado por subprocesso; conversão do MTU para `u16` pode gerar zero para MTU 65.536. Riscos condicionais locais; sem build ou testes.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Preparação G0 / A00 — 11/12/2026 (sem release)
