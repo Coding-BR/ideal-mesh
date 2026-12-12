@@ -20,6 +20,8 @@ P121 revisa cleanup proxy NDP: um erro não recuperado de `ip neigh del` pode oc
 
 P122 revisa a rota local do pool: cleanup zera `route_added` mesmo após erro; novo start trata “File exists” como sucesso sem rastrear a rota. Pode persistir estado `local` após restart e direcionar tráfego do pool à pilha local se NAT for removido; acesso depende de outras regras do host e não foi demonstrado. Critérios e notas seguem N/D. [Relatório](../analysis/A00-P122-FIPS-LINUX-GATEWAY-LOCAL-ROUTE-CLEANUP-REVIEW-2026-12-12.md).
 
+P123 revisa inclusão proxy NDP: falha de `ip neigh add proxy` é registrada, mas não há retry; lookup do mapping existente não reemite o evento. Em topologia dependente do proxy, o VIP pode continuar sem acesso até nova criação/ajuste externo. Efeito de disponibilidade condicional, sem runtime; critérios e notas N/D. [Relatório](../analysis/A00-P123-FIPS-GATEWAY-PROXY-NDP-ADD-RETRY-REVIEW-2026-12-12.md).
+
 Os arquivos selecionados por Cargo para sete crates em cinco candidatos foram conferidos em [A00-P9-PACKAGED-LICENSE-REVIEW](../analysis/A00-P9-PACKAGED-LICENSE-REVIEW-2026-12-11.md). A lista não cobre os pacotes transitivos ou o formato final de distribuição do Ideal Mesh.
 Iroh v1.6.0 e Veilid v0.5.8 têm triagem inicial de papéis, manifests e grafo TLS em [A00-P10-IROH-VEILID-STATIC-INTAKE](../analysis/A00-P10-IROH-VEILID-STATIC-INTAKE-2026-12-11.md); ambos seguem sem nota.
 Identidade, persistência e tratamento de chaves estão em [A00-P11-IDENTITY-KEYS-REVIEW](../analysis/A00-P11-IDENTITY-KEYS-REVIEW-2026-12-11.md); o relatório registra um caminho de erro do Veilid que inclui a chave secreta, sem classificar exploração ou severidade. As notas permanecem N/D.

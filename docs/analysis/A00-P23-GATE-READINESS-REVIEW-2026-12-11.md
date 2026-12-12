@@ -149,3 +149,7 @@ P121 encontra perda de tracking no gateway Linux: `remove_proxy_ndp` retira o en
 ## Atualização do estado — 12/12/2026 (P122)
 
 P122 complementa o lifecycle de rede do gateway Linux: erro ao remover a rota local zera `route_added`, e o próximo start aceita “File exists” sem rastrear a rota. Se ela persistir enquanto a tabela NAT é removida, tráfego do pool pode chegar à pilha local; firewall e serviços efetivos não foram examinados. Isso não comprova exposição ou bypass. Sem build, testes ou tráfego; matriz N/D, revisão humana e gate A00 seguem pendentes. [Relatório P122](A00-P122-FIPS-LINUX-GATEWAY-LOCAL-ROUTE-CLEANUP-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P123)
+
+P123 segue o lado de criação proxy NDP: falha da operação é logada sem retry; uma reconsulta do mesmo mapping não emite `MappingCreated`, enquanto o retry de NAT é independente e não reaplica NDP. O DNS não aguarda confirmação de NDP. Disponibilidade fica condicionada à topologia e a falha local; sem tráfego ou exploração demonstrados. Matriz N/D, revisão humana e gate A00 seguem pendentes. [Relatório P123](A00-P123-FIPS-GATEWAY-PROXY-NDP-ADD-RETRY-REVIEW-2026-12-12.md).
