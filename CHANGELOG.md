@@ -35,6 +35,7 @@
 - P81 encontrou que `Stopped` permite restart do mesmo Node, mas o registry nativo não é limpo/recriado no stop/start. Portas podem continuar reservadas por entradas antigas; efeito em sinks/FDs não foi reproduzido.
 - P82 encontrou narrowing de `u64` para `usize` antes do limite da replay window, permitindo alias de counters antigos em ARM 32-bit após salto alto autenticado. O CI declara cross-check armv7 e o script local seleciona Cortex-A7; sucesso dos jobs, build ou artefato ARM32 não foram verificados, sem reprodução.
 - P83 rastreou o alcance desse alias sob rekey FSP: o padrão usa tempo ou contador de mensagens enviadas localmente, não counter recebido; defaults reduzem a exposição típica, mas configuração sem limite superior pode desativar/adiar os gatilhos. Sem teto rígido de counter inbound ou reprodução.
+- P84 corrigiu o escopo de P82 para FMP e FSP: ambos usam a `ReplayWindow` genérica; o worker Unix mantém um único estado mutável por sessão FMP, e o decrypt FSP continua no RX. O rekey FMP também usa counter de envio local; nenhuma falha de posse concorrente foi encontrada estaticamente.
 - Sem mudança arquitetural; snapshots mantidos.
 
 ## Continuidade A00 — 11/12/2026 (sem release)
