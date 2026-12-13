@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P241 acrescenta evidência cronológica e dos workflows para a hipótese de conteúdo temporário no archive `tracing@0.1.44`; sem confirmação de mantenedor/log, os 49 arquivos continuam divergência e não alteram nota ou seleção. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P241-TRACING-0.1.44-PUBLICATION-PATH-2026-12-13.md).
+
 P240 explica fortemente as três diferenças de manifest `no_std` do P233 com base no PR upstream #1064, nas datas de publicação e em um quarto archive `data-url` com checksum conferido e metadata dirty. A discrepância de bytes continua registrada; não há alteração de nota, equivalência ou seleção. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P240-CARGO-PUBLISH-NO-STD-MANIFESTS-2026-12-13.md).
 
 P232 consulta 664 pins commit/caminho de P225 nos repositórios upstream: 661 commits foram recuperados, com 320 árvores de pacote em subdiretório e 341 commits na raiz. Três SHAs de crates não foram recuperáveis pela API nem por fetch público na data da consulta; isso não prova inexistência histórica nem adulteração. Evidência de disponibilidade, sem comparação integral dos archives ou autenticação do publicador. Notas N/D e Gate A00 pendente. [Relatório e dados](../analysis/A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.md).

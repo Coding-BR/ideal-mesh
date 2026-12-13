@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P241)
+
+P241 fortalece a hipótese de que os 49 arquivos `test-macros/` em `tracing@0.1.44` eram temporários no checkout usado para publicar: o issue #3455 descreve o mesmo caminho e versão, o upload ocorreu 2 min 25 s depois do commit pinado, e os workflows públicos examinados não publicam no crates.io. O issue segue aberto, sem comentários; não há log do upload nem confirmação de mantenedor. Os 49 membros continuam divergência de conteúdo em P235, sem equivalência promovida. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P241-TRACING-0.1.44-PUBLICATION-PATH-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P240)
 
 P240 liga as três diferenças de manifest P233 ao PR upstream #1064: os quatro archives desse conjunto foram registrados antes da correção `no_std` → `no-std`, e o PR informa que `cargo publish` rejeitava a categoria. O archive adicional `data-url@0.3.2` teve checksum conferido e metadata com o mesmo commit e `dirty=true`. Evidência forte para ajuste temporário dos manifests antes da publicação; sem logs para confirmar o checkout/comando exato. Os CSVs e hashes P233/P235 foram preservados, nenhum candidato foi promovido a equivalente. Sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P240-CARGO-PUBLISH-NO-STD-MANIFESTS-2026-12-13.md).
