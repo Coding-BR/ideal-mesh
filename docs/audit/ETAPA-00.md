@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P237)
+
+P237 reclassifica os 14 registros `regenerated-only` do CSV P235. Dez são caminhos ocultos de `bech32`/`lru-slab`; uma listagem controlada `cargo package --offline --no-verify --list` em cópias sem `.git` não os inclui, enquanto os commits upstream os rastreiam e seus `.gitignore` não os excluem. Isso é compatível com a regra Cargo para sources sem VCS, mas não prova como os `.crate` foram publicados; metadata VCS ausente nesses três archives reforça a hipótese sem fechá-la. Dois `Cargo.toml.orig` são cópias de manifest produzidas pelo Cargo, não arquivos de source. `bs58/foo` (arquivo vazio rastreado) e `symlink/appveyor.yml` (presente em só um commit candidato, sem pin de release) continuam sem explicação conclusiva. A comparação P235 e seus hashes não foram alterados; Gate A00 PENDENTE e arquitetura inalterada. [Relatório e fontes](../analysis/A00-P237-CARGO-REGENERATED-MEMBERS-CLASSIFICATION-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P236)
 
 P236 relaciona os 106 arquivos `pregenerated/` de `ring@0.17.14` a uma capacidade explícita do `build.rs` no commit fixado: com `RING_PREGENERATE_ASM=1`, o código gera os fontes assembly e objetos NASM; o manifest inclui `pregenerated/*`. O `.crate` registra `dirty=true`, mas a metadata Cargo não autentica que a árvore publicada corresponda ao commit. Para `tracing@0.1.44`, o issue upstream #3455 descreve a presença de `test-macros` temporário no checkout de publicação, em linha com os 49 arquivos P235; o issue segue aberto e sem responsável, portanto é relato corroborativo, não confirmação de mantenedor. Nenhum build script foi executado, e ambos continuam com divergência de membros. Sem escolha ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P236-RING-TRACING-ARCHIVE-EXTRA-FILES-2026-12-13.md).

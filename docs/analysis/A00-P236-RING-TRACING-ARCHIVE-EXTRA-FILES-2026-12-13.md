@@ -27,7 +27,7 @@ O metadata VCS de `tracing` existe, mas não registra `dirty`; sua ausência nã
 - Os 155 membros estão classificados em P235: geração `pregenerated/` altamente compatível com o fluxo documentado de `ring`; relato upstream que coincide com os extras de `tracing`.
 - Nenhum dos dois candidatos muda para `source-matches-byte-for-byte`: persistem, respectivamente, 106 e 49 membros ausentes no archive recriado do commit pinado.
 - Para `ring`, confirmar a ordem real de preparação/publicação exige evidência do processo de release daquele artefato. Para `tracing`, permanece necessária resposta ou evidência de mantenedor para fechar o relato do issue.
-- Os 14 membros source-only de P235, três manifests com metadata diferente, 13 falhas de empacotamento e três commits indisponíveis permanecem fora deste recorte.
+- O follow-up [P237](A00-P237-CARGO-REGENERATED-MEMBERS-CLASSIFICATION-2026-12-13.md) classifica os 14 registros regenerated-only de P235: inclui dois `Cargo.toml.orig` copiados pelo Cargo e deixa `foo`/`appveyor.yml` em aberto. Três manifests com metadata diferente, 13 falhas de empacotamento e três commits indisponíveis também permanecem pendentes.
 
 O próximo passo local de menor risco é classificar os 14 membros source-only usando as regras de empacotamento do Cargo e os manifests fixados, depois continuar as falhas de empacotamento. Nenhuma seleção de dependência foi feita; **sem mudança de arquitetura**, nenhum snapshot/ADR alterado, Gate A00 PENDENTE.
 
