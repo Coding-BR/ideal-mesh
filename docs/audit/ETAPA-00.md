@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P225)
+
+P225 transforma os três SBOMs nativos Linux em CSVs de nós, arestas e repositórios, cruzando 909 associações componente/perfil com os inventários P219/P220. A saída contém 663 linhas de nós, 2.365 arestas e 335 raízes upstream. Isso materializa os dados do atlas, mas não fecha a entrega visual/reproduzível: ainda faltam agregador Rust e visualização SVG. Os 643 commits VCS fornecidos nos archives não foram verificados contra source neste incremento; sete crates sem esse metadata foram reconciliadas a tags/histórico e conteúdo em P223/P225. Licenças, outros candidatos/perfis, avaliação comparativa e revisão humana continuam pendentes. Nenhuma nota muda; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md).
+
 ## Objetivo e fronteiras
 Escolher a fundação técnica com evidências antes de implementar o núcleo. Comparar rust-libp2p como baseline, FIPS como possível fundação de rede e Freenet como possível fundação de serviços. Iroh e Veilid são alternativas de conectividade; Pubky/PKARR, Reticulum e Autonomi são referências de subsistemas. Nenhuma adoção está aprovada. Não misturar motores de rede sem ADR e benchmark. A arquitetura de produção continua Rust nativo; nenhuma VPS, blockchain, identidade central ou provedor externo obrigatório. Não alterar upstream nem executar binários não verificados em máquinas de uso pessoal.
 

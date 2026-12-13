@@ -1,0 +1,70 @@
+{
+  "report": "A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13",
+  "date": "2026-12-13",
+  "scope": "three pinned native Linux CycloneDX profiles; normal and build edges",
+  "profiles": {
+    "freenet-core@0.2.177": {
+      "root_purl": "pkg:cargo/freenet@0.2.177",
+      "source_commit": "725d894a545d5c80abed12f53253413d800f336f",
+      "components": 402,
+      "edges": 1169,
+      "direct_edges": 92,
+      "sbom": "A00-P217-FREENET-V0.2.177-LINUX-DEFAULT.cdx.json",
+      "sbom_sha256": "36a11871226a8a1b446ddf0006036e7410bce81569c670726a23ffc04ce3ff5e"
+    },
+    "fips-mesh@0.5.3": {
+      "root_purl": "pkg:cargo/fips-mesh@0.5.3",
+      "source_commit": "f4a5b4a8e61e340e6be7551608109a5c399f8353",
+      "components": 302,
+      "edges": 700,
+      "direct_edges": 40,
+      "sbom": "A00-P218-FIPS-V0.5.3-LINUX-DEFAULT.cdx.json",
+      "sbom_sha256": "302af27605ab56772852d3ed9d7e629b37832d0bc410e70e56fca4449b4fa2fd"
+    },
+    "libp2p@0.57.1-no-default-noise-quic": {
+      "root_purl": "pkg:cargo/libp2p@0.57.1",
+      "source_commit": "2fed78f074af91e0c7440eedd08b8f898ad4a3fe",
+      "components": 205,
+      "edges": 496,
+      "direct_edges": 14,
+      "sbom": "A00-P218-RUST-LIBP2P-V0.57.1-LINUX-NO-DEFAULT-NOISE-QUIC.cdx.json",
+      "sbom_sha256": "2003c05f41b3247aafb53463b745de9f62c0c575b96abd0526d0ff187e35ac6b"
+    }
+  },
+  "component_profile_associations": 909,
+  "unique_component_purls": 660,
+  "registry_unique_nodes": 650,
+  "workspace_unique_nodes": 10,
+  "candidate_roots": 3,
+  "node_rows_including_roots": 663,
+  "edge_rows": 2365,
+  "direct_root_edge_rows": 146,
+  "transitive_edge_rows": 2219,
+  "upstream_repository_roots": 335,
+  "p219_crosswalk_rows": 909,
+  "p220_crosswalk_rows_including_roots": 912,
+  "metadata_conflicts": 0,
+  "source_pin_status_counts": {
+    "archive VCS commit; publisher metadata, not independently verified": 643,
+    "content-matched source commit; no release tag": 1,
+    "source content pinned; exact publishing commit ambiguous": 1,
+    "release tag and complete package content match": 3,
+    "external tag and source-file reconciliation": 2,
+    "workspace source pinned by candidate commit": 10,
+    "candidate root pinned": 3
+  },
+  "source_repository_basis_counts": {
+    "Cargo manifest and CycloneDX": 546,
+    "CycloneDX VCS reference": 101,
+    "inferred from sibling package(s) sharing the same VCS commit": 3,
+    "candidate manifest and CycloneDX": 10,
+    "fixed source recorded in P219/P218/P217": 3
+  },
+  "limits": [
+    "The 643 archive VCS commits are publisher-supplied metadata and were not independently source-tree verified in this atlas.",
+    "Seven registry packages lacking .cargo_vcs_info.json were separately reconciled to tags/history and package content across P223/P225.",
+    "Three Wasmtime repository URLs are inferred from sibling package sources with the same VCS commit.",
+    "Repository grouping and per-profile graph edges do not establish security, legal compatibility, maintainership quality, or candidate suitability.",
+    "This static atlas has no committed Rust aggregator yet; automatic regeneration remains pending."
+  ]
+}
