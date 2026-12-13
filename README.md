@@ -14,6 +14,7 @@
 - docs/analysis/A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md: caminhos de dependências e conferência estática das declarações nos sources fixados.
 - docs/analysis/A00-P228-CYCLONEDX-DEPENDENCY-ATLAS-GENERATOR-2026-12-13.md: gerador Rust e atlas-base reproduzível dos três SBOMs CycloneDX nativos.
 - docs/analysis/A00-P229-DEPENDENCY-GRAPH-SVG-2026-12-13.md: gerador Rust e três visualizações SVG estáticas dos grafos Cargo por perfil.
+- docs/analysis/A00-P230-CARGO-EVIDENCE-RECONCILIATION-2026-12-13.md: reconciliação reproduzível de hashes de archives e caminhos legais P219/P220 por pacote/perfil.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.

@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P230 torna reproduzível o cruzamento por pacote/perfil entre SBOMs, hashes de archive P219 e caminhos legais P220: 912 associações, com 899 verificações de archive coincidentes. Isso confirma identidade de bytes e inventário de caminhos dentro do escopo, sem parecer jurídico, validação dos pins VCS ou notas de candidato. Gate A00 pendente. [Relatório](../analysis/A00-P230-CARGO-EVIDENCE-RECONCILIATION-2026-12-13.md).
+
 P229 gera SVGs navegáveis e estáticos para os três perfis Cargo e valida que suas contagens de nós/arestas coincidem com os CycloneDX fixados. Isso melhora a leitura do grafo, mas não demonstra ativação de features, uso em binário/runtime nem substitui pins/licenças; nenhuma nota é atribuída. Gate A00 pendente. [Relatório e visualizações](../analysis/A00-P229-DEPENDENCY-GRAPH-SVG-2026-12-13.md).
 
 P228 torna reproduzível em Rust a camada-base de nós/arestas dos três SBOMs; a comparação com P225 não encontrou diferença nas 2.365 arestas nem nas relações diretas. O agrupamento de repositórios e enriquecimento de pins/licenças permanece parcial. Notas N/D, Gate A00 pendente. [Relatório](../analysis/A00-P228-CYCLONEDX-DEPENDENCY-ATLAS-GENERATOR-2026-12-13.md).

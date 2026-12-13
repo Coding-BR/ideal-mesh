@@ -876,3 +876,499 @@ pub fn run_svg(args: &[String]) -> R<()> {
     }
     Ok(())
 }
+
+struct CsvTable {
+    columns: BTreeMap<String, usize>,
+    rows: Vec<Vec<String>>,
+}
+
+impl CsvTable {
+    fn cell<'a>(&self, row: &'a [String], name: &str) -> R<&'a str> {
+        let index = self
+            .columns
+            .get(name)
+            .ok_or_else(|| format!("coluna CSV ausente: {name}"))?;
+        row.get(*index)
+            .map(String::as_str)
+            .ok_or_else(|| format!("campo CSV ausente: {name}").into())
+    }
+}
+
+fn parse_csv(bytes: &[u8]) -> R<CsvTable> {
+    let text = std::str::from_utf8(bytes)?;
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+    let bytes = text.as_bytes();
+    let mut records = Vec::<Vec<String>>::new();
+    let mut row = Vec::<String>::new();
+    let mut field = Vec::<u8>::new();
+    let mut quoted = false;
+    let mut quote_closed = false;
+    let mut index = 0;
+
+    while index < bytes.len() {
+        let byte = bytes[index];
+        if quoted {
+            if byte == b'"' {
+                if bytes.get(index + 1) == Some(&b'"') {
+                    field.push(b'"');
+                    index += 2;
+                } else {
+                    quoted = false;
+                    quote_closed = true;
+                    index += 1;
+                }
+            } else {
+                field.push(byte);
+                index += 1;
+            }
+            continue;
+        }
+
+        match byte {
+            b'"' => {
+                require(
+                    field.is_empty() && !quote_closed,
+                    "aspas em posição inválida no CSV",
+                )?;
+                quoted = true;
+                index += 1;
+            }
+            b',' => {
+                row.push(String::from_utf8(std::mem::take(&mut field))?);
+                quote_closed = false;
+                index += 1;
+            }
+            b'\r' | b'\n' => {
+                if byte == b'\r' && bytes.get(index + 1) == Some(&b'\n') {
+                    index += 1;
+                }
+                index += 1;
+                if !row.is_empty() || !field.is_empty() || quote_closed {
+                    row.push(String::from_utf8(std::mem::take(&mut field))?);
+                    records.push(std::mem::take(&mut row));
+                }
+                quote_closed = false;
+            }
+            _ => {
+                require(!quote_closed, "conteúdo após fechamento de aspas CSV")?;
+                field.push(byte);
+                index += 1;
+            }
+        }
+    }
+    require(!quoted, "campo CSV entre aspas não foi fechado")?;
+    if !row.is_empty() || !field.is_empty() || quote_closed {
+        row.push(String::from_utf8(field)?);
+        records.push(row);
+    }
+    require(!records.is_empty(), "CSV sem cabeçalho")?;
+
+    let headers = records.remove(0);
+    let mut columns = BTreeMap::new();
+    for (index, header) in headers.iter().enumerate() {
+        require(!header.trim().is_empty(), "nome de coluna CSV vazio")?;
+        require(
+            columns.insert(header.clone(), index).is_none(),
+            format!("coluna CSV duplicada: {header}"),
+        )?;
+    }
+    for (row_number, row) in records.iter().enumerate() {
+        require(
+            row.len() == headers.len(),
+            format!(
+                "registro CSV {} tem {} campos; esperado {}",
+                row_number + 2,
+                row.len(),
+                headers.len()
+            ),
+        )?;
+    }
+    Ok(CsvTable {
+        columns,
+        rows: records,
+    })
+}
+
+fn read_csv(path: &Path) -> R<(CsvTable, String)> {
+    let bytes = fs::read(path)?;
+    let digest = format!("{:x}", Sha256::digest(&bytes));
+    Ok((parse_csv(&bytes)?, digest))
+}
+
+fn indexed_csv(
+    table: &CsvTable,
+    profile_column: &str,
+    purl_column: &str,
+    description: &str,
+) -> R<BTreeMap<(String, String), Vec<String>>> {
+    let mut indexed = BTreeMap::new();
+    for row in &table.rows {
+        let key = (
+            table.cell(row, profile_column)?.to_owned(),
+            table.cell(row, purl_column)?.to_owned(),
+        );
+        require(
+            !key.0.is_empty() && !key.1.is_empty(),
+            format!("chave vazia em {description}"),
+        )?;
+        require(
+            indexed.insert(key.clone(), row.clone()).is_none(),
+            format!("registro duplicado em {description}: {} / {}", key.0, key.1),
+        )?;
+    }
+    Ok(indexed)
+}
+
+#[derive(Default)]
+struct EvidenceCounts {
+    associations: usize,
+    registry_archives: usize,
+    checksum_matches: usize,
+    workspace_dependencies: usize,
+    candidate_roots: usize,
+    license_path_associations: usize,
+    notice_path_associations: usize,
+    no_license_or_notice_paths: usize,
+}
+
+fn evidence_reconciliation(
+    profiles: &[Profile],
+    p219: &CsvTable,
+    p220: &CsvTable,
+) -> R<(String, Value)> {
+    let p219_rows = indexed_csv(p219, "profile", "component_purl", "P219")?;
+    let p220_rows = indexed_csv(p220, "profile", "component_purl", "P220")?;
+    let mut associations = BTreeMap::<(String, String), (&Profile, &Package)>::new();
+    let mut external_associations = BTreeSet::new();
+
+    for profile in profiles {
+        for package in profile.packages.values() {
+            let key = (profile.label.clone(), package.purl.clone());
+            if package.purl != profile.root_purl {
+                external_associations.insert(key.clone());
+            }
+            require(
+                associations
+                    .insert(key.clone(), (profile, package))
+                    .is_none(),
+                format!("associação duplicada no SBOM: {} / {}", key.0, key.1),
+            )?;
+        }
+    }
+
+    require(
+        p219_rows.len() == external_associations.len(),
+        format!(
+            "P219 tem {} registros; SBOMs têm {} componentes externos por perfil",
+            p219_rows.len(),
+            external_associations.len()
+        ),
+    )?;
+    require(
+        p220_rows.len() == associations.len(),
+        format!(
+            "P220 tem {} registros; SBOMs têm {} associações incluindo raízes",
+            p220_rows.len(),
+            associations.len()
+        ),
+    )?;
+    for key in p219_rows.keys() {
+        require(
+            external_associations.contains(key),
+            format!(
+                "P219 contém componente ausente dos SBOMs: {} / {}",
+                key.0, key.1
+            ),
+        )?;
+    }
+    for key in p220_rows.keys() {
+        require(
+            associations.contains_key(key),
+            format!(
+                "P220 contém componente ausente dos SBOMs: {} / {}",
+                key.0, key.1
+            ),
+        )?;
+    }
+
+    let mut output = String::new();
+    csv_row(
+        &[
+            "profile".into(),
+            "component_purl".into(),
+            "name".into(),
+            "version".into(),
+            "relationship".into(),
+            "node_kind".into(),
+            "cargo_source".into(),
+            "cyclonedx_vcs_urls".into(),
+            "cyclonedx_declared_licenses".into(),
+            "cyclonedx_sha256_hashes".into(),
+            "p219_lock_sha256".into(),
+            "p219_archive_sha256".into(),
+            "p219_verification".into(),
+            "p220_scope".into(),
+            "p220_source".into(),
+            "p220_declared_license".into(),
+            "p220_license_paths".into(),
+            "p220_notice_or_attribution_paths".into(),
+            "p220_sha256".into(),
+            "p220_inventory_method".into(),
+            "p220_inventory_status".into(),
+            "p219_archive_check".into(),
+            "p220_join_check".into(),
+        ],
+        &mut output,
+    );
+
+    let mut counts = EvidenceCounts::default();
+    let mut profile_counts = Vec::new();
+    for profile in profiles {
+        let mut per_profile = EvidenceCounts::default();
+        for package in profile.packages.values() {
+            let key = (profile.label.clone(), package.purl.clone());
+            let is_root = package.purl == profile.root_purl;
+            let direct = profile.direct_dependencies.contains(&package.purl);
+            let relationship = if is_root {
+                "candidate-root"
+            } else if direct {
+                "direct"
+            } else {
+                "transitive"
+            };
+
+            let (p219_lock, p219_archive, p219_verification, p219_check) = if let Some(row) =
+                p219_rows.get(&key)
+            {
+                let source = p219.cell(row, "cargo_source")?;
+                require(
+                    source == package.cargo_source,
+                    format!("origem Cargo P219 diverge do SBOM em {}", package.purl),
+                )?;
+                let lock = p219.cell(row, "lock_sha256")?;
+                let archive = p219.cell(row, "archive_sha256")?;
+                let verification = p219.cell(row, "verification")?;
+                if source.starts_with("registry+") {
+                    require(
+                        verification == "match"
+                            && !lock.is_empty()
+                            && lock == archive
+                            && package.sha256_hashes.contains(lock),
+                        format!(
+                            "hash registry não confere para {} / {}",
+                            profile.label, package.purl
+                        ),
+                    )?;
+                    per_profile.registry_archives += 1;
+                    per_profile.checksum_matches += 1;
+                    (lock, archive, verification, "match")
+                } else if source == "workspace" {
+                    require(
+                        verification == "workspace-source" && lock.is_empty() && archive.is_empty(),
+                        format!("registro workspace P219 inválido para {}", package.purl),
+                    )?;
+                    per_profile.workspace_dependencies += 1;
+                    (lock, archive, verification, "workspace-source")
+                } else {
+                    return Err(format!(
+                        "origem P219 fora do escopo para {}: {source}",
+                        package.purl
+                    )
+                    .into());
+                }
+            } else {
+                require(
+                    is_root,
+                    format!("P219 ausente para {} / {}", profile.label, package.purl),
+                )?;
+                per_profile.candidate_roots += 1;
+                ("", "", "not-applicable-root", "not-applicable-root")
+            };
+
+            let p220_row = p220_rows
+                .get(&key)
+                .ok_or_else(|| format!("P220 ausente para {} / {}", profile.label, package.purl))?;
+            let scope = p220.cell(p220_row, "scope")?;
+            let source = p220.cell(p220_row, "source")?;
+            let declared_license = p220.cell(p220_row, "declared_license")?;
+            let license_paths = p220.cell(p220_row, "license_paths")?;
+            let notice_paths = p220.cell(p220_row, "notice_or_attribution_paths")?;
+            let inventory_sha = p220.cell(p220_row, "sha256")?;
+            let inventory_method = p220.cell(p220_row, "inventory_method")?;
+            let inventory_status = p220.cell(p220_row, "inventory_status")?;
+            let (expected_scope, expected_source) = if is_root {
+                ("root", "workspace-root")
+            } else if package.cargo_source.starts_with("registry+") {
+                ("dependency", "registry")
+            } else if package.cargo_source == "workspace" {
+                ("dependency", "workspace")
+            } else {
+                return Err(
+                    format!("origem CycloneDX fora do escopo para {}", package.purl).into(),
+                );
+            };
+            require(
+                scope == expected_scope && source == expected_source,
+                format!(
+                    "escopo/origem P220 diverge para {} / {}",
+                    profile.label, package.purl
+                ),
+            )?;
+            if source == "registry" {
+                require(
+                    !inventory_sha.is_empty() && inventory_sha == p219_archive,
+                    format!("hash P220 diverge de P219 para {}", package.purl),
+                )?;
+            } else {
+                require(
+                    inventory_sha.is_empty(),
+                    format!("hash de archive inesperado para {}", package.purl),
+                )?;
+            }
+            if !license_paths.trim().is_empty() {
+                per_profile.license_path_associations += 1;
+            }
+            if !notice_paths.trim().is_empty() {
+                per_profile.notice_path_associations += 1;
+            }
+            if license_paths.trim().is_empty() && notice_paths.trim().is_empty() {
+                per_profile.no_license_or_notice_paths += 1;
+            }
+            per_profile.associations += 1;
+
+            csv_row(
+                &[
+                    profile.label.clone(),
+                    package.purl.clone(),
+                    package.name.clone(),
+                    package.version.clone(),
+                    relationship.into(),
+                    package.node_kind.clone(),
+                    package.cargo_source.clone(),
+                    joined(&package.repository_urls),
+                    joined(&package.declared_licenses),
+                    joined(&package.sha256_hashes),
+                    p219_lock.into(),
+                    p219_archive.into(),
+                    p219_verification.into(),
+                    scope.into(),
+                    source.into(),
+                    declared_license.into(),
+                    license_paths.into(),
+                    notice_paths.into(),
+                    inventory_sha.into(),
+                    inventory_method.into(),
+                    inventory_status.into(),
+                    p219_check.into(),
+                    "match".into(),
+                ],
+                &mut output,
+            );
+        }
+        counts.associations += per_profile.associations;
+        counts.registry_archives += per_profile.registry_archives;
+        counts.checksum_matches += per_profile.checksum_matches;
+        counts.workspace_dependencies += per_profile.workspace_dependencies;
+        counts.candidate_roots += per_profile.candidate_roots;
+        counts.license_path_associations += per_profile.license_path_associations;
+        counts.notice_path_associations += per_profile.notice_path_associations;
+        counts.no_license_or_notice_paths += per_profile.no_license_or_notice_paths;
+        profile_counts.push(json!({
+            "profile": profile.label,
+            "associations": per_profile.associations,
+            "registry_archives": per_profile.registry_archives,
+            "checksum_matches": per_profile.checksum_matches,
+            "workspace_dependencies": per_profile.workspace_dependencies,
+            "candidate_roots": per_profile.candidate_roots,
+            "license_path_associations": per_profile.license_path_associations,
+            "notice_path_associations": per_profile.notice_path_associations,
+            "no_license_or_notice_paths": per_profile.no_license_or_notice_paths
+        }));
+    }
+    let summary = json!({
+        "schema": 1,
+        "report": "A00-P230-CARGO-EVIDENCE-RECONCILIATION",
+        "counts": {
+            "associations": counts.associations,
+            "registry_archives": counts.registry_archives,
+            "checksum_matches": counts.checksum_matches,
+            "workspace_dependencies": counts.workspace_dependencies,
+            "candidate_roots": counts.candidate_roots,
+            "license_path_associations": counts.license_path_associations,
+            "notice_path_associations": counts.notice_path_associations,
+            "no_license_or_notice_paths": counts.no_license_or_notice_paths
+        },
+        "profiles": profile_counts,
+        "limits": [
+            "This join validates CycloneDX component identities, P219 registry archive checksums, and P220 archive/workspace legal-path inventories.",
+            "It does not reproduce P225 upstream repository-root normalization, 643 archive-declared VCS commits, or source-package-path reconciliation.",
+            "Path inventories do not state legal obligations or grant a distribution-rights conclusion."
+        ]
+    });
+    Ok((output, summary))
+}
+
+pub fn run_evidence(args: &[String]) -> R<()> {
+    require(
+        args.len() == 7,
+        "uso: atlas cargo-evidence OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P220.csv",
+    )?;
+    let output_dir = Path::new(&args[0]);
+    let date = &args[1];
+    require(valid_date(date), "data deve usar o formato YYYY-MM-DD")?;
+
+    let mut profiles = Vec::new();
+    let mut labels = BTreeSet::new();
+    for profile_arg in &args[2..5] {
+        let profile = read_profile(profile_arg)?;
+        require(
+            labels.insert(profile.label.clone()),
+            format!("perfil duplicado: {}", profile.label),
+        )?;
+        profiles.push(profile);
+    }
+    profiles.sort_by(|left, right| left.label.cmp(&right.label));
+    let p219_path = Path::new(&args[5]);
+    let p220_path = Path::new(&args[6]);
+    let (p219, p219_sha256) = read_csv(p219_path)?;
+    let (p220, p220_sha256) = read_csv(p220_path)?;
+    let (csv, mut summary) = evidence_reconciliation(&profiles, &p219, &p220)?;
+
+    let csv_name = format!("A00-P230-CARGO-EVIDENCE-RECONCILIATION-{date}.csv");
+    let json_name = format!("A00-P230-CARGO-EVIDENCE-RECONCILIATION-SUMMARY-{date}.json");
+    summary["date"] = json!(date);
+    summary["inputs"] = json!({
+        "profiles": profiles.iter().map(|profile| json!({
+            "profile": profile.label,
+            "source_sbom": profile.source_file,
+            "source_sbom_sha256": profile.source_sha256,
+            "source_commit": profile.source_commit
+        })).collect::<Vec<_>>(),
+        "p219": {
+            "file": p219_path.file_name().and_then(|name| name.to_str()).unwrap_or("P219.csv"),
+            "sha256": p219_sha256,
+            "records": p219.rows.len()
+        },
+        "p220": {
+            "file": p220_path.file_name().and_then(|name| name.to_str()).unwrap_or("P220.csv"),
+            "sha256": p220_sha256,
+            "records": p220.rows.len()
+        }
+    });
+    summary["outputs"] = json!({
+        "csv": csv_name,
+        "csv_sha256": format!("{:x}", Sha256::digest(csv.as_bytes())),
+        "csv_records": csv.lines().count().saturating_sub(1),
+        "summary_json": json_name
+    });
+
+    fs::create_dir_all(output_dir)?;
+    fs::write(output_dir.join(&csv_name), csv)?;
+    fs::write(
+        output_dir.join(&json_name),
+        format!("{}\n", serde_json::to_string_pretty(&summary)?),
+    )?;
+    println!("{csv_name}");
+    println!("{json_name}");
+    Ok(())
+}

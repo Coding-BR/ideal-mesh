@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P230)
+
+P230 acrescenta `atlas cargo-evidence`, juntando CycloneDX, P219 e P220 por perfil+purl. Os 912 registros de associação foram reconciliados: 899 archives registry conferem com checksum do lockfile, CycloneDX e inventário P220; dez dependências são crates workspace e três entradas são raízes sem archive. O CSV gerado mantém hashes e caminhos por perfil; parser e saída não adicionam dependências. Isso automatiza a camada de checksums/caminhos, sem reproduzir os pins VCS/repositórios normalizados ou avaliar obrigações legais. Sem nota, seleção ou alteração de arquitetura; Gate A00 permanece PENDENTE. [Relatório e saídas](../analysis/A00-P230-CARGO-EVIDENCE-RECONCILIATION-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P229)
 
 P229 acrescenta `atlas cargo-svg` ao gerador Rust e cria três SVGs autônomos a partir dos SBOMs CycloneDX nativos fixados: FIPS 303 nós/700 arestas, Freenet 403/1.169 e libp2p 206/496. O leiaute organiza dependências pela menor distância em arestas desde cada raiz; arestas diretas e transitivas têm estilos distintos. XML validado e renderizado no Chrome. O SVG representa a resolução `normal,build` do SBOM: não demonstra features ativas, inclusão no binário, alcance ou uso runtime. Enriquecimento P225 de pins/licenças continua separado; sem nota, seleção ou mudança de arquitetura; Gate A00 permanece PENDENTE. [Relatório e arquivos](../analysis/A00-P229-DEPENDENCY-GRAPH-SVG-2026-12-13.md).
