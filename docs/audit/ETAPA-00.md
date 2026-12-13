@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P245)
+
+P245 examina os dois `Cargo.lock` que o Cargo alterou e as três falhas por versões yanked. Os manifests source de `base256emoji`/`base45` já declaram versões mais novas que suas entradas de lock; os archives incluem lock ausente ou atualizado. Os archives de `hex-conservative`, `serde` e `serde_core` registram as versões dependentes atualmente yanked, por isso a resolução no índice de hoje não as seleciona sem lock ativo. Nenhum crate foi reempacotado ou promovido. P233 também marca `archive_vcs_dirty=absent` em falhas que saem antes de ler o `.crate`; esse campo não prova ausência. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P245-CARGO-LOCK-AND-YANKED-RESOLUTION-TRIAGE-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P244)
 
 P244 determina que os três erros P233 por dependência `path` sem versão vieram dos membros default de `redb`, `gimli` e `object`, pois o comando usou o manifest de workspace sem `--package`. Os manifests auxiliares não estão nos archives oficiais, que tiveram seus hashes P219 conferidos. Isso revela uma limitação da seleção do comparador, sem reproduzir o pacote ou promover equivalência. CSVs preservados; sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P244-CARGO-PACKAGE-WORKSPACE-DEFAULT-MEMBERS-2026-12-13.md).

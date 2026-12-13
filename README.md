@@ -29,6 +29,7 @@
 - docs/analysis/A00-P242-RING-0.17.14-PUBLICATION-PATH-2026-12-13.md: cruza os 106 arquivos `pregenerated/` de `ring@0.17.14` com o modo do `build.rs`, timestamp de publicação e CI; mecanismo fortemente compatível, sem log do publicador.
 - docs/analysis/A00-P243-CARGO-PACKAGE-EXPECTED-ARTIFACT-TRIAGE-2026-12-13.md: reexamina os cinco artifacts ausentes em P233 e separa diferenças de versão/nome de caminhos de workspace não informados; nenhum foi reempacotado ou promovido a equivalente.
 - docs/analysis/A00-P244-CARGO-PACKAGE-WORKSPACE-DEFAULT-MEMBERS-2026-12-13.md: rastreia três erros de dependência `path` aos membros default selecionados implicitamente por P233; não reempacota os crates nem promove equivalência.
+- docs/analysis/A00-P245-CARGO-LOCK-AND-YANKED-RESOLUTION-TRIAGE-2026-12-13.md: compara dois locks antigos e três falhas de resolver por versões yanked; corrige a leitura de metadata dirty ausente nos erros P233 sem alterar os CSVs.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.
