@@ -37,7 +37,7 @@ O PR informa testes para assinaturas válidas, manifest alterado, chave errada, 
 
 ## Resultado para o Gate A00
 
-**Mitigação parcial proposta; lacuna de fail-open permanece.** P183 qualifica P149/P151: OpenSSH pode verificar assinaturas em hosts sem OpenSSL 3 para releases novas que publiquem `.sshsig`; a segurança continua baseada na mesma chave Ed25519. A ausência de assinatura ou backend ainda resulta em instalação permitida após aviso. A release atual e o main consultado não incluem essa mudança.
+**Mitigação parcial; lacuna de fail-open permanece.** Na consulta original, OpenSSH poderia verificar assinaturas em hosts sem OpenSSL 3 para releases novas que publicassem `.sshsig`; a segurança continua baseada na mesma chave Ed25519. A ausência de assinatura ou backend ainda resulta em instalação permitida após aviso. A release `v0.2.177` e o main `997f6ee` usados naquele momento ainda não incluíam a mudança; a rechecagem P185 abaixo atualiza o estado do main.
 
 Manter P149 em aberto até que o caminho padrão falhe fechado quando não puder autenticar o manifest, ou até que uma exceção de compatibilidade seja explícita e aprovada. Antes de recomendar o instalador, revisar separadamente o `.ps1` e verificar mirror/deployment público. Sem CVSS, adoção, alteração de dependência ou mudança arquitetural; matriz N/D e Gate A00 PENDENTE.
 
@@ -48,5 +48,9 @@ Manter P149 em aberto até que o caminho padrão falhe fechado quando não puder
 - [Signer SSHSIG no head do PR](https://github.com/freenet/freenet-core/blob/fd2eeca7b80ebc3a4c7196f77e1dafb485d88f1d/scripts/release-sshsig-sign.sh#L1-L122)
 - [Workflow de assinatura e verificação do draft](https://github.com/freenet/freenet-core/blob/fd2eeca7b80ebc3a4c7196f77e1dafb485d88f1d/.github/workflows/cross-compile.yml#L921-L946) · [upload e verificação do asset servido](https://github.com/freenet/freenet-core/blob/fd2eeca7b80ebc3a4c7196f77e1dafb485d88f1d/.github/workflows/cross-compile.yml#L1051-L1092)
 - [Testes-fonte dos casos ausentes e sem verificador](https://github.com/freenet/freenet-core/blob/fd2eeca7b80ebc3a4c7196f77e1dafb485d88f1d/scripts/test-install-sh.sh#L740-L808)
-- [Main consultado, sem SSHSIG no instalador](https://github.com/freenet/freenet-core/blob/997f6ee73db9f4f6cea026e386fed5121edfb69e/scripts/install.sh) · [release `v0.2.177`](https://github.com/freenet/freenet-core/releases/tag/v0.2.177)
+- [Main usado na consulta original, sem SSHSIG no instalador](https://github.com/freenet/freenet-core/blob/997f6ee73db9f4f6cea026e386fed5121edfb69e/scripts/install.sh) · [release `v0.2.177`](https://github.com/freenet/freenet-core/releases/tag/v0.2.177)
 - [P149 — política de assinatura do bootstrap](A00-P149-FREENET-BOOTSTRAP-INSTALLER-SIGNATURE-DOWNGRADE-REVIEW-2026-12-12.md) · [P151 — instalador observado ao vivo](A00-P151-FREENET-LIVE-INSTALLER-DEPLOYMENT-VERIFY-2026-12-12.md)
+
+## Rechecagem de estado — 12/12/2026 (P185)
+
+O main avançou para `c5f6a27ac3edb3d37284f4fe73795a2d46043dfc` e agora contém o primeiro conjunto da #6826: `install.sh` tenta OpenSSH se OpenSSL 3 não existir, e o workflow gera/associa o asset SSHSIG. A PR permanece aberta com head `fd2eeca`; seu segundo commit acrescenta asserções do asset servido e do Gate B. A release mais recente continua `v0.2.177`, anterior ao commit e sem `.sshsig`. O código do main mantém o caminho permissivo: sem verificador ou sem `.sshsig`, avisa e retorna sucesso, seguindo apenas com checksum. Assim, substitui-se a conclusão histórica “main não contém a mudança” por “primeiro conjunto integrado; autenticação ainda não garantida em todos os hosts/releases”. P149 permanece aberto. [Main `install.sh`](https://github.com/freenet/freenet-core/blob/c5f6a27ac3edb3d37284f4fe73795a2d46043dfc/scripts/install.sh#L425-L480) · [PR #6826](https://github.com/freenet/freenet-core/pull/6826) · [release `v0.2.177`](https://github.com/freenet/freenet-core/releases/tag/v0.2.177).
