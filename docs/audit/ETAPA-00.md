@@ -475,3 +475,7 @@ P208 revalida o anti-replay de envelopes Veilid no `v0.5.8` e no `main` observad
 ## Atualização do estado — 13/12/2026 (P209)
 
 P209 segue a trilha de P208 pelos arquivos RPC do Veilid `v0.5.8`, com blobs idênticos no `main` observado. No caminho `AppMessage`, a validação específica por `op_id` trata Answers; o statement segue ao handler e pode emitir novamente `VeilidUpdate::AppMessage` se o envelope for readmitido e as validações passarem. Isso demonstra repetição possível da notificação, não efeito de negócio duplicado; o consumidor e sua idempotência não foram auditados. Sem reprodução, build, testes ou mudança de nota/adoção; Gate A00 pendente. [Relatório](../analysis/A00-P209-VEILID-RPC-APP-MESSAGE-REPLAY-FOLLOWUP-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P210)
+
+P210 revalida o bootstrap Freenet após o merge de #6829 no core `main` (`50ebd68`). A mudança tenta `.sshsig` via `ssh-keygen`, mas o código e testes-fonte preservam retorno de sucesso quando assinatura/verificador faltam. A release `v0.2.177` não publica `.sshsig`; o `main` do mirror web e o endpoint vivo ainda correspondem ao blob antigo `bdc988e`, sem a nova verificação. P149 permanece aberto; isso não demonstra ataque em trânsito genérico. Sem execução de instalador/testes, mudança de nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P210-FREENET-BOOTSTRAP-SIGNATURE-ROLLOUT-RECHECK-2026-12-13.md).
