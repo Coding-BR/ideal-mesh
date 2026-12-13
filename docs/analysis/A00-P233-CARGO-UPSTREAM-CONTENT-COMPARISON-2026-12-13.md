@@ -1,0 +1,57 @@
+# A00 P233 — comparação dos archives Cargo com o source upstream
+
+Data: 13/12/2026. Estado: 651 pins registry processados; Gate A00 permanece PENDENTE.
+
+## Objetivo e método
+
+P233 compara os arquivos de cada `.crate` já verificado em P219 com um archive recriado do commit upstream indicado por P225/P231. Antes da comparação, o comando recalcula os 650 SHA-256 dos archives e exige que coincidam com P219 e P231. O pin adicional de `symlink@0.1.0` é mantido como segundo candidato, por isso há 651 registros.
+
+Para cada commit, o comando faz fetch raso em um checkout Git temporário e roda `cargo package --no-verify`. Essa opção não executa a etapa de build/verificação do pacote. O comando não roda testes nem código das dependências. Os membros tar são validados antes da extração contra traversal, links, tipos especiais, caminhos incompatíveis com Windows, duplicatas e expansão acima de 512 MiB.
+
+Os arquivos são comparados por caminho relativo. `Cargo.toml`, `Cargo.lock` e `.cargo_vcs_info.json` são classificados como gerados pelo Cargo; `Cargo.toml.orig` e os demais arquivos do pacote são comparados. Um arquivo conta como match normalizado apenas quando a única diferença é CRLF versus LF. A ferramenta não inicializa submódulos Git.
+
+## Resultados
+
+- 651 candidatos em 332 repositórios; 635 archives puderam ser recriados e comparados.
+- 607 candidatos tiveram todos os arquivos de source comparáveis iguais byte a byte; outros dez ficaram iguais após normalizar CRLF/LF.
+- 18 candidatos apresentaram diferença de conteúdo ou de membros. No total, foram 3.436 membros presentes apenas no archive publicado, 14 presentes apenas no archive recriado e três diferenças de bytes em arquivos com o mesmo caminho.
+- As três diferenças de bytes são `Cargo.toml.orig` de `form_urlencoded@1.2.2`, `idna@1.1.0` e `percent-encoding@2.3.2`. Os três archives registram `archive_vcs_dirty=true` e apontam para o mesmo commit upstream. A diferença do manifest fica pendente de reconciliação; o SHA do archive sozinho não permite atribuí-la ao commit limpo.
+- Parte das diferenças de membros envolve árvores vendorizadas (`aws-lc`, `xz`, `dbus`, `jemalloc` e `zstd`). Como o comando não baixa submódulos, esses arquivos continuam pendentes de análise com o conteúdo vendorizado e as regras `include`/`exclude` do pacote.
+- 13 candidatos não puderam ser empacotados pela versão atual do Cargo: dois por `Cargo.lock` modificado durante a preparação, três por dependências `path` de exemplos/workspaces sem versão, três por dependências yanked na resolução, e cinco porque o Cargo não gerou o `.crate` esperado. Os diagnósticos completos ficam no CSV por candidato.
+- Os pins de `spin@0.9.9`, `rand_core@0.9.5` e `directories@6.0.0` continuaram indisponíveis no upstream nos SHAs de P232; nenhum commit substituto foi escolhido.
+- Nos 635 archives recriados, o metadata VCS gerado pelo Cargo coincidiu com o commit e o caminho esperados em 635/635.
+
+## Artefatos
+
+- [CSV por candidato](sbom/A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.csv) — status agregado, hashes dos archives e diagnósticos.
+- [CSV por arquivo](sbom/A00-P233-CARGO-UPSTREAM-CONTENT-FILES-2026-12-13.csv) — caminho, comparação e SHA-256 de cada membro.
+- [Resumo JSON](sbom/A00-P233-CARGO-UPSTREAM-CONTENT-SUMMARY-2026-12-13.json) — hashes dos insumos e saídas, contagens, método e limites.
+- [Implementação Rust](../../tools/mesh-architecture/src/dependency_atlas/source_compare.rs) e [despacho da CLI](../../tools/mesh-architecture/src/main.rs).
+
+Hashes SHA-256 das saídas desta execução:
+
+| Arquivo | SHA-256 |
+| --- | --- |
+| CSV por candidato | `42530fec13fc7a4bc3b2df49d07887b9ac6770f6678614aa87357b5863445bc8` |
+| CSV por arquivo | `b696557a1caf19f9ed4d26fe1ddcb937b15656a190567554f66de32bbe55e112` |
+| Resumo JSON | `4341d45fd009ec937a10cb6aba17b63ec3fdd0812734f39162822e56583aae85` |
+
+## Reprodução
+
+Da raiz do repositório, com o cache Cargo contendo os 650 `.crate` examinados:
+
+```text
+cargo run --locked --manifest-path tools/mesh-architecture/Cargo.toml -- atlas cargo-sourcecompare docs/analysis/sbom 2026-12-13 CARGO_ARCHIVE_DIR \
+  docs/analysis/sbom/A00-P219-REGISTRY-ARCHIVE-CHECKSUMS-2026-12-13.csv \
+  docs/analysis/sbom/A00-P225-UPSTREAM-DEPENDENCY-NODES-2026-12-13.csv \
+  docs/analysis/sbom/A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.csv
+```
+
+## Verificações e limites
+
+- `cargo fmt --manifest-path tools/mesh-architecture/Cargo.toml -- --check` — passou.
+- `cargo check --locked -p mesh-architecture` em `rust:1.100.1-slim` — passou.
+- A execução completa do `atlas cargo-sourcecompare` terminou com 651 resultados e os hashes acima.
+- `cargo test` não foi executado.
+
+Um match vincula os arquivos não gerados do archive ao commit público selecionado, sob as regras de empacotamento da versão Cargo usada nesta execução. Ele não autentica quem publicou a crate, não prova conformidade legal e não resolve arquivos de submódulos ausentes no checkout. Os três manifests com metadata dirty, as diferenças de membros, as 13 falhas de empacotamento e os três SHAs indisponíveis continuam como itens de análise; nenhum foi tratado como match. Nenhuma dependência, seleção, arquitetura ou snapshot do projeto mudou.

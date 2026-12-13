@@ -1,0 +1,80 @@
+{
+  "counts": {
+    "archive_comparison_failed": 0,
+    "archive_only_source_files": 3436,
+    "archive_vcs_dirty_true": 5,
+    "byte_exact_matches": 24146,
+    "candidate_results": 651,
+    "cargo_generated_entries": 1905,
+    "cargo_package_failed": 13,
+    "content_differences": 3,
+    "lf_crlf_normalized_matches": 245,
+    "other_statuses": {
+      "cargo-package-failed": 13,
+      "source-content-or-membership-differs": 18,
+      "source-matches-after-lf-crlf-normalization": 10,
+      "source-matches-byte-for-byte": 607,
+      "source-unavailable": 3
+    },
+    "regenerated_only_source_files": 14,
+    "regenerated_vcs_metadata_mismatch": 13,
+    "source_contents_differ": 18,
+    "source_contents_match": 617,
+    "source_files_compared": 24394,
+    "source_unavailable": 3
+  },
+  "date": "2026-12-13",
+  "inputs": {
+    "p219": {
+      "file": "A00-P219-REGISTRY-ARCHIVE-CHECKSUMS-2026-12-13.csv",
+      "records": 909,
+      "sha256": "8aa0220f564c7fef3389d7dd2ee4a08ee6d4235365368817e546dfd17faa9f66"
+    },
+    "p225_nodes": {
+      "file": "A00-P225-UPSTREAM-DEPENDENCY-NODES-2026-12-13.csv",
+      "records": 663,
+      "sha256": "32370c63a779c2d2c5b27576875ad15d3a72f8393a3fa13f92ef53b1514ee02f"
+    },
+    "p231_source_pins": {
+      "file": "A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.csv",
+      "records": 663,
+      "sha256": "3c34329b314f18938197f4a1af117779d8abce8ebb1b8f24ad0e5ea0a4d647b7"
+    }
+  },
+  "limits": [
+    "The comparison excludes Cargo-generated Cargo.toml and Cargo.lock content from source identity; Cargo.toml.orig remains compared as the source manifest.",
+    "Line ending normalization removes CR only when it immediately precedes LF; all other bytes must match.",
+    "A source-content match links the archive's non-generated package files to the selected public commit under current Cargo packaging rules; it does not authenticate the publisher or prove legal compliance.",
+    "The three commits unavailable in P232 and failures to package/compare remain explicit unresolved statuses; no substitute commit is silently selected.",
+    "No tests or candidate builds were run; Gate A00 remains pending."
+  ],
+  "method": {
+    "archive_integrity": "Before processing, every registry .crate SHA-256 is recomputed and required to match both P219 and P231.",
+    "archive_safety": "Tar members are listed and checked for path traversal, links, special file types, Windows path hazards, duplicate files, and a 512 MiB expansion cap before extraction into task-specific temporary directories.",
+    "comparison": "Compare archive members by relative path; Cargo.toml, Cargo.lock, and .cargo_vcs_info.json are classified as Cargo-generated; remaining files require exact bytes or LF/CRLF-normalized equality.",
+    "execution": "Cargo --no-verify disables the package verification build; no candidate build script or crate code is intentionally executed.",
+    "source": "Fetch and checkout each P225 commit into an isolated temporary Git clone with autocrlf disabled; use Cargo package --no-verify to regenerate the archive without building or running package code."
+  },
+  "outputs": {
+    "candidate_csv": {
+      "file": "A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.csv",
+      "records": 651,
+      "sha256": "42530fec13fc7a4bc3b2df49d07887b9ac6770f6678614aa87357b5863445bc8"
+    },
+    "file_csv": {
+      "file": "A00-P233-CARGO-UPSTREAM-CONTENT-FILES-2026-12-13.csv",
+      "records": 29765,
+      "sha256": "b696557a1caf19f9ed4d26fe1ddcb937b15656a190567554f66de32bbe55e112"
+    }
+  },
+  "report": "A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON",
+  "schema": 1,
+  "scope": {
+    "complete": true,
+    "partial_limit": null,
+    "registry_archives_in_p225": 650,
+    "selected_commit_candidates": 651,
+    "selected_purl": null,
+    "unique_repositories_consulted": 332
+  }
+}
