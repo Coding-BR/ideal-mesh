@@ -443,3 +443,7 @@ P200 confere o prefixo usado no mask da chain raw: o caminho `fips-gateway` vali
 ## Atualização do estado — 13/12/2026 (P201)
 
 P201 revalida no FIPS `master` a fila NAT que P128 havia observado no release v0.5.3. O canal Crossbeam continua unbounded e o repasse dos eventos não espera capacidade; porém o snapshot atual limita consultas `.fips` concorrentes a 64, novas mappings a burst 50/10 por segundo e agrupa os comandos acumulados em um rebuild. A fila não tem teto explícito, mas esses limites e o batching impedem concluir apenas pela leitura que um atraso de ACK gere crescimento contínuo. Taxa de comandos, tempo total dos lotes, memória e impacto dependem do deployment e não foram medidos. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P201-FIPS-MASTER-NAT-QUEUE-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P202)
+
+P202 reavalia o custo do conntrack no FIPS `master`. O probe de startup chama `SystemConntrack::read`, constrói snapshot sem escopo e conserva apenas a fonte escolhida; depois, as leituras usam o prefixo da pool. Esse escopo reduz os mapas retidos, mas não fixa cardinalidade pelo teto de mappings: proc ainda lê o arquivo inteiro em uma `String` a cada leitura, e Netlink percorre o dump IPv6 completo. Há risco condicional de pico transitório de heap no probe e custo proporcional à tabela nas leituras; tamanho e impacto não foram medidos. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P202-FIPS-MASTER-CONNTRACK-SNAPSHOT-RESOURCE-RECHECK-2026-12-13.md).
