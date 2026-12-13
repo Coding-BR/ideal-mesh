@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P238)
+
+P238 compara os horários exatos no crates.io e nos repositórios upstream. `symlink@0.1.0` foi registrado 1 h 14 min antes do commit que adiciona `appveyor.yml`; a ausência desse arquivo no `.crate` é cronologicamente compatível com uma publicação anterior, embora o checkout exato permaneça sem pin VCS. Para `bs58@0.5.1`, o commit que contém `foo` precede o release em 10 min 41 s; o `.crate` verificado pelo checksum oficial não contém o arquivo, e a causa segue aberta. Os CSVs e hashes P233/P235 não foram alterados, nenhum candidato foi promovido a equivalente. Nenhum código de candidato foi executado; sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P238-CRATE-PUBLICATION-TIMELINE-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P237)
 
 P237 reclassifica os 14 registros `regenerated-only` do CSV P235. Dez são caminhos ocultos de `bech32`/`lru-slab`; uma listagem controlada `cargo package --offline --no-verify --list` em cópias sem `.git` não os inclui, enquanto os commits upstream os rastreiam e seus `.gitignore` não os excluem. Isso é compatível com a regra Cargo para sources sem VCS, mas não prova como os `.crate` foram publicados; metadata VCS ausente nesses três archives reforça a hipótese sem fechá-la. Dois `Cargo.toml.orig` são cópias de manifest produzidas pelo Cargo, não arquivos de source. `bs58/foo` (arquivo vazio rastreado) e `symlink/appveyor.yml` (presente em só um commit candidato, sem pin de release) continuam sem explicação conclusiva. A comparação P235 e seus hashes não foram alterados; Gate A00 PENDENTE e arquitetura inalterada. [Relatório e fontes](../analysis/A00-P237-CARGO-REGENERATED-MEMBERS-CLASSIFICATION-2026-12-13.md).

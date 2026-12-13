@@ -22,6 +22,7 @@
 - docs/analysis/A00-P235-RESIDUAL-CARGO-ARCHIVE-MEMBERSHIP-2026-12-13.md: reavalia os oito pins restantes; os arquivos comuns coincidem, mas diferenças de membros ainda impedem equivalência completa.
 - docs/analysis/A00-P236-RING-TRACING-ARCHIVE-EXTRA-FILES-2026-12-13.md: correlaciona os arquivos extras de `ring` ao modo documentado de geração e o caso de `tracing` a um issue upstream aberto.
 - docs/analysis/A00-P237-CARGO-REGENERATED-MEMBERS-CLASSIFICATION-2026-12-13.md: separa arquivos ocultos filtrados sem `.git`, manifests originais gerados pelo Cargo e dois membros ainda sem explicação.
+- docs/analysis/A00-P238-CRATE-PUBLICATION-TIMELINE-2026-12-13.md: compara o horário de publicação com os commits de `symlink` e `bs58`; a ausência de `appveyor.yml` é compatível com o release anterior ao commit, enquanto `foo` continua sem explicação.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.

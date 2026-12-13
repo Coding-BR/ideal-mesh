@@ -30,6 +30,8 @@ Nenhum snapshot/ADR, requisito ou dependência foi alterado. **Sem mudança de a
 
 ## Evidência e reprodução
 
+- O follow-up [P238](A00-P238-CRATE-PUBLICATION-TIMELINE-2026-12-13.md) mostra que `symlink@0.1.0` foi publicado antes do commit que adiciona `appveyor.yml`; para `bs58/foo`, a ordem temporal confirma que o arquivo existia antes da publicação, sem explicar sua omissão.
+
 - [Comparação P235 por candidato](sbom/A00-P235-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.csv)
 - [Comparação P235 por arquivo](sbom/A00-P235-CARGO-UPSTREAM-CONTENT-FILES-2026-12-13.csv)
 - Controle de seleção em cópias temporárias sem `.git`: `cargo package --offline --no-verify --list --manifest-path <cópia>/Cargo.toml` para `bech32` 0.11.1, `bech32` 0.12.0 e `lru-slab` 0.1.2; nenhum caminho oculto acima apareceu na lista.
