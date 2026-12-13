@@ -48,3 +48,9 @@ O cenário de comprometimento requer controle da origem de release, da assinatur
 - [Workflow de publicação dos assets `.sig` e `.sigset`](https://github.com/freenet/freenet-core/blob/b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac/.github/workflows/cross-compile.yml#L1008-L1025)
 - [P27 — triagem de build/install](A00-P27-BUILD-INSTALL-SCRIPT-REVIEW-2026-12-11.md)
 - [P90 — updater do binário e substituição por plataforma](A00-P90-FREENET-UPDATER-ARTIFACT-INSTALL-REVIEW-2026-12-11.md)
+
+## Rechecagem do estado atual — P187 (12/12/2026)
+
+O PR #6826 foi integrado ao main em `c5f6a27` às 21:03 no fuso de São Paulo. O instalador core agora tenta OpenSSH sem OpenSSL 3 e falha se uma assinatura SSHSIG presente for inválida. Nesse caminho, a ausência do asset ou de qualquer verificador segue retornando sucesso após aviso. A release mais recente consultada continua `v0.2.177` e não publica `.sshsig`.
+
+O source mirror atual `freenet/web` (`c2427b9`) e `https://freenet.org/install.sh` servem o mesmo conteúdo após normalizar line endings, mas esse script não contém `sshsig` nem `ssh-keygen -Y verify`. Assim, o instalador shell público não recebeu a alteração do core. P149 permanece aberto até que o caminho servido e a política para releases sem assinatura/autenticador sejam resolvidos ou explicitamente aceitos. A cópia Windows não foi reconsultada neste passo; ver P152. Detalhes e hashes em [P187](A00-P187-FREENET-SSHSIG-MERGE-LIVE-DEPLOYMENT-RECHECK-2026-12-12.md).
