@@ -415,3 +415,7 @@ P193 revisa a #6829 no head remoto `cb16e61`: a PR segue aberta e o script propo
 ## Atualização do estado — 12/12/2026 (P194)
 
 P194 verificou o branch padrão FIPS no head `f89d36765d0e2acf028aea2e5a82481036c13052`: o workspace `0.6.0-dev` não tem `rustables` no lockfile; o daemon declara `rtnetlink` e outros crates Netlink. P148 segue aplicável ao release auditado `v0.5.3`, que trava `rustables 0.8.8`, mas não deve ser atribuído por dependência ao branch atual. O novo caminho Netlink não foi revisado, portanto esta observação não o aprova. Sem checkout, build/teste ou execução; notas N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P194-FIPS-MASTER-RUSTABLES-REACHABILITY-RECHECK-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P195)
+
+P195 revisa o leitor conntrack Netlink do FIPS `master` `f89d367`: `count_dump` retorna sucesso ao receber `NLMSG_DONE` sem verificar `NLM_F_DUMP_INTR`. A documentação do kernel diz que esse flag pode indicar objetos ausentes e recomenda repetir o dump; o código, por decisão explícita, conta a amostra interrompida como lida. Sob omissões repetidas de sessões ao longo de TTL + grace, o pool pode deixar de manter ativo um mapping com fluxo. Efeito condicional, sem reprodução ou gatilho remoto; A00 segue pendente, notas N/D. [Relatório](../analysis/A00-P195-FIPS-MASTER-CONNTRACK-DUMP-INTERRUPTION-REVIEW-2026-12-12.md).
