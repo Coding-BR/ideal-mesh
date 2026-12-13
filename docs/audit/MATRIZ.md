@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P232 consulta 664 pins commit/caminho de P225 nos repositórios upstream: 661 commits foram recuperados, com 320 árvores de pacote em subdiretório e 341 commits na raiz. Três SHAs de crates não foram recuperáveis pela API nem por fetch público na data da consulta; isso não prova inexistência histórica nem adulteração. Evidência de disponibilidade, sem comparação integral dos archives ou autenticação do publicador. Notas N/D e Gate A00 pendente. [Relatório e dados](../analysis/A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.md).
+
 P231 confirma que os 643 pins `.cargo_vcs_info.json` do P225 correspondem ao metadata nos archives cujo SHA-256 já foi conferido; sete archives não carregam esse campo e usam reconciliações por source documentadas. O resultado fortalece a cadeia de identidade do archive, sem verificar commits contra árvores upstream, autenticar publicadores ou atribuir nota. Gate A00 pendente. [Relatório](../analysis/A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.md).
 
 P230 torna reproduzível o cruzamento por pacote/perfil entre SBOMs, hashes de archive P219 e caminhos legais P220: 912 associações, com 899 verificações de archive coincidentes. Isso confirma identidade de bytes e inventário de caminhos dentro do escopo, sem parecer jurídico, validação dos pins VCS ou notas de candidato. Gate A00 pendente. [Relatório](../analysis/A00-P230-CARGO-EVIDENCE-RECONCILIATION-2026-12-13.md).

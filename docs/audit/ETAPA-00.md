@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P232)
+
+P232 consulta os commits e caminhos dos 664 pins P225 nos repositórios públicos: 661 commits foram encontrados e três SHAs permanecem indisponíveis na API/fetch atual do GitHub. Entre os encontrados, 320 caminhos de pacote em subárvore e 341 commits na raiz foram confirmados; sete pins em Codeberg/GitLab também foram verificados por Git. Os três resultados negativos não provam inexistência histórica nem adulteração. Nenhum código candidato foi executado e Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P231)
 
 P231 percorre os 650 archives registry cujos hashes foram conferidos em P219 e confirma que `.cargo_vcs_info.json` contém os mesmos commits e `path_in_vcs` registrados no P225 em 643 casos. Os sete archives sem esse metadata permanecem cobertos pela reconciliação de tags/histórico/conteúdo P223/P225. Os 10 crates workspace e três raízes tiveram seus commits comparados aos SBOMs correspondentes. Isso valida o metadata fornecido nos archives, não existência do commit na árvore upstream, oficialidade do repositório ou identidade do publicador. Não altera notas/seleção/arquitetura; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.md).

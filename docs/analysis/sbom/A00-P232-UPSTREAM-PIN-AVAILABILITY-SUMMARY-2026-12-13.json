@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "method": {
+    "github": "GitHub GraphQL Repository.object at the declared commit and package path; unavailable commits retried with git fetch --depth=1.",
+    "other_hosts": "git fetch --depth=1 followed by git cat-file for the commit and package path.",
+    "root_path": "The source label repository root is normalized to an empty package_path; the commit object is checked.",
+    "archive_hashes": "The three unresolved candidates retain P219/P231 checksum-matched .crate archives; archive checksums do not establish source-tree equivalence."
+  },
+  "counts": {
+    "unique_commit_path_candidates": 664,
+    "commit_objects_confirmed": 661,
+    "unavailable_on_current_public_upstream": 3,
+    "github_candidates": 657,
+    "github_confirmed": 654,
+    "github_package_paths_confirmed": 318,
+    "github_repository_root_commits_confirmed": 336,
+    "non_github_candidates": 7,
+    "non_github_confirmed": 7,
+    "non_github_package_paths_confirmed": 2,
+    "non_github_repository_root_commits_confirmed": 5,
+    "unavailable_after_api_and_git_fetch": 3
+  },
+  "inputs": {
+    "p225_nodes": {
+      "file": "A00-P225-UPSTREAM-DEPENDENCY-NODES-2026-12-13.csv",
+      "records": 663,
+      "sha256": "32370c63a779c2d2c5b27576875ad15d3a72f8393a3fa13f92ef53b1514ee02f"
+    },
+    "p231_source_pins": {
+      "file": "A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.csv",
+      "records": 663,
+      "sha256": "3c34329b314f18938197f4a1af117779d8abce8ebb1b8f24ad0e5ea0a4d647b7"
+    }
+  },
+  "unresolved": [
+    {
+      "purl": "pkg:cargo/directories@6.0.0",
+      "repository_declared": "https://github.com/soc/directories-rs",
+      "repository_checked": "https://github.com/dirs-dev/directories-rs",
+      "commit": "7ff1b6d3222e752c76d0e9aa786b399f620320af",
+      "git_fetch_error": "fatal: remote error: upload-pack: not our ref 7ff1b6d3222e752c76d0e9aa786b399f620320af"
+    },
+    {
+      "purl": "pkg:cargo/rand_core@0.9.5",
+      "repository_declared": "https://github.com/rust-random/rand",
+      "repository_checked": "https://github.com/rust-random/rand",
+      "commit": "a34dab266970cd0986ecbefe6b5b7afa619234f4",
+      "git_fetch_error": "fatal: remote error: upload-pack: not our ref a34dab266970cd0986ecbefe6b5b7afa619234f4"
+    },
+    {
+      "purl": "pkg:cargo/spin@0.9.9",
+      "repository_declared": "https://github.com/mvdnes/spin-rs",
+      "repository_checked": "https://github.com/zesterer/spin-rs",
+      "commit": "d882207a7befa5dd74981306e9c2cc2c3ef21cd7",
+      "git_fetch_error": "fatal: remote error: upload-pack: not our ref d882207a7befa5dd74981306e9c2cc2c3ef21cd7"
+    }
+  ],
+  "outputs": {
+    "csv": "A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.csv",
+    "csv_records": 664,
+    "csv_sha256": "47a0fadd1a8550f8cb99c0899a6a30014209e641bf5722ff624166ef7a086446",
+    "summary_json": "A00-P232-UPSTREAM-PIN-AVAILABILITY-SUMMARY-2026-12-13.json"
+  },
+  "limits": [
+    "Availability is a point-in-time observation of public repository objects on 2026-12-13; an absent/unfetchable SHA does not prove that it never existed or that a package is malicious.",
+    "A confirmed commit and package tree establish object/path presence only; P232 does not compare all .crate files with upstream blobs or authenticate the publisher.",
+    "The rand 0.9.5 tag was observed at a different commit from rand_core 0.9.5 archive metadata; that tag is recorded as a separate reference and is not substituted for the archive pin.",
+    "Repository owner/name redirects were followed for the spin and directories probes; the source archive metadata retains the original URL and SHA.",
+    "No candidate code was executed; no dependency, score, selection, or architecture decision changed. Gate A00 remains pending."
+  ]
+}

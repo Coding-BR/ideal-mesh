@@ -54,3 +54,7 @@ P230 adiciona `atlas cargo-evidence`: lê os três CycloneDX, o CSV P219 e o CSV
 ## Continuidade P231 — conferência local do metadata VCS dos archives
 
 P231 usa os 650 `.crate` do cache, recalcula SHA-256 e compara com os 899 registros P219 por identidade/purl. Nos 643 archives com `.cargo_vcs_info.json`, `git.sha1` e `path_in_vcs` coincidem com o P225. Os sete sem esse arquivo são detectados como ausentes e mantêm os pins documentados por tags/histórico/comparação de conteúdo. Workspace (10) e raízes (3) coincidem com o commit indicado pelo SBOM de origem. O resultado confirma extração e correspondência do metadata local, mas não verifica os 643 commits na árvore upstream nem autentica publicação. Repositórios normalizados e reconciliação de caminhos continuam como dados de referência. [Relatório e CSV P231](A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.md).
+
+## Continuidade P232 — disponibilidade upstream dos commits e caminhos
+
+P232 consulta os 664 candidatos commit/caminho do P225: 661 commits existem nas fontes públicas verificadas e, desses, 320 incluem a árvore do pacote e 341 são pins da raiz. API GitHub cobre 654 confirmações; Git fetch cobre sete pins em Codeberg/GitLab. Três SHAs declarados por archives Cargo não foram recuperáveis via API nem fetch público na data da rodada. Seus archives continuam checksum-matched, mas a equivalência archive↔fonte e a existência histórica desses commits não foram provadas. [Relatório, CSV e resumo P232](A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.md).
