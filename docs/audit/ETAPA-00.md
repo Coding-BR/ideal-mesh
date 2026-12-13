@@ -431,3 +431,7 @@ P197 compara estaticamente o serializador nftables do FIPS `master` `f89d367` co
 ## Atualização do estado — 12/12/2026 (P198)
 
 P198 revisa os hooks/prioridades das base chains nftables do FIPS `master`: `prerouting`/`output` NAT, `postrouting` NAT, filtro `prerouting` e filtros `forward`/`input` correspondem aos estágios da documentação consultada. As chains de filtro não declaram `policy drop`, então regras não correspondidas são aceitas pela política padrão; o conjunto cobre casos específicos e não equivale a um firewall geral. Sem kernel de laboratório, build ou testes; sem nota ou decisão de adoção. [Relatório](../analysis/A00-P198-FIPS-MASTER-NAT-HOOK-CHAIN-SEMANTICS-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P199)
+
+P199 verifica a revogação de port-forward: as novas regras deixam de traduzir novos fluxos, mas a documentação do nftables e o kernel consultado confirmam que a tradução já vinculada a um conntrack continua nos pacotes da sessão. O gateway não exclui conntracks ao remover a tabela/reiniciar e o pool de saída não acompanha os fluxos do port-forward. O firewall empacotado aceita `established,related` antes dos drop-ins de restrição. Efeito restrito a sessões existentes e condicionado à política de revogação do operador; não foi demonstrado acesso a novos fluxos. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P199-FIPS-MASTER-NAT-CONNTRACK-PORT-FORWARD-REVOCATION-REVIEW-2026-12-12.md).
