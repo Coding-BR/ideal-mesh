@@ -12,7 +12,7 @@ Estado: parcial. Foram produzidos três snapshots CycloneDX 1.6 para perfis de d
 | Freenet / serviços | `b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac` | defaults; `x86_64-unknown-linux-gnu` | 406 | 1.172 | 405/406 | `1c5d4e44ad640fc1964bc5cd96d536c31aaaab3e90a7b051c4388b1e589cf2e0` |
 | rust-libp2p / baseline de transporte | `2fed78f074af91e0c7440eedd08b8f898ad4a3fe` | sem defaults, `noise,quic`; `x86_64-unknown-linux-gnu` | 205 | 494 | 194/205 | `e7b2d559a241f6e11e6b7ae48b215f825a8b74f465ca39e1709041ada0034099` |
 
-Os checksums de dependências foram copiados do campo `checksum` do lockfile fixado quando presente. Eles não representam uma nova verificação dos arquivos `.crate` baixados nesta rodada; raízes e pacotes sem checksum mantêm essa ausência. O SHA-256 do lockfile identifica o arquivo usado no perfil.
+Os checksums dos snapshots P25 foram copiados do campo `checksum` do lockfile fixado quando presente; não representam verificação dos archives para aqueles perfis históricos. P219 verificou separadamente os archives dos três perfis nativos P217/P218. Raízes e pacotes locais sem checksum mantêm essa ausência. O SHA-256 do lockfile identifica o arquivo usado no perfil.
 
 **Qualificação do host:** os comandos P25 foram executados no checkout Windows. `--target x86_64-unknown-linux-gnu` seleciona dependências do produto para Linux, mas as dependências condicionadas e `build` continuam refletindo o host Windows. Portanto, esses snapshots representam uma compilação cruzada Windows→Linux, e seus totais não devem ser chamados de grafo Linux nativo. P217/P218 emitem perfis nativos Linux separadamente.
 
@@ -60,3 +60,7 @@ P217 adiciona o gerador Rust e emite o CycloneDX atual de `freenet@0.2.177` em h
 ## Atualização P218 — FIPS e rust-libp2p nativos Linux
 
 P218 emite SBOMs nativos para FIPS `v0.5.3` e rust-libp2p `v0.57.1` com o mesmo gerador. FIPS tem 303 nós, 700 arestas e 40 diretas; rust-libp2p Noise+QUIC sem defaults tem 206 nós, 496 arestas e 14 diretas. P25 permanece como snapshot Windows→Linux; a diferença do host inclui `windows-link` no FIPS e `pkg-config` no libp2p. Os dois documentos validaram no CycloneDX CLI 0.33.1. [Relatório P218](A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md).
+
+## Atualização P219 — integridade dos archives Cargo
+
+P219 baixou com `cargo fetch --locked` os archives associados aos três perfis nativos e comparou seus SHA-256 com os checksums dos SBOMs. Os 899 registros de dependências de registry coincidem, cobrindo 650 identidades únicas `nome@versão`; os dez componentes de workspace do rust-libp2p não têm archive `.crate`. Isso confirma a identidade byte a byte em relação ao lockfile para esses archives, sem provar identidade do publicador ou fechar licenças/notices. [Relatório](A00-P219-CARGO-ARCHIVE-CHECKSUM-VERIFICATION-2026-12-13.md) · [CSV](sbom/A00-P219-REGISTRY-ARCHIVE-CHECKSUMS-2026-12-13.csv).

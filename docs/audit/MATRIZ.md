@@ -4,6 +4,8 @@ P217 adiciona um SBOM nativo Linux reproduzível para Freenet `v0.2.177`; P25/P2
 
 P218 estende o mesmo gerador a FIPS e rust-libp2p em perfis nativos Linux; os dois CycloneDX validaram no CLI 0.33.1. Os snapshots P25 seguem históricos Windows→Linux. As notas continuam N/D; Gate A00 permanece pendente. [Relatório](../analysis/A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md).
 
+P219 confirma os SHA-256 dos 899 archives de registry nos três perfis nativos contra os checksums dos lockfiles; dez crates do workspace rust-libp2p são fixadas pelo commit. A validação não fecha licenças/notices nem proveniência independente. Nenhuma nota muda; Gate A00 segue pendente. [Relatório](../analysis/A00-P219-CARGO-ARCHIVE-CHECKSUM-VERIFICATION-2026-12-13.md).
+
 P161 seguiu o erro Veilid com segredo até o log de inicialização e o retorno de `api_startup`, antes do vínculo à rede; nenhum envio a peer remoto foi encontrado. Também conferiu avisos BSD3 incluídos nos crates Iroh, sem concluir conformidade da distribuição completa. Nenhuma nota muda; matriz N/D e gate A00 pendente. [Relatório](../analysis/A00-P161-VEILID-ERROR-PROPAGATION-IROH-NOTICES-2026-12-12.md).
 
 P162 encontra no FIPS `v0.5.3` tipos públicos de configuração que derivam `Debug` sobre `nsec`; formatar/logar configuração com chave explícita pode revelá-la. O daemon revisado não formata diretamente o objeto nos logs de startup, e `Identity` tem representação redigida. Achado condicional de superfície local; notas seguem N/D. [Relatório](../analysis/A00-P162-FIPS-CONFIG-SECRET-DEBUG-REVIEW-2026-12-12.md).

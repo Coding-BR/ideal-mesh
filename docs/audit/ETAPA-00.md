@@ -49,7 +49,7 @@ Pontuar 0–5 por critério: 0 = incompatível comprovado, 1 = insuficiente, 2 =
 ## Saídas obrigatórias e gate A00
 Inventário com SHAs, licenças e SBOM; fichas; matriz com evidências; relatório de benchmarks e testes negativos; atlas de dependências propostas; ADR de seleção com plano de fallback; registro de riscos, revisão humana e critérios de aceite. Gate atual: PENDENTE. Não existe auditoria concluída nem runtime implementado. A aprovação autoriza somente protótipo de laboratório; cada fase posterior mantém seus próprios gates.
 
-Atualização de 11/12/2026 — P25: há snapshots estáticos CycloneDX para três perfis alvo Linux dos comparadores primários, coletados em host Windows e documentados em `docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md`. À época, a saída era parcial, sem conversor versionado ou validação independente. P217/P218 fecham geração reproduzível e schema para os três perfis primários em host/alvo Linux; notices e demais candidatos/perfis continuam pendentes. O gate permanece PENDENTE.
+Atualização de 11/12/2026 — P25: há snapshots estáticos CycloneDX para três perfis alvo Linux dos comparadores primários, coletados em host Windows e documentados em `docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md`. À época, a saída era parcial, sem conversor versionado ou validação independente. P217/P218 fecham geração reproduzível e schema para os três perfis primários em host/alvo Linux; P219 verifica os hashes dos archives registry listados. Notices e demais candidatos/perfis continuam pendentes. O gate permanece PENDENTE.
 
 Atualização de 11/12/2026 — P26: [revisão estática de update e telemetria](../analysis/A00-P26-UPDATE-TELEMETRY-2026-12-11.md) localiza telemetria Freenet por HTTP externo e update via GitHub, control local de métricas FIPS e responsabilidades do integrador libp2p. Campos de todos eventos, canais de distribuição, chaves e runtime ainda requerem revisão. Gate permanece PENDENTE.
 
@@ -511,3 +511,7 @@ P217 fecha a geração reproduzível e a validação independente do SBOM para F
 ## Atualização do estado — 13/12/2026 (P218)
 
 P218 fecha os SBOMs nativos Linux para FIPS `v0.5.3` (303 nós incluindo raiz, 700 arestas, 40 diretas) e rust-libp2p `v0.57.1` Noise+QUIC sem defaults (206, 496, 14). Ambos os CycloneDX 1.6 passaram no CLI 0.33.1; P25 conserva os snapshots Windows→Linux. O inventário primário agora tem ferramenta e perfis nativos reproduzíveis, mas riscos por arquivo, licenças/notices, demais alvos, testes comparativos, interop, benchmarks, ADR e revisão humana seguem pendentes; Gate A00 permanece PENDENTE. [Relatório](../analysis/A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P219)
+
+P219 compara os SHA-256 dos archives de registry com os checksums dos SBOMs nativos: os 899 registros por perfil coincidem, cobrindo 650 identidades `nome@versão`; dez crates rust-libp2p são locais de workspace, fixadas pelo commit. Isso verifica identidade de bytes em relação ao lockfile, não publicador, proveniência independente ou conteúdo/licenças/notices. Demais candidatos e perfis, execução comparativa, benchmarks, atlas, ADR/fallback e revisão humana seguem pendentes. Gate A00 permanece PENDENTE. [Relatório e CSV](../analysis/A00-P219-CARGO-ARCHIVE-CHECKSUM-VERIFICATION-2026-12-13.md).

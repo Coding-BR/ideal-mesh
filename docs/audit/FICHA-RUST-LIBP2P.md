@@ -13,7 +13,7 @@
 
 - A facade `libp2p` declara MIT; P9 encontrou `LICENSE` na raiz do workspace (P8), mas nenhum nome de licença/aviso na lista do pacote Cargo `libp2p 0.57.1`. Confirmar conteúdo e deveres da distribuição final; isto não conclui violação.
 - P5/P25 registram 205 nós incluindo raiz para o alvo Linux coletado em host Windows; P218 tem 206 no host/alvo Linux nativos, com `pkg-config@0.3.33` adicional. O filtro P5 de licenças de interesse se refere ao grafo P25 e precisa ser ampliado junto com os demais perfis. P1 consultou 623 pares crate/versão e encontrou 39 correspondências OSV no lockfile, incluindo dependências fora do perfil de biblioteca.
-- P25 permanece snapshot histórico Windows→Linux; [P218](../analysis/A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md) acrescenta SBOM CycloneDX reproduzível e validado para o perfil Noise+QUIC nativo Linux. As licenças/notices dos membros transitivos, bindings e demais perfis/alvos precisam ser consolidados.
+- P25 permanece snapshot histórico Windows→Linux; [P218](../analysis/A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md) acrescenta SBOM CycloneDX reproduzível e validado para o perfil Noise+QUIC nativo Linux. P219 confirma os hashes dos 195 archives registry e fixa os dez crates de workspace pelo commit auditado. As licenças/notices dos membros transitivos, bindings e demais perfis/alvos precisam ser consolidados.
 
 ## Arquitetura, interfaces e confiança
 
