@@ -439,3 +439,7 @@ P199 verifica a revogação de port-forward: as novas regras deixam de traduzir 
 ## Atualização do estado — 12/12/2026 (P200)
 
 P200 confere o prefixo usado no mask da chain raw: o caminho `fips-gateway` valida a pool para `/1`–`/127` antes de instanciar o NAT, mas `NatManager::new` é público e não valida sua própria tupla. Uma chamada direta com `/0` alcança `u128::MAX << 128`: com overflow checks há panic; sem checks, a contagem é mascarada e o resultado equivale a `/128`. É uma lacuna de contrato/robustez para entrada local inválida, sem efeito no binário suportado ou cenário remoto demonstrado. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P200-FIPS-MASTER-NAT-POOL-PREFIX-VALIDATION-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 13/12/2026 (P201)
+
+P201 revalida no FIPS `master` a fila NAT que P128 havia observado no release v0.5.3. O canal Crossbeam continua unbounded e o repasse dos eventos não espera capacidade; porém o snapshot atual limita consultas `.fips` concorrentes a 64, novas mappings a burst 50/10 por segundo e agrupa os comandos acumulados em um rebuild. A fila não tem teto explícito, mas esses limites e o batching impedem concluir apenas pela leitura que um atraso de ACK gere crescimento contínuo. Taxa de comandos, tempo total dos lotes, memória e impacto dependem do deployment e não foram medidos. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P201-FIPS-MASTER-NAT-QUEUE-RECHECK-2026-12-13.md).
