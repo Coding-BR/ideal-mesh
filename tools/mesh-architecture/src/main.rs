@@ -216,7 +216,7 @@ fn run() -> R<()> {
                 Path::new(report)
             )?)?
         ),
-        _ => return Err("uso: check | diff V1 V2 | atlas | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-evidence OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P220.csv | atlas cargo-sourcepins OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P225_NODES.csv | atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules] | receipt V TARGET REPORT | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
+        _ => return Err("uso: check | diff V1 V2 | atlas | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-evidence OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P220.csv | atlas cargo-sourcepins OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P225_NODES.csv | atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules] [--report-id P233|P234|P235] | receipt V TARGET REPORT | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
     }
     Ok(())
 }

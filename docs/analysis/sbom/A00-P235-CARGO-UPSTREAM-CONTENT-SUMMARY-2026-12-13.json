@@ -1,0 +1,91 @@
+{
+  "counts": {
+    "archive_comparison_failed": 0,
+    "archive_only_source_files": 155,
+    "archive_vcs_dirty_true": 1,
+    "byte_exact_matches": 430,
+    "candidate_results": 8,
+    "cargo_generated_entries": 24,
+    "cargo_package_failed": 0,
+    "content_differences": 0,
+    "lf_crlf_normalized_matches": 0,
+    "other_statuses": {
+      "source-content-or-membership-differs": 8
+    },
+    "regenerated_only_source_files": 14,
+    "regenerated_vcs_metadata_mismatch": 0,
+    "source_contents_differ": 8,
+    "source_contents_match": 0,
+    "source_files_compared": 430,
+    "source_submodule_unavailable": 0,
+    "source_unavailable": 0,
+    "submodule_statuses": {
+      "no-submodules": 8
+    }
+  },
+  "date": "2026-12-13",
+  "inputs": {
+    "p219": {
+      "file": "A00-P219-REGISTRY-ARCHIVE-CHECKSUMS-2026-12-13.csv",
+      "records": 909,
+      "sha256": "8aa0220f564c7fef3389d7dd2ee4a08ee6d4235365368817e546dfd17faa9f66"
+    },
+    "p225_nodes": {
+      "file": "A00-P225-UPSTREAM-DEPENDENCY-NODES-2026-12-13.csv",
+      "records": 663,
+      "sha256": "32370c63a779c2d2c5b27576875ad15d3a72f8393a3fa13f92ef53b1514ee02f"
+    },
+    "p231_source_pins": {
+      "file": "A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.csv",
+      "records": 663,
+      "sha256": "3c34329b314f18938197f4a1af117779d8abce8ebb1b8f24ad0e5ea0a4d647b7"
+    }
+  },
+  "limits": [
+    "The comparison excludes Cargo-generated Cargo.toml and Cargo.lock content from source identity; Cargo.toml.orig remains compared as the source manifest.",
+    "Git submodules are fetched only when explicitly requested, pinned to parent gitlink SHAs, with HTTPS as the only allowed protocol and hooks disabled.",
+    "Line ending normalization removes CR only when it immediately precedes LF; all other bytes must match.",
+    "A source-content match links the archive's non-generated package files to the selected public commit under current Cargo packaging rules; it does not authenticate the publisher or prove legal compliance.",
+    "The three commits unavailable in P232 and failures to package/compare remain explicit unresolved statuses; no substitute commit is silently selected.",
+    "No tests or candidate builds were run; Gate A00 remains pending."
+  ],
+  "method": {
+    "archive_integrity": "Before processing, every registry .crate SHA-256 is recomputed and required to match both P219 and P231.",
+    "archive_safety": "Tar members are listed and checked for path traversal, links, special file types, Windows path hazards, duplicate files, and a 512 MiB expansion cap before extraction into task-specific temporary directories.",
+    "comparison": "Compare archive members by relative path; Cargo.toml, Cargo.lock, and .cargo_vcs_info.json are classified as Cargo-generated; remaining files require exact bytes or LF/CRLF-normalized equality.",
+    "execution": "Cargo --no-verify disables the package verification build; no candidate build script or crate code is intentionally executed.",
+    "source": "Fetch and checkout each P225 commit into an isolated temporary Git clone with autocrlf disabled; initialize recursive submodules at their parent gitlink commits using HTTPS-only transport and a disabled hooks path; use Cargo package --no-verify without building or running package code."
+  },
+  "outputs": {
+    "candidate_csv": {
+      "file": "A00-P235-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.csv",
+      "records": 8,
+      "sha256": "66e7103128cb751076cf3e8b20bea45e272d010c3f575ea38daf95565d5efe93"
+    },
+    "file_csv": {
+      "file": "A00-P235-CARGO-UPSTREAM-CONTENT-FILES-2026-12-13.csv",
+      "records": 623,
+      "sha256": "f4ce18a761773ef968e5a8a6f540147f9f1b3bfb71dbbb427897baf5df25fb7f"
+    }
+  },
+  "report": "A00-P235-CARGO-UPSTREAM-CONTENT-COMPARISON",
+  "schema": 1,
+  "scope": {
+    "complete": false,
+    "fetch_submodules": true,
+    "partial_limit": null,
+    "registry_archives_in_p225": 650,
+    "selected_commit_candidates": 8,
+    "selected_purl": null,
+    "selected_purls": [
+      "pkg:cargo/bech32@0.11.1",
+      "pkg:cargo/bech32@0.12.0",
+      "pkg:cargo/bs58@0.5.1",
+      "pkg:cargo/lru-slab@0.1.2",
+      "pkg:cargo/ring@0.17.14",
+      "pkg:cargo/symlink@0.1.0",
+      "pkg:cargo/tracing@0.1.44"
+    ],
+    "unique_repositories_consulted": 6
+  }
+}

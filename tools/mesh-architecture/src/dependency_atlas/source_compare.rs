@@ -47,7 +47,11 @@ impl Drop for TempRoot {
             .and_then(|name| name.to_str())
             .is_some_and(|name| {
                 name.starts_with("ideal-mesh-p233-source-")
+                    || name.starts_with("ideal-mesh-p233-submodules-")
+                    || name.starts_with("ideal-mesh-p234-source-")
                     || name.starts_with("ideal-mesh-p234-submodules-")
+                    || name.starts_with("ideal-mesh-p235-source-")
+                    || name.starts_with("ideal-mesh-p235-submodules-")
             });
         if path.parent() == Some(parent.as_path()) && valid_name {
             let _ = fs::remove_dir_all(path);
@@ -1131,7 +1135,7 @@ fn process_candidate(
 pub(crate) fn run(args: &[String]) -> R<()> {
     require(
         args.len() >= 6,
-        "uso: atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules]",
+        "uso: atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules] [--report-id P233|P234|P235]",
     )?;
     let output_dir = Path::new(&args[0]);
     let date = &args[1];
@@ -1141,6 +1145,7 @@ pub(crate) fn run(args: &[String]) -> R<()> {
     let mut limit = None;
     let mut selected_purls = BTreeSet::new();
     let mut fetch_submodules = false;
+    let mut requested_report_id = None;
     let mut option_index = 6;
     while option_index < args.len() {
         match args[option_index].as_str() {
@@ -1157,6 +1162,15 @@ pub(crate) fn run(args: &[String]) -> R<()> {
             "--fetch-submodules" if !fetch_submodules => {
                 fetch_submodules = true;
                 option_index += 1;
+            }
+            "--report-id" if requested_report_id.is_none() && option_index + 1 < args.len() => {
+                let id = args[option_index + 1].clone();
+                require(
+                    matches!(id.as_str(), "P233" | "P234" | "P235"),
+                    "--report-id aceita P233, P234 ou P235",
+                )?;
+                requested_report_id = Some(id);
+                option_index += 2;
             }
             _ => return Err(format!("opção inválida: {}", args[option_index]).into()),
         }
@@ -1206,13 +1220,23 @@ pub(crate) fn run(args: &[String]) -> R<()> {
         "nenhum candidato registry selecionado",
     )?;
 
-    let report_id = if fetch_submodules { "P234" } else { "P233" };
-    let temp_prefix = if fetch_submodules {
-        "ideal-mesh-p234-submodules-"
-    } else {
-        "ideal-mesh-p233-source-"
-    };
-    let temp = make_temp_root(temp_prefix)?;
+    let report_id = requested_report_id.unwrap_or_else(|| {
+        if fetch_submodules {
+            "P234".into()
+        } else {
+            "P233".into()
+        }
+    });
+    let temp_prefix = format!(
+        "ideal-mesh-{}-{}-",
+        report_id.to_ascii_lowercase(),
+        if fetch_submodules {
+            "submodules"
+        } else {
+            "source"
+        }
+    );
+    let temp = make_temp_root(&temp_prefix)?;
     let temp_root = &temp.0;
     let repos_root = temp_root.join("repos");
     let cargo_home = temp_root.join("cargo-home");

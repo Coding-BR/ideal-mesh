@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P235)
+
+P235 reexecuta a comparação de oito pins ainda divergentes após P234. Os 430 arquivos com caminho comum coincidem byte a byte; não há diferença de conteúdo nos caminhos comparados, mas persistem 155 arquivos presentes somente nos `.crate` publicados e 14 somente nos archives recriados. `ring` concentra 106 arquivos `pregenerated/` (incluindo assembly e objetos), e seu metadata do archive registra `dirty=true`; `tracing` concentra 49 arquivos `test-macros/`. Os casos restantes são arquivos somente no source recriado, incluindo workflows, `.gitignore`, `foo`, `appveyor.yml` e `Cargo.toml.orig`. Os oito candidatos ainda têm diferença de membros; nenhum deles foi declarado equivalente. Sem código ou testes de candidato executados, nenhuma dependência escolhida, arquitetura inalterada e Gate A00 PENDENTE. [Relatório e artefatos](../analysis/A00-P235-RESIDUAL-CARGO-ARCHIVE-MEMBERSHIP-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P234)
 
 P234 reconcilia sete diferenças de membros do P233 com os submódulos Git fixados nos commits principais. O fetch verificou os gitlinks e os sete `.crate` recriados coincidiram byte a byte em 3.490 arquivos de source; 3.281 arquivos vendorizados deixaram de ser divergência pendente. O comparador só busca submódulos quando solicitado, usa HTTPS, desativa hooks e não executa código de candidato. Permanecem diferenças em `ring`, `tracing`, `bech32`, `bs58`, `lru-slab` e `symlink`, três manifests com metadata diferente, falhas de empacotamento e três SHAs indisponíveis. Nenhuma dependência foi escolhida; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P234-SUBMODULE-CARGO-ARCHIVE-RECONCILIATION-2026-12-13.md).

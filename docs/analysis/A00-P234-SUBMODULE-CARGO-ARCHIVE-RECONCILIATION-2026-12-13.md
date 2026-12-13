@@ -23,7 +23,7 @@ O comando `atlas cargo-sourcecompare` agora aceita vários `--purl` e uma opçã
 - Os sete commits principais e todos os gitlinks foram carregados; o `git submodule status --recursive` confirmou cada submódulo no SHA registrado pelo commit principal.
 - Os sete archives recriados coincidiram byte a byte com os `.crate` publicados em 3.490 arquivos de source. Não houve arquivos extras, ausentes ou com conteúdo diferente.
 - As 3.281 entradas que P233 havia encontrado somente nos archives publicados para esses sete crates foram explicadas pelos submódulos fixados. Os sete candidatos agora têm status `source-matches-byte-for-byte`.
-- As diferenças P233 de `ring`, `tracing`, `bech32`, `bs58`, `lru-slab` e `symlink`, os três manifests com metadata diferente, 13 falhas de empacotamento e três commits indisponíveis continuam pendentes.
+- O follow-up [P235](A00-P235-RESIDUAL-CARGO-ARCHIVE-MEMBERSHIP-2026-12-13.md) reavaliou os oito pins restantes de `ring`, `tracing`, `bech32`, `bs58`, `lru-slab` e `symlink`: os 430 arquivos com caminho comum coincidem, mas permanecem 155 membros archive-only e 14 source-only. Os três manifests com metadata diferente, 13 falhas de empacotamento e três commits indisponíveis também continuam pendentes.
 
 ## Segurança e reprodução
 
