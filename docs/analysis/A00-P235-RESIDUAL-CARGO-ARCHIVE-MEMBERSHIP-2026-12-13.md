@@ -35,6 +35,8 @@ Os 49 membros archive-only de `tracing` são `test-macros/bin/macro-results.sh` 
 
 Os 14 membros que apareceram apenas no archive recriado estão listados por caminho e hash no CSV por arquivo. São workflows de `bech32`, `.gitignore` em `bech32`/`lru-slab`, `foo` em `bs58`, e `Cargo.toml.orig`/`appveyor.yml` nas duas trees candidatas de `symlink`. P235 registra a diferença de membros observada sem atribuir uma causa de empacotamento não demonstrada.
 
+O follow-up [P236](A00-P236-RING-TRACING-ARCHIVE-EXTRA-FILES-2026-12-13.md) encontrou uma explicação de geração fortemente compatível com os arquivos `pregenerated/` de `ring` e um issue upstream aberto que relata os arquivos `test-macros` de `tracing`. As contagens e status de membership deste P235 permanecem inalterados; a reprodução integral dos dois archives a partir dos commits fixados não foi demonstrada.
+
 ## Reprodução
 
 Com o cache Cargo de P219 disponível em `CARGO_ARCHIVE_DIR`:

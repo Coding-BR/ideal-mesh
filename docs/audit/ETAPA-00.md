@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P236)
+
+P236 relaciona os 106 arquivos `pregenerated/` de `ring@0.17.14` a uma capacidade explícita do `build.rs` no commit fixado: com `RING_PREGENERATE_ASM=1`, o código gera os fontes assembly e objetos NASM; o manifest inclui `pregenerated/*`. O `.crate` registra `dirty=true`, mas a metadata Cargo não autentica que a árvore publicada corresponda ao commit. Para `tracing@0.1.44`, o issue upstream #3455 descreve a presença de `test-macros` temporário no checkout de publicação, em linha com os 49 arquivos P235; o issue segue aberto e sem responsável, portanto é relato corroborativo, não confirmação de mantenedor. Nenhum build script foi executado, e ambos continuam com divergência de membros. Sem escolha ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P236-RING-TRACING-ARCHIVE-EXTRA-FILES-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P235)
 
 P235 reexecuta a comparação de oito pins ainda divergentes após P234. Os 430 arquivos com caminho comum coincidem byte a byte; não há diferença de conteúdo nos caminhos comparados, mas persistem 155 arquivos presentes somente nos `.crate` publicados e 14 somente nos archives recriados. `ring` concentra 106 arquivos `pregenerated/` (incluindo assembly e objetos), e seu metadata do archive registra `dirty=true`; `tracing` concentra 49 arquivos `test-macros/`. Os casos restantes são arquivos somente no source recriado, incluindo workflows, `.gitignore`, `foo`, `appveyor.yml` e `Cargo.toml.orig`. Os oito candidatos ainda têm diferença de membros; nenhum deles foi declarado equivalente. Sem código ou testes de candidato executados, nenhuma dependência escolhida, arquitetura inalterada e Gate A00 PENDENTE. [Relatório e artefatos](../analysis/A00-P235-RESIDUAL-CARGO-ARCHIVE-MEMBERSHIP-2026-12-13.md).
