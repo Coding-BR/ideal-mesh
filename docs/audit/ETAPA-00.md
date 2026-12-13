@@ -499,3 +499,7 @@ P214 confirma que, no SHA exato de `master`, o job `Test libp2p-relay` passou pe
 ## Atualização do estado — 13/12/2026 (P215)
 
 P215 revalida a cobertura do SBOM Freenet: P25 registra o perfil padrão Linux de `v0.2.176`, com raiz fixada em `b1676a8`; a página oficial marca `v0.2.177`, commit `725d894a`, como `Latest`. O grafo antigo permanece útil apenas para seu commit. O grafo da release atual, um gerador reprodutível e validação independente do schema seguem pendentes; não se afirma que as dependências mudaram. Sem nota ou seleção, Gate A00 permanece PENDENTE. [Relatório](../analysis/A00-P215-FREENET-SBOM-RELEASE-FRESHNESS-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P216)
+
+P216 coletou `cargo tree` e metadados Cargo offline/locked em Freenet `v0.2.177` e comparou o perfil padrão Linux com P25. Os 405 componentes externos, 1.172 arestas, 93 dependências diretas e as declarações de licença Cargo coincidem; somente a raiz `freenet` mudou no grafo. O `Cargo.lock` também atualizou `fdev`, que não é dependência do pacote selecionado. P215 fica corrigido: o grafo P25 segue representativo desse perfil, embora o CycloneDX não tenha metadados atuais e o hash dependa da terminação de linha do checkout. Gerador/schema independente pendentes; sem build/teste, nota ou adoção. Gate A00 permanece PENDENTE. [Relatório](../analysis/A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md).

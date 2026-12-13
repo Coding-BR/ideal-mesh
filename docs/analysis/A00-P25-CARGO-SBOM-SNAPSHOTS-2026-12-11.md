@@ -44,3 +44,9 @@ Os snapshots foram emitidos por uma conversão temporária com biblioteca padrã
 Este recorte cobre apenas os três comparadores primários e um perfil Linux de cada um. Não cobre todos os candidatos, targets, features, artefatos publicados, licenças/avisos completos, nem builds, testes negativos, interoperabilidade ou hardware. A varredura não substitui avaliação de `unsafe`/FFI nem revisão humana. Matriz continua N/D; não há parecer de licença, nota, adoção ou mudança arquitetural. A00 permanece PENDENTE.
 
 Próximo trabalho indicado: fechar as fichas com origem, fluxo de update, telemetria, FFI e notices; depois tornar a geração nativa e repetível e ampliar o inventário aos perfis e candidatos que forem definidos, ainda sem aprovar adoção.
+
+## Atualização P216 — Freenet v0.2.177 e hash do lockfile
+
+P216 comparou o perfil padrão Linux de `freenet@0.2.177` ao snapshot P25 de `v0.2.176`: os 405 componentes externos, 1.172 arestas, 93 dependências diretas e as declarações Cargo coincidem. A afirmação inicial de P215 de que o grafo não representava a release atual foi supersedida; a raiz, o commit e o hash do lockfile no JSON P25 continuam antigos. [Relatório P216](A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md).
+
+O SHA-256 `1c5d4e44…` registrado na tabela P25 reproduz ao converter o blob Git LF de `v0.2.176` para CRLF, como no checkout Windows com `core.autocrlf=true` usado nesta rechecagem. O blob LF em si tem SHA-256 `a4b9d4be42d084b4553717096edd6504e079530d6518adc9df471e826f7801f5`. Portanto, o hash de arquivo depende da terminação de linha; futura geração deve fixar e declarar a representação do hash.

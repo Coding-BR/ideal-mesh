@@ -5,7 +5,7 @@
 ## Identificação e escopo
 
 - **Projeto / papel:** [Freenet core](https://github.com/freenet/freenet-core), nó P2P para serviços, contratos WASM e estado compartilhado. É comparador de fundação de serviços, não roteador IP nem substituto direto de um motor de transporte.
-- **Baseline principal / commit da ficha:** `v0.2.176`, `b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac`; P210/P215 confirmam que `v0.2.177`, commit `725d894a545d5c80abed12f53253413d800f336f`, segue como release mais recente observada, enquanto o `main` consultado avançou a `50ebd687ca3ef9cf9075032af3328b58d05c49bf`. P164 cobre o novo relatório de diagnóstico e P167–P182 mudanças na release; P183–P193 e P210 revisam PRs, workflows, rollout e mudanças recentes do main, sem decisão de adoção.
+- **Baseline principal / commit da ficha:** `v0.2.176`, `b1676a8b520875bfdfbfcdb77ef9cd6a73c517ac`; P210/P215/P216 confirmam que `v0.2.177`, commit `725d894a545d5c80abed12f53253413d800f336f`, é a release mais recente observada. P216 encontrou o mesmo grafo de dependências do perfil padrão Linux nas duas versões; o `main` consultado estava em `50ebd687ca3ef9cf9075032af3328b58d05c49bf`. P164 cobre o novo relatório de diagnóstico e P167–P182 mudanças na release; P183–P193 e P210 revisam PRs, workflows, rollout e mudanças recentes do main, sem decisão de adoção.
 - **Mantenedor:** os arquivos P0 consultados não identificaram lista de mantenedores; processo de segurança/resposta a incidentes está pendente.
 - **Toolchain/perfil:** o manifest do core declara Rust `1.95`; P1 consultou o perfil Linux padrão e recursos opcionais separadamente. O perfil do Ideal Mesh e seus alvos não foram definidos.
 
@@ -13,7 +13,7 @@
 
 - O core aponta `license-file = "LICENSE.md"`; o texto é GNU AGPL versão 3 e o arquivo foi incluído na lista do crate `freenet 0.2.176` (P0/P9). A posição do upstream sobre `freenet-stdlib` LGPL e acesso por protocolo não substitui análise jurídica da distribuição planejada.
 - O perfil Linux padrão de `v0.2.176` alcança 406 pacotes e três componentes LGPL identificados (`freenet-crypto`, `freenet-stdlib`, `pav_regression`), além de MPL/CDLA no grafo consultado; nenhuma declaração SPDX ausente nesse subconjunto (P5). P1 consultou 858 pares crate/versão e encontrou 37 correspondências OSV; a lista completa exige triagem por recurso/chamada.
-- O workspace fixa um fork de `freenet-quinn`/`freenet-quinn-proto`. P25 adiciona um snapshot CycloneDX do perfil Linux padrão de `v0.2.176` (406 nós, incluindo a raiz); P215 confirma que a release observada mais recente é `v0.2.177`, ainda sem SBOM correspondente ou comparação de grafo. O gerador P25 não está versionado/reproduzível byte a byte, e falta reconciliação abrangente de avisos/arquivos para todos os membros e formatos.
+- O workspace fixa um fork de `freenet-quinn`/`freenet-quinn-proto`. P25 adiciona um snapshot CycloneDX do perfil Linux padrão de `v0.2.176` (406 nós, incluindo a raiz); P216 confirma o mesmo grafo de 405 dependências externas e 1.172 arestas em `v0.2.177`. O JSON P25 ainda tem raiz, commit e hash antigos, e o conversor não está versionado/reproduzível byte a byte. Avisos/arquivos para todos os membros e formatos seguem sem reconciliação abrangente.
 
 ## Arquitetura, interfaces e confiança
 

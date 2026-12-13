@@ -5,3 +5,4 @@
 - **Limite:** não foi criado SBOM novo; P25 usa gerador temporário não versionado e schema sem validação independente. Sem clone da nova tag, build, teste ou execução upstream.
 - **Decisão:** evidência P25 permanece histórica e parcial; nenhuma nota ou adoção muda. Gate A00 pendente.
 - **Arquivos/índices:** relatório P215, este registro, `CHANGELOG.md`, `README.md`, `docs/audit/ETAPA-00.md`, `docs/audit/CANDIDATOS.md`, `docs/audit/FICHA-FREENET.md` e `docs/audit/MATRIZ.md`.
+- **Atualização posterior:** P216 confirmou que o grafo externo do perfil Linux padrão é idêntico em `v0.2.176` e `v0.2.177`; a diferença fica na raiz e nos metadados do lockfile. A conclusão de P215 sobre o grafo foi corrigida em P216.

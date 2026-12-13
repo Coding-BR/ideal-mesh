@@ -19,3 +19,7 @@ O snapshot P25 continua válido como evidência histórica do commit `v0.2.176`,
 O gerador temporário de P25 não está versionado e o schema CycloneDX não recebeu validação independente. Não foi produzido um SBOM atualizado nem feita revisão jurídica das licenças. Próxima etapa: tornar a geração auditável e repetível, coletar o perfil Linux padrão no commit `725d894a…`, comparar lockfile e grafo com P25 e validar o documento com ferramenta independente. Depois disso, ainda será necessário decidir os demais perfis, alvos e artefatos a cobrir.
 
 Nenhuma nota, seleção, adoção ou arquitetura muda. Sem build, teste ou execução de código upstream; Gate A00 permanece PENDENTE.
+
+## Atualização P216 — 13/12/2026
+
+P216 coletou o grafo do `freenet@0.2.177` offline/locked e o comparou ao JSON existente. Os 405 componentes externos, 1.172 arestas e 93 dependências diretas são idênticos; a diferença observada no perfil é a versão da raiz. Assim, fica supersedida a conclusão acima de que o grafo P25 não descreve o perfil atual. A raiz, o commit e o hash de lockfile do artefato CycloneDX continuam antigos; nenhum SBOM novo foi emitido. [Detalhes P216](A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md).
