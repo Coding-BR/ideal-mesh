@@ -1,8 +1,12 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P229)
+
+P229 acrescenta `atlas cargo-svg` ao gerador Rust e cria três SVGs autônomos a partir dos SBOMs CycloneDX nativos fixados: FIPS 303 nós/700 arestas, Freenet 403/1.169 e libp2p 206/496. O leiaute organiza dependências pela menor distância em arestas desde cada raiz; arestas diretas e transitivas têm estilos distintos. XML validado e renderizado no Chrome. O SVG representa a resolução `normal,build` do SBOM: não demonstra features ativas, inclusão no binário, alcance ou uso runtime. Enriquecimento P225 de pins/licenças continua separado; sem nota, seleção ou mudança de arquitetura; Gate A00 permanece PENDENTE. [Relatório e arquivos](../analysis/A00-P229-DEPENDENCY-GRAPH-SVG-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P228)
 
-P228 implementa o comando Rust `atlas cargo` para validar e agregar os três CycloneDX em 663 nós, 2.365 arestas e resumo por perfil. As arestas e relações diretas coincidem com P225; o atlas-base mantém 353 URLs VCS brutas, sem reproduzir o agrupamento de 335 raízes nem o enriquecimento P219/P220 de pins/licenças. O comando compilou e gerou os quatro arquivos; `cargo test` não foi executado. O mapa SVG Cargo e a camada enriquecida continuam pendentes. Nenhuma nota, seleção ou arquitetura muda; Gate A00 permanece PENDENTE. [Relatório e saídas](../analysis/A00-P228-CYCLONEDX-DEPENDENCY-ATLAS-GENERATOR-2026-12-13.md).
+P228 implementa o comando Rust `atlas cargo` para validar e agregar os três CycloneDX em 663 nós, 2.365 arestas e resumo por perfil. As arestas e relações diretas coincidem com P225; o atlas-base mantém 353 URLs VCS brutas, sem reproduzir o agrupamento de 335 raízes nem o enriquecimento P219/P220 de pins/licenças. O comando compilou e gerou as quatro saídas de dados; `cargo test` não foi executado. Na continuidade P229, SVGs são gerados pelo comando separado `atlas cargo-svg`; o enriquecimento permanece pendente. Nenhuma nota, seleção ou arquitetura muda; Gate A00 permanece PENDENTE. [Relatório e saídas](../analysis/A00-P228-CYCLONEDX-DEPENDENCY-ATLAS-GENERATOR-2026-12-13.md).
 
 ## Atualização do estado — 13/12/2026 (P227)
 

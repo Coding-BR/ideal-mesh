@@ -634,3 +634,245 @@ pub fn run(args: &[String]) -> R<()> {
     );
     Ok(())
 }
+
+fn xml(value: &str) -> String {
+    value
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&apos;")
+}
+
+fn short_label(value: &str, max_chars: usize) -> String {
+    let mut chars = value.chars();
+    let head: String = chars.by_ref().take(max_chars).collect();
+    if chars.next().is_some() {
+        format!("{head}…")
+    } else {
+        head
+    }
+}
+
+fn profile_svg(profile: &Profile, date: &str) -> R<String> {
+    const NODE_WIDTH: usize = 250;
+    const NODE_HEIGHT: usize = 44;
+    const ROW_GAP: usize = 11;
+    const COLUMN_GAP: usize = 92;
+    const LEFT: usize = 36;
+    const TOP: usize = 132;
+
+    let mut adjacency = BTreeMap::<String, Vec<String>>::new();
+    for purl in profile.packages.keys() {
+        adjacency.insert(purl.clone(), Vec::new());
+    }
+    for (from, to) in &profile.edges {
+        adjacency
+            .get_mut(from)
+            .ok_or_else(|| format!("origem ausente no grafo SVG: {from}"))?
+            .push(to.clone());
+    }
+
+    let mut depths = BTreeMap::<String, usize>::new();
+    let mut queue = std::collections::VecDeque::new();
+    depths.insert(profile.root_purl.clone(), 0);
+    queue.push_back(profile.root_purl.clone());
+    while let Some(from) = queue.pop_front() {
+        let depth = depths[&from];
+        for to in &adjacency[&from] {
+            if !depths.contains_key(to) {
+                depths.insert(to.clone(), depth + 1);
+                queue.push_back(to.clone());
+            }
+        }
+    }
+    require(
+        depths.len() == profile.packages.len(),
+        format!(
+            "{} nós não alcançáveis a partir da raiz em {}",
+            profile.packages.len().saturating_sub(depths.len()),
+            profile.label
+        ),
+    )?;
+
+    let mut layers = BTreeMap::<usize, Vec<String>>::new();
+    for (purl, depth) in &depths {
+        layers.entry(*depth).or_default().push(purl.clone());
+    }
+    for nodes in layers.values_mut() {
+        nodes.sort();
+    }
+
+    let max_depth = *layers.keys().max().ok_or("grafo vazio")?;
+    let max_rows = layers.values().map(Vec::len).max().unwrap_or(1);
+    let width = LEFT * 2 + (max_depth + 1) * NODE_WIDTH + max_depth * COLUMN_GAP;
+    let height = TOP + max_rows * (NODE_HEIGHT + ROW_GAP) + 58;
+    let column_step = NODE_WIDTH + COLUMN_GAP;
+    let row_step = NODE_HEIGHT + ROW_GAP;
+    let mut positions = BTreeMap::<String, (usize, usize)>::new();
+    for (depth, nodes) in &layers {
+        for (row, purl) in nodes.iter().enumerate() {
+            positions.insert(
+                purl.clone(),
+                (LEFT + depth * column_step, TOP + row * row_step),
+            );
+        }
+    }
+
+    let mut output = format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {width} {height}\" width=\"{width}\" height=\"{height}\" role=\"img\" aria-labelledby=\"title desc\">\n"
+    );
+    output.push_str("<title id=\"title\">");
+    output.push_str(&xml(&format!(
+        "Grafo Cargo: {} {}",
+        profile.root_name, profile.root_version
+    )));
+    output.push_str("</title><desc id=\"desc\">Arestas do SBOM em camadas pela menor distância da raiz. O grafo de resolução não prova uso em runtime.</desc>\n");
+    output.push_str("<defs><marker id=\"arrow-direct\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"7\" markerHeight=\"7\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0 0L8 4L0 8z\" fill=\"#138579\"/></marker><marker id=\"arrow-transitive\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"7\" markerHeight=\"7\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0 0L8 4L0 8z\" fill=\"#8194a3\"/></marker></defs>\n");
+    output.push_str(&format!(
+        "<rect width=\"100%\" height=\"100%\" fill=\"#f6f8fb\"/><g font-family=\"Arial, sans-serif\" fill=\"#172b3a\">\n<text x=\"36\" y=\"35\" font-size=\"23\" font-weight=\"700\">Grafo de dependências Cargo — {} {}</text>\n<text x=\"36\" y=\"59\" font-size=\"13\">Perfil: {} · {} nós · {} arestas · {} dependências diretas · menor caminho até {} arestas</text>\n<text x=\"36\" y=\"80\" font-size=\"11\" fill=\"#526779\">Source: {} · commit: {} · SBOM SHA-256: {}</text>\n",
+        xml(&profile.root_name),
+        xml(&profile.root_version),
+        xml(&profile.label),
+        profile.packages.len(),
+        profile.edges.len(),
+        profile.direct_dependencies.len(),
+        max_depth,
+        xml(&profile.source_file),
+        xml(&profile.source_commit),
+        profile.source_sha256,
+    ));
+    for depth in layers.keys() {
+        let x = LEFT + depth * column_step;
+        output.push_str(&format!(
+            "<text x=\"{x}\" y=\"112\" font-size=\"12\" font-weight=\"700\" fill=\"#526779\">Nível {depth}</text>\n"
+        ));
+    }
+
+    output.push_str("<g fill=\"none\" stroke-linecap=\"round\">\n");
+    for (from, to) in &profile.edges {
+        let (from_x, from_y) = positions
+            .get(from)
+            .ok_or_else(|| format!("posição ausente para {from}"))?;
+        let (to_x, to_y) = positions
+            .get(to)
+            .ok_or_else(|| format!("posição ausente para {to}"))?;
+        let start_x = *from_x + NODE_WIDTH;
+        let start_y = *from_y + NODE_HEIGHT / 2;
+        let end_x = to_x.saturating_sub(4);
+        let end_y = *to_y + NODE_HEIGHT / 2;
+        let control_x = (start_x + end_x) / 2;
+        let direct = from == &profile.root_purl;
+        let (color, opacity, stroke_width, class, marker) = if direct {
+            ("#138579", "0.78", "1.8", "direct", "arrow-direct")
+        } else {
+            ("#8194a3", "0.30", "0.8", "transitive", "arrow-transitive")
+        };
+        output.push_str(&format!(
+            "<path class=\"edge {class}\" d=\"M {start_x} {start_y} C {control_x} {start_y}, {control_x} {end_y}, {end_x} {end_y}\" stroke=\"{color}\" stroke-opacity=\"{opacity}\" stroke-width=\"{stroke_width}\" marker-end=\"url(#{marker})\"/>\n"
+        ));
+    }
+    output.push_str("</g>\n");
+
+    for (purl, package) in &profile.packages {
+        let (x, y) = positions
+            .get(purl)
+            .ok_or_else(|| format!("posição ausente para {purl}"))?;
+        let direct = profile.direct_dependencies.contains(purl);
+        let (fill, base_stroke) = match package.node_kind.as_str() {
+            "candidate-root" => ("#dce8f2", "#274b64"),
+            "workspace" => ("#fff0d8", "#aa6d20"),
+            "registry" => ("#ffffff", "#91a2af"),
+            _ => ("#f0ebf7", "#78658d"),
+        };
+        let stroke = if direct { "#138579" } else { base_stroke };
+        let stroke_width = if direct { "2.3" } else { "1.1" };
+        let relationship = if package.purl == profile.root_purl {
+            "raiz do perfil"
+        } else if direct {
+            "dependência direta"
+        } else {
+            "dependência transitiva"
+        };
+        let label = short_label(&package.name, 34);
+        output.push_str(&format!(
+            "<g class=\"node\"><title>{} · {} · {} · {}</title><rect x=\"{x}\" y=\"{y}\" width=\"{NODE_WIDTH}\" height=\"{NODE_HEIGHT}\" rx=\"6\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"{stroke_width}\"/><text x=\"{}\" y=\"{}\" font-size=\"12\" font-weight=\"700\">{}</text><text x=\"{}\" y=\"{}\" font-size=\"10\" fill=\"#526779\">{} · {}</text></g>\n",
+            xml(purl),
+            xml(relationship),
+            xml(&package.cargo_source),
+            xml(&joined(&package.repository_urls)),
+            x + 10,
+            y + 17,
+            xml(&label),
+            x + 10,
+            y + 34,
+            xml(&package.version),
+            xml(&package.node_kind),
+        ));
+    }
+
+    let legend_y = height - 20;
+    output.push_str(&format!(
+        "<g font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#43596a\"><text x=\"36\" y=\"{legend_y}\">Camadas = menor distância em arestas da raiz</text><text x=\"430\" y=\"{legend_y}\" fill=\"#138579\">■ Direta</text><text x=\"520\" y=\"{legend_y}\">□ Registry</text><text x=\"630\" y=\"{legend_y}\" fill=\"#aa6d20\">□ Workspace</text><text x=\"755\" y=\"{legend_y}\" fill=\"#274b64\">□ Raiz</text><text x=\"840\" y=\"{legend_y}\">— Transitiva</text><text x=\"985\" y=\"{legend_y}\">Seta = depende de</text><text x=\"1145\" y=\"{legend_y}\">Gerado em {}</text></g>\n</g></svg>\n",
+        xml(date)
+    ));
+    Ok(output)
+}
+
+fn filename_slug(value: &str) -> String {
+    let mut output = String::new();
+    let mut separator = false;
+    for byte in value.bytes() {
+        if byte.is_ascii_alphanumeric() {
+            if separator && !output.is_empty() {
+                output.push('-');
+            }
+            output.push(char::from(byte.to_ascii_lowercase()));
+            separator = false;
+        } else {
+            separator = true;
+        }
+    }
+    output
+}
+
+pub fn run_svg(args: &[String]) -> R<()> {
+    require(
+        args.len() == 5,
+        "uso: atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON",
+    )?;
+    let output_dir = Path::new(&args[0]);
+    let date = &args[1];
+    require(valid_date(date), "data deve usar o formato YYYY-MM-DD")?;
+    let mut profiles = Vec::new();
+    let mut labels = BTreeSet::new();
+    for profile_arg in &args[2..] {
+        let profile = read_profile(profile_arg)?;
+        require(
+            labels.insert(profile.label.clone()),
+            format!("perfil duplicado: {}", profile.label),
+        )?;
+        profiles.push(profile);
+    }
+    profiles.sort_by(|left, right| left.label.cmp(&right.label));
+    let mut slugs = BTreeSet::new();
+    let mut outputs = Vec::new();
+    for profile in &profiles {
+        let slug = filename_slug(&profile.label);
+        require(!slug.is_empty(), "perfil sem slug de arquivo")?;
+        require(
+            slugs.insert(slug.clone()),
+            format!("slug duplicado: {slug}"),
+        )?;
+        outputs.push((
+            format!("A00-P229-DEPENDENCY-GRAPH-{slug}-{date}.svg"),
+            profile_svg(profile, date)?,
+        ));
+    }
+    fs::create_dir_all(output_dir)?;
+    for (filename, content) in outputs {
+        fs::write(output_dir.join(&filename), content)?;
+        println!("{filename}");
+    }
+    Ok(())
+}

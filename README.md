@@ -9,10 +9,11 @@
 - CONTRIBUTING.md: fluxo de contribuição e gates.
 - docs/analysis/BASELINE.md: análise inicial, estado real e próximas etapas.
 - docs/analysis/G0-A00-START-2026-12-11.md: resultados G0 e triagem A00.
-- docs/analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md: atlas CSV/JSON dos três SBOMs nativos Linux; agregador Rust e visualização SVG continuam pendentes.
+- docs/analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md: atlas enriquecido dos três SBOMs nativos Linux, com CSV/JSON e continuidade para o gerador e os SVGs.
 - docs/analysis/A00-P226-CROSS-PROFILE-DEPENDENCY-OVERLAP-2026-12-13.md: comparação de dependências repetidas e divergências de versão entre os perfis FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md: caminhos de dependências e conferência estática das declarações nos sources fixados.
 - docs/analysis/A00-P228-CYCLONEDX-DEPENDENCY-ATLAS-GENERATOR-2026-12-13.md: gerador Rust e atlas-base reproduzível dos três SBOMs CycloneDX nativos.
+- docs/analysis/A00-P229-DEPENDENCY-GRAPH-SVG-2026-12-13.md: gerador Rust e três visualizações SVG estáticas dos grafos Cargo por perfil.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.

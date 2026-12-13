@@ -190,6 +190,7 @@ fn run() -> R<()> {
         ["check"] => println!("{} snapshots estruturalmente válidos", vs.len()),
         ["sbom", "cargo", ..] => sbom::run(&args[2..])?,
         ["atlas", "cargo", ..] => dependency_atlas::run(&args[2..])?,
+        ["atlas", "cargo-svg", ..] => dependency_atlas::run_svg(&args[2..])?,
         ["diff", a, b] => println!(
             "{}",
             serde_json::to_string_pretty(&diff(pick(&vs, a)?, pick(&vs, b)?)?)?
@@ -212,7 +213,7 @@ fn run() -> R<()> {
                 Path::new(report)
             )?)?
         ),
-        _ => return Err("uso: check | diff V1 V2 | atlas | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | receipt V TARGET REPORT | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
+        _ => return Err("uso: check | diff V1 V2 | atlas | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | receipt V TARGET REPORT | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
     }
     Ok(())
 }
