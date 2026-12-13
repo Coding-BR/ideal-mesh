@@ -471,3 +471,7 @@ P207 cruza o requisito anti-replay vigente (SECURITY e SPEC v0.7 herdada por v0.
 ## Atualização do estado — 13/12/2026 (P208)
 
 P208 revalida o anti-replay de envelopes Veilid no `v0.5.8` e no `main` observado. O filtro usa timestamps por peer, mas o log mantém 1024 entradas e a janela default de atraso é 10 s: volume pode remover um timestamp ainda fresco e permitir que a cópia assinada passe de novo. O LRU de 16.384 peers também perde estado; primeiro contato sem entrada não verifica idade. O envelope pode chegar ao enqueue de RPC, mas a deduplicação/efeito na aplicação não foi auditada. Sem tráfego/testes, nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P208-VEILID-ENVELOPE-REPLAY-CACHE-EVICTION-REVIEW-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P209)
+
+P209 segue a trilha de P208 pelos arquivos RPC do Veilid `v0.5.8`, com blobs idênticos no `main` observado. No caminho `AppMessage`, a validação específica por `op_id` trata Answers; o statement segue ao handler e pode emitir novamente `VeilidUpdate::AppMessage` se o envelope for readmitido e as validações passarem. Isso demonstra repetição possível da notificação, não efeito de negócio duplicado; o consumidor e sua idempotência não foram auditados. Sem reprodução, build, testes ou mudança de nota/adoção; Gate A00 pendente. [Relatório](../analysis/A00-P209-VEILID-RPC-APP-MESSAGE-REPLAY-FOLLOWUP-2026-12-13.md).
