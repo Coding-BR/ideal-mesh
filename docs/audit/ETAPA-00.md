@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P244)
+
+P244 determina que os três erros P233 por dependência `path` sem versão vieram dos membros default de `redb`, `gimli` e `object`, pois o comando usou o manifest de workspace sem `--package`. Os manifests auxiliares não estão nos archives oficiais, que tiveram seus hashes P219 conferidos. Isso revela uma limitação da seleção do comparador, sem reproduzir o pacote ou promover equivalência. CSVs preservados; sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P244-CARGO-PACKAGE-WORKSPACE-DEFAULT-MEMBERS-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P243)
 
 P243 reexamina os cinco registros P233 em que o comando Cargo teve saída bem-sucedida, mas o nome de artifact esperado não foi localizado. Há duas diferenças de versão (`http`, `reqwest`), uma de nome (`directories-next`) e dois manifests de membro em subdiretório que P231 não identificou (`rand_chacha`, `dirs-sys-next`). Isso limita a interpretação do diagnóstico; não prova que os archives sejam reproduzíveis. P219/P231 confirmam os SHA-256 consultados; CSVs P233 não foram alterados e nenhum dos cinco foi promovido a equivalente. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P243-CARGO-PACKAGE-EXPECTED-ARTIFACT-TRIAGE-2026-12-13.md).
