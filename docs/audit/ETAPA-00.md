@@ -467,3 +467,7 @@ P206 confirma pela API pública que o run `48923912973`, no SHA exato do FIPS `m
 ## Atualização do estado — 13/12/2026 (P207)
 
 P207 cruza o requisito anti-replay vigente (SECURITY e SPEC v0.7 herdada por v0.8/v0.9) com o gate G1. A exigência de rejeitar replay/testar em M1 existe, mas não define a semântica da janela, contadores/epochs, reordenação, concorrência ou casos negativos como aceite de G1. P205 mostra um narrowing no FIPS; P206 confirma apenas cross-compilation ARMv7. P207 propõe critérios verificáveis para revisão humana sem alterar a norma ou escolher protocolo. Nenhuma nota muda; A00 permanece pendente. [Relatório](../analysis/A00-P207-ANTIREPLAY-NORMATIVE-REQUIREMENTS-CROSSWALK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P208)
+
+P208 revalida o anti-replay de envelopes Veilid no `v0.5.8` e no `main` observado. O filtro usa timestamps por peer, mas o log mantém 1024 entradas e a janela default de atraso é 10 s: volume pode remover um timestamp ainda fresco e permitir que a cópia assinada passe de novo. O LRU de 16.384 peers também perde estado; primeiro contato sem entrada não verifica idade. O envelope pode chegar ao enqueue de RPC, mas a deduplicação/efeito na aplicação não foi auditada. Sem tráfego/testes, nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P208-VEILID-ENVELOPE-REPLAY-CACHE-EVICTION-REVIEW-2026-12-13.md).
