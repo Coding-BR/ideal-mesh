@@ -487,3 +487,7 @@ P211 identifica lacuna de cobertura da replay window no FIPS `master`: não há 
 ## Atualização do estado — 13/12/2026 (P212)
 
 P212 reavalia cada saída obrigatória do gate: G0 concluído no escopo da ferramenta local; evidência comparativa por candidato, fichas, licenças/SBOM e riscos continuam parciais; builds/testes de rede, interoperabilidade, benchmarks, atlas de dependências upstream, matriz pontuada, ADR com fallback e revisão humana permanecem pendentes. O ponteiro FIPS `master` segue `f89d367`; Freenet `main` segue `50ebd68`; rust-libp2p continua ancorado em `v0.57.1` e seu branch não foi rechecado nesta rodada. Não houve execução upstream nem alteração de snapshot. Nenhuma seleção está aprovada; o gate A00 segue pendente. [Relatório](../analysis/A00-P212-GATE-READINESS-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P213)
+
+P213 confirma que `v0.57.1` segue como release estável mais recente do rust-libp2p; o `master` consultado continua em `7105dc9`. Em relação ao tag, o branch corrige o limite de circuitos por peer (`>=`) e adiciona teste-fonte para a fronteira, mas o limite de reservas continua `>` e sem teste correspondente localizado. A correção não está confirmada em release nem por execução de teste. As fontes Kademlia examinadas em P140–P144 permanecem inalteradas no branch. Sem mudança de nota ou seleção; Gate A00 pendente. [Relatório](../analysis/A00-P213-RUST-LIBP2P-LATEST-RELEASE-RELAY-RECHECK-2026-12-13.md).
