@@ -463,3 +463,7 @@ P205 confirma no FIPS `master` que a `ReplayWindow` ainda converte diferenças d
 ## Atualização do estado — 13/12/2026 (P206)
 
 P206 confirma pela API pública que o run `48923912973`, no SHA exato do FIPS `master` analisado em P205, terminou com sucesso e que o job Android cross-check passou. A etapa executa Clippy da biblioteca com `cargo-ndk` para `armeabi-v7a` e `arm64-v8a`, confirmando cross-compilation/checagem estática ARMv7. Isso não executa testes da janela nem demonstra o comportamento de replay em runtime; P205 permanece pertinente. O build OpenWrt Cortex-A7 segue sem resultado confirmado. Sem mudança de nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P206-FIPS-MASTER-ARMV7-CI-RESULT-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P207)
+
+P207 cruza o requisito anti-replay vigente (SECURITY e SPEC v0.7 herdada por v0.8/v0.9) com o gate G1. A exigência de rejeitar replay/testar em M1 existe, mas não define a semântica da janela, contadores/epochs, reordenação, concorrência ou casos negativos como aceite de G1. P205 mostra um narrowing no FIPS; P206 confirma apenas cross-compilation ARMv7. P207 propõe critérios verificáveis para revisão humana sem alterar a norma ou escolher protocolo. Nenhuma nota muda; A00 permanece pendente. [Relatório](../analysis/A00-P207-ANTIREPLAY-NORMATIVE-REQUIREMENTS-CROSSWALK-2026-12-13.md).
