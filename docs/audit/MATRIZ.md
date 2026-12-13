@@ -2,6 +2,8 @@
 
 P225 organiza os três SBOMs nativos em 663 nós, 2.365 arestas e 335 repositórios upstream, e reconcilia os registros com P219/P220. Isso fecha uma camada de inventário; manutenção, segurança, compatibilidade de licenças, comparação e adequação dos candidatos não foram pontuadas. O agregador Rust e a visualização SVG seguem pendentes. Notas N/D; Gate A00 pendente. [Relatório](../analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md).
 
+P226 encontra 68 purls idênticos nos três perfis e apenas um purl de dependência direto em todos (`futures@0.3.34`); sobreposições diretas por par variam entre 1 e 9. Várias famílias comuns resolvem versões diferentes. Isso orienta a revisão de fontes e features, não pontua compatibilidade ou segurança. Notas N/D e Gate A00 pendente. [Relatório](../analysis/A00-P226-CROSS-PROFILE-DEPENDENCY-OVERLAP-2026-12-13.md).
+
 P217 adiciona um SBOM nativo Linux reproduzível para Freenet `v0.2.177`; P25/P216 registram perfil Windows→Linux. A evidência amplia o inventário de dependências, mas não altera critérios de avaliação ou notas: permanecem N/D e Gate A00 pendente. [Relatório](../analysis/A00-P217-FREENET-NATIVE-LINUX-SBOM-REPRODUCIBLE-2026-12-13.md).
 
 P218 estende o mesmo gerador a FIPS e rust-libp2p em perfis nativos Linux; os dois CycloneDX validaram no CLI 0.33.1. Os snapshots P25 seguem históricos Windows→Linux. As notas continuam N/D; Gate A00 permanece pendente. [Relatório](../analysis/A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md).

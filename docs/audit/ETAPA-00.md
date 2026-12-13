@@ -4,6 +4,10 @@
 
 P225 transforma os três SBOMs nativos Linux em CSVs de nós, arestas e repositórios, cruzando 909 associações componente/perfil com os inventários P219/P220. A saída contém 663 linhas de nós, 2.365 arestas e 335 raízes upstream. Isso materializa os dados do atlas, mas não fecha a entrega visual/reproduzível: ainda faltam agregador Rust e visualização SVG. Os 643 commits VCS fornecidos nos archives não foram verificados contra source neste incremento; sete crates sem esse metadata foram reconciliadas a tags/histórico e conteúdo em P223/P225. Licenças, outros candidatos/perfis, avaliação comparativa e revisão humana continuam pendentes. Nenhuma nota muda; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md).
 
+## Atualização do estado — 13/12/2026 (P226)
+
+P226 mede sobreposição entre os três perfis nativos: 68 purls exatos são comuns aos três, e `futures@0.3.34` é o único desses purls direto nos três roots. Os grafos também têm divergências de versão em famílias como tokio, rustls, sha2 e curve25519-dalek. Isso orienta revisão posterior de features e call sites; não comprova incompatibilidade, risco ou equivalência funcional. Nenhuma nota ou dependência muda; os outros perfis, revisão completa de fontes, agregador Rust, SVG, avaliação comparativa e revisão humana seguem pendentes. Gate A00 permanece PENDENTE. [Relatório e CSV](../analysis/A00-P226-CROSS-PROFILE-DEPENDENCY-OVERLAP-2026-12-13.md).
+
 ## Objetivo e fronteiras
 Escolher a fundação técnica com evidências antes de implementar o núcleo. Comparar rust-libp2p como baseline, FIPS como possível fundação de rede e Freenet como possível fundação de serviços. Iroh e Veilid são alternativas de conectividade; Pubky/PKARR, Reticulum e Autonomi são referências de subsistemas. Nenhuma adoção está aprovada. Não misturar motores de rede sem ADR e benchmark. A arquitetura de produção continua Rust nativo; nenhuma VPS, blockchain, identidade central ou provedor externo obrigatório. Não alterar upstream nem executar binários não verificados em máquinas de uso pessoal.
 

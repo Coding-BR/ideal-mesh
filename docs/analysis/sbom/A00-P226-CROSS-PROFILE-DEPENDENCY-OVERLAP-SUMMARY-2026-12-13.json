@@ -1,0 +1,92 @@
+{
+  "report": "A00-P226-CROSS-PROFILE-DEPENDENCY-OVERLAP-2026-12-13",
+  "date": "2026-12-13",
+  "input": "A00-P225-UPSTREAM-DEPENDENCY-NODES-2026-12-13.csv",
+  "profiles": [
+    {
+      "profile": "fips-mesh@0.5.3",
+      "unique_component_purls": 302,
+      "direct_root_purls": 40
+    },
+    {
+      "profile": "freenet-core@0.2.177",
+      "unique_component_purls": 402,
+      "direct_root_purls": 92
+    },
+    {
+      "profile": "libp2p@0.57.1-no-default-noise-quic",
+      "unique_component_purls": 205,
+      "direct_root_purls": 14
+    }
+  ],
+  "unique_component_purls": 660,
+  "purl_profile_sharing_distribution": [
+    {
+      "profile_count": 1,
+      "unique_purls": 479
+    },
+    {
+      "profile_count": 2,
+      "unique_purls": 113
+    },
+    {
+      "profile_count": 3,
+      "unique_purls": 68
+    }
+  ],
+  "crate_name_profile_sharing_distribution": [
+    {
+      "profile_count": 1,
+      "unique_crate_names": 294
+    },
+    {
+      "profile_count": 2,
+      "unique_crate_names": 100
+    },
+    {
+      "profile_count": 3,
+      "unique_crate_names": 116
+    }
+  ],
+  "pairwise": [
+    {
+      "profile_a": "fips-mesh@0.5.3",
+      "profile_b": "freenet-core@0.2.177",
+      "exact_shared_purls": 123,
+      "shared_crate_names": 187,
+      "shared_names_without_common_version": 71,
+      "exact_shared_direct_purls": 9,
+      "exact_shared_direct_purl_list": "pkg:cargo/futures@0.3.34; pkg:cargo/hex@0.4.3; pkg:cargo/hkdf@0.13.0; pkg:cargo/ring@0.17.14; pkg:cargo/serde@1.0.229; pkg:cargo/socket2@0.6.5; pkg:cargo/tokio@1.53.1; pkg:cargo/tracing-subscriber@0.3.23; pkg:cargo/tracing@0.1.44"
+    },
+    {
+      "profile_a": "fips-mesh@0.5.3",
+      "profile_b": "libp2p@0.57.1-no-default-noise-quic",
+      "exact_shared_purls": 97,
+      "shared_crate_names": 125,
+      "shared_names_without_common_version": 34,
+      "exact_shared_direct_purls": 1,
+      "exact_shared_direct_purl_list": "pkg:cargo/futures@0.3.34"
+    },
+    {
+      "profile_a": "freenet-core@0.2.177",
+      "profile_b": "libp2p@0.57.1-no-default-noise-quic",
+      "exact_shared_purls": 97,
+      "shared_crate_names": 136,
+      "shared_names_without_common_version": 43,
+      "exact_shared_direct_purls": 3,
+      "exact_shared_direct_purl_list": "pkg:cargo/either@1.19.0; pkg:cargo/futures@0.3.34; pkg:cargo/thiserror@2.0.21"
+    }
+  ],
+  "triple_profile": {
+    "exact_shared_purls": 68,
+    "exact_shared_direct_purls": 1,
+    "exact_shared_direct_purl_list": "pkg:cargo/futures@0.3.34"
+  },
+  "scope": "the three pinned native Linux profiles represented in P217/P218; normal and build dependencies; dev dependencies excluded",
+  "limits": [
+    "Purl overlap means the same package name and version; crate-name overlap ignores versions.",
+    "A resolved normal/build graph does not prove compiled reachability, runtime use, security, license compatibility, or suitability.",
+    "Version divergence identifies review work; it does not by itself prove incompatibility or a defect.",
+    "This is a static analysis of P225 data; no project code, build, or test was run."
+  ]
+}
