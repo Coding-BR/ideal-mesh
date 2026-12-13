@@ -491,3 +491,7 @@ P212 reavalia cada saída obrigatória do gate: G0 concluído no escopo da ferra
 ## Atualização do estado — 13/12/2026 (P213)
 
 P213 confirma que `v0.57.1` segue como release estável mais recente do rust-libp2p; o `master` consultado continua em `7105dc9`. Em relação ao tag, o branch corrige o limite de circuitos por peer (`>=`) e adiciona teste-fonte para a fronteira, mas o limite de reservas continua `>` e sem teste correspondente localizado. A correção não está confirmada em release nem por execução de teste. As fontes Kademlia examinadas em P140–P144 permanecem inalteradas no branch. Sem mudança de nota ou seleção; Gate A00 pendente. [Relatório](../analysis/A00-P213-RUST-LIBP2P-LATEST-RELEASE-RELAY-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P214)
+
+P214 confirma que, no SHA exato de `master`, o job `Test libp2p-relay` passou pela etapa que executa `cargo test --package "$CRATE" --all-features`, incluindo o teste de fronteira dos circuitos. O job `Test libp2p-kad` também passou. O workflow geral terminou em falha em `cargo-deny`; no workflow separado de interop, native e hole-punch falharam e Chromium passou. O diagnóstico completo do cargo-deny exigiu permissão administrativa, e a saída pública de interop só indicou exit code 1. O release `v0.57.1` continua sem a correção e o teto de reservas permanece N+1 em `master`. Sem execução local, nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P214-RUST-LIBP2P-RELAY-CI-RESULT-RECHECK-2026-12-13.md).
