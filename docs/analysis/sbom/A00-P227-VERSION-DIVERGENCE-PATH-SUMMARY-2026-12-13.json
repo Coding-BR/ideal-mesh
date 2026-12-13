@@ -1,0 +1,64 @@
+{
+  "report": "A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13",
+  "date": "2026-12-13",
+  "source_nodes": "A00-P225-UPSTREAM-DEPENDENCY-NODES-2026-12-13.csv",
+  "source_edges": "A00-P225-UPSTREAM-DEPENDENCY-EDGES-2026-12-13.csv",
+  "profile_source_commits": [
+    {
+      "profile": "fips-mesh@0.5.3",
+      "root_purl": "pkg:cargo/fips-mesh@0.5.3",
+      "source_commit": "f4a5b4a8e61e340e6be7551608109a5c399f8353"
+    },
+    {
+      "profile": "freenet-core@0.2.177",
+      "root_purl": "pkg:cargo/freenet@0.2.177",
+      "source_commit": "725d894a545d5c80abed12f53253413d800f336f"
+    },
+    {
+      "profile": "libp2p@0.57.1-no-default-noise-quic",
+      "root_purl": "pkg:cargo/libp2p@0.57.1",
+      "source_commit": "2fed78f074af91e0c7440eedd08b8f898ad4a3fe"
+    }
+  ],
+  "families": [
+    "tokio",
+    "rustls",
+    "sha2",
+    "curve25519-dalek",
+    "ed25519-dalek",
+    "zeroize",
+    "clap"
+  ],
+  "package_profile_paths": 21,
+  "direct_root_dependencies": 11,
+  "transitive_dependencies": 10,
+  "maximum_shortest_path_edges": 5.0,
+  "profile_path_counts": [
+    {
+      "profile": "fips-mesh@0.5.3",
+      "targets": 5,
+      "direct": 4,
+      "transitive": 1
+    },
+    {
+      "profile": "freenet-core@0.2.177",
+      "targets": 9,
+      "direct": 7,
+      "transitive": 2
+    },
+    {
+      "profile": "libp2p@0.57.1-no-default-noise-quic",
+      "targets": 7,
+      "direct": 0,
+      "transitive": 7
+    }
+  ],
+  "method": "Breadth-first search over P225 directed parent-to-dependency edges; one shortest path example per package purl/profile",
+  "limits": [
+    "Paths are examples and are not exhaustive when multiple dependency routes exist.",
+    "Normal and build dependency edges are included; dev dependencies are excluded.",
+    "A resolved graph path does not prove final feature activation, compiled inclusion, symbol reachability, or runtime use.",
+    "Source manifest directness is checked at package-root manifests; workspace inheritance and feature forwarding remain distinct.",
+    "No candidate code, build, or test was executed."
+  ]
+}

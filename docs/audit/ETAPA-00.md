@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P227)
+
+P227 acrescenta ao P226 21 rotas mínimas de exemplo para famílias divergentes, calculadas e conferidas nas arestas P225: 11 diretas na raiz e dez transitivas, com até cinco arestas. A leitura dos manifests nos commits fixados esclarece que Freenet usa `curve25519-dalek-v4` 4.1.3 diretamente, declara v5 somente em dev-dependencies e recebe 5.1.0 no grafo normal/build via `x25519-dalek`; no perfil libp2p, Tokio é transitivo via Quinn, apesar da declaração de desenvolvimento no manifest raiz. São caminhos de resolução, sem prova de feature ativa, binário, alcance runtime ou compatibilidade. Nenhuma nota, seleção ou arquitetura muda; testes/builds não foram executados; Gate A00 permanece PENDENTE. [Relatório, CSV e JSON](../analysis/A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P225)
 
 P225 transforma os três SBOMs nativos Linux em CSVs de nós, arestas e repositórios, cruzando 909 associações componente/perfil com os inventários P219/P220. A saída contém 663 linhas de nós, 2.365 arestas e 335 raízes upstream. Isso materializa os dados do atlas, mas não fecha a entrega visual/reproduzível: ainda faltam agregador Rust e visualização SVG. Os 643 commits VCS fornecidos nos archives não foram verificados contra source neste incremento; sete crates sem esse metadata foram reconciliadas a tags/histórico e conteúdo em P223/P225. Licenças, outros candidatos/perfis, avaliação comparativa e revisão humana continuam pendentes. Nenhuma nota muda; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md).

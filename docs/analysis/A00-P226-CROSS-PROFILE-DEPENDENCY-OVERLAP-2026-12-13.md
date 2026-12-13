@@ -35,3 +35,7 @@ Esses casos apontam perguntas específicas para revisão de chamadas, features, 
 A interseção de purls mostra identidade declarada por nome/versão, não igualdade criptográfica dos sources. P219 confirma os hashes dos archives de registry contra os checksums do lockfile, mas não autentica os publicadores. Não se deve inferir que alta sobreposição torna candidatos intercambiáveis: os três perfis têm funções, features e dependências diretas distintas. A contagem também não avalia licença, manutenção, CVEs, segurança, desempenho ou adequação ao Ideal Mesh.
 
 O CSV/JSON são uma fotografia estática do atlas P225; ainda não há agregador Rust que os regenere automaticamente. Nenhum código de candidato, build, teste, runtime ou benchmark foi executado nesta análise. Nenhuma nota, dependência, ADR, arquitetura ou seleção mudou. Gate A00 permanece PENDENTE.
+
+## Acompanhamento P227 — origem de caminhos
+
+P227 confere manifests e uma rota mínima por purl/perfil para 21 casos, distinguindo dependências diretas da raiz de caminhos transitivos. A leitura esclarece, entre outros exemplos, a dependência Freenet `curve25519-dalek-v4` runtime e o caminho transitivo via `x25519-dalek` para a versão 5.1.0. [Relatório e dados P227](A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md).

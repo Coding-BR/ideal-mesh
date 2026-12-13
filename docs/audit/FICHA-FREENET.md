@@ -17,6 +17,7 @@
 
 - P225 agrega o perfil nativo `freenet@0.2.177` como 402 componentes e 1.169 arestas, 92 diretas; o atlas combinado agrupa 335 raízes upstream. P219 confere os hashes dos archives ao lockfile; P225 não verifica independentemente os commits VCS declarados nos archives contra source nem altera a análise de distribuição. [P225 — dados e limites](../analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md).
 - P226 encontra nove purls diretos idênticos com FIPS e três com libp2p; `futures@0.3.34` é o único purl direto comum aos três roots. `tokio@1.53.1`, `clap@4.6.10`, `rustls@0.23.46` e `sha2@0.11.3` são diretos neste perfil; versões/alcances dos pares estão discriminados no relatório. [P226 — sobreposição](../analysis/A00-P226-CROSS-PROFILE-DEPENDENCY-OVERLAP-2026-12-13.md).
+- P227 confirma o alias runtime direto `curve25519-dalek-v4` 4.1.3. A declaração não alias `curve25519-dalek` 5.0.0 fica em dev-dependencies; a versão 5.1.0 do grafo normal/build chega por `x25519-dalek`. `sha2@0.10.9` tem rota mínima via `ed25519-dalek@2.2.0`. [P227 — caminhos e fontes](../analysis/A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md).
 
 ## Arquitetura, interfaces e confiança
 

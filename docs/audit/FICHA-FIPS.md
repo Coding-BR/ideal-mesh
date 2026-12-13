@@ -17,6 +17,7 @@
 
 - P225 agrega este perfil nativo como 302 componentes e 700 arestas no contexto dos três SBOMs, com 40 arestas diretas; o atlas combinado agrupa 335 raízes upstream. P219 confere os hashes dos archives ao lockfile; P225 não verifica independentemente os commits VCS declarados nos archives contra source. O atlas não pontua licenças nem recomenda adoção. [P225 — dados e limites](../analysis/A00-P225-UPSTREAM-DEPENDENCY-ATLAS-2026-12-13.md).
 - P226 encontra nove purls diretos idênticos entre este root e Freenet e um com o root libp2p; entre os três perfis, só `futures@0.3.34` é direto em todos. `tokio@1.53.1` e `sha2@0.11.0` são diretos neste perfil; o relatório detalha as diferenças resolvidas pelos outros candidatos sem inferir incompatibilidade. [P226 — sobreposição](../analysis/A00-P226-CROSS-PROFILE-DEPENDENCY-OVERLAP-2026-12-13.md).
+- P227 confirma quatro alvos divergentes diretos no manifest raiz (`clap`, `sha2`, `tokio`, `zeroize`) e um caminho mínimo de cinco arestas até `rustls@0.23.46` via Nostr, `async-wsocket` e `tokio-rustls`. É uma rota do grafo normal/build, não demonstra inclusão no binário ou uso runtime. [P227 — caminhos](../analysis/A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md).
 
 ## Arquitetura, interfaces e confiança
 
