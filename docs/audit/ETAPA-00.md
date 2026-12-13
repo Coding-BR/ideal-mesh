@@ -459,3 +459,7 @@ P204 revalida P54 no FIPS `master`: o handshake IK/XK continua passando AAD vazi
 ## Atualização do estado — 13/12/2026 (P205)
 
 P205 confirma no FIPS `master` que a `ReplayWindow` ainda converte diferenças de `u64` para `usize` antes de compará-las com 8192. Em 32-bit, uma diferença `2^32 + 1` pode virar 1 e permitir que um frame antigo autenticado passe novamente pela janela após salto que limpe a bitmap. Os limites atuais do rekey observam envio; não foi localizado teto de counter recebido. CI Android armv7 e empacotamento OpenWrt Cortex-A7 estão declarados, mas seus resultados não foram consultados. Sem build/teste/tráfego e sem bypass de AEAD sem chave demonstrados; Gate A00 segue pendente. [Relatório](../analysis/A00-P205-FIPS-MASTER-REPLAY-WINDOW-32BIT-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P206)
+
+P206 confirma pela API pública que o run `48923912973`, no SHA exato do FIPS `master` analisado em P205, terminou com sucesso e que o job Android cross-check passou. A etapa executa Clippy da biblioteca com `cargo-ndk` para `armeabi-v7a` e `arm64-v8a`, confirmando cross-compilation/checagem estática ARMv7. Isso não executa testes da janela nem demonstra o comportamento de replay em runtime; P205 permanece pertinente. O build OpenWrt Cortex-A7 segue sem resultado confirmado. Sem mudança de nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P206-FIPS-MASTER-ARMV7-CI-RESULT-RECHECK-2026-12-13.md).
