@@ -49,7 +49,7 @@ Pontuar 0–5 por critério: 0 = incompatível comprovado, 1 = insuficiente, 2 =
 ## Saídas obrigatórias e gate A00
 Inventário com SHAs, licenças e SBOM; fichas; matriz com evidências; relatório de benchmarks e testes negativos; atlas de dependências propostas; ADR de seleção com plano de fallback; registro de riscos, revisão humana e critérios de aceite. Gate atual: PENDENTE. Não existe auditoria concluída nem runtime implementado. A aprovação autoriza somente protótipo de laboratório; cada fase posterior mantém seus próprios gates.
 
-Atualização de 11/12/2026 — P25: há snapshots estáticos CycloneDX para três perfis Linux dos comparadores primários, documentados em `docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md`. A saída é parcial; conversor não versionado, schema não validado por ferramenta independente, notices e demais candidatos/perfis continuam pendentes. O gate permanece PENDENTE.
+Atualização de 11/12/2026 — P25: há snapshots estáticos CycloneDX para três perfis alvo Linux dos comparadores primários, coletados em host Windows e documentados em `docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md`. À época, a saída era parcial, sem conversor versionado ou validação independente. P217 fecha geração e schema apenas para Freenet nativo Linux; notices e demais candidatos/perfis continuam pendentes. O gate permanece PENDENTE.
 
 Atualização de 11/12/2026 — P26: [revisão estática de update e telemetria](../analysis/A00-P26-UPDATE-TELEMETRY-2026-12-11.md) localiza telemetria Freenet por HTTP externo e update via GitHub, control local de métricas FIPS e responsabilidades do integrador libp2p. Campos de todos eventos, canais de distribuição, chaves e runtime ainda requerem revisão. Gate permanece PENDENTE.
 
@@ -502,4 +502,8 @@ P215 revalida a cobertura do SBOM Freenet: P25 registra o perfil padrão Linux d
 
 ## Atualização do estado — 13/12/2026 (P216)
 
-P216 coletou `cargo tree` e metadados Cargo offline/locked em Freenet `v0.2.177` e comparou o perfil padrão Linux com P25. Os 405 componentes externos, 1.172 arestas, 93 dependências diretas e as declarações de licença Cargo coincidem; somente a raiz `freenet` mudou no grafo. O `Cargo.lock` também atualizou `fdev`, que não é dependência do pacote selecionado. P215 fica corrigido: o grafo P25 segue representativo desse perfil, embora o CycloneDX não tenha metadados atuais e o hash dependa da terminação de linha do checkout. Gerador/schema independente pendentes; sem build/teste, nota ou adoção. Gate A00 permanece PENDENTE. [Relatório](../analysis/A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md).
+P216 coletou `cargo tree` e metadados Cargo offline/locked em Freenet `v0.2.177` no host Windows e alvo Linux. Os 405 componentes externos, 1.172 arestas e 93 dependências diretas coincidem com P25 para esse perfil de compilação cruzada. O `Cargo.lock` também atualizou `fdev`, fora do grafo selecionado. [Relatório P216](../analysis/A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P217)
+
+P217 fecha a geração reproduzível e a validação independente do SBOM para Freenet `v0.2.177` nativo em Linux x86-64: 403 nós incluindo raiz, 1.169 arestas e 92 dependências diretas. O CycloneDX 1.6 passou no CLI 0.33.1; duas emissões tiveram SHA-256 idêntico. P25/P216 eram host Windows→alvo Linux e incluíam `winres`, `toml` e `windows-link` condicionados ao host/alvo Windows. O gate A00 continua parcial: demais candidatos/perfis, análise jurídica, builds/tests comparativos, benchmarks, atlas de dependências, ADR/fallback e revisão humana seguem pendentes. [Relatório](../analysis/A00-P217-FREENET-NATIVE-LINUX-SBOM-REPRODUCIBLE-2026-12-13.md).

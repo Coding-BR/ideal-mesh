@@ -82,7 +82,7 @@ Atualização de 11/12/2026: [P23 confere a prontidão do gate A00](../analysis/
 
 Atualização de 11/12/2026: existem fichas parciais estruturadas para [FIPS](FICHA-FIPS.md), [rust-libp2p](FICHA-RUST-LIBP2P.md) e [Freenet](FICHA-FREENET.md). Elas consolidam evidência já revisada; build, testes negativos, interop, benchmarks, SBOM abrangente, notas e revisão humana ainda não estão concluídos.
 
-Atualização de 11/12/2026: [P25 registra três snapshots CycloneDX de perfis Linux](../analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md) para FIPS, Freenet e rust-libp2p. O gerador ainda não é versionado/reproduzível byte a byte; escopo é parcial, sem notas ou adoção.
+Atualização de 11/12/2026: [P25 registra três snapshots CycloneDX](../analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md) de FIPS, Freenet e rust-libp2p para alvo Linux, coletados no host Windows. Esses artefatos não têm gerador versionado/reprodutível byte a byte; P217 cobre apenas o perfil Freenet nativo Linux. Escopo é parcial, sem notas ou adoção.
 
 Atualização de 11/12/2026: [P26 revisa atualização e telemetria](../analysis/A00-P26-UPDATE-TELEMETRY-2026-12-11.md). Freenet consulta GitHub e envia telemetria por HTTP externo por padrão; FIPS usa consulta local de métricas; rust-libp2p delega update/exportação ao consumidor. Sem pontuação ou adoção.
 
@@ -361,4 +361,4 @@ Atualização de 13/12/2026: [P213 revalida o baseline rust-libp2p](../analysis/
 
 Atualização de 13/12/2026: [P214 verifica os resultados CI de `master`](../analysis/A00-P214-RUST-LIBP2P-RELAY-CI-RESULT-RECHECK-2026-12-13.md): o job `Test libp2p-relay`, que executa todos os testes do crate, passou no SHA atual; o job geral falhou em `cargo-deny` e dois jobs de interoperabilidade falharam, sem diagnóstico completo acessível. O release estável segue sem a correção; reservas continuam N+1.
 
-Atualização de 13/12/2026: [P215/P216 revalidam o SBOM Freenet](../analysis/A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md): P25 tem raiz `v0.2.176`; a release `v0.2.177` mantém o mesmo grafo no perfil padrão Linux (405 dependências externas, 1.172 arestas, 93 diretas), mas o JSON ainda não atualiza raiz, commit e hash do lockfile. Gerador repetível e validação independente do schema pendentes.
+Atualização de 13/12/2026: [P217 gera SBOM Freenet nativo Linux](../analysis/A00-P217-FREENET-NATIVE-LINUX-SBOM-REPRODUCIBLE-2026-12-13.md): `v0.2.177`, 403 nós incluindo raiz, 1.169 arestas e 92 dependências diretas; gerador Rust reproduzível e validação CycloneDX 1.6 passaram. P25/P216 são compilação cruzada Windows→Linux (405 externos, 1.172 arestas, 93 diretas). Escopo limitado a um perfil; sem nota, seleção ou adoção.

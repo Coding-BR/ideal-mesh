@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+mod sbom;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -186,6 +187,7 @@ fn run() -> R<()> {
         .as_slice()
     {
         ["check"] => println!("{} snapshots estruturalmente válidos", vs.len()),
+        ["sbom", "cargo", ..] => sbom::run(&args[2..])?,
         ["diff", a, b] => println!(
             "{}",
             serde_json::to_string_pretty(&diff(pick(&vs, a)?, pick(&vs, b)?)?)?
@@ -208,7 +210,7 @@ fn run() -> R<()> {
                 Path::new(report)
             )?)?
         ),
-        _ => return Err("uso: check | diff V1 V2 | atlas | receipt V TARGET REPORT".into()),
+        _ => return Err("uso: check | diff V1 V2 | atlas | receipt V TARGET REPORT | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
     }
     Ok(())
 }

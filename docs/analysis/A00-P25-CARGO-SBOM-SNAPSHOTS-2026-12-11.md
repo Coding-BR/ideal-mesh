@@ -14,6 +14,8 @@ Estado: parcial. Foram produzidos três snapshots CycloneDX 1.6 para perfis de d
 
 Os checksums de dependências foram copiados do campo `checksum` do lockfile fixado quando presente. Eles não representam uma nova verificação dos arquivos `.crate` baixados nesta rodada; raízes e pacotes sem checksum mantêm essa ausência. O SHA-256 do lockfile identifica o arquivo usado no perfil.
 
+**Qualificação do host:** os comandos P25 foram executados no checkout Windows. `--target x86_64-unknown-linux-gnu` seleciona dependências do produto para Linux, mas as dependências `build` continuam sendo resolvidas para o host Windows. Portanto, esses snapshots representam uma compilação cruzada Windows→Linux, e seus totais não devem ser chamados de grafo Linux nativo. P217 emite o perfil Freenet nativo Linux separadamente.
+
 ## Artefatos
 
 - [FIPS — Linux defaults](sbom/A00-P25-FIPS-LINUX-DEFAULT.cdx.json)
@@ -47,6 +49,10 @@ Próximo trabalho indicado: fechar as fichas com origem, fluxo de update, teleme
 
 ## Atualização P216 — Freenet v0.2.177 e hash do lockfile
 
-P216 comparou o perfil padrão Linux de `freenet@0.2.177` ao snapshot P25 de `v0.2.176`: os 405 componentes externos, 1.172 arestas, 93 dependências diretas e as declarações Cargo coincidem. A afirmação inicial de P215 de que o grafo não representava a release atual foi supersedida; a raiz, o commit e o hash do lockfile no JSON P25 continuam antigos. [Relatório P216](A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md).
+P216 comparou o alvo Linux padrão de `freenet@0.2.177` ao snapshot P25 de `v0.2.176` no mesmo host Windows: os 405 componentes externos, 1.172 arestas, 93 dependências diretas e as declarações Cargo coincidem para esse perfil de compilação cruzada. A raiz, o commit e o hash do lockfile no JSON P25 continuavam antigos. [Relatório P216](A00-P216-FREENET-SBOM-GRAPH-RECHECK-2026-12-13.md).
 
-O SHA-256 `1c5d4e44…` registrado na tabela P25 reproduz ao converter o blob Git LF de `v0.2.176` para CRLF, como no checkout Windows com `core.autocrlf=true` usado nesta rechecagem. O blob LF em si tem SHA-256 `a4b9d4be42d084b4553717096edd6504e079530d6518adc9df471e826f7801f5`. Portanto, o hash de arquivo depende da terminação de linha; futura geração deve fixar e declarar a representação do hash.
+O SHA-256 `1c5d4e44…` registrado na tabela P25 reproduz ao converter o blob Git LF de `v0.2.176` para CRLF, como no checkout Windows com `core.autocrlf=true` usado nesta rechecagem. O blob LF em si tem SHA-256 `a4b9d4be42d084b4553717096edd6504e079530d6518adc9df471e826f7801f5`. Portanto, o hash de arquivo depende da terminação de linha.
+
+## Atualização P217 — Freenet nativo Linux
+
+P217 adiciona o gerador Rust e emite o CycloneDX atual de `freenet@0.2.177` em host e alvo `x86_64-unknown-linux-gnu`: 403 nós incluindo a raiz, 1.169 arestas e 92 dependências diretas. As contagens são menores que P25/P216 porque o grafo nativo Linux não inclui `winres@0.1.12`, `toml@0.5.11` usado por ele nem `windows-link@0.2.1` condicionado ao host Windows. O JSON CycloneDX 1.6 validou no CLI independente e duas emissões tiveram SHA-256 idêntico. [Relatório P217](A00-P217-FREENET-NATIVE-LINUX-SBOM-REPRODUCIBLE-2026-12-13.md).
