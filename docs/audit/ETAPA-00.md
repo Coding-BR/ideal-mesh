@@ -435,3 +435,7 @@ P198 revisa os hooks/prioridades das base chains nftables do FIPS `master`: `pre
 ## Atualização do estado — 12/12/2026 (P199)
 
 P199 verifica a revogação de port-forward: as novas regras deixam de traduzir novos fluxos, mas a documentação do nftables e o kernel consultado confirmam que a tradução já vinculada a um conntrack continua nos pacotes da sessão. O gateway não exclui conntracks ao remover a tabela/reiniciar e o pool de saída não acompanha os fluxos do port-forward. O firewall empacotado aceita `established,related` antes dos drop-ins de restrição. Efeito restrito a sessões existentes e condicionado à política de revogação do operador; não foi demonstrado acesso a novos fluxos. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P199-FIPS-MASTER-NAT-CONNTRACK-PORT-FORWARD-REVOCATION-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P200)
+
+P200 confere o prefixo usado no mask da chain raw: o caminho `fips-gateway` valida a pool para `/1`–`/127` antes de instanciar o NAT, mas `NatManager::new` é público e não valida sua própria tupla. Uma chamada direta com `/0` alcança `u128::MAX << 128`: com overflow checks há panic; sem checks, a contagem é mascarada e o resultado equivale a `/128`. É uma lacuna de contrato/robustez para entrada local inválida, sem efeito no binário suportado ou cenário remoto demonstrado. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P200-FIPS-MASTER-NAT-POOL-PREFIX-VALIDATION-REVIEW-2026-12-12.md).
