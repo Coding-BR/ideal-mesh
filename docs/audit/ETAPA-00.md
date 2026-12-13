@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P240)
+
+P240 liga as três diferenças de manifest P233 ao PR upstream #1064: os quatro archives desse conjunto foram registrados antes da correção `no_std` → `no-std`, e o PR informa que `cargo publish` rejeitava a categoria. O archive adicional `data-url@0.3.2` teve checksum conferido e metadata com o mesmo commit e `dirty=true`. Evidência forte para ajuste temporário dos manifests antes da publicação; sem logs para confirmar o checkout/comando exato. Os CSVs e hashes P233/P235 foram preservados, nenhum candidato foi promovido a equivalente. Sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P240-CARGO-PUBLISH-NO-STD-MANIFESTS-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P239)
 
 P239 encontra uma explicação forte, ainda não confirmada por log de publicação, para `bs58/foo`: a tag 0.5.1 aponta a `7d3c928...` com o arquivo; o commit “Remove accidental file” tem author date antes do release e committer date depois. No Cargo 1.76, os caminhos deletados podem sair de `src_files` antes do checador VCS cruzar arquivos sujos, o que é compatível com archive sem `foo` ainda registrando o SHA do HEAD anterior. A sequência e o algoritmo não provam o estado real do publicador. CSVs e hashes P235 permanecem intactos; nenhum candidato foi promovido a equivalente. Sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P239-BS58-EMPTY-FILE-PACKAGING-2026-12-13.md).
