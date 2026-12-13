@@ -1,0 +1,354 @@
+repository_url,package_node_count,registry_node_count,workspace_node_count,candidate_root_count,profiles,package_purls
+https://codeberg.org/SpotNuts/xeddsa,1,1,0,0,freenet-core@0.2.177,pkg:cargo/xeddsa@1.1.0
+https://codeberg.org/dirs/dirs-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/dirs@7.0.0
+https://github.com/Actyx/sync_wrapper,1,1,0,0,freenet-core@0.2.177,pkg:cargo/sync_wrapper@1.0.2
+https://github.com/Aetf/unicode-truncate,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/unicode-truncate@2.0.1
+https://github.com/Alexhuszagh/minimal-lexical,1,1,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/minimal-lexical@0.2.1
+https://github.com/Amanieu/parking_lot,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/lock_api@0.4.14; pkg:cargo/parking_lot@0.12.5; pkg:cargo/parking_lot_core@0.9.12
+https://github.com/Amanieu/thread_local-rs,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/thread_local@1.1.10; pkg:cargo/thread_local@1.1.9
+https://github.com/BLAKE3-team/BLAKE3,1,1,0,0,freenet-core@0.2.177,pkg:cargo/blake3@1.8.7
+https://github.com/BurntSushi/aho-corasick,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/aho-corasick@1.1.5
+https://github.com/BurntSushi/byteorder,1,1,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/byteorder@1.5.0
+https://github.com/BurntSushi/memchr,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/memchr@2.8.0; pkg:cargo/memchr@2.8.3
+https://github.com/BurntSushi/termcolor,1,1,0,0,freenet-core@0.2.177,pkg:cargo/termcolor@1.4.1
+https://github.com/DXist/boot-time,1,1,0,0,freenet-core@0.2.177,pkg:cargo/boot-time@0.1.3
+https://github.com/Detegr/rust-ctrlc.git,1,1,0,0,freenet-core@0.2.177,pkg:cargo/ctrlc@3.5.3
+https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide,1,1,0,0,freenet-core@0.2.177,pkg:cargo/miniz_oxide@0.9.1
+https://github.com/Geal/nom,1,1,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/nom@7.1.3
+https://github.com/Gilnaa/memoffset,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/memoffset@0.9.1
+https://github.com/JelteF/derive_more,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/derive_more-impl@2.1.1; pkg:cargo/derive_more@0.99.20; pkg:cargo/derive_more@2.1.1
+https://github.com/Jorropo/base256emoji/,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/base256emoji@1.0.2
+https://github.com/KokaKiwi/rust-hex,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/hex@0.4.3
+https://github.com/KyleMayes/clang-sys,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/clang-sys@1.9.1
+https://github.com/LPGhatguy/nonmax,1,1,0,0,freenet-core@0.2.177,pkg:cargo/nonmax@0.5.5
+https://github.com/Lokathor/tinyvec,2,2,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/tinyvec@1.11.0; pkg:cargo/tinyvec@1.12.0
+https://github.com/LukasKalbertodt/litrs,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/litrs@1.0.0
+https://github.com/MarcusGrass/parse-range-headers,1,1,0,0,freenet-core@0.2.177,pkg:cargo/http-range-header@0.4.2
+https://github.com/Nugine/const-str,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/const-str@0.4.3
+https://github.com/Nullus157/bs58-rs,1,1,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/bs58@0.5.1
+https://github.com/OrKoN/base-x-rs,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/base-x@0.2.11
+https://github.com/ParkMyCar/compact_str,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/compact_str@0.9.1
+https://github.com/Peternator7/strum,4,4,0,0,fips-mesh@0.5.3,pkg:cargo/strum@0.26.3; pkg:cargo/strum@0.28.0; pkg:cargo/strum_macros@0.26.4; pkg:cargo/strum_macros@0.28.0
+https://github.com/Ralith/lru-slab,1,1,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/lru-slab@0.1.2
+https://github.com/RustCrypto/AEADs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/aes-gcm@0.10.3
+https://github.com/RustCrypto/AEADs/tree/master/chacha20poly1305,1,1,0,0,freenet-core@0.2.177,pkg:cargo/chacha20poly1305@0.10.1
+https://github.com/RustCrypto/KDFs/,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/hkdf@0.13.0
+https://github.com/RustCrypto/KEMs,2,2,0,0,freenet-core@0.2.177,pkg:cargo/ml-kem@0.3.4; pkg:cargo/module-lattice@0.2.4
+https://github.com/RustCrypto/MACs,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/hmac@0.13.0
+https://github.com/RustCrypto/XOFs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/shake@0.1.0
+https://github.com/RustCrypto/block-ciphers,1,1,0,0,freenet-core@0.2.177,pkg:cargo/aes@0.8.4
+https://github.com/RustCrypto/block-modes,1,1,0,0,freenet-core@0.2.177,pkg:cargo/ctr@0.9.2
+https://github.com/RustCrypto/formats,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/base64ct@1.8.3; pkg:cargo/const-oid@0.10.2
+https://github.com/RustCrypto/hashes,8,8,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/blake2@0.10.6; pkg:cargo/blake2@0.11.0; pkg:cargo/sha1@0.10.6; pkg:cargo/sha1@0.10.7; pkg:cargo/sha2@0.10.9; pkg:cargo/sha2@0.11.0; pkg:cargo/sha2@0.11.3; pkg:cargo/sha3@0.12.0
+https://github.com/RustCrypto/hybrid-array,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/hybrid-array@0.4.12; pkg:cargo/hybrid-array@0.4.13; pkg:cargo/hybrid-array@0.4.14
+https://github.com/RustCrypto/password-hashes,1,1,0,0,freenet-core@0.2.177,pkg:cargo/argon2@0.6.0
+https://github.com/RustCrypto/signatures,2,2,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/ed25519@3.0.0; pkg:cargo/ml-dsa@0.1.2
+https://github.com/RustCrypto/signatures/tree/master/ed25519,1,1,0,0,freenet-core@0.2.177,pkg:cargo/ed25519@2.2.3
+https://github.com/RustCrypto/sponges,1,1,0,0,freenet-core@0.2.177,pkg:cargo/keccak@0.2.2
+https://github.com/RustCrypto/stream-ciphers,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/chacha20@0.10.0; pkg:cargo/chacha20@0.10.2; pkg:cargo/chacha20@0.9.1
+https://github.com/RustCrypto/traits,9,9,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/aead@0.5.2; pkg:cargo/cipher@0.4.4; pkg:cargo/crypto-common@0.1.7; pkg:cargo/crypto-common@0.2.2; pkg:cargo/digest@0.10.7; pkg:cargo/digest@0.11.3; pkg:cargo/kem@0.3.0; pkg:cargo/signature@3.0.0; pkg:cargo/universal-hash@0.5.1
+https://github.com/RustCrypto/traits/tree/master/signature,1,1,0,0,freenet-core@0.2.177,pkg:cargo/signature@2.2.0
+https://github.com/RustCrypto/universal-hashes,3,3,0,0,freenet-core@0.2.177,pkg:cargo/ghash@0.5.1; pkg:cargo/poly1305@0.8.0; pkg:cargo/polyval@0.6.2
+https://github.com/RustCrypto/utils,16,16,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/block-buffer@0.10.4; pkg:cargo/block-buffer@0.12.0; pkg:cargo/block-buffer@0.12.1; pkg:cargo/block-padding@0.3.3; pkg:cargo/cmov@0.5.4; pkg:cargo/cpufeatures@0.2.17; pkg:cargo/cpufeatures@0.3.0; pkg:cargo/ctutils@0.4.2; pkg:cargo/ctutils@0.4.8; pkg:cargo/inout@0.1.4; pkg:cargo/opaque-debug@0.3.1; pkg:cargo/sponge-cursor@0.1.0; pkg:cargo/zeroize@1.9.0; pkg:cargo/zeroize@1.9.1; pkg:cargo/zeroize@1.9.2; pkg:cargo/zeroize_derive@1.5.0
+https://github.com/SergioBenitez/cookie-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/cookie@0.18.3
+https://github.com/SergioBenitez/proc-macro2-diagnostics,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/proc-macro2-diagnostics@0.10.1
+https://github.com/SergioBenitez/version_check,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/version_check@0.9.5
+https://github.com/SergioBenitez/yansi,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/yansi@1.0.1
+https://github.com/SimonSapin/rust-utf8,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/utf-8@0.7.6
+https://github.com/Soveu/tinyvec_macros,1,1,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/tinyvec_macros@0.1.1
+https://github.com/Stebalien/tempfile,1,1,0,0,freenet-core@0.2.177,pkg:cargo/tempfile@3.27.0
+https://github.com/Stebalien/xattr,1,1,0,0,freenet-core@0.2.177,pkg:cargo/xattr@1.6.1
+https://github.com/TedDriggs/darling,6,6,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/darling@0.20.11; pkg:cargo/darling@0.24.1; pkg:cargo/darling_core@0.20.11; pkg:cargo/darling_core@0.24.1; pkg:cargo/darling_macro@0.20.11; pkg:cargo/darling_macro@0.24.1
+https://github.com/TedDriggs/ident_case,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/ident_case@1.0.1
+https://github.com/VoidStarKat/half-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/half@2.7.1
+https://github.com/abonander/mime_guess,1,1,0,0,freenet-core@0.2.177,pkg:cargo/mime_guess@2.0.5
+https://github.com/achanda/ipnetwork,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/ipnetwork@0.21.1
+https://github.com/alacritty/vte,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/utf8parse@0.2.2
+https://github.com/alexcrichton/filetime,1,1,0,0,freenet-core@0.2.177,pkg:cargo/filetime@0.2.30
+https://github.com/alexcrichton/xz2-rs,2,2,0,0,freenet-core@0.2.177,pkg:cargo/lzma-sys@0.1.20; pkg:cargo/xz2@0.1.7
+https://github.com/async-rs/futures-timer,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/futures-timer@3.0.3
+https://github.com/aws/aws-lc-rs,2,2,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/aws-lc-rs@1.18.1; pkg:cargo/aws-lc-sys@0.45.0
+https://github.com/balliegojr/simple-dns,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/simple-dns@0.11.3
+https://github.com/bitflags/bitflags,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/bitflags@1.3.2; pkg:cargo/bitflags@2.11.1; pkg:cargo/bitflags@2.13.1
+https://github.com/bluez/bluer,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/bluer@0.17.4
+https://github.com/bluk/leb128fmt,1,1,0,0,freenet-core@0.2.177,pkg:cargo/leb128fmt@0.1.0
+https://github.com/bluss/arrayvec,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/arrayvec@0.7.8
+https://github.com/bluss/scopeguard,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/scopeguard@1.2.0
+https://github.com/briansmith/ring,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/ring@0.17.14
+https://github.com/briansmith/untrusted,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/untrusted@0.9.0
+https://github.com/bytecodealliance/regalloc2,1,1,0,0,freenet-core@0.2.177,pkg:cargo/regalloc2@0.15.3
+https://github.com/bytecodealliance/rustix,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/rustix@1.1.4
+https://github.com/bytecodealliance/target-lexicon,1,1,0,0,freenet-core@0.2.177,pkg:cargo/target-lexicon@0.13.5
+https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wasm-encoder,1,1,0,0,freenet-core@0.2.177,pkg:cargo/wasm-encoder@0.254.2
+https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wasmparser,1,1,0,0,freenet-core@0.2.177,pkg:cargo/wasmparser@0.254.2
+https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wasmprinter,1,1,0,0,freenet-core@0.2.177,pkg:cargo/wasmprinter@0.254.2
+https://github.com/bytecodealliance/wasmtime,18,18,0,0,freenet-core@0.2.177,pkg:cargo/cranelift-bforest@0.135.11; pkg:cargo/cranelift-bitset@0.135.11; pkg:cargo/cranelift-codegen-meta@0.135.11; pkg:cargo/cranelift-codegen-shared@0.135.11; pkg:cargo/cranelift-codegen@0.135.11; pkg:cargo/cranelift-control@0.135.11; pkg:cargo/cranelift-entity@0.135.11; pkg:cargo/cranelift-frontend@0.135.11; pkg:cargo/cranelift-native@0.135.11; pkg:cargo/cranelift-srcgen@0.135.11; pkg:cargo/wasmtime-environ@48.0.11; pkg:cargo/wasmtime-internal-cache@48.0.11; pkg:cargo/wasmtime-internal-component-util@48.0.11; pkg:cargo/wasmtime-internal-cranelift@48.0.11; pkg:cargo/wasmtime-internal-jit-icache-coherence@48.0.11; pkg:cargo/wasmtime-internal-unwinder@48.0.11; pkg:cargo/wasmtime-internal-versioned-export-macros@48.0.11; pkg:cargo/wasmtime@48.0.11
+https://github.com/bytecodealliance/wasmtime/tree/main/cranelift/isle,1,1,0,0,freenet-core@0.2.177,pkg:cargo/cranelift-isle@0.135.11
+https://github.com/bytecodealliance/wasmtime/tree/main/pulley,1,1,0,0,freenet-core@0.2.177,pkg:cargo/pulley-interpreter@48.0.11
+https://github.com/bytecodealliance/wasmtime/tree/main/pulley/macros,1,1,0,0,freenet-core@0.2.177,pkg:cargo/pulley-macros@48.0.11
+https://github.com/cberner/redb,1,1,0,0,freenet-core@0.2.177,pkg:cargo/redb@4.3.0
+https://github.com/cesarb/constant_time_eq,1,1,0,0,freenet-core@0.2.177,pkg:cargo/constant_time_eq@0.4.2
+https://github.com/chronotope/chrono,1,1,0,0,freenet-core@0.2.177,pkg:cargo/chrono@0.4.45
+https://github.com/clap-rs/clap,7,7,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/clap@4.6.10; pkg:cargo/clap@4.6.6; pkg:cargo/clap_builder@4.6.10; pkg:cargo/clap_builder@4.6.6; pkg:cargo/clap_derive@4.6.4; pkg:cargo/clap_derive@4.6.9; pkg:cargo/clap_lex@1.1.0
+https://github.com/comex/rust-shlex,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/shlex@1.3.0; pkg:cargo/shlex@2.0.1
+https://github.com/composefs/tar-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/tar@0.4.46
+https://github.com/conradkleinespel/rpassword,1,1,0,0,freenet-core@0.2.177,pkg:cargo/rpassword@7.5.5
+https://github.com/conradkleinespel/rtoolbox,1,1,0,0,freenet-core@0.2.177,pkg:cargo/rtoolbox@0.0.5
+https://github.com/crossbeam-rs/crossbeam,6,6,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/crossbeam-channel@0.5.15; pkg:cargo/crossbeam-channel@0.5.16; pkg:cargo/crossbeam-deque@0.8.6; pkg:cargo/crossbeam-epoch@0.9.21; pkg:cargo/crossbeam-utils@0.8.21; pkg:cargo/crossbeam-utils@0.8.22
+https://github.com/crossterm-rs/crossterm,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/crossterm@0.29.0
+https://github.com/cryptocorrosion/cryptocorrosion,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/ppv-lite86@0.2.21
+https://github.com/cuviper/autocfg,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/autocfg@1.5.1
+https://github.com/dalek-cryptography/curve25519-dalek,1,1,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/curve25519-dalek-derive@0.1.1
+https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek,3,3,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/curve25519-dalek@4.1.3; pkg:cargo/curve25519-dalek@5.0.0; pkg:cargo/curve25519-dalek@5.1.0
+https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek,2,2,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/ed25519-dalek@2.2.0; pkg:cargo/ed25519-dalek@3.0.0
+https://github.com/dalek-cryptography/curve25519-dalek/tree/main/x25519-dalek,2,2,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/x25519-dalek@2.0.1; pkg:cargo/x25519-dalek@3.0.0
+https://github.com/dalek-cryptography/subtle,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/subtle@2.6.1
+https://github.com/daxpedda/web-time,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/web-time@1.1.0
+https://github.com/dirs-dev/dirs-sys-rs,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/dirs-sys@0.5.0
+https://github.com/diwic/dbus-rs,3,3,0,0,fips-mesh@0.5.3,pkg:cargo/dbus-tokio@0.7.6; pkg:cargo/dbus@0.9.12; pkg:cargo/libdbus-sys@0.2.7
+https://github.com/diwic/dbus-rs/,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/dbus-crossroads@0.5.3
+https://github.com/djc/hashlink,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/hashlink@0.12.2
+https://github.com/djc/hostname,1,1,0,0,freenet-core@0.2.177,pkg:cargo/hostname@0.4.2
+https://github.com/djc/rustc-version-rs,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rustc_version@0.4.1
+https://github.com/dtolnay/anyhow,2,2,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/anyhow@1.0.104; pkg:cargo/anyhow@1.0.105
+https://github.com/dtolnay/async-trait,1,1,0,0,freenet-core@0.2.177,pkg:cargo/async-trait@0.1.92
+https://github.com/dtolnay/indoc,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/indoc@2.0.7
+https://github.com/dtolnay/itoa,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/itoa@1.0.18
+https://github.com/dtolnay/paste,1,1,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/paste@1.0.15
+https://github.com/dtolnay/path-to-error,1,1,0,0,freenet-core@0.2.177,pkg:cargo/serde_path_to_error@0.1.20
+https://github.com/dtolnay/prettyplease,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/prettyplease@0.2.37
+https://github.com/dtolnay/proc-macro2,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/proc-macro2@1.0.107
+https://github.com/dtolnay/quote,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/quote@1.0.47
+https://github.com/dtolnay/rustversion,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/rustversion@1.0.23
+https://github.com/dtolnay/ryu,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/ryu@1.0.23
+https://github.com/dtolnay/semver,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/semver@1.0.28
+https://github.com/dtolnay/serde-yaml,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/serde_yaml@0.9.34%2Bdeprecated
+https://github.com/dtolnay/syn,4,4,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/syn@2.0.119; pkg:cargo/syn@3.0.10; pkg:cargo/syn@3.0.4; pkg:cargo/syn@3.0.6
+https://github.com/dtolnay/thiserror,6,6,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/thiserror-impl@1.0.69; pkg:cargo/thiserror-impl@2.0.20; pkg:cargo/thiserror-impl@2.0.21; pkg:cargo/thiserror@1.0.69; pkg:cargo/thiserror@2.0.20; pkg:cargo/thiserror@2.0.21
+https://github.com/dtolnay/unicode-ident,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/unicode-ident@1.0.24
+https://github.com/dtolnay/unsafe-libyaml,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/unsafe-libyaml@0.2.11
+https://github.com/dtolnay/zmij,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/zmij@1.0.21; pkg:cargo/zmij@1.0.23
+https://github.com/dylanhart/ulid-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/ulid@3.0.0
+https://github.com/eminence/procfs,2,2,0,0,fips-mesh@0.5.3,pkg:cargo/procfs-core@0.18.0; pkg:cargo/procfs@0.18.0
+https://github.com/enarx/ciborium,3,3,0,0,freenet-core@0.2.177,pkg:cargo/ciborium-io@0.2.2; pkg:cargo/ciborium-ll@0.2.2; pkg:cargo/ciborium@0.2.2
+https://github.com/fitzgen/bumpalo,1,1,0,0,freenet-core@0.2.177,pkg:cargo/bumpalo@3.20.3
+https://github.com/fizyk20/generic-array.git,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/generic-array@0.14.7
+https://github.com/freenet/freenet-core,1,0,0,1,freenet-core@0.2.177,pkg:cargo/freenet@0.2.177
+https://github.com/freenet/freenet-stdlib,3,3,0,0,freenet-core@0.2.177,pkg:cargo/freenet-crypto@0.1.0; pkg:cargo/freenet-macros@0.3.2; pkg:cargo/freenet-stdlib@0.12.2
+https://github.com/gimli-rs/gimli,1,1,0,0,freenet-core@0.2.177,pkg:cargo/gimli@0.33.0
+https://github.com/gimli-rs/object,1,1,0,0,freenet-core@0.2.177,pkg:cargo/object@0.39.1
+https://github.com/google/flatbuffers,2,2,0,0,freenet-core@0.2.177,pkg:cargo/flatbuffers@24.12.23; pkg:cargo/flatbuffers@25.12.19
+https://github.com/google/zerocopy,4,4,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/zerocopy-derive@0.8.48; pkg:cargo/zerocopy-derive@0.8.56; pkg:cargo/zerocopy@0.8.48; pkg:cargo/zerocopy@0.8.56
+https://github.com/gyscos/zstd-rs,3,3,0,0,freenet-core@0.2.177,pkg:cargo/zstd-safe@7.2.4; pkg:cargo/zstd-sys@2.0.16%2Bzstd.1.5.7; pkg:cargo/zstd@0.13.3
+https://github.com/haraldh/array-const-fn-init,1,1,0,0,freenet-core@0.2.177,pkg:cargo/array-const-fn-init@0.1.1
+https://github.com/hawkw/matchers,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/matchers@0.2.0
+https://github.com/hawkw/sharded-slab,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/sharded-slab@0.1.7
+https://github.com/hickory-dns/hickory-dns,3,3,0,0,freenet-core@0.2.177,pkg:cargo/hickory-net@0.26.4; pkg:cargo/hickory-proto@0.26.4; pkg:cargo/hickory-resolver@0.26.4
+https://github.com/hickory-dns/resolv-conf,1,1,0,0,freenet-core@0.2.177,pkg:cargo/resolv-conf@0.7.6
+https://github.com/hsivonen/idna_adapter,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/idna_adapter@1.2.2
+https://github.com/hsivonen/utf8_iter,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/utf8_iter@1.0.4
+https://github.com/hwchen/keyring-rs.git,1,1,0,0,freenet-core@0.2.177,pkg:cargo/keyring@3.6.3
+https://github.com/hyperium/headers,2,2,0,0,freenet-core@0.2.177,pkg:cargo/headers-core@0.3.0; pkg:cargo/headers@0.4.2
+https://github.com/hyperium/http,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/http@1.5.0
+https://github.com/hyperium/http-body,2,2,0,0,freenet-core@0.2.177,pkg:cargo/http-body-util@0.1.3; pkg:cargo/http-body@1.0.1
+https://github.com/hyperium/hyper,1,1,0,0,freenet-core@0.2.177,pkg:cargo/hyper@1.9.0
+https://github.com/hyperium/hyper-util,1,1,0,0,freenet-core@0.2.177,pkg:cargo/hyper-util@0.1.20
+https://github.com/hyperium/mime,1,1,0,0,freenet-core@0.2.177,pkg:cargo/mime@0.3.17
+https://github.com/ia0/data-encoding,4,4,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/data-encoding-macro-internal@0.1.18; pkg:cargo/data-encoding-macro@0.1.20; pkg:cargo/data-encoding@2.11.0; pkg:cargo/data-encoding@2.11.1
+https://github.com/ibraheemdev/matchit,1,1,0,0,freenet-core@0.2.177,pkg:cargo/matchit@0.8.4
+https://github.com/indexmap-rs/equivalent,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/equivalent@1.0.2
+https://github.com/indexmap-rs/indexmap,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/indexmap@2.14.0
+https://github.com/jamesmunns/cobs.rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/cobs@0.3.0
+https://github.com/jamesmunns/postcard,1,1,0,0,freenet-core@0.2.177,pkg:cargo/postcard@1.1.3
+https://github.com/jcreekmore/pem-rs.git,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/pem@3.0.6
+https://github.com/jedisct1/rust-siphash,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/siphasher@1.0.3
+https://github.com/jeromefroe/lru-rs.git,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/lru@0.16.4; pkg:cargo/lru@0.18.2; pkg:cargo/lru@0.19.2
+https://github.com/jethrogb/rust-cexpr,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/cexpr@0.6.0
+https://github.com/jhpratt/deranged,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/deranged@0.5.8
+https://github.com/jhpratt/num-conv,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/num-conv@0.2.2
+https://github.com/jhpratt/num_threads,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/num_threads@0.1.7
+https://github.com/jhpratt/powerfmt,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/powerfmt@0.2.0
+https://github.com/jmcorgan/fips,1,0,0,1,fips-mesh@0.5.3,pkg:cargo/fips-mesh@0.5.3
+https://github.com/jonasbb/serde_with/,2,2,0,0,freenet-core@0.2.177,pkg:cargo/serde_with@3.25.0; pkg:cargo/serde_with_macros@3.25.0
+https://github.com/katharostech/cfg_aliases,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/cfg_aliases@0.2.1; pkg:cargo/cfg_aliases@0.2.2
+https://github.com/keepsimple1/mdns-sd,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/mdns-sd@0.20.3
+https://github.com/kobzol/rust-delegate,1,1,0,0,freenet-core@0.2.177,pkg:cargo/delegate@0.13.5
+https://github.com/krisprice/ipnet,2,2,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/ipnet@2.12.0; pkg:cargo/ipnet@2.12.2
+https://github.com/lambda-fairy/rust-errno,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/errno@0.3.14
+https://github.com/libp2p/if-watch,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/if-watch@3.2.2
+https://github.com/libp2p/rust-libp2p,11,0,10,1,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/libp2p-allow-block-list@0.7.0; pkg:cargo/libp2p-connection-limits@0.7.0; pkg:cargo/libp2p-core@0.44.0; pkg:cargo/libp2p-identity@0.3.0; pkg:cargo/libp2p-noise@0.47.0; pkg:cargo/libp2p-quic@0.14.0; pkg:cargo/libp2p-swarm@0.48.0; pkg:cargo/libp2p-tls@0.7.0; pkg:cargo/libp2p@0.57.1; pkg:cargo/multistream-select@0.14.0; pkg:cargo/rw-stream-sink@0.5.0
+https://github.com/lucab/memfd-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/memfd@0.6.5
+https://github.com/marshallpierce/rust-base64,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/base64@0.22.1
+https://github.com/matklad/once_cell,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/once_cell@1.21.4
+https://github.com/mcginty/snow,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/snow@0.10.0
+https://github.com/mcountryman/simd-adler32,1,1,0,0,freenet-core@0.2.177,pkg:cargo/simd-adler32@0.3.9
+https://github.com/meh/rust-tun,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/tun@0.8.14
+https://github.com/messense/if-addrs,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/if-addrs@0.15.0
+https://github.com/moka-rs/moka,1,1,0,0,freenet-core@0.2.177,pkg:cargo/moka@0.12.16
+https://github.com/mriise/smol-base-x,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/match-lookup@0.1.2
+https://github.com/multiformats/rust-multiaddr,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/multiaddr@0.19.1
+https://github.com/multiformats/rust-multibase,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/multibase@0.9.3
+https://github.com/multiformats/rust-multihash,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/multihash@0.19.5
+https://github.com/mvdnes/spin-rs.git,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/spin@0.9.9
+https://github.com/mxinden/asynchronous-codec,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/asynchronous-codec@0.7.0
+https://github.com/mystor/synstructure,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/synstructure@0.13.2
+https://github.com/nagisa/rust_libloading/,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/libloading@0.8.9
+https://github.com/nix-rust/nix,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/nix@0.29.0; pkg:cargo/nix@0.30.1; pkg:cargo/nix@0.31.3
+https://github.com/nox/serde_urlencoded,1,1,0,0,freenet-core@0.2.177,pkg:cargo/serde_urlencoded@0.7.1
+https://github.com/nushell/nu-ansi-term,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/nu-ansi-term@0.50.3
+https://github.com/nvzqz/static-assertions-rs,1,1,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/static_assertions@1.1.0
+https://github.com/oliver-giersch/tagptr.git,1,1,0,0,freenet-core@0.2.177,pkg:cargo/tagptr@0.2.0
+https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry,1,1,0,0,freenet-core@0.2.177,pkg:cargo/opentelemetry@0.32.0
+https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-http,1,1,0,0,freenet-core@0.2.177,pkg:cargo/opentelemetry-http@0.32.0
+https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-otlp,1,1,0,0,freenet-core@0.2.177,pkg:cargo/opentelemetry-otlp@0.32.0
+https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-proto,1,1,0,0,freenet-core@0.2.177,pkg:cargo/opentelemetry-proto@0.32.0
+https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-sdk,1,1,0,0,freenet-core@0.2.177,pkg:cargo/opentelemetry_sdk@0.32.1
+https://github.com/opendevtools/base45,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/base45@3.2.0
+https://github.com/orlp/foldhash,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/foldhash@0.2.0
+https://github.com/oyvindln/adler2,1,1,0,0,freenet-core@0.2.177,pkg:cargo/adler2@2.0.1
+https://github.com/paholg/typenum,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/typenum@1.20.0; pkg:cargo/typenum@1.20.1
+https://github.com/panicbit/custom_debug,2,2,0,0,fips-mesh@0.5.3,pkg:cargo/custom_debug@0.6.2; pkg:cargo/custom_debug_derive@0.6.2
+https://github.com/paritytech/nohash-hasher,1,1,0,0,freenet-core@0.2.177,pkg:cargo/nohash-hasher@0.2.0
+https://github.com/paritytech/unsigned-varint,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/unsigned-varint@0.8.0
+https://github.com/pixsper/socket-pktinfo,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/socket-pktinfo@0.4.1
+https://github.com/polyfill-rs/is_terminal_polyfill,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/is_terminal_polyfill@1.70.2
+https://github.com/pyfisch/httpdate,1,1,0,0,freenet-core@0.2.177,pkg:cargo/httpdate@1.0.3
+https://github.com/qnighy/yasna.rs,2,2,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/yasna@0.5.2; pkg:cargo/yasna@0.6.0
+https://github.com/quininer/futures-rustls,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/futures-rustls@0.26.0
+https://github.com/quinn-rs/quinn,6,6,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/freenet-quinn-proto@0.11.13; pkg:cargo/freenet-quinn@0.11.13; pkg:cargo/quinn-proto@0.11.19; pkg:cargo/quinn-udp@0.5.15; pkg:cargo/quinn-udp@0.5.16; pkg:cargo/quinn@0.11.12
+https://github.com/rapidfuzz/strsim-rs,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/strsim@0.11.1
+https://github.com/ratatui/instability,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/instability@0.3.13
+https://github.com/ratatui/kasuari,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/kasuari@0.4.12
+https://github.com/ratatui/line-clipping,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/line-clipping@0.3.8
+https://github.com/ratatui/ratatui,5,5,0,0,fips-mesh@0.5.3,pkg:cargo/ratatui-core@0.1.2; pkg:cargo/ratatui-crossterm@0.1.2; pkg:cargo/ratatui-macros@0.7.2; pkg:cargo/ratatui-widgets@0.3.2; pkg:cargo/ratatui@0.30.2
+https://github.com/rayon-rs/either,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/either@1.18.0; pkg:cargo/either@1.19.0
+https://github.com/rayon-rs/rayon,2,2,0,0,freenet-core@0.2.177,pkg:cargo/rayon-core@1.13.0; pkg:cargo/rayon@1.12.0
+https://github.com/reem/rust-ordered-float,1,1,0,0,freenet-core@0.2.177,pkg:cargo/ordered-float@3.9.2
+https://github.com/rust-bitcoin/hex-conservative,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/hex-conservative@0.2.2
+https://github.com/rust-bitcoin/rust-bech32,2,2,0,0,fips-mesh@0.5.3,pkg:cargo/bech32@0.11.1; pkg:cargo/bech32@0.12.0
+https://github.com/rust-bitcoin/rust-bitcoin,2,2,0,0,fips-mesh@0.5.3,pkg:cargo/bitcoin-io@0.1.101; pkg:cargo/bitcoin_hashes@0.14.101
+https://github.com/rust-bitcoin/rust-secp256k1/,3,3,0,0,fips-mesh@0.5.3,pkg:cargo/secp256k1-sys@0.10.1; pkg:cargo/secp256k1@0.29.1; pkg:cargo/secp256k1@0.30.0
+https://github.com/rust-cli/anstyle.git,5,5,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/anstream@1.0.0; pkg:cargo/anstyle-parse@1.0.0; pkg:cargo/anstyle-query@1.1.5; pkg:cargo/anstyle@1.0.14; pkg:cargo/colorchoice@1.0.5
+https://github.com/rust-embedded/critical-section,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/critical-section@1.2.0
+https://github.com/rust-fuzz/arbitrary/,1,1,0,0,freenet-core@0.2.177,pkg:cargo/arbitrary@1.5.0
+https://github.com/rust-itertools/itertools,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/itertools@0.13.0; pkg:cargo/itertools@0.14.0
+https://github.com/rust-lang-nursery/lazy-static.rs,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/lazy_static@1.5.0
+https://github.com/rust-lang/cc-rs,5,5,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/cc@1.2.62; pkg:cargo/cc@1.4.0; pkg:cargo/cc@1.4.4; pkg:cargo/find-msvc-tools@0.1.11; pkg:cargo/find-msvc-tools@0.1.9
+https://github.com/rust-lang/cfg-if,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/cfg-if@1.0.4; pkg:cargo/cfg-if@1.0.5
+https://github.com/rust-lang/cmake-rs,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/cmake@0.1.58
+https://github.com/rust-lang/compiler-builtins,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/libm@0.2.16
+https://github.com/rust-lang/flate2-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/flate2@1.1.11
+https://github.com/rust-lang/futures-rs,9,9,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/futures-channel@0.3.34; pkg:cargo/futures-core@0.3.34; pkg:cargo/futures-executor@0.3.34; pkg:cargo/futures-io@0.3.34; pkg:cargo/futures-macro@0.3.34; pkg:cargo/futures-sink@0.3.34; pkg:cargo/futures-task@0.3.34; pkg:cargo/futures-util@0.3.34; pkg:cargo/futures@0.3.34
+https://github.com/rust-lang/glob,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/glob@0.3.4
+https://github.com/rust-lang/hashbrown,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/hashbrown@0.14.5; pkg:cargo/hashbrown@0.16.1; pkg:cargo/hashbrown@0.17.1
+https://github.com/rust-lang/jobserver-rs,2,2,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/jobserver@0.1.34; pkg:cargo/jobserver@0.1.35
+https://github.com/rust-lang/libc,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/libc@0.2.189; pkg:cargo/libc@0.2.190; pkg:cargo/libc@0.2.191
+https://github.com/rust-lang/log,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/log@0.4.29; pkg:cargo/log@0.4.33; pkg:cargo/log@0.4.34
+https://github.com/rust-lang/pkg-config-rs,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/pkg-config@0.3.33; pkg:cargo/pkg-config@0.3.34
+https://github.com/rust-lang/regex,5,5,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/regex-automata@0.4.18; pkg:cargo/regex-automata@0.4.19; pkg:cargo/regex-syntax@0.8.11; pkg:cargo/regex-syntax@0.8.12; pkg:cargo/regex@1.13.1
+https://github.com/rust-lang/rust-bindgen,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/bindgen@0.72.1
+https://github.com/rust-lang/rustc-hash,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rustc-hash@2.1.2; pkg:cargo/rustc-hash@2.1.3
+https://github.com/rust-lang/socket2,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/socket2@0.6.5
+https://github.com/rust-netlink/netlink-packet-core,2,2,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/netlink-packet-core@0.8.1; pkg:cargo/netlink-packet-core@0.8.2
+https://github.com/rust-netlink/netlink-packet-netfilter,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/netlink-packet-netfilter@0.3.0
+https://github.com/rust-netlink/netlink-packet-route,2,2,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/netlink-packet-route@0.28.0; pkg:cargo/netlink-packet-route@0.30.0
+https://github.com/rust-netlink/netlink-proto,2,2,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/netlink-proto@0.12.1; pkg:cargo/netlink-proto@0.12.2
+https://github.com/rust-netlink/netlink-sys,1,1,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/netlink-sys@0.8.8
+https://github.com/rust-netlink/rtnetlink,2,2,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rtnetlink@0.20.0; pkg:cargo/rtnetlink@0.21.0
+https://github.com/rust-nostr/negentropy.git,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/negentropy@0.5.1
+https://github.com/rust-nostr/nostr.git,5,5,0,0,fips-mesh@0.5.3,pkg:cargo/nostr-database@0.44.0; pkg:cargo/nostr-gossip@0.44.0; pkg:cargo/nostr-relay-pool@0.44.3; pkg:cargo/nostr-sdk@0.44.1; pkg:cargo/nostr@0.44.8
+https://github.com/rust-num/num-bigint,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/num-bigint@0.4.8
+https://github.com/rust-num/num-derive,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/num-derive@0.4.2
+https://github.com/rust-num/num-integer,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/num-integer@0.1.46
+https://github.com/rust-num/num-traits,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/num-traits@0.2.19
+https://github.com/rust-random/getrandom,4,4,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/getrandom@0.2.17; pkg:cargo/getrandom@0.3.4; pkg:cargo/getrandom@0.4.2; pkg:cargo/getrandom@0.4.3
+https://github.com/rust-random/rand,10,10,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rand@0.10.1; pkg:cargo/rand@0.10.2; pkg:cargo/rand@0.10.3; pkg:cargo/rand@0.8.8; pkg:cargo/rand@0.9.4; pkg:cargo/rand@0.9.5; pkg:cargo/rand_chacha@0.3.1; pkg:cargo/rand_chacha@0.9.0; pkg:cargo/rand_core@0.6.4; pkg:cargo/rand_core@0.9.5
+https://github.com/rust-random/rand_core,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rand_core@0.10.1
+https://github.com/rust-random/rngs,1,1,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rand_pcg@0.10.2
+https://github.com/rusticata/asn1-rs.git,3,3,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/asn1-rs-derive@0.6.0; pkg:cargo/asn1-rs-impl@0.2.0; pkg:cargo/asn1-rs@0.7.2
+https://github.com/rusticata/der-parser.git,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/der-parser@10.0.0
+https://github.com/rusticata/oid-registry.git,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/oid-registry@0.8.1
+https://github.com/rusticata/rusticata-macros.git,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rusticata-macros@4.1.0
+https://github.com/rusticata/x509-parser.git,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/x509-parser@0.18.1
+https://github.com/rustls/hyper-rustls,1,1,0,0,freenet-core@0.2.177,pkg:cargo/hyper-rustls@0.27.9
+https://github.com/rustls/openssl-probe,1,1,0,0,freenet-core@0.2.177,pkg:cargo/openssl-probe@0.2.1
+https://github.com/rustls/pki-types,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rustls-pki-types@1.14.1; pkg:cargo/rustls-pki-types@1.15.1
+https://github.com/rustls/rcgen,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rcgen@0.13.2
+https://github.com/rustls/rustls,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rustls@0.23.45; pkg:cargo/rustls@0.23.46
+https://github.com/rustls/rustls-native-certs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/rustls-native-certs@0.8.5
+https://github.com/rustls/tokio-rustls,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/tokio-rustls@0.26.4; pkg:cargo/tokio-rustls@0.26.6
+https://github.com/rustls/webpki,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/rustls-webpki@0.103.15; pkg:cargo/rustls-webpki@0.103.16
+https://github.com/rustls/webpki-roots,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/webpki-roots@0.26.11; pkg:cargo/webpki-roots@1.0.11; pkg:cargo/webpki-roots@1.0.9
+https://github.com/rutrum/convert-case,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/convert_case@0.10.0; pkg:cargo/convert_case@0.4.0
+https://github.com/sagebind/castaway,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/castaway@0.2.4
+https://github.com/sanity/eytzinger-interpolation,1,1,0,0,freenet-core@0.2.177,pkg:cargo/eytzinger-interpolation@1.0.1
+https://github.com/sanity/pav.rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/pav_regression@0.7.0
+https://github.com/seanmonstar/httparse,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/httparse@1.10.1
+https://github.com/seanmonstar/reqwest,1,1,0,0,freenet-core@0.2.177,pkg:cargo/reqwest@0.12.28
+https://github.com/seanmonstar/try-lock,1,1,0,0,freenet-core@0.2.177,pkg:cargo/try-lock@0.2.5
+https://github.com/seanmonstar/unicase,1,1,0,0,freenet-core@0.2.177,pkg:cargo/unicase@2.9.0
+https://github.com/seanmonstar/want,1,1,0,0,freenet-core@0.2.177,pkg:cargo/want@0.3.1
+https://github.com/serde-rs/json,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/serde_json@1.0.151; pkg:cargo/serde_json@1.0.154
+https://github.com/serde-rs/serde,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/serde@1.0.229; pkg:cargo/serde_core@1.0.229; pkg:cargo/serde_derive@1.0.229
+https://github.com/servo/bincode,1,1,0,0,freenet-core@0.2.177,pkg:cargo/bincode@1.3.3
+https://github.com/servo/rust-fnv,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/fnv@1.0.7
+https://github.com/servo/rust-smallvec,2,2,0,0,fips-mesh@0.5.3; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/smallvec@1.15.2; pkg:cargo/smallvec@1.16.0
+https://github.com/servo/rust-url,4,4,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/form_urlencoded@1.2.2; pkg:cargo/form_urlencoded@1.2.3; pkg:cargo/url@2.5.8; pkg:cargo/url@2.5.9
+https://github.com/servo/rust-url/,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/idna@1.1.0; pkg:cargo/percent-encoding@2.3.2
+https://github.com/slint-ui/document-features,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/document-features@0.2.12
+https://github.com/smallvec/smallvec,1,1,0,0,freenet-core@0.2.177,pkg:cargo/smallvec@1.16.6
+https://github.com/smol-rs/atomic-waker,1,1,0,0,freenet-core@0.2.177,pkg:cargo/atomic-waker@1.1.2
+https://github.com/smol-rs/event-listener,1,1,0,0,freenet-core@0.2.177,pkg:cargo/event-listener@5.4.2
+https://github.com/smol-rs/fastrand,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/fastrand@2.4.1; pkg:cargo/fastrand@2.5.0
+https://github.com/smol-rs/parking,1,1,0,0,freenet-core@0.2.177,pkg:cargo/parking@2.2.1
+https://github.com/snapview/tokio-tungstenite,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/tokio-tungstenite@0.26.2; pkg:cargo/tokio-tungstenite@0.27.0; pkg:cargo/tokio-tungstenite@0.29.0
+https://github.com/snapview/tungstenite-rs,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/tungstenite@0.26.2; pkg:cargo/tungstenite@0.27.0; pkg:cargo/tungstenite@0.29.0
+https://github.com/soc/directories-rs,1,1,0,0,freenet-core@0.2.177,pkg:cargo/directories@6.0.0
+https://github.com/soc/dirs-rs,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/dirs@6.0.0
+https://github.com/soc/option-ext.git,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/option-ext@0.2.0
+https://github.com/srijs/rust-crc32fast,1,1,0,0,freenet-core@0.2.177,pkg:cargo/crc32fast@1.5.0
+https://github.com/sticnarf/tokio-socks,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/tokio-socks@0.5.3
+https://github.com/storyyeller/stable_deref_trait,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/stable_deref_trait@1.2.1
+https://github.com/strawlab/iana-time-zone,1,1,0,0,freenet-core@0.2.177,pkg:cargo/iana-time-zone@0.1.65
+https://github.com/sunfishcode/linux-raw-sys,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/linux-raw-sys@0.12.1
+https://github.com/svartalf/rust-macaddr,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/macaddr@1.0.1
+https://github.com/taiki-e/pin-project,4,4,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/pin-project-internal@1.1.13; pkg:cargo/pin-project-internal@1.2.0; pkg:cargo/pin-project@1.1.13; pkg:cargo/pin-project@1.2.0
+https://github.com/taiki-e/pin-project-lite,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/pin-project-lite@0.2.17
+https://github.com/taiki-e/portable-atomic,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/portable-atomic@1.13.1; pkg:cargo/portable-atomic@1.14.0; pkg:cargo/portable-atomic@1.15.0
+https://github.com/tiborschneider/prefix-trie,1,1,0,0,freenet-core@0.2.177,pkg:cargo/prefix-trie@0.10.2
+https://github.com/tikv/jemallocator,2,2,0,0,freenet-core@0.2.177,pkg:cargo/tikv-jemalloc-sys@0.6.1%2B5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7; pkg:cargo/tikv-jemallocator@0.6.1
+https://github.com/time-rs/time,7,7,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/time-core@0.1.8; pkg:cargo/time-core@0.1.9; pkg:cargo/time-macros@0.2.27; pkg:cargo/time-macros@0.2.32; pkg:cargo/time@0.3.47; pkg:cargo/time@0.3.54; pkg:cargo/time@0.3.55
+https://github.com/tkaitchuck/ahash,1,1,0,0,freenet-core@0.2.177,pkg:cargo/ahash@0.8.12
+https://github.com/tokio-rs/axum,2,2,0,0,freenet-core@0.2.177,pkg:cargo/axum-core@0.5.6; pkg:cargo/axum@0.8.9
+https://github.com/tokio-rs/bytes,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/bytes@1.12.1; pkg:cargo/bytes@1.12.2
+https://github.com/tokio-rs/mio,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/mio@1.2.0; pkg:cargo/mio@1.2.2
+https://github.com/tokio-rs/prost,4,4,0,0,freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/prost-derive@0.14.3; pkg:cargo/prost-derive@0.14.4; pkg:cargo/prost@0.14.3; pkg:cargo/prost@0.14.4
+https://github.com/tokio-rs/slab,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/slab@0.4.12
+https://github.com/tokio-rs/tokio,7,7,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/tokio-macros@2.7.0; pkg:cargo/tokio-macros@2.7.2; pkg:cargo/tokio-stream@0.1.19; pkg:cargo/tokio-util@0.7.19; pkg:cargo/tokio-util@0.7.20; pkg:cargo/tokio@1.53.1; pkg:cargo/tokio@1.53.2
+https://github.com/tokio-rs/tracing,7,7,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/tracing-appender@0.2.5; pkg:cargo/tracing-attributes@0.1.31; pkg:cargo/tracing-core@0.1.36; pkg:cargo/tracing-log@0.2.0; pkg:cargo/tracing-serde@0.2.0; pkg:cargo/tracing-subscriber@0.3.23; pkg:cargo/tracing@0.1.44
+https://github.com/toml-rs/toml,7,7,0,0,freenet-core@0.2.177,pkg:cargo/serde_spanned@1.1.1; pkg:cargo/toml@0.9.12%2Bspec-1.1.0; pkg:cargo/toml@1.1.3%2Bspec-1.1.0; pkg:cargo/toml_datetime@0.7.5%2Bspec-1.1.0; pkg:cargo/toml_datetime@1.1.1%2Bspec-1.1.0; pkg:cargo/toml_parser@1.1.2%2Bspec-1.1.0; pkg:cargo/toml_writer@1.1.2%2Bspec-1.1.0
+https://github.com/tomtomwombat/fastbloom/,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/fastbloom@0.17.0
+https://github.com/tower-rs/tower,3,3,0,0,freenet-core@0.2.177,pkg:cargo/tower-layer@0.3.3; pkg:cargo/tower-service@0.3.3; pkg:cargo/tower@0.5.3
+https://github.com/tower-rs/tower-http,2,2,0,0,freenet-core@0.2.177,pkg:cargo/tower-http@0.6.11; pkg:cargo/tower-http@0.7.1
+https://github.com/unicode-org/icu4x,33,33,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/icu_collections@2.2.0; pkg:cargo/icu_collections@2.3.0; pkg:cargo/icu_locale_core@2.2.0; pkg:cargo/icu_locale_core@2.3.0; pkg:cargo/icu_normalizer@2.2.0; pkg:cargo/icu_normalizer@2.3.0; pkg:cargo/icu_normalizer_data@2.2.0; pkg:cargo/icu_normalizer_data@2.3.0; pkg:cargo/icu_properties@2.2.0; pkg:cargo/icu_properties@2.3.0; pkg:cargo/icu_properties_data@2.2.0; pkg:cargo/icu_properties_data@2.3.0; pkg:cargo/icu_provider@2.2.0; pkg:cargo/icu_provider@2.3.1; pkg:cargo/litemap@0.8.2; pkg:cargo/litemap@0.8.3; pkg:cargo/potential_utf@0.1.5; pkg:cargo/potential_utf@0.1.6; pkg:cargo/tinystr@0.8.3; pkg:cargo/tinystr@0.8.4; pkg:cargo/writeable@0.6.3; pkg:cargo/writeable@0.6.4; pkg:cargo/yoke-derive@0.8.2; pkg:cargo/yoke@0.8.2; pkg:cargo/yoke@0.8.3; pkg:cargo/zerofrom-derive@0.1.7; pkg:cargo/zerofrom@0.1.8; pkg:cargo/zerotrie@0.2.4; pkg:cargo/zerotrie@0.2.5; pkg:cargo/zerovec-derive@0.11.3; pkg:cargo/zerovec-derive@0.11.6; pkg:cargo/zerovec@0.11.6; pkg:cargo/zerovec@0.11.8
+https://github.com/unicode-rs/unicode-segmentation,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/unicode-segmentation@1.13.2; pkg:cargo/unicode-segmentation@1.13.3
+https://github.com/unicode-rs/unicode-width,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/unicode-width@0.2.2
+https://github.com/unicode-rs/unicode-xid,1,1,0,0,freenet-core@0.2.177,pkg:cargo/unicode-xid@0.2.6
+https://github.com/uuid-rs/uuid,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/uuid@1.23.1; pkg:cargo/uuid@1.26.0
+https://github.com/vorner/arc-swap,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/arc-swap@1.9.2
+https://github.com/vorner/signal-hook,3,3,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/signal-hook-mio@0.2.5; pkg:cargo/signal-hook-registry@1.4.8; pkg:cargo/signal-hook@0.3.18
+https://github.com/webdesus/fs_extra,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/fs_extra@1.3.0
+https://github.com/winnow-rs/winnow,2,2,0,0,freenet-core@0.2.177,pkg:cargo/winnow@0.7.15; pkg:cargo/winnow@1.0.3
+https://github.com/withoutboats/heck,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/heck@0.5.0
+https://github.com/xacrimon/dashmap,1,1,0,0,freenet-core@0.2.177,pkg:cargo/dashmap@6.2.1
+https://github.com/xdg-rs/dirs/tree/master/directories,1,1,0,0,freenet-core@0.2.177,pkg:cargo/directories-next@2.0.0
+https://github.com/xdg-rs/dirs/tree/master/dirs-sys,1,1,0,0,freenet-core@0.2.177,pkg:cargo/dirs-sys-next@0.1.2
+https://github.com/yaahc/displaydoc,2,2,0,0,fips-mesh@0.5.3; freenet-core@0.2.177; libp2p@0.57.1-no-default-noise-quic,pkg:cargo/displaydoc@0.2.5; pkg:cargo/displaydoc@0.2.7
+https://github.com/yukibtc/async-utility.git,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/async-utility@0.3.2
+https://github.com/yukibtc/async-wsocket.git,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/async-wsocket@0.13.2
+https://github.com/yukibtc/atomic-destructor.git,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/atomic-destructor@0.3.0
+https://github.com/zakarumych/allocator-api2,1,1,0,0,fips-mesh@0.5.3; freenet-core@0.2.177,pkg:cargo/allocator-api2@0.2.21
+https://github.com/zesterer/flume,1,1,0,0,fips-mesh@0.5.3,pkg:cargo/flume@0.12.0
+https://gitlab.com/chris-morgan/symlink,1,1,0,0,freenet-core@0.2.177,pkg:cargo/symlink@0.1.0
+https://gitlab.com/kornelski/dunce,1,1,0,0,libp2p@0.57.1-no-default-noise-quic,pkg:cargo/dunce@1.0.5
+https://gitlab.com/rustwall/rustables,2,2,0,0,fips-mesh@0.5.3,pkg:cargo/rustables-macros@0.1.3; pkg:cargo/rustables@0.8.8

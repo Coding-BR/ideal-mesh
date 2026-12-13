@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P228)
+
+P228 implementa o comando Rust `atlas cargo` para validar e agregar os três CycloneDX em 663 nós, 2.365 arestas e resumo por perfil. As arestas e relações diretas coincidem com P225; o atlas-base mantém 353 URLs VCS brutas, sem reproduzir o agrupamento de 335 raízes nem o enriquecimento P219/P220 de pins/licenças. O comando compilou e gerou os quatro arquivos; `cargo test` não foi executado. O mapa SVG Cargo e a camada enriquecida continuam pendentes. Nenhuma nota, seleção ou arquitetura muda; Gate A00 permanece PENDENTE. [Relatório e saídas](../analysis/A00-P228-CYCLONEDX-DEPENDENCY-ATLAS-GENERATOR-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P227)
 
 P227 acrescenta ao P226 21 rotas mínimas de exemplo para famílias divergentes, calculadas e conferidas nas arestas P225: 11 diretas na raiz e dez transitivas, com até cinco arestas. A leitura dos manifests nos commits fixados esclarece que Freenet usa `curve25519-dalek-v4` 4.1.3 diretamente, declara v5 somente em dev-dependencies e recebe 5.1.0 no grafo normal/build via `x25519-dalek`; no perfil libp2p, Tokio é transitivo via Quinn, apesar da declaração de desenvolvimento no manifest raiz. São caminhos de resolução, sem prova de feature ativa, binário, alcance runtime ou compatibilidade. Nenhuma nota, seleção ou arquitetura muda; testes/builds não foram executados; Gate A00 permanece PENDENTE. [Relatório, CSV e JSON](../analysis/A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md).

@@ -1,0 +1,57 @@
+{
+  "candidate_direct_edges": 146,
+  "candidate_roots": 3,
+  "date": "2026-12-13",
+  "edge_count_across_profiles": 2365,
+  "limits": [
+    "This base atlas reads only CycloneDX fields and does not reproduce the manual source-pin or license-path reconciliation in P225.",
+    "A VCS URL is an upstream reference, not verification of official status or source provenance.",
+    "Graph edges do not prove feature activation, compilation into a binary, symbol reachability, or runtime use.",
+    "Archive checksum verification and license-path inventories remain separate evidence in P219/P220."
+  ],
+  "method": "Aggregate CycloneDX 1.6 component and dependency records; root outgoing edges are candidate-direct.",
+  "package_profile_associations": 909,
+  "profile_node_associations_without_vcs_url": 3,
+  "report": "A00-P228-CYCLONEDX-DEPENDENCY-ATLAS",
+  "repository_urls": 353,
+  "source_profiles": [
+    {
+      "candidate_direct_dependencies": 40,
+      "component_packages": 302,
+      "edge_count": 700,
+      "profile": "fips-mesh@0.5.3",
+      "root_name": "fips-mesh",
+      "root_purl": "pkg:cargo/fips-mesh@0.5.3",
+      "root_version": "0.5.3",
+      "source_commit": "f4a5b4a8e61e340e6be7551608109a5c399f8353",
+      "source_sbom_file": "A00-P218-FIPS-V0.5.3-LINUX-DEFAULT.cdx.json",
+      "source_sbom_sha256": "302af27605ab56772852d3ed9d7e629b37832d0bc410e70e56fca4449b4fa2fd"
+    },
+    {
+      "candidate_direct_dependencies": 92,
+      "component_packages": 402,
+      "edge_count": 1169,
+      "profile": "freenet-core@0.2.177",
+      "root_name": "freenet",
+      "root_purl": "pkg:cargo/freenet@0.2.177",
+      "root_version": "0.2.177",
+      "source_commit": "725d894a545d5c80abed12f53253413d800f336f",
+      "source_sbom_file": "A00-P217-FREENET-V0.2.177-LINUX-DEFAULT.cdx.json",
+      "source_sbom_sha256": "36a11871226a8a1b446ddf0006036e7410bce81569c670726a23ffc04ce3ff5e"
+    },
+    {
+      "candidate_direct_dependencies": 14,
+      "component_packages": 205,
+      "edge_count": 496,
+      "profile": "libp2p@0.57.1-no-default-noise-quic",
+      "root_name": "libp2p",
+      "root_purl": "pkg:cargo/libp2p@0.57.1",
+      "root_version": "0.57.1",
+      "source_commit": "2fed78f074af91e0c7440eedd08b8f898ad4a3fe",
+      "source_sbom_file": "A00-P218-RUST-LIBP2P-V0.57.1-LINUX-NO-DEFAULT-NOISE-QUIC.cdx.json",
+      "source_sbom_sha256": "2003c05f41b3247aafb53463b745de9f62c0c575b96abd0526d0ff187e35ac6b"
+    }
+  ],
+  "transitive_edges": 2219,
+  "unique_component_purls": 660
+}
