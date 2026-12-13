@@ -411,3 +411,7 @@ P192 resolve a divergência de status da #6826: Files/Checks indicam merge e o `
 ## Atualização do estado — 12/12/2026 (P193)
 
 P193 revisa a #6829 no head remoto `cb16e61`: a PR segue aberta e o script proposto explica que a assinatura não foi verificada, mas continua a instalação quando falha o download ou falta um verificador. O gate de release da base exige `.sshsig`; o segundo commit restaura os testes correspondentes que haviam sido removidos no primeiro diff. Os checks aparecem listados, mas resultado final não confirmado. Transparência melhora, autenticação não; P149 permanece aberto. Nenhum teste foi executado; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P193-FREENET-UNVERIFIED-INSTALL-WARNING-PR-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P194)
+
+P194 verificou o branch padrão FIPS no head `f89d36765d0e2acf028aea2e5a82481036c13052`: o workspace `0.6.0-dev` não tem `rustables` no lockfile; o daemon declara `rtnetlink` e outros crates Netlink. P148 segue aplicável ao release auditado `v0.5.3`, que trava `rustables 0.8.8`, mas não deve ser atribuído por dependência ao branch atual. O novo caminho Netlink não foi revisado, portanto esta observação não o aprova. Sem checkout, build/teste ou execução; notas N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P194-FIPS-MASTER-RUSTABLES-REACHABILITY-RECHECK-2026-12-12.md).
