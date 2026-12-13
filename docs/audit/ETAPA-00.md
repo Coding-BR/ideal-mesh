@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P243)
+
+P243 reexamina os cinco registros P233 em que o comando Cargo teve saída bem-sucedida, mas o nome de artifact esperado não foi localizado. Há duas diferenças de versão (`http`, `reqwest`), uma de nome (`directories-next`) e dois manifests de membro em subdiretório que P231 não identificou (`rand_chacha`, `dirs-sys-next`). Isso limita a interpretação do diagnóstico; não prova que os archives sejam reproduzíveis. P219/P231 confirmam os SHA-256 consultados; CSVs P233 não foram alterados e nenhum dos cinco foi promovido a equivalente. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P243-CARGO-PACKAGE-EXPECTED-ARTIFACT-TRIAGE-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P242)
 
 P242 encontra que `ring@0.17.14` foi publicado 55 segundos depois do commit de versão; o archive tem `dirty=true`, e o commit não versiona os 106 arquivos `pregenerated/` que o `build.rs` sabe gerar por modo explícito e que o manifest inclui no crate. O único workflow público versionado é CI e não publica no crates.io. Esse conjunto apoia fortemente a hipótese de preparação local da árvore, sem provar o comando nem a origem exata dos bytes. Contagem e hashes P235 preservados; `ring` continua sem equivalência completa. Sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P242-RING-0.17.14-PUBLICATION-PATH-2026-12-13.md).

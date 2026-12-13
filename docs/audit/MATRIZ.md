@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P243 reinterpreta cinco diagnósticos P233 de artifact esperado ausente: nome/versão de `http`, `reqwest` e `directories-next`, e caminho workspace não informado para `rand_chacha` e `dirs-sys-next`. Nenhum desses archives foi reempacotado ou comparado integralmente neste follow-up; status e hashes P233 permanecem preservados. Nenhuma nota muda e nenhum candidato é selecionado. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P243-CARGO-PACKAGE-EXPECTED-ARTIFACT-TRIAGE-2026-12-13.md).
+
 P242 reforça a origem provável dos 106 arquivos `pregenerated/` em `ring@0.17.14` por cronologia, metadata dirty e fluxo explícito do `build.rs`; a ausência de logs mantém a diferença de membros P235 sem equivalência. Nenhuma nota ou seleção muda. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P242-RING-0.17.14-PUBLICATION-PATH-2026-12-13.md).
 
 P241 acrescenta evidência cronológica e dos workflows para a hipótese de conteúdo temporário no archive `tracing@0.1.44`; sem confirmação de mantenedor/log, os 49 arquivos continuam divergência e não alteram nota ou seleção. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P241-TRACING-0.1.44-PUBLICATION-PATH-2026-12-13.md).

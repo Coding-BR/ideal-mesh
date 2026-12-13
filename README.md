@@ -27,6 +27,7 @@
 - docs/analysis/A00-P240-CARGO-PUBLISH-NO-STD-MANIFESTS-2026-12-13.md: explica fortemente as três diferenças de manifest P233 pelo PR upstream #1064; valida também o quarto archive `data-url`, sem confirmar os comandos exatos do publicador.
 - docs/analysis/A00-P241-TRACING-0.1.44-PUBLICATION-PATH-2026-12-13.md: cruza os 49 arquivos extras de `tracing@0.1.44` com o issue #3455, horários de publicação e workflows; relato corroborativo, sem log ou confirmação de mantenedor.
 - docs/analysis/A00-P242-RING-0.17.14-PUBLICATION-PATH-2026-12-13.md: cruza os 106 arquivos `pregenerated/` de `ring@0.17.14` com o modo do `build.rs`, timestamp de publicação e CI; mecanismo fortemente compatível, sem log do publicador.
+- docs/analysis/A00-P243-CARGO-PACKAGE-EXPECTED-ARTIFACT-TRIAGE-2026-12-13.md: reexamina os cinco artifacts ausentes em P233 e separa diferenças de versão/nome de caminhos de workspace não informados; nenhum foi reempacotado ou promovido a equivalente.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.
