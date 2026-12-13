@@ -447,3 +447,7 @@ P201 revalida no FIPS `master` a fila NAT que P128 havia observado no release v0
 ## Atualização do estado — 13/12/2026 (P202)
 
 P202 reavalia o custo do conntrack no FIPS `master`. O probe de startup chama `SystemConntrack::read`, constrói snapshot sem escopo e conserva apenas a fonte escolhida; depois, as leituras usam o prefixo da pool. Esse escopo reduz os mapas retidos, mas não fixa cardinalidade pelo teto de mappings: proc ainda lê o arquivo inteiro em uma `String` a cada leitura, e Netlink percorre o dump IPv6 completo. Há risco condicional de pico transitório de heap no probe e custo proporcional à tabela nas leituras; tamanho e impacto não foram medidos. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P202-FIPS-MASTER-CONNTRACK-SNAPSHOT-RESOURCE-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P203)
+
+P203 confirma no FIPS `master` a regra de P129: `SystemConntrack` chama Netlink apenas se o caminho proc retorna `NotFound`; erros de permissão ou outras falhas retornam sem fallback. O leitor do gateway converte o erro em snapshot vazio e o tick registra zero sessões, podendo deixar de renovar uma mapping ainda ativa se a falha durar TTL + grace sem consulta DNS que a atualize. O código e teste-fonte documentam a escolha; efeito condicional, não reproduzido. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P203-FIPS-MASTER-CONNTRACK-PROC-FALLBACK-RECHECK-2026-12-13.md).
