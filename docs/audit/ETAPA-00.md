@@ -495,3 +495,7 @@ P213 confirma que `v0.57.1` segue como release estável mais recente do rust-lib
 ## Atualização do estado — 13/12/2026 (P214)
 
 P214 confirma que, no SHA exato de `master`, o job `Test libp2p-relay` passou pela etapa que executa `cargo test --package "$CRATE" --all-features`, incluindo o teste de fronteira dos circuitos. O job `Test libp2p-kad` também passou. O workflow geral terminou em falha em `cargo-deny`; no workflow separado de interop, native e hole-punch falharam e Chromium passou. O diagnóstico completo do cargo-deny exigiu permissão administrativa, e a saída pública de interop só indicou exit code 1. O release `v0.57.1` continua sem a correção e o teto de reservas permanece N+1 em `master`. Sem execução local, nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P214-RUST-LIBP2P-RELAY-CI-RESULT-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P215)
+
+P215 revalida a cobertura do SBOM Freenet: P25 registra o perfil padrão Linux de `v0.2.176`, com raiz fixada em `b1676a8`; a página oficial marca `v0.2.177`, commit `725d894a`, como `Latest`. O grafo antigo permanece útil apenas para seu commit. O grafo da release atual, um gerador reprodutível e validação independente do schema seguem pendentes; não se afirma que as dependências mudaram. Sem nota ou seleção, Gate A00 permanece PENDENTE. [Relatório](../analysis/A00-P215-FREENET-SBOM-RELEASE-FRESHNESS-RECHECK-2026-12-13.md).

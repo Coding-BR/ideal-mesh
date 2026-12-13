@@ -107,7 +107,7 @@
 - docs/analysis/A00-P21-PKARR-ZEROIZE-FEATURE-REVIEW-2026-12-11.md: árvore Cargo do pacote PKARR `full`, sem `zeroize`; escopo e limites da verificação.
 - docs/analysis/A00-P22-PKARR-KEY-ROTATION-REVOCATION-REVIEW-2026-12-11.md: identidade por chave, atualização, TTL/DHT e limites de rotação e revogação.
 - docs/analysis/A00-P23-GATE-READINESS-REVIEW-2026-12-11.md: mapa das entregas A00 concluídas, parciais e pendentes; priorização por papel.
-- docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md e docs/analysis/sbom/: snapshots CycloneDX de três perfis Linux dos comparadores primários; geração ainda não reprodutível byte a byte, gate permanece pendente.
+- docs/analysis/A00-P25-CARGO-SBOM-SNAPSHOTS-2026-12-11.md e docs/analysis/sbom/: snapshots CycloneDX de três perfis Linux dos comparadores primários; geração ainda não reprodutível byte a byte, gate permanece pendente. P215 registra que o perfil Freenet é de `v0.2.176`, uma release atrás de `v0.2.177`.
 - docs/analysis/A00-P26-UPDATE-TELEMETRY-2026-12-11.md: atualização, telemetria e metadados enviados nos comparadores primários; links fixados por SHA e limites estáticos.
 - docs/analysis/A00-P27-BUILD-INSTALL-SCRIPT-REVIEW-2026-12-11.md: pré-revisão estática de build/install; 44/56/28 alvos transitivos ainda pendentes e divergência de assinatura no bootstrap shell Freenet.
 - docs/analysis/A00-P28-BUILD-SCRIPT-STATIC-SCREEN-2026-12-11.md: triagem heurística dos alvos de build nativos e toolchains exigidas; não substitui leitura nem execução em laboratório.
