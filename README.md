@@ -17,6 +17,8 @@
 - docs/analysis/A00-P230-CARGO-EVIDENCE-RECONCILIATION-2026-12-13.md: reconciliação reproduzível de hashes de archives e caminhos legais P219/P220 por pacote/perfil.
 - docs/analysis/A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.md: extração verificável de `.cargo_vcs_info.json` nos 650 archives e confronto com pins do P225.
 - docs/analysis/A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.md: disponibilidade pontual dos 664 commits/caminhos P225 nos repositórios upstream; três SHAs permanecem sem recuperação.
+- docs/analysis/A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.md: reproduz archives Cargo dos pins upstream e registra matches, divergências de manifests e limitações de empacotamento.
+- docs/analysis/A00-P234-SUBMODULE-CARGO-ARCHIVE-RECONCILIATION-2026-12-13.md: reconcilia sete conjuntos de arquivos vendorizados com os gitlinks fixados nos commits upstream.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.

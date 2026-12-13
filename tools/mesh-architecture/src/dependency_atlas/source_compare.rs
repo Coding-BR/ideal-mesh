@@ -45,7 +45,10 @@ impl Drop for TempRoot {
         let valid_name = path
             .file_name()
             .and_then(|name| name.to_str())
-            .is_some_and(|name| name.starts_with("ideal-mesh-p233-source-"));
+            .is_some_and(|name| {
+                name.starts_with("ideal-mesh-p233-source-")
+                    || name.starts_with("ideal-mesh-p234-submodules-")
+            });
         if path.parent() == Some(parent.as_path()) && valid_name {
             let _ = fs::remove_dir_all(path);
         }
@@ -280,14 +283,11 @@ fn hash_key(value: &str) -> String {
     sha256(value.as_bytes())
 }
 
-fn make_temp_root() -> R<TempRoot> {
+fn make_temp_root(prefix: &str) -> R<TempRoot> {
     let parent = std::env::temp_dir();
     let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
     for attempt in 0..100u32 {
-        let path = parent.join(format!(
-            "ideal-mesh-p233-source-{}-{nonce}-{attempt}",
-            std::process::id()
-        ));
+        let path = parent.join(format!("{prefix}{}-{nonce}-{attempt}", std::process::id()));
         match fs::create_dir(&path) {
             Ok(()) => return Ok(TempRoot(path)),
             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
@@ -325,6 +325,22 @@ fn output_detail(output: &Output) -> String {
         .collect::<String>()
         .trim()
         .replace(['\r', '\n'], " ")
+}
+
+fn configure_git_global(git_config: &Path, key: &str, value: &str) -> R<()> {
+    let output = Command::new("git")
+        .arg("config")
+        .arg("--file")
+        .arg(git_config)
+        .arg("--replace-all")
+        .arg(key)
+        .arg(value)
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .output()?;
+    require(
+        output.status.success(),
+        format!("git config global {key} falhou: {}", output_detail(&output)),
+    )
 }
 
 fn ensure_git_repo(repo: &Path, remote: &str, git_config: &Path) -> R<()> {
@@ -389,6 +405,56 @@ fn checkout_commit(repo: &Path, git_config: &Path, commit: &str) -> Result<(), S
         return Err("HEAD não resolveu para o SHA de source solicitado".into());
     }
     Ok(())
+}
+
+fn initialize_submodules(repo: &Path, git_config: &Path) -> Result<(String, String), String> {
+    let update = run_git(
+        repo,
+        git_config,
+        &[
+            "submodule",
+            "update",
+            "--init",
+            "--recursive",
+            "--checkout",
+            "--depth=1",
+            "--jobs=1",
+        ],
+    )
+    .map_err(|error| error.to_string())?;
+    if !update.status.success() {
+        return Err(output_detail(&update));
+    }
+    let status = run_git(repo, git_config, &["submodule", "status", "--recursive"])
+        .map_err(|error| error.to_string())?;
+    if !status.status.success() {
+        return Err(output_detail(&status));
+    }
+
+    let mut gitlinks = Vec::new();
+    for line in String::from_utf8_lossy(&status.stdout).lines() {
+        if line.is_empty() {
+            continue;
+        }
+        if !line.starts_with(' ') {
+            return Err(format!(
+                "submódulo não está no gitlink fixado: {}",
+                line.trim()
+            ));
+        }
+        let mut fields = line.split_whitespace();
+        let commit = fields.next().unwrap_or_default();
+        let path = fields.next().unwrap_or_default();
+        if !valid_sha1(commit) || path.is_empty() {
+            return Err(format!("git submodule status inválido: {}", line.trim()));
+        }
+        gitlinks.push(format!("{path}={commit}"));
+    }
+    if gitlinks.is_empty() {
+        Ok(("no-submodules".into(), String::new()))
+    } else {
+        Ok(("gitlinks-verified".into(), gitlinks.join(";")))
+    }
 }
 
 fn package_path(repository: &Path, path_in_vcs: &str) -> PathBuf {
@@ -832,6 +898,8 @@ fn candidate_csv_row(
     status: &str,
     vcs_dirty: &str,
     metadata_check: &str,
+    submodule_status: &str,
+    submodule_gitlinks: &str,
     counts: &ComparisonCounts,
     generated_sha: &str,
     diagnostic: &str,
@@ -846,6 +914,8 @@ fn candidate_csv_row(
             candidate.commit.clone(),
             candidate.package.path_in_vcs.clone(),
             candidate.package.pin_basis.clone(),
+            submodule_status.to_owned(),
+            submodule_gitlinks.to_owned(),
             candidate.package.archive_sha256.clone(),
             generated_sha.to_owned(),
             candidate.package.vcs_metadata.clone(),
@@ -894,8 +964,18 @@ fn process_candidate(
     temp_root: &Path,
     cargo_home: &Path,
     target_root: &Path,
+    fetch_submodules: bool,
     file_rows: &mut String,
-) -> (String, String, String, ComparisonCounts, String, String) {
+) -> (
+    String,
+    String,
+    String,
+    String,
+    String,
+    ComparisonCounts,
+    String,
+    String,
+) {
     let empty_counts = ComparisonCounts::default();
     if let Err(error) = checkout_commit(repo, git_config, &candidate.commit) {
         let status = "source-unavailable".to_owned();
@@ -904,11 +984,35 @@ fn process_candidate(
             status,
             "not-checked".into(),
             "absent".into(),
+            "not-checked".into(),
+            String::new(),
             empty_counts,
             String::new(),
             error,
         );
     }
+
+    let (submodule_status, submodule_gitlinks) = if fetch_submodules {
+        match initialize_submodules(repo, git_config) {
+            Ok((status, gitlinks)) => (status, gitlinks),
+            Err(error) => {
+                let status = "source-submodule-unavailable".to_owned();
+                unavailable_file_row(candidate, &status, &error, file_rows);
+                return (
+                    status,
+                    "not-checked".into(),
+                    "absent".into(),
+                    "fetch-failed".into(),
+                    String::new(),
+                    empty_counts,
+                    String::new(),
+                    error,
+                );
+            }
+        }
+    } else {
+        ("not-requested".into(), String::new())
+    };
 
     let work_key = hash_key(&format!("{}|{}", candidate.package.purl, candidate.commit));
     let work_dir = temp_root.join(format!("task-{work_key}"));
@@ -921,6 +1025,8 @@ fn process_candidate(
             status,
             "not-checked".into(),
             "absent".into(),
+            submodule_status,
+            submodule_gitlinks,
             empty_counts,
             String::new(),
             detail,
@@ -939,6 +1045,8 @@ fn process_candidate(
                     status,
                     "not-checked".into(),
                     "absent".into(),
+                    submodule_status,
+                    submodule_gitlinks,
                     empty_counts,
                     String::new(),
                     error,
@@ -1012,6 +1120,8 @@ fn process_candidate(
         status,
         metadata_check,
         dirty,
+        submodule_status,
+        submodule_gitlinks,
         counts,
         generated_sha,
         diagnostic,
@@ -1020,23 +1130,37 @@ fn process_candidate(
 
 pub(crate) fn run(args: &[String]) -> R<()> {
     require(
-        args.len() == 6 || args.len() == 8,
-        "uso: atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N | --purl PURL]",
+        args.len() >= 6,
+        "uso: atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules]",
     )?;
     let output_dir = Path::new(&args[0]);
     let date = &args[1];
     require(valid_date(date), "data deve usar o formato YYYY-MM-DD")?;
     let archive_dir = fs::canonicalize(&args[2])?;
     require(archive_dir.is_dir(), "CARGO_ARCHIVE_DIR não é diretório")?;
-    let (limit, selected_purl) = if args.len() == 8 {
-        match args[6].as_str() {
-            "--limit" => (Some(args[7].parse::<usize>()?), None),
-            "--purl" => (None, Some(args[7].clone())),
-            _ => return Err("opção adicional deve ser --limit N ou --purl PURL".into()),
+    let mut limit = None;
+    let mut selected_purls = BTreeSet::new();
+    let mut fetch_submodules = false;
+    let mut option_index = 6;
+    while option_index < args.len() {
+        match args[option_index].as_str() {
+            "--limit" if limit.is_none() && option_index + 1 < args.len() => {
+                limit = Some(args[option_index + 1].parse::<usize>()?);
+                option_index += 2;
+            }
+            "--purl" if option_index + 1 < args.len() => {
+                let purl = args[option_index + 1].clone();
+                require(!purl.starts_with("--"), "--purl requer um PURL")?;
+                selected_purls.insert(purl);
+                option_index += 2;
+            }
+            "--fetch-submodules" if !fetch_submodules => {
+                fetch_submodules = true;
+                option_index += 1;
+            }
+            _ => return Err(format!("opção inválida: {}", args[option_index]).into()),
         }
-    } else {
-        (None, None)
-    };
+    }
     let (p219, p219_sha256) = read_csv(Path::new(&args[3]))?;
     let (p225, p225_sha256) = read_csv(Path::new(&args[4]))?;
     let (p231, p231_sha256) = read_csv(Path::new(&args[5]))?;
@@ -1045,12 +1169,19 @@ pub(crate) fn run(args: &[String]) -> R<()> {
     let p231_path = Path::new(&args[5]);
     let packages = packages(&archive_dir, &p219, &p225, &p231)?;
     let complete_archive_count = packages.len();
+    let available_purls: BTreeSet<String> = packages
+        .iter()
+        .map(|package| package.purl.clone())
+        .collect();
+    for selected_purl in &selected_purls {
+        require(
+            available_purls.contains(selected_purl),
+            format!("PURL selecionado ausente dos pins: {selected_purl}"),
+        )?;
+    }
     let mut candidates = Vec::new();
     for package in packages {
-        if selected_purl
-            .as_deref()
-            .is_some_and(|selected| selected != package.purl)
-        {
+        if !selected_purls.is_empty() && !selected_purls.contains(&package.purl) {
             continue;
         }
         for commit in &package.commits {
@@ -1075,16 +1206,33 @@ pub(crate) fn run(args: &[String]) -> R<()> {
         "nenhum candidato registry selecionado",
     )?;
 
-    let temp = make_temp_root()?;
+    let report_id = if fetch_submodules { "P234" } else { "P233" };
+    let temp_prefix = if fetch_submodules {
+        "ideal-mesh-p234-submodules-"
+    } else {
+        "ideal-mesh-p233-source-"
+    };
+    let temp = make_temp_root(temp_prefix)?;
     let temp_root = &temp.0;
     let repos_root = temp_root.join("repos");
     let cargo_home = temp_root.join("cargo-home");
     let target_root = temp_root.join("targets");
+    let hooks_dir = temp_root.join("empty-git-hooks");
     fs::create_dir_all(&repos_root)?;
     fs::create_dir_all(&cargo_home)?;
     fs::create_dir_all(&target_root)?;
+    fs::create_dir_all(&hooks_dir)?;
     let git_config = temp_root.join("empty-gitconfig");
     empty_file(&git_config)?;
+    let hooks_path = hooks_dir.to_string_lossy().into_owned();
+    for (key, value) in [
+        ("credential.helper", ""),
+        ("core.hooksPath", hooks_path.as_str()),
+        ("protocol.allow", "never"),
+        ("protocol.https.allow", "always"),
+    ] {
+        configure_git_global(&git_config, key, value)?;
+    }
 
     let mut candidate_output = String::new();
     let mut file_output = String::new();
@@ -1097,6 +1245,8 @@ pub(crate) fn run(args: &[String]) -> R<()> {
             "source_commit".into(),
             "path_in_vcs".into(),
             "source_pin_basis".into(),
+            "git_submodule_status".into(),
+            "git_submodule_gitlinks".into(),
             "archive_sha256".into(),
             "regenerated_archive_sha256".into(),
             "archive_vcs_metadata".into(),
@@ -1133,6 +1283,7 @@ pub(crate) fn run(args: &[String]) -> R<()> {
     let mut file_totals = ComparisonCounts::default();
     let mut dirty_archives = 0usize;
     let mut metadata_mismatches = 0usize;
+    let mut submodule_status_counts = BTreeMap::<String, usize>::new();
     let mut repositories = BTreeMap::<String, Vec<Candidate>>::new();
     for candidate in candidates.iter().cloned() {
         repositories
@@ -1160,6 +1311,8 @@ pub(crate) fn run(args: &[String]) -> R<()> {
                     "git-repository-setup-failed".to_owned(),
                     "not-checked".into(),
                     "absent".into(),
+                    "not-checked".into(),
+                    String::new(),
                     ComparisonCounts::default(),
                     String::new(),
                     detail,
@@ -1172,13 +1325,26 @@ pub(crate) fn run(args: &[String]) -> R<()> {
                     temp_root,
                     &cargo_home,
                     &target_root,
+                    fetch_submodules,
                     &mut file_output,
                 )
             };
-            let (status, metadata_check, dirty, counts, generated_sha, diagnostic) = result;
+            let (
+                status,
+                metadata_check,
+                dirty,
+                submodule_status,
+                submodule_gitlinks,
+                counts,
+                generated_sha,
+                diagnostic,
+            ) = result;
             if dirty == "true" {
                 dirty_archives += 1;
             }
+            *submodule_status_counts
+                .entry(submodule_status.clone())
+                .or_default() += 1;
             if metadata_check != "match" && status != "source-unavailable" {
                 metadata_mismatches += 1;
             }
@@ -1195,6 +1361,8 @@ pub(crate) fn run(args: &[String]) -> R<()> {
                 &status,
                 &dirty,
                 &metadata_check,
+                &submodule_status,
+                &submodule_gitlinks,
                 &counts,
                 &generated_sha,
                 &diagnostic,
@@ -1202,7 +1370,7 @@ pub(crate) fn run(args: &[String]) -> R<()> {
             );
             if completed == candidate_total || completed % 10 == 0 || !diagnostic.is_empty() {
                 println!(
-                    "P233 progresso: {completed}/{candidate_total}; {} {status}",
+                    "{report_id} progresso: {completed}/{candidate_total}; {} {status}",
                     candidate.package.purl
                 );
                 let _ = std::io::Write::flush(&mut std::io::stdout());
@@ -1212,15 +1380,15 @@ pub(crate) fn run(args: &[String]) -> R<()> {
         let root_canonical = fs::canonicalize(&repos_root)?;
         require(
             repo_canonical.starts_with(&root_canonical) && repo_canonical != root_canonical,
-            "repositório temporário fora do diretório P233",
+            "repositório temporário fora do diretório da auditoria",
         )?;
         fs::remove_dir_all(repo_canonical)?;
     }
 
     fs::create_dir_all(output_dir)?;
-    let csv_name = format!("A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON-{date}.csv");
-    let files_name = format!("A00-P233-CARGO-UPSTREAM-CONTENT-FILES-{date}.csv");
-    let summary_name = format!("A00-P233-CARGO-UPSTREAM-CONTENT-SUMMARY-{date}.json");
+    let csv_name = format!("A00-{report_id}-CARGO-UPSTREAM-CONTENT-COMPARISON-{date}.csv");
+    let files_name = format!("A00-{report_id}-CARGO-UPSTREAM-CONTENT-FILES-{date}.csv");
+    let summary_name = format!("A00-{report_id}-CARGO-UPSTREAM-CONTENT-SUMMARY-{date}.json");
     let csv_path = output_dir.join(&csv_name);
     let files_path = output_dir.join(&files_name);
     let summary_path = output_dir.join(&summary_name);
@@ -1235,20 +1403,31 @@ pub(crate) fn run(args: &[String]) -> R<()> {
             .get("source-matches-after-lf-crlf-normalization")
             .copied()
             .unwrap_or_default();
+    let selected_purl = if selected_purls.len() == 1 {
+        selected_purls.iter().next().cloned()
+    } else {
+        None
+    };
     let summary = json!({
         "schema": 1,
-        "report": "A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON",
+        "report": format!("A00-{report_id}-CARGO-UPSTREAM-CONTENT-COMPARISON"),
         "date": date,
         "scope": {
-            "complete": candidates.len() == 651 && limit.is_none() && selected_purl.is_none(),
+            "complete": candidates.len() == 651 && limit.is_none() && selected_purls.is_empty(),
             "registry_archives_in_p225": complete_archive_count,
             "selected_commit_candidates": candidate_total,
             "unique_repositories_consulted": repository_total,
             "partial_limit": limit,
-            "selected_purl": selected_purl
+            "selected_purl": selected_purl,
+            "selected_purls": selected_purls,
+            "fetch_submodules": fetch_submodules
         },
         "method": {
-            "source": "Fetch and checkout each P225 commit into an isolated temporary Git clone with autocrlf disabled; use Cargo package --no-verify to regenerate the archive without building or running package code.",
+            "source": if fetch_submodules {
+                "Fetch and checkout each P225 commit into an isolated temporary Git clone with autocrlf disabled; initialize recursive submodules at their parent gitlink commits using HTTPS-only transport and a disabled hooks path; use Cargo package --no-verify without building or running package code."
+            } else {
+                "Fetch and checkout each P225 commit into an isolated temporary Git clone with autocrlf disabled; use Cargo package --no-verify to regenerate the archive without building or running package code."
+            },
             "comparison": "Compare archive members by relative path; Cargo.toml, Cargo.lock, and .cargo_vcs_info.json are classified as Cargo-generated; remaining files require exact bytes or LF/CRLF-normalized equality.",
             "archive_integrity": "Before processing, every registry .crate SHA-256 is recomputed and required to match both P219 and P231.",
             "archive_safety": "Tar members are listed and checked for path traversal, links, special file types, Windows path hazards, duplicate files, and a 512 MiB expansion cap before extraction into task-specific temporary directories.",
@@ -1259,9 +1438,11 @@ pub(crate) fn run(args: &[String]) -> R<()> {
             "source_contents_match": source_matches,
             "source_contents_differ": status_counts.get("source-content-or-membership-differs").copied().unwrap_or_default(),
             "source_unavailable": status_counts.get("source-unavailable").copied().unwrap_or_default(),
+            "source_submodule_unavailable": status_counts.get("source-submodule-unavailable").copied().unwrap_or_default(),
             "cargo_package_failed": status_counts.get("cargo-package-failed").copied().unwrap_or_default(),
             "archive_comparison_failed": status_counts.get("archive-comparison-failed").copied().unwrap_or_default(),
             "other_statuses": status_counts,
+            "submodule_statuses": submodule_status_counts,
             "archive_vcs_dirty_true": dirty_archives,
             "regenerated_vcs_metadata_mismatch": metadata_mismatches,
             "source_files_compared": file_totals.files_compared,
@@ -1283,6 +1464,7 @@ pub(crate) fn run(args: &[String]) -> R<()> {
         },
         "limits": [
             "The comparison excludes Cargo-generated Cargo.toml and Cargo.lock content from source identity; Cargo.toml.orig remains compared as the source manifest.",
+            if fetch_submodules { "Git submodules are fetched only when explicitly requested, pinned to parent gitlink SHAs, with HTTPS as the only allowed protocol and hooks disabled." } else { "Git submodule contents are not fetched unless --fetch-submodules is requested; archive-only files may originate from pinned submodules." },
             "Line ending normalization removes CR only when it immediately precedes LF; all other bytes must match.",
             "A source-content match links the archive's non-generated package files to the selected public commit under current Cargo packaging rules; it does not authenticate the publisher or prove legal compliance.",
             "The three commits unavailable in P232 and failures to package/compare remain explicit unresolved statuses; no substitute commit is silently selected.",

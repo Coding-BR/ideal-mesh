@@ -1,5 +1,13 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P234)
+
+P234 reconcilia sete diferenças de membros do P233 com os submódulos Git fixados nos commits principais. O fetch verificou os gitlinks e os sete `.crate` recriados coincidiram byte a byte em 3.490 arquivos de source; 3.281 arquivos vendorizados deixaram de ser divergência pendente. O comparador só busca submódulos quando solicitado, usa HTTPS, desativa hooks e não executa código de candidato. Permanecem diferenças em `ring`, `tracing`, `bech32`, `bs58`, `lru-slab` e `symlink`, três manifests com metadata diferente, falhas de empacotamento e três SHAs indisponíveis. Nenhuma dependência foi escolhida; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P234-SUBMODULE-CARGO-ARCHIVE-RECONCILIATION-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P233)
+
+P233 compara os 650 archives registry do P219 com o source fixado pelo P225/P231, mantendo 651 candidatos por causa do segundo pin de `symlink`. Houve 607 matches byte a byte, dez matches após normalização LF/CRLF, 18 diferenças de conteúdo ou membros, 13 falhas de empacotamento e três commits indisponíveis. A revisão dos arquivos diferencia as mudanças de metadata nos manifests e as diferenças de membership; P234 resolve sete grupos de arquivos vindos de submódulos. Sem seleção, importação ou mudança de arquitetura; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P232)
 
 P232 consulta os commits e caminhos dos 664 pins P225 nos repositórios públicos: 661 commits foram encontrados e três SHAs permanecem indisponíveis na API/fetch atual do GitHub. Entre os encontrados, 320 caminhos de pacote em subárvore e 341 commits na raiz foram confirmados; sete pins em Codeberg/GitLab também foram verificados por Git. Os três resultados negativos não provam inexistência histórica nem adulteração. Nenhum código candidato foi executado e Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.md).
