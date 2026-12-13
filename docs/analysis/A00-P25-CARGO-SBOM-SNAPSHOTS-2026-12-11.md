@@ -64,3 +64,7 @@ P218 emite SBOMs nativos para FIPS `v0.5.3` e rust-libp2p `v0.57.1` com o mesmo 
 ## Atualização P219 — integridade dos archives Cargo
 
 P219 baixou com `cargo fetch --locked` os archives associados aos três perfis nativos e comparou seus SHA-256 com os checksums dos SBOMs. Os 899 registros de dependências de registry coincidem, cobrindo 650 identidades únicas `nome@versão`; os dez componentes de workspace do rust-libp2p não têm archive `.crate`. Isso confirma a identidade byte a byte em relação ao lockfile para esses archives, sem provar identidade do publicador ou fechar licenças/notices. [Relatório](A00-P219-CARGO-ARCHIVE-CHECKSUM-VERIFICATION-2026-12-13.md) · [CSV](sbom/A00-P219-REGISTRY-ARCHIVE-CHECKSUMS-2026-12-13.csv).
+
+## Atualização P220 — arquivos de licença e notice
+
+P220 inventaria caminhos convencionais nos 650 archives únicos: 858 das 899 associações por perfil têm caminho de licença/notice, e 41 não. Seis dos casos sem caminho declaram GPL/LGPL/WTFPL nos perfis FIPS/Freenet. `cargo package --list` encontra `LICENSE` no pacote FIPS e `LICENSE.md` no Freenet `v0.2.177`; a lista do `libp2p` `v0.57.1` e de seus dez crates workspace não inclui arquivo convencional, embora a raiz do checkout contenha `LICENSE`. O CSV preserva os resultados por componente. É triagem de caminhos, não leitura do conteúdo nem parecer de licença. [Relatório](A00-P220-CRATE-LICENSE-NOTICE-PATH-INVENTORY-2026-12-13.md) · [CSV](sbom/A00-P220-CRATE-LICENSE-ASSET-PATHS-2026-12-13.csv).

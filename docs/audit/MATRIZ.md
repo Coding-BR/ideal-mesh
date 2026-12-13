@@ -6,6 +6,8 @@ P218 estende o mesmo gerador a FIPS e rust-libp2p em perfis nativos Linux; os do
 
 P219 confirma os SHA-256 dos 899 archives de registry nos três perfis nativos contra os checksums dos lockfiles; dez crates do workspace rust-libp2p são fixadas pelo commit. A validação não fecha licenças/notices nem proveniência independente. Nenhuma nota muda; Gate A00 segue pendente. [Relatório](../analysis/A00-P219-CARGO-ARCHIVE-CHECKSUM-VERIFICATION-2026-12-13.md).
 
+P220 encontra 41 associações de dependências sem caminho convencional de licença/notice no archive, incluindo seis declarações GPL/LGPL/WTFPL; também registra a ausência de arquivos convencionais nas listas Cargo do `libp2p` e dez crates do workspace. Isso requer revisão do conteúdo e empacotamento, sem concluir incompatibilidade. Notas N/D e Gate A00 pendente. [Relatório](../analysis/A00-P220-CRATE-LICENSE-NOTICE-PATH-INVENTORY-2026-12-13.md).
+
 P161 seguiu o erro Veilid com segredo até o log de inicialização e o retorno de `api_startup`, antes do vínculo à rede; nenhum envio a peer remoto foi encontrado. Também conferiu avisos BSD3 incluídos nos crates Iroh, sem concluir conformidade da distribuição completa. Nenhuma nota muda; matriz N/D e gate A00 pendente. [Relatório](../analysis/A00-P161-VEILID-ERROR-PROPAGATION-IROH-NOTICES-2026-12-12.md).
 
 P162 encontra no FIPS `v0.5.3` tipos públicos de configuração que derivam `Debug` sobre `nsec`; formatar/logar configuração com chave explícita pode revelá-la. O daemon revisado não formata diretamente o objeto nos logs de startup, e `Identity` tem representação redigida. Achado condicional de superfície local; notas seguem N/D. [Relatório](../analysis/A00-P162-FIPS-CONFIG-SECRET-DEBUG-REVIEW-2026-12-12.md).
