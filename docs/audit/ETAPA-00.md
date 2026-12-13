@@ -451,3 +451,7 @@ P202 reavalia o custo do conntrack no FIPS `master`. O probe de startup chama `S
 ## Atualização do estado — 13/12/2026 (P203)
 
 P203 confirma no FIPS `master` a regra de P129: `SystemConntrack` chama Netlink apenas se o caminho proc retorna `NotFound`; erros de permissão ou outras falhas retornam sem fallback. O leitor do gateway converte o erro em snapshot vazio e o tick registra zero sessões, podendo deixar de renovar uma mapping ainda ativa se a falha durar TTL + grace sem consulta DNS que a atualize. O código e teste-fonte documentam a escolha; efeito condicional, não reproduzido. Sem runtime/build/testes; Gate A00 segue pendente. [Relatório](../analysis/A00-P203-FIPS-MASTER-CONNTRACK-PROC-FALLBACK-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P204)
+
+P204 revalida P54 no FIPS `master`: o handshake IK/XK continua passando AAD vazio e o README identifica isso como invariante do wire, incompatível diretamente com peers que seguem a seção 5.2 do Noise. O hash da sessão permanece exposto por getter, mas não foi localizado consumidor interno de produção nesta revisão, diferentemente do release `v0.5.3`. Sem exploração, teste, vetor ou interoperabilidade demonstrados; Gate A00 segue pendente. [Relatório](../analysis/A00-P204-FIPS-MASTER-NOISE-TRANSCRIPT-AAD-RECHECK-2026-12-13.md).
