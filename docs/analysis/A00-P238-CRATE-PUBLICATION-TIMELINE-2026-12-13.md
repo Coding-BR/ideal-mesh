@@ -29,6 +29,8 @@ Como controle, `cargo package --no-verify --list` no checkout desse commit termi
 
 ## Evidência e reprodução
 
+- O follow-up [P239](A00-P239-BS58-EMPTY-FILE-PACKAGING-2026-12-13.md) correlaciona `bs58/foo` ao commit corretivo “Remove accidental file” e a uma limitação específica da seleção/checagem de VCS do Cargo 1.76. A hipótese explica fortemente o archive, embora o processo do publicador continue sem log direto.
+
 - API do release [symlink 0.1.0](https://crates.io/api/v1/crates/symlink/0.1.0) e API do commit que adiciona AppVeyor [06fb69d](https://gitlab.com/api/v4/projects/chris-morgan%2Fsymlink/repository/commits/06fb69dc5a091e85c53b57b8f9b56c88cdc346b8).
 - API do release [bs58 0.5.1](https://crates.io/api/v1/crates/bs58/0.5.1) e [commit/árvore no GitHub](https://github.com/Nullus157/bs58-rs/commit/7d3c9282d2595612e5474df93dd0e017db9b684f).
 - SHA-256 dos dois `.crate` locais comparado aos campos `checksum` da API; listagem de membros via `tar -tf`. Para `bs58`, `cargo package --no-verify --list` no checkout pinado incluiu `foo`; a tentativa offline não resolveu `base58`, e a listagem online posterior terminou com sucesso. A leitura não extrai nem executa scripts ou código dos candidatos.

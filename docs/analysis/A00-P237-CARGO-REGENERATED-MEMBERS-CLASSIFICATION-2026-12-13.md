@@ -31,6 +31,7 @@ Nenhum snapshot/ADR, requisito ou dependência foi alterado. **Sem mudança de a
 ## Evidência e reprodução
 
 - O follow-up [P238](A00-P238-CRATE-PUBLICATION-TIMELINE-2026-12-13.md) mostra que `symlink@0.1.0` foi publicado antes do commit que adiciona `appveyor.yml`; para `bs58/foo`, a ordem temporal confirma que o arquivo existia antes da publicação, sem explicar sua omissão.
+- O follow-up [P239](A00-P239-BS58-EMPTY-FILE-PACKAGING-2026-12-13.md) identifica um mecanismo do Cargo 1.76 compatível com a ausência de `foo` e o SHA VCS do commit anterior; continua faltando registro direto da publicação para confirmar essa reconstrução.
 
 - [Comparação P235 por candidato](sbom/A00-P235-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.csv)
 - [Comparação P235 por arquivo](sbom/A00-P235-CARGO-UPSTREAM-CONTENT-FILES-2026-12-13.csv)

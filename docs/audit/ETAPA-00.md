@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P239)
+
+P239 encontra uma explicação forte, ainda não confirmada por log de publicação, para `bs58/foo`: a tag 0.5.1 aponta a `7d3c928...` com o arquivo; o commit “Remove accidental file” tem author date antes do release e committer date depois. No Cargo 1.76, os caminhos deletados podem sair de `src_files` antes do checador VCS cruzar arquivos sujos, o que é compatível com archive sem `foo` ainda registrando o SHA do HEAD anterior. A sequência e o algoritmo não provam o estado real do publicador. CSVs e hashes P235 permanecem intactos; nenhum candidato foi promovido a equivalente. Sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P239-BS58-EMPTY-FILE-PACKAGING-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P238)
 
 P238 compara os horários exatos no crates.io e nos repositórios upstream. `symlink@0.1.0` foi registrado 1 h 14 min antes do commit que adiciona `appveyor.yml`; a ausência desse arquivo no `.crate` é cronologicamente compatível com uma publicação anterior, embora o checkout exato permaneça sem pin VCS. Para `bs58@0.5.1`, o commit que contém `foo` precede o release em 10 min 41 s; o `.crate` verificado pelo checksum oficial não contém o arquivo, e a causa segue aberta. Os CSVs e hashes P233/P235 não foram alterados, nenhum candidato foi promovido a equivalente. Nenhum código de candidato foi executado; sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P238-CRATE-PUBLICATION-TIMELINE-2026-12-13.md).
