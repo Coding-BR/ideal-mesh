@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "archive_sha256_matches_p219_and_p225": 650,
+    "archive_vcs_metadata_absent_and_manually_reconciled": 7,
+    "archive_vcs_metadata_commit_and_path_match_p225": 643,
+    "archive_vcs_metadata_present": 643,
+    "candidate_roots": 3,
+    "registry_archives": 650,
+    "unique_purls": 663,
+    "workspace_sources": 10
+  },
+  "date": "2026-12-13",
+  "inputs": {
+    "archive_file_requirements": 650,
+    "p219": {
+      "file": "A00-P219-REGISTRY-ARCHIVE-CHECKSUMS-2026-12-13.csv",
+      "records": 909,
+      "sha256": "8aa0220f564c7fef3389d7dd2ee4a08ee6d4235365368817e546dfd17faa9f66"
+    },
+    "p225_nodes": {
+      "file": "A00-P225-UPSTREAM-DEPENDENCY-NODES-2026-12-13.csv",
+      "records": 663,
+      "sha256": "32370c63a779c2d2c5b27576875ad15d3a72f8393a3fa13f92ef53b1514ee02f"
+    },
+    "profiles": [
+      {
+        "profile": "fips-mesh@0.5.3",
+        "source_commit": "f4a5b4a8e61e340e6be7551608109a5c399f8353",
+        "source_sbom": "A00-P218-FIPS-V0.5.3-LINUX-DEFAULT.cdx.json",
+        "source_sbom_sha256": "302af27605ab56772852d3ed9d7e629b37832d0bc410e70e56fca4449b4fa2fd"
+      },
+      {
+        "profile": "freenet-core@0.2.177",
+        "source_commit": "725d894a545d5c80abed12f53253413d800f336f",
+        "source_sbom": "A00-P217-FREENET-V0.2.177-LINUX-DEFAULT.cdx.json",
+        "source_sbom_sha256": "36a11871226a8a1b446ddf0006036e7410bce81569c670726a23ffc04ce3ff5e"
+      },
+      {
+        "profile": "libp2p@0.57.1-no-default-noise-quic",
+        "source_commit": "2fed78f074af91e0c7440eedd08b8f898ad4a3fe",
+        "source_sbom": "A00-P218-RUST-LIBP2P-V0.57.1-LINUX-NO-DEFAULT-NOISE-QUIC.cdx.json",
+        "source_sbom_sha256": "2003c05f41b3247aafb53463b745de9f62c0c575b96abd0526d0ff187e35ac6b"
+      }
+    ]
+  },
+  "limits": [
+    "For 643 registry archives, this compares .cargo_vcs_info.json in the checksum-matched archive with the commit and path recorded by P225.",
+    "The seven registry archives without .cargo_vcs_info.json retain the separate tag/history/content reconciliation basis recorded in P225.",
+    "Matching archive metadata proves what the archive declares; it does not verify that commit against the upstream repository tree or authenticate the publisher.",
+    "The archive reader invokes the host tar utility and writes no archive members to disk."
+  ],
+  "outputs": {
+    "csv": "A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.csv",
+    "csv_records": 663,
+    "csv_sha256": "3c34329b314f18938197f4a1af117779d8abce8ebb1b8f24ad0e5ea0a4d647b7",
+    "summary_json": "A00-P231-CARGO-ARCHIVE-SOURCE-PINS-SUMMARY-2026-12-13.json"
+  },
+  "report": "A00-P231-CARGO-ARCHIVE-SOURCE-PINS",
+  "schema": 1
+}

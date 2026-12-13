@@ -45,3 +45,7 @@ As categorias de licença e notice podem se sobrepor; “sem caminho” exige qu
 - `cargo test` — não executado.
 
 P230 automatiza hashes de archive e inventário de caminhos legais; não reproduz a normalização dos 335 repositórios upstream, os 643 commits VCS declarados em archives nem os `source_package_path` do P225. Esses campos seguem no atlas P225 como reconciliação de referência. Os caminhos detectados não determinam licença aplicável nem autorizam distribuição. Nenhum candidato foi executado; nenhuma dependência, nota ou seleção mudou; arquitetura e snapshots não foram alterados. Gate A00 permanece PENDENTE.
+
+## Continuidade P231 — metadata VCS nos archives
+
+P231 verifica os 650 archives localmente, confirma seus hashes P219 e compara `git.sha1`/`path_in_vcs` dos 643 `.cargo_vcs_info.json` com os valores P225. Esse cruzamento ainda não prova que os commits correspondem à árvore upstream; veja o [relatório P231](A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.md).

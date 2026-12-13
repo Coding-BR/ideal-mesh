@@ -6,6 +6,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
+pub(super) mod source_pins;
+
 type R<T> = Result<T, Box<dyn std::error::Error>>;
 
 #[derive(Clone)]

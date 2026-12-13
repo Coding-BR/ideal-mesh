@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P231)
+
+P231 percorre os 650 archives registry cujos hashes foram conferidos em P219 e confirma que `.cargo_vcs_info.json` contém os mesmos commits e `path_in_vcs` registrados no P225 em 643 casos. Os sete archives sem esse metadata permanecem cobertos pela reconciliação de tags/histórico/conteúdo P223/P225. Os 10 crates workspace e três raízes tiveram seus commits comparados aos SBOMs correspondentes. Isso valida o metadata fornecido nos archives, não existência do commit na árvore upstream, oficialidade do repositório ou identidade do publicador. Não altera notas/seleção/arquitetura; Gate A00 permanece PENDENTE. [Relatório e artefatos](../analysis/A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P230)
 
 P230 acrescenta `atlas cargo-evidence`, juntando CycloneDX, P219 e P220 por perfil+purl. Os 912 registros de associação foram reconciliados: 899 archives registry conferem com checksum do lockfile, CycloneDX e inventário P220; dez dependências são crates workspace e três entradas são raízes sem archive. O CSV gerado mantém hashes e caminhos por perfil; parser e saída não adicionam dependências. Isso automatiza a camada de checksums/caminhos, sem reproduzir os pins VCS/repositórios normalizados ou avaliar obrigações legais. Sem nota, seleção ou alteração de arquitetura; Gate A00 permanece PENDENTE. [Relatório e saídas](../analysis/A00-P230-CARGO-EVIDENCE-RECONCILIATION-2026-12-13.md).
