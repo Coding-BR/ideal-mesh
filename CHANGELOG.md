@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Continuidade A00 — 13/12/2026 (sem release)
+
+- P211 revisou a cobertura de replay ARM32 no FIPS `master`: testes-fonte incluem duplicatas, limites e saltos comuns, mas não o alias acima de `2^32`; CI armv7 roda Clippy da biblioteca e a suíte roda em Ubuntu nativo. É uma lacuna de regressão, não falha observada; teste de 32 bits recomendado, mas não adicionado nem executado. P205 permanece como achado estático. Sem mudança de nota, arquitetura ou adoção; Gate A00 pendente. [Relatório](docs/analysis/A00-P211-FIPS-REPLAY-WINDOW-32BIT-TEST-COVERAGE-REVIEW-2026-12-13.md).
+
 ## Continuidade A00 — 12/12/2026 (sem release)
 
 - P181 revisou o PR Freenet #6800: WARNs de fechamento QUIC agora carregam endpoint e idade do caminho; regra de fechamento não mudou. O IP passa a aparecer no log local e pode constar num `service report` consentido. O teste novo cobre só o ramo nativo. O PR sinalizou regressões em benchmarks estendidos, sem resultados detalhados disponíveis na página pública; não foram reproduzidos testes ou benchmarks. Nenhuma nota muda, matriz N/D e Gate A00 pendente. [Relatório](docs/analysis/A00-P181-FREENET-QUIC-STALL-CLOSE-LOG-PRIVACY-REVIEW-2026-12-12.md).

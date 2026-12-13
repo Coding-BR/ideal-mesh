@@ -479,3 +479,7 @@ P209 segue a trilha de P208 pelos arquivos RPC do Veilid `v0.5.8`, com blobs id�
 ## Atualização do estado — 13/12/2026 (P210)
 
 P210 revalida o bootstrap Freenet após o merge de #6829 no core `main` (`50ebd68`). A mudança tenta `.sshsig` via `ssh-keygen`, mas o código e testes-fonte preservam retorno de sucesso quando assinatura/verificador faltam. A release `v0.2.177` não publica `.sshsig`; o `main` do mirror web e o endpoint vivo ainda correspondem ao blob antigo `bdc988e`, sem a nova verificação. P149 permanece aberto; isso não demonstra ataque em trânsito genérico. Sem execução de instalador/testes, mudança de nota ou adoção; Gate A00 pendente. [Relatório](../analysis/A00-P210-FREENET-BOOTSTRAP-SIGNATURE-ROLLOUT-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P211)
+
+P211 identifica lacuna de cobertura da replay window no FIPS `master`: não há teste-fonte que atravesse `2^32` e confirme a rejeição de counter antigo, e o job ARMv7 executa Clippy/cross-compilation, não runtime; os jobs com testes rodam em Ubuntu nativo. Isso complementa a análise estática P205, sem registrar falha observada em execução. Recomenda-se uma regressão executada em semântica de 32 bits. Nenhum teste foi adicionado ou rodado; sem nota, arquitetura ou adoção, Gate A00 pendente. [Relatório](../analysis/A00-P211-FIPS-REPLAY-WINDOW-32BIT-TEST-COVERAGE-REVIEW-2026-12-13.md).
