@@ -12,8 +12,8 @@
 ## Licença e dependências
 
 - O pacote `fips-mesh 0.5.3` declara MIT; `cargo package --list --no-verify --offline --locked` lista `LICENSE` e `packaging/debian/copyright` (P9).
-- Perfil Linux com features padrão: 304 pacotes, sem declaração SPDX ausente no conjunto consultado. O grafo inclui `rustables`/`rustables-macros` GPL-3.0-or-later, `tun` WTFPL, `option-ext` MPL-2.0 e `webpki-roots` CDLA-Permissive-2.0 (P5). Isso exige revisão de obrigações para a forma de distribuição pretendida; não é parecer jurídico.
-- P1 consultou 448 pares crate/versão do lockfile e encontrou 15 correspondências OSV; P2 mapeou parte do alcance. P25 adiciona um snapshot CycloneDX para este perfil; a geração e cobertura continuam parciais, sem SBOM abrangente ou revisão de todos os alvos/arquivos.
+- P5/P25 registram 304 nós incluindo raiz para o alvo Linux coletado em host Windows; o perfil Linux nativo P218 tem 303. O conjunto P5 inclui `rustables`/`rustables-macros` GPL-3.0-or-later, `tun` WTFPL, `option-ext` MPL-2.0 e `webpki-roots` CDLA-Permissive-2.0. Esses dados exigem revisão de obrigações para a distribuição pretendida e não são parecer jurídico.
+- P1 consultou 448 pares crate/versão do lockfile e encontrou 15 correspondências OSV; P2 mapeou parte do alcance. P25 é o snapshot histórico Windows→Linux; [P218](../analysis/A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md) acrescenta CycloneDX reproduzível e validado para o perfil nativo Linux. Revisão de notices, arquivos de todos os membros, outros alvos/perfis e vulnerabilidades continua pendente.
 
 ## Arquitetura, interfaces e confiança
 

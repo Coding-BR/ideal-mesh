@@ -14,7 +14,7 @@ Estado: parcial. Foram produzidos três snapshots CycloneDX 1.6 para perfis de d
 
 Os checksums de dependências foram copiados do campo `checksum` do lockfile fixado quando presente. Eles não representam uma nova verificação dos arquivos `.crate` baixados nesta rodada; raízes e pacotes sem checksum mantêm essa ausência. O SHA-256 do lockfile identifica o arquivo usado no perfil.
 
-**Qualificação do host:** os comandos P25 foram executados no checkout Windows. `--target x86_64-unknown-linux-gnu` seleciona dependências do produto para Linux, mas as dependências `build` continuam sendo resolvidas para o host Windows. Portanto, esses snapshots representam uma compilação cruzada Windows→Linux, e seus totais não devem ser chamados de grafo Linux nativo. P217 emite o perfil Freenet nativo Linux separadamente.
+**Qualificação do host:** os comandos P25 foram executados no checkout Windows. `--target x86_64-unknown-linux-gnu` seleciona dependências do produto para Linux, mas as dependências condicionadas e `build` continuam refletindo o host Windows. Portanto, esses snapshots representam uma compilação cruzada Windows→Linux, e seus totais não devem ser chamados de grafo Linux nativo. P217/P218 emitem perfis nativos Linux separadamente.
 
 ## Artefatos
 
@@ -35,7 +35,7 @@ cargo metadata --offline --locked --manifest-path <manifest-do-pacote> --format-
 cargo tree --offline --locked --manifest-path <manifest-do-pacote> --package <pacote@versão> --target x86_64-unknown-linux-gnu --edges normal,build --prefix depth --format "{p}"
 ```
 
-Para FIPS, `<manifest-do-pacote>` é `fips/Cargo.toml` e o pacote é `fips-mesh@0.5.3`. Para Freenet, use `freenet-core/crates/core/Cargo.toml` e `freenet@0.2.176`. Para rust-libp2p, use `rust-libp2p/libp2p/Cargo.toml`, `libp2p@0.57.1`, acrescentando `--no-default-features --features noise,quic` ao comando `cargo tree`. O alvo foi sempre Linux x86-64. A seleção exclui dependências `dev` e inclui arestas `normal` e `build`.
+Para FIPS, `<manifest-do-pacote>` é `Cargo.toml` na raiz do clone e o pacote é `fips-mesh@0.5.3`; a referência anterior a `fips/Cargo.toml` estava incorreta. Para Freenet, use `freenet-core/crates/core/Cargo.toml` e `freenet@0.2.176`. Para rust-libp2p, use `rust-libp2p/libp2p/Cargo.toml`, `libp2p@0.57.1`, acrescentando `--no-default-features --features noise,quic` ao comando `cargo tree`. O alvo foi sempre Linux x86-64. A seleção exclui dependências `dev` e inclui arestas `normal` e `build`.
 
 O catálogo Cargo foi associado às linhas de profundidade do `cargo tree` por nome/versão; todos os 304/406/205 pacotes tiveram mapeamento único. As arestas repetidas foram deduplicadas, refs foram verificadas contra os componentes e não restaram refs pendentes. Isto é uma checagem estrutural dos JSONs; o schema CycloneDX não foi validado com ferramenta independente.
 
@@ -45,7 +45,7 @@ Os snapshots foram emitidos por uma conversão temporária com biblioteca padrã
 
 Este recorte cobre apenas os três comparadores primários e um perfil Linux de cada um. Não cobre todos os candidatos, targets, features, artefatos publicados, licenças/avisos completos, nem builds, testes negativos, interoperabilidade ou hardware. A varredura não substitui avaliação de `unsafe`/FFI nem revisão humana. Matriz continua N/D; não há parecer de licença, nota, adoção ou mudança arquitetural. A00 permanece PENDENTE.
 
-Próximo trabalho indicado: fechar as fichas com origem, fluxo de update, telemetria, FFI e notices; depois tornar a geração nativa e repetível e ampliar o inventário aos perfis e candidatos que forem definidos, ainda sem aprovar adoção.
+P217/P218 fecham a geração nativa e reproduzível dos três perfis primários em host/alvo Linux, sem substituir os snapshots históricos P25. Próximo trabalho: expandir o inventário aos candidatos, targets e features definidos no gate; concluir notices e revisão jurídica, builds, testes negativos, interoperabilidade e benchmarks, ainda sem aprovar adoção.
 
 ## Atualização P216 — Freenet v0.2.177 e hash do lockfile
 
@@ -56,3 +56,7 @@ O SHA-256 `1c5d4e44…` registrado na tabela P25 reproduz ao converter o blob Gi
 ## Atualização P217 — Freenet nativo Linux
 
 P217 adiciona o gerador Rust e emite o CycloneDX atual de `freenet@0.2.177` em host e alvo `x86_64-unknown-linux-gnu`: 403 nós incluindo a raiz, 1.169 arestas e 92 dependências diretas. As contagens são menores que P25/P216 porque o grafo nativo Linux não inclui `winres@0.1.12`, `toml@0.5.11` usado por ele nem `windows-link@0.2.1` condicionado ao host Windows. O JSON CycloneDX 1.6 validou no CLI independente e duas emissões tiveram SHA-256 idêntico. [Relatório P217](A00-P217-FREENET-NATIVE-LINUX-SBOM-REPRODUCIBLE-2026-12-13.md).
+
+## Atualização P218 — FIPS e rust-libp2p nativos Linux
+
+P218 emite SBOMs nativos para FIPS `v0.5.3` e rust-libp2p `v0.57.1` com o mesmo gerador. FIPS tem 303 nós, 700 arestas e 40 diretas; rust-libp2p Noise+QUIC sem defaults tem 206 nós, 496 arestas e 14 diretas. P25 permanece como snapshot Windows→Linux; a diferença do host inclui `windows-link` no FIPS e `pkg-config` no libp2p. Os dois documentos validaram no CycloneDX CLI 0.33.1. [Relatório P218](A00-P218-NATIVE-LINUX-SBOMS-FIPS-LIBP2P-2026-12-13.md).
