@@ -455,3 +455,7 @@ P203 confirma no FIPS `master` a regra de P129: `SystemConntrack` chama Netlink 
 ## Atualização do estado — 13/12/2026 (P204)
 
 P204 revalida P54 no FIPS `master`: o handshake IK/XK continua passando AAD vazio e o README identifica isso como invariante do wire, incompatível diretamente com peers que seguem a seção 5.2 do Noise. O hash da sessão permanece exposto por getter, mas não foi localizado consumidor interno de produção nesta revisão, diferentemente do release `v0.5.3`. Sem exploração, teste, vetor ou interoperabilidade demonstrados; Gate A00 segue pendente. [Relatório](../analysis/A00-P204-FIPS-MASTER-NOISE-TRANSCRIPT-AAD-RECHECK-2026-12-13.md).
+
+## Atualização do estado — 13/12/2026 (P205)
+
+P205 confirma no FIPS `master` que a `ReplayWindow` ainda converte diferenças de `u64` para `usize` antes de compará-las com 8192. Em 32-bit, uma diferença `2^32 + 1` pode virar 1 e permitir que um frame antigo autenticado passe novamente pela janela após salto que limpe a bitmap. Os limites atuais do rekey observam envio; não foi localizado teto de counter recebido. CI Android armv7 e empacotamento OpenWrt Cortex-A7 estão declarados, mas seus resultados não foram consultados. Sem build/teste/tráfego e sem bypass de AEAD sem chave demonstrados; Gate A00 segue pendente. [Relatório](../analysis/A00-P205-FIPS-MASTER-REPLAY-WINDOW-32BIT-RECHECK-2026-12-13.md).
