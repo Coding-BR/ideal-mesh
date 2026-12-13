@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P242 reforça a origem provável dos 106 arquivos `pregenerated/` em `ring@0.17.14` por cronologia, metadata dirty e fluxo explícito do `build.rs`; a ausência de logs mantém a diferença de membros P235 sem equivalência. Nenhuma nota ou seleção muda. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P242-RING-0.17.14-PUBLICATION-PATH-2026-12-13.md).
+
 P241 acrescenta evidência cronológica e dos workflows para a hipótese de conteúdo temporário no archive `tracing@0.1.44`; sem confirmação de mantenedor/log, os 49 arquivos continuam divergência e não alteram nota ou seleção. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P241-TRACING-0.1.44-PUBLICATION-PATH-2026-12-13.md).
 
 P240 explica fortemente as três diferenças de manifest `no_std` do P233 com base no PR upstream #1064, nas datas de publicação e em um quarto archive `data-url` com checksum conferido e metadata dirty. A discrepância de bytes continua registrada; não há alteração de nota, equivalência ou seleção. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P240-CARGO-PUBLISH-NO-STD-MANIFESTS-2026-12-13.md).

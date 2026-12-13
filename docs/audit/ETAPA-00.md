@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P242)
+
+P242 encontra que `ring@0.17.14` foi publicado 55 segundos depois do commit de versão; o archive tem `dirty=true`, e o commit não versiona os 106 arquivos `pregenerated/` que o `build.rs` sabe gerar por modo explícito e que o manifest inclui no crate. O único workflow público versionado é CI e não publica no crates.io. Esse conjunto apoia fortemente a hipótese de preparação local da árvore, sem provar o comando nem a origem exata dos bytes. Contagem e hashes P235 preservados; `ring` continua sem equivalência completa. Sem mudança de arquitetura e Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P242-RING-0.17.14-PUBLICATION-PATH-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P241)
 
 P241 fortalece a hipótese de que os 49 arquivos `test-macros/` em `tracing@0.1.44` eram temporários no checkout usado para publicar: o issue #3455 descreve o mesmo caminho e versão, o upload ocorreu 2 min 25 s depois do commit pinado, e os workflows públicos examinados não publicam no crates.io. O issue segue aberto, sem comentários; não há log do upload nem confirmação de mantenedor. Os 49 membros continuam divergência de conteúdo em P235, sem equivalência promovida. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P241-TRACING-0.1.44-PUBLICATION-PATH-2026-12-13.md).
