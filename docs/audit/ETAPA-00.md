@@ -419,3 +419,7 @@ P194 verificou o branch padrão FIPS no head `f89d36765d0e2acf028aea2e5a82481036
 ## Atualização do estado — 12/12/2026 (P195)
 
 P195 revisa o leitor conntrack Netlink do FIPS `master` `f89d367`: `count_dump` retorna sucesso ao receber `NLMSG_DONE` sem verificar `NLM_F_DUMP_INTR`. A documentação do kernel diz que esse flag pode indicar objetos ausentes e recomenda repetir o dump; o código, por decisão explícita, conta a amostra interrompida como lida. Sob omissões repetidas de sessões ao longo de TTL + grace, o pool pode deixar de manter ativo um mapping com fluxo. Efeito condicional, sem reprodução ou gatilho remoto; A00 segue pendente, notas N/D. [Relatório](../analysis/A00-P195-FIPS-MASTER-CONNTRACK-DUMP-INTERRUPTION-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P196)
+
+P196 revisa o tick conntrack do FIPS `master` `f89d367`: o loop aguarda cada leitura antes do ciclo seguinte, e Tokio `1.53.1` conserva a política padrão `Burst`. Se um ciclo exceder 10 s, ticks vencidos podem iniciar snapshots completos serializados sem a espera nominal entre eles, até alcançar a agenda. O efeito de carga depende da duração real; nenhum caso foi medido. Recorte separado de P130, sem mudança de nota; A00 segue pendente. [Relatório](../analysis/A00-P196-FIPS-MASTER-CONNTRACK-TICK-CATCHUP-REVIEW-2026-12-12.md).
