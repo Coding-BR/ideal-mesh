@@ -407,3 +407,7 @@ P191 atualiza a PR #6789: `main` avançou para `825ee447`, ainda com extensão i
 ## Atualização do estado — 12/12/2026 (P192)
 
 P192 resolve a divergência de status da #6826: Files/Checks indicam merge e o `main` atual `825ee447` descende do merge `c5f6a27`, embora a aba de conversa ainda mostre Open. A release mais recente, `v0.2.177`, continua sem `.sshsig`; `freenet.org/install.sh` responde 200 com o mesmo hash normalizado de P187 e não contém SSHSIG, assim como a fonte atual do site. No core, ausência de `.sshsig` ou de verificador continua em sucesso após aviso. P149 segue aberto até revisão do fallback e rollout verificável. Sem testes, execução de script ou instalação; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P192-FREENET-SSHSIG-MERGE-ROLLOUT-RECHECK-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P193)
+
+P193 revisa a #6829 no head remoto `cb16e61`: a PR segue aberta e o script proposto explica que a assinatura não foi verificada, mas continua a instalação quando falha o download ou falta um verificador. O gate de release da base exige `.sshsig`; o segundo commit restaura os testes correspondentes que haviam sido removidos no primeiro diff. Os checks aparecem listados, mas resultado final não confirmado. Transparência melhora, autenticação não; P149 permanece aberto. Nenhum teste foi executado; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P193-FREENET-UNVERIFIED-INSTALL-WARNING-PR-REVIEW-2026-12-12.md).
