@@ -423,3 +423,7 @@ P195 revisa o leitor conntrack Netlink do FIPS `master` `f89d367`: `count_dump` 
 ## Atualização do estado — 12/12/2026 (P196)
 
 P196 revisa o tick conntrack do FIPS `master` `f89d367`: o loop aguarda cada leitura antes do ciclo seguinte, e Tokio `1.53.1` conserva a política padrão `Burst`. Se um ciclo exceder 10 s, ticks vencidos podem iniciar snapshots completos serializados sem a espera nominal entre eles, até alcançar a agenda. O efeito de carga depende da duração real; nenhum caso foi medido. Recorte separado de P130, sem mudança de nota; A00 segue pendente. [Relatório](../analysis/A00-P196-FIPS-MASTER-CONNTRACK-TICK-CATCHUP-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P197)
+
+P197 compara estaticamente o serializador nftables do FIPS `master` `f89d367` com a UAPI e o kernel Linux `3f7938b`. Não foi encontrada divergência nos atributos e expressões examinados; a ordem nativa da máscara `ct state` corresponde à implementação consultada. A política efetiva desse kernel aceita o tipo de chain enviado sem NUL, apesar do comentário da UAPI. A revisão não executou build, testes nem kernel; versões de deployment não foram identificadas. Sem mudança de nota ou arquitetura; Gate A00 segue pendente. [Relatório](../analysis/A00-P197-FIPS-MASTER-NFTABLES-ENCODER-STATIC-REVIEW-2026-12-12.md).
