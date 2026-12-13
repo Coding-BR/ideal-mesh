@@ -427,3 +427,7 @@ P196 revisa o tick conntrack do FIPS `master` `f89d367`: o loop aguarda cada lei
 ## Atualização do estado — 12/12/2026 (P197)
 
 P197 compara estaticamente o serializador nftables do FIPS `master` `f89d367` com a UAPI e o kernel Linux `3f7938b`. Não foi encontrada divergência nos atributos e expressões examinados; a ordem nativa da máscara `ct state` corresponde à implementação consultada. A política efetiva desse kernel aceita o tipo de chain enviado sem NUL, apesar do comentário da UAPI. A revisão não executou build, testes nem kernel; versões de deployment não foram identificadas. Sem mudança de nota ou arquitetura; Gate A00 segue pendente. [Relatório](../analysis/A00-P197-FIPS-MASTER-NFTABLES-ENCODER-STATIC-REVIEW-2026-12-12.md).
+
+## Atualização do estado — 12/12/2026 (P198)
+
+P198 revisa os hooks/prioridades das base chains nftables do FIPS `master`: `prerouting`/`output` NAT, `postrouting` NAT, filtro `prerouting` e filtros `forward`/`input` correspondem aos estágios da documentação consultada. As chains de filtro não declaram `policy drop`, então regras não correspondidas são aceitas pela política padrão; o conjunto cobre casos específicos e não equivale a um firewall geral. Sem kernel de laboratório, build ou testes; sem nota ou decisão de adoção. [Relatório](../analysis/A00-P198-FIPS-MASTER-NAT-HOOK-CHAIN-SEMANTICS-REVIEW-2026-12-12.md).
