@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P261)
+
+P261 amplia a busca pelo SHA de `directories@6.0.0`, dependência do perfil Freenet. O índice Sourcegraph encontrou uma cópia downstream de `.cargo_vcs_info.json`, sem o objeto Git original ou fonte independente; os serviços auxiliares consultados não forneceram dados utilizáveis. P254 continua limitado ao `main` migrado. O pin permanece `source-unavailable`, sem substituto escolhido; Gate A00 PENDENTE. [Relatório](../analysis/A00-P261-DIRECTORIES-PIN-PUBLIC-CODE-SEARCH-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P260)
 
 P260 reconsulta as discussões públicas de `ring@0.17.14` e `tracing@0.1.44`. Em `ring`, um comentário pede logs de release, identificação de toolchain e correspondência dos 17 objetos `.o`; não há resposta visível. O issue de `tracing` permanece aberto sem resposta humana. Isso não confirma a origem dos arquivos extras: contagens e hashes P235 permanecem preservados, e ambos os crates continuam sem equivalência integral. Nenhum código foi executado; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P260-RING-TRACING-PUBLIC-PROVENANCE-RECHECK-2026-12-13.md).

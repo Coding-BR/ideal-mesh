@@ -41,6 +41,7 @@
 - docs/analysis/A00-P254-DIRECTORIES-6.0.0-MIGRATED-HEAD-CONTENT-COMPARISON-2026-12-13.md: compara o archive de `directories@6.0.0` com o `main` migrado; 10 dos 11 arquivos comparados coincidem, mas o SHA original continua indisponível e não é substituído.
 - docs/analysis/A00-P259-LOCK-YANKED-ARCHIVE-SOURCE-COMPARISON-2026-12-13.md: compara os cinco archives P245; 91/91 blobs source coincidem, com locks e diferenças de listagem Cargo separados.
 - docs/analysis/A00-P260-RING-TRACING-PUBLIC-PROVENANCE-RECHECK-2026-12-13.md: reconsulta o pedido público de proveniência para `ring` e o issue sem resposta humana de `tracing`; hashes e diferenças de membros P235 permanecem preservados.
+- docs/analysis/A00-P261-DIRECTORIES-PIN-PUBLIC-CODE-SEARCH-2026-12-13.md: amplia a busca pelo SHA de `directories@6.0.0`; a ocorrência encontrada é somente metadata vendorizado, sem recuperar o objeto Git original.
 - docs/analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md: compara redb, gimli e object com seleção explícita; 245/245 source blobs coincidem e a lista Cargo bate com cada archive.
 - docs/analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md: compara os dois últimos artifacts P243; 30/32 source blobs de http e 43/44 de reqwest coincidem com os commits pinados.
 - docs/analysis/A00-P256-DIRECTORIES-NEXT-WORKSPACE-SOURCE-COMPARISON-2026-12-13.md: compara directories-next@2.0.0 no membro directories/; 11/11 OIDs de source coincidem com o archive.
