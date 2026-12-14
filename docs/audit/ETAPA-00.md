@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P246)
+
+P246 recupera o SHA fixado de `spin@0.9.9` no upstream migrado para Codeberg; a árvore raiz declara o pacote e a versão esperados. O archive ainda não foi comparado com os blobs desse commit. Os pins originais de `rand_core@0.9.5` e `directories@6.0.0` continuam sem recuperação; nenhuma tag ou versão alternativa os substitui. CSVs e hashes P231/P232/P233 preservados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P246-UPSTREAM-PIN-ALTERNATE-REMOTE-TRIAGE-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P245)
 
 P245 examina os dois `Cargo.lock` que o Cargo alterou e as três falhas por versões yanked. Os manifests source de `base256emoji`/`base45` já declaram versões mais novas que suas entradas de lock; os archives incluem lock ausente ou atualizado. Os archives de `hex-conservative`, `serde` e `serde_core` registram as versões dependentes atualmente yanked, por isso a resolução no índice de hoje não as seleciona sem lock ativo. Nenhum crate foi reempacotado ou promovido. P233 também marca `archive_vcs_dirty=absent` em falhas que saem antes de ler o `.crate`; esse campo não prova ausência. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P245-CARGO-LOCK-AND-YANKED-RESOLUTION-TRIAGE-2026-12-13.md).
