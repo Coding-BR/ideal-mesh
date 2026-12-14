@@ -1000,3 +1000,7 @@ P342 não pôde ler a política das subcategorias WFP porque `auditpol /get` ret
 ## Inventário de isolamento local — 14/12/2026 (P343)
 
 P343 encontra hypervisor presente, mas apenas `docker-desktop` no WSL. O módulo Hyper-V não está disponível; a consulta dos recursos Windows requer elevação, então o estado de VMs e Windows Sandbox não foi determinado. Nenhum host alternativo foi aceito para P35. Sem instalação, elevação, VM, alteração de rede, sonda, contêiner, build ou teste. [P343](../analysis/A00-P343-P35-LOCAL-ISOLATION-INVENTORY-2026-12-14.md) · [Registro](../changes/a00-p343-p35-local-isolation-inventory-2026-12-14.md).
+
+## Triagem estática de build scripts FIPS — 14/12/2026 (P344)
+
+P344 enumera 43 entrypoints de dependências no grafo FIPS P218 e confere os hashes dos archives contra P219. P233 ainda não comparou os conteúdos de `serde`/`serde_core` ao source, pois versões yanked bloquearam o empacotamento. A busca textual não encontrou assinatura direta de rede, mas 17 scripts referenciam APIs de processo e sete referenciam `RUSTC_WRAPPER`; nenhum foi executado. P35 segue sem aceite. [P344](../analysis/A00-P344-FIPS-BUILD-SCRIPT-STATIC-SCREEN-2026-12-14.md) · [Registro](../changes/a00-p344-fips-build-script-static-screen-2026-12-14.md).

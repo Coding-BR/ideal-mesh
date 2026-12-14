@@ -54,6 +54,10 @@ Cargo.lock fixa bindgen 0.72.1 e clang-sys 1.9.1, mas não os headers UAPI do ho
 
 P217/P218 cobrem as arestas normal/build e excluem dev. Como Cargo usa dev-dependencies em exemplos e testes, o comando P310 com --examples e as suites P292 exigem inventário/cache suplementar. O teste de runtime FIPS com usize de 32 bits também precisa de alvo e catálogo próprios. P35 não deve considerar os SBOMs de produção prova de cache completo para esses ensaios. [P313](A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md).
 
+## Adendo P344 — triagem dos scripts de build FIPS
+
+P344 identifica 43 entrypoints de dependências no grafo normal/build FIPS: 41 estavam no índice P233 e os de `serde`/`serde_core` foram lidos dos archives com hashes P219 porque a comparação upstream falhou por dependências yanked. A busca textual não achou assinatura direta de rede, mas 17 scripts têm referências a APIs de processo e sete mencionam `RUSTC_WRAPPER`. O recibo P35 precisa fixar ou excluir explicitamente wrappers; a triagem não substitui revisão completa nem prova segurança/egress. [P344](A00-P344-FIPS-BUILD-SCRIPT-STATIC-SCREEN-2026-12-14.md).
+
 ## Objetivo, escopo, riscos e aceite
 
 **Objetivo:** transformar P291 e a bancada P35 em uma sequência reproduzível de validação dos pins de referência, com testes específicos para os riscos já identificados.

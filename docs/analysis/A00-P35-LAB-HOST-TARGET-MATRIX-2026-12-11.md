@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Entry points de build FIPS — P344, 14/12/2026
+
+P344 encontra 43 scripts de build de dependências no grafo normal/build FIPS; todos os archives locais coincidem com P219. `serde` e `serde_core` ainda não têm comparação de conteúdo com upstream em P233. A busca não acha assinatura direta de rede, mas encontra referências a APIs de subprocesso e wrappers; registrar `RUSTC_WRAPPER`/toolchain no futuro recibo P35. Ver P344.
+
 ## Inventário de isolamento local — P343, 14/12/2026
 
 Hypervisor está presente, mas o WSL lista somente `docker-desktop`; o módulo Hyper-V não está disponível e consultar os recursos Windows requer elevação. Não foi possível identificar outra VM ou sandbox aceitável. P35 segue sem aceite; ver P343.

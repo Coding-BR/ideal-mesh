@@ -38,7 +38,7 @@ A preparação do futuro host P35 deve registrar, para a distribuição Linux es
 
 O mapeamento para nomes de pacotes do SO deve ser feito depois de escolher a imagem/distribuição e validado antes do corte de rede. O workflow consultado instala explicitamente DBus e, no job de pacote, nftables; isso não prova quais componentes já existem na imagem GitHub-hosted nem que estejam no host P35. nft não é requisito demonstrado para a invocação de compilação proposta em P310.
 
-O comando CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen permanece apenas uma proposta para P35. Flags Cargo offline não impedem efeitos ou acesso à rede de build scripts de dependências. O host não foi aceito e a varredura completa dos demais scripts transitivos permanece pendente; nenhum comando foi executado localmente.
+O comando CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen permanece apenas uma proposta para P35. Flags Cargo offline não impedem efeitos ou acesso à rede de build scripts de dependências. P344 enumera e faz triagem textual dos 43 entrypoints do closure P218: não encontrou assinatura direta de rede na busca, mas 17 scripts têm referências a APIs de processo e sete referenciam RUSTC_WRAPPER. Isso não é revisão semântica de segurança; P35 continua pendente. [P344 — triagem dos entrypoints](A00-P344-FIPS-BUILD-SCRIPT-STATIC-SCREEN-2026-12-14.md).
 
 ## Estado
 
