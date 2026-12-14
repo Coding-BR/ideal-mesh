@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P264 confirma que as flags de probes P99/P100 continuam `false` por padrão, mas `true` persistido vence estado falso/ausente em CLI/env. Início também exige telemetria principal e ambiente não-teste; payloads atuais seguem por `peer_id`. [Relatório](docs/analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
 - P263 confirma que os dois limites condicionais de P179 permanecem em `v0.2.177` e no `main` atual: TOML compartilhado inválido pode ocultar opt-out Local, e consumidores `open`/`report` não interpretam JSON local quando falha a persistência TOML. [Relatório](docs/analysis/A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md).
 
 ## Continuidade A00 — 13/12/2026 (sem release)

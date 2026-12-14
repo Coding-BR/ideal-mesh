@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P264): recheck P99/P100 confirma que as flags de probes continuam opt-in por padrão, mas `true` persistido não pode ser desligado individualmente via CLI/env. Deployment de gateways não verificado; nenhum candidato aprovado. [P264](../analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P263): recheck dos limites P179 no release `v0.2.177` e `main` atual confirma os casos condicionais de opt-out local com TOML inválido e leitores que ignoram JSON local após falha de persistência. Sem aprovação de candidato. [P263](../analysis/A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md).
 
 Atualização de 13/12/2026 (P262): o problema de precedência da telemetria principal P95 é do release antigo `v0.2.176`; #6785 corrige o release-base `v0.2.177` e o `main` consultado. Ainda assim, o default segue ligado e há comportamento especial de opt-out em `freenet local`. Sem aprovação de candidato. [P262](../analysis/A00-P262-FREENET-TELEMETRY-OPT-OUT-PRECEDENCE-RECHECK-2026-12-13.md).

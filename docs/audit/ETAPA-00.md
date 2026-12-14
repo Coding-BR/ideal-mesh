@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P264)
+
+P264 revalida P99/P100 no release `v0.2.177` e no `main`: as flags seguem `false` por padrão, mas `true` persistido vence estado falso/ausente em CLI/env. Os probes também dependem de telemetria principal ativa e ambiente não-teste; payloads enviados associam medidas a `peer_id`. Deployment real não verificado; Gate A00 PENDENTE. [Relatório](../analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P263)
 
 P263 confirma no release Freenet `v0.2.177` e no `main` atual que os dois limites P179 permanecem: parse inválido do config compartilhado pode ocultar opt-out Local em condição específica; e consumidores `open`/`service report` não leem `local/config.json` após falha de persistência TOML. Sem vetor remoto identificado, mudança de nota ou aprovação. Gate A00 PENDENTE. [Relatório](../analysis/A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md).

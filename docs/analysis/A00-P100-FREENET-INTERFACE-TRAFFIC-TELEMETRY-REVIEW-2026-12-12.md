@@ -23,3 +23,7 @@ O collector recebe essas taxas associadas ao `peer_id` quando o probe está habi
 Não coletar métricas de rede do host inteiro remotamente por padrão. Se necessárias, limitar interfaces e escopo ao processo do Ideal Mesh, ou descrever claramente que a métrica inclui tráfego de outros aplicativos. Fazer com que `false` explícito em CLI/env desligue uma opção persistida como `true`, e distinguir a autorização para medir localmente da autorização para exportar os resultados. P100 é recomendação de revisão, não implementação.
 
 Sem mudança de arquitetura, nota, seleção ou snapshot. A matriz continua N/D e o gate A00 permanece PENDENTE.
+
+## Recheck P264 — 14/12/2026
+
+P264 confirma no release `v0.2.177` e no `main` atual que a flag continua `false` por padrão, mas `true` persistido ainda vence o estado falso/ausente CLI/env. A coleta de TX não-loopback Linux, o rollup ligado a `peer_id` e o caveat de interface virtual permanecem nos pins atuais; configuração real de gateways não foi verificada. [P264](A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).

@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P264 revalida P99/P100 em `v0.2.177` e `main`: probes são opt-in por padrão e gated pela telemetria principal, mas uma flag `true` persistida não pode ser desligada individualmente via CLI/env. Payloads continuam ligados ao `peer_id`; deployment real não verificado. Sem mudança de nota; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
+
 P263 revalida P179 em `v0.2.177` e no `main` atual: seguem os casos condicionais de falha aberta do opt-out Local diante de TOML compartilhado inválido e de divergência JSON/TOML em `open`/`service report`. Sem vetor remoto identificado; não muda nota, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md).
 
 P262 revalida a precedência do reporter principal no Freenet `v0.2.177` e `main`: CLI/env explícito precede o arquivo, mas default continua `true`; em local, opt-out persistido compartilhado reaplica sem override explícito. P95 permanece correto para `v0.2.176`. Nenhuma nota muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P262-FREENET-TELEMETRY-OPT-OUT-PRECEDENCE-RECHECK-2026-12-13.md).

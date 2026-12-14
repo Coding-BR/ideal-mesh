@@ -21,3 +21,7 @@ O resolver DNS externo observa o IP de origem e o horário das consultas; a cons
 Não iniciar probes externos de conectividade automaticamente. Quando uma medição externa for necessária, exigir opt-in separado, permitir um alvo escolhido pelo operador e garantir que `false` explícito em CLI/env possa desligar uma opção persistida como `true`. Separar também o consentimento para enviar o resultado ao collector remoto do consentimento para realizar a consulta de rede. P99 é recomendação de revisão, não implementação.
 
 Sem mudança de arquitetura, nota, seleção ou snapshot. A matriz continua N/D e o gate A00 permanece PENDENTE.
+
+## Recheck P264 — 14/12/2026
+
+P264 confirma no release `v0.2.177` e no `main` atual que a flag continua `false` por padrão, mas `true` persistido ainda vence o estado falso/ausente CLI/env. A consulta fixa e o rollup associado a `peer_id` permanecem nos pins atuais; configuração real de gateways não foi verificada. [P264](A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
