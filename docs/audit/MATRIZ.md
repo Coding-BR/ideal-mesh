@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P270 qualifica P269: heartbeats periódicos de ambos os peers renovam liveness sem tráfego de aplicação quando entregues bidirecionalmente; o envio é independente, sem eco. Um teste-fonte cobre 40 s de par idle, não combina falhas repetidas de rekey e heartbeats ativos. Possibilidade estática, sem execução; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P270-FIPS-PERIODIC-HEARTBEAT-REKEY-LIVENESS-2026-12-14.md).
+
 P269 qualifica P268 no FIPS `master`: retries podem ocorrer até que o timeout de silêncio configurado vença; então um `Init` atual pode adiar reap por até 30 s e um tick. Frames autenticados renovam liveness; timeout default é 30 s, com valor maior presente em teste-fonte. Interação real não medida. Nenhuma nota ou seleção muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md).
 
 P268 confirma no FIPS `master` SHA `10c95bf` que falha de uma tentativa FMP retorna a `Idle` sem encerrar um link estabelecido; o backoff é limitado, não há teto total de retries, e o epoch atual continua enviando até `hard`. O source não limita o counter antes de `2^32`, mas não prova viabilidade em deployment ou replay explorável. Teste combinado 32-bit permanece pendente; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P268-FIPS-REKEY-RETRY-COUNTER-REACHABILITY-2026-12-14.md).

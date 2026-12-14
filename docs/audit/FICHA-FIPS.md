@@ -126,6 +126,7 @@
 - [P251 — envio de produção e cobertura](../analysis/A00-P251-FIPS-FMP-PRODUCTION-SEND-REKEY-TEST-COVERAGE-2026-12-13.md): `send_frame` chama o mesmo `seal` nos caminhos com worker e inline; testes-fonte não cobrem `diff = 2^32 + 1` em 32 bits.
 - [P268 — tentativas de rekey repetidas](../analysis/A00-P268-FIPS-REKEY-RETRY-COUNTER-REACHABILITY-2026-12-14.md): o prazo de 30s é por tentativa. Quando o link estabelecido permanece, a expiração conserva o epoch e permite novo retry após backoff limitado a `hold`; o source não impõe teto agregado antes de `2^32`. Duração real, interação de peers e replay não foram testados ou medidos.
 - [P269 — reap do shell durante backoff](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md): tentativas podem se repetir enquanto o timeout configurado não venceu; após o limiar, um `Init` atual pode adiar reap por até 30 s e um tick. Frames autenticados renovam liveness. Timeout default de 30 s, configuração maior evidenciada em teste-fonte; interação e alcance até `2^32` não medidos.
+- [P270 — heartbeat idle e rekey](../analysis/A00-P270-FIPS-PERIODIC-HEARTBEAT-REKEY-LIVENESS-2026-12-14.md): cada peer envia heartbeat autenticado a cada 10 s por default; dois lados ativos e bidirecionais podem manter liveness sem dados de aplicação, mesmo durante o backoff. Não há eco e não foi localizada cobertura da combinação com retries seletivamente falhos.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

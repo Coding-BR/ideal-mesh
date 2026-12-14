@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P270)
+
+P270 qualifica P269: heartbeats periódicos default (10 s) são tráfego autenticado de liveness mesmo sem aplicação; cada peer envia o próprio, sem eco. Um teste-fonte simula par idle além do timeout; outro rekey-silent deixa o par remoto sem tick. Nenhum cobre retries falhos com heartbeats recíprocos. Essa interação é possível no shell, mas não foi executada ou medida. Gate A00 PENDENTE. [Relatório](../analysis/A00-P270-FIPS-PERIODIC-HEARTBEAT-REKEY-LIVENESS-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P269)
 
 P269 qualifica P268 pelo lifecycle do shell FIPS: retries podem ocorrer antes do timeout de silêncio configurado; após o limiar, uma tentativa `Init` ativa pode adiar reap por até 30 s, mais o tick seguinte. O timeout default é 30 s e há configuração/teste-fonte com 300 s; frames autenticados renovam liveness. A interação e o alcance até `2^32` não foram medidos. Gate A00 PENDENTE. [Relatório](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md).
