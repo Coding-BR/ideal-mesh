@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Plano de validação comparativa — 14/12/2026 (P292)
+
+P292 transforma P35/P291 em casos e critérios por camada e pin estável, separando FIPS, Freenet e rust-libp2p. O plano exige isolamento, recibos, execução das suites completas e casos de segurança dirigidos; nenhum comando de build/teste foi executado. Gate A00 continua PENDENTE. [P292](../analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
+
 ## Rebaseline de prontidão — 14/12/2026 (P291)
 
 P291 incorpora P266–P290 à fotografia P265. FIPS tem lacunas condicionais de replay ARM32 e teste integrado; Freenet mantém P149 aberto; rust-libp2p ainda tem propostas Relay não integradas nos heads consultados. Proveniência/licenças, testes comparativos, notas, ADR de seleção/fallback e revisão humana continuam pendentes. Nenhum candidato aprovado; Gate A00 PENDENTE. [P291](../analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).

@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P292 define critérios de validação por papel e pin estável, inclusive FIPS ARM32/rekey, Freenet P149 e Relay rust-libp2p. Todos os resultados permanecem pendentes; notas N/D, sem seleção. [P292](../analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
+
 P291 consolida P266–P290: nenhum candidato tem evidência comparativa suficiente para nota ou seleção. FIPS mantém lacunas ARM32/integradas; P149 Freenet segue aberto; Relay rust-libp2p depende de propostas não integradas nas consultas registradas. Proveniência, execução comparativa e revisão humana pendentes. Matriz N/D; Gate A00 PENDENTE. [P291](../analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).
 
 P290 revalida o FIPS `master`: narrowing em `ReplayWindow` continua no head consultado, sem teste ARM32 para o alias acima de `2^32`; CI armv7 executa Clippy da biblioteca. Sem execução local, mudança de nota ou adoção; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).
