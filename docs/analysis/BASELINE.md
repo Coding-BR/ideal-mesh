@@ -36,7 +36,7 @@ A árvore local e a API pública `Coding-BR/ideal-mesh` não mostram `LICENSE`, 
 - O gate A00 está explicitamente **PENDENTE**. As notas da matriz são N/D; não há seleção técnica autorizada nem importação de código upstream.
 - O pacote informa que a ferramenta Rust ainda não foi validada. Neste ambiente, rustc e cargo estão instalados na versão 1.100.1, mas build e testes não foram executados nesta preparação.
 - Não existe Cargo.lock nem arquivo rust-toolchain.toml. Os manifests declaram faixas semver (serde_json = "1" e sha2 = "0.10"), portanto a resolução não está congelada.
-- O workflow local em .github/workflows/architecture.yml executa testes e validações, mas o GitHub recusou seu envio porque a autenticação atual não tem o escopo workflow. O branch público inicial ficará sem esse arquivo até a reautorização; a cópia local foi preservada.
+- Histórico da coleta inicial (11/12/2026): o envio do workflow de arquitetura foi rejeitado pela falta do escopo workflow; o primeiro branch público ficou sem esse arquivo, e a cópia local foi preservada. A rechecagem P338 confirma a publicação posterior.
 - A varredura heurística de nomes e conteúdo não encontrou padrões comuns de chaves ou tokens. Isso não equivale a uma auditoria completa de segredos.
 - Não foi encontrado arquivo de licença. O remoto está sendo criado como público a pedido do proprietário. Não foi encontrado arquivo de licença; visibilidade pública não concede licença de uso. Revisar a licença antes de aceitar contribuições ou publicar releases.
 - O documento PDF v0.9 tem 63 páginas: o adendo A00 abre o arquivo e o restante preserva o histórico v0.8. O Markdown v0.9 continua sendo a referência normativa para esta análise.
@@ -58,3 +58,6 @@ A árvore local e a API pública `Coding-BR/ideal-mesh` não mostram `LICENSE`, 
 
 Não iniciar a etapa 4 por inferência deste baseline. A aprovação humana do gate permanece necessária.
 
+## Rechecagem P338 — workflow de arquitetura no remoto (14/12/2026)
+
+A nota acima descreve a rejeição do envio inicial por falta de escopo, mas o workflow foi publicado depois. Em origin/main, .github/workflows/architecture.yml existe e o blob SHA-1 local/remoto coincide em 7a35b6ce511a2ff6e6f0aa55e1f73c83c4afd227. O arquivo foi publicado em 48c8238 e atualizado em 3268d28. P338 confirma a presença e identidade no remoto, sem consultar execuções atuais do Actions. [Relatório](G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md).

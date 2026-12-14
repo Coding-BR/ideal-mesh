@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Rechecagem G0 — 14/12/2026
+
+- P338 confirma por blob SHA-1 que architecture.yml está publicado e idêntico em origin/main; a ausência descrita pelo baseline ocorreu somente no envio inicial. Nenhuma execução atual do Actions foi consultada. [Relatório](docs/analysis/G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md).
+
 ## Continuidade A00 — 14/12/2026 (sem release)
 - P337 emite duas vezes o unit graph P292 sem build: 796 unidades, 534 packages e features agregadas iguais ao cargo tree; 16 packages mantêm variantes por unidade. O grafo descreve o plano Cargo e não reproduz filtros/execução do Nextest. Sem código ou testes. [Análise](docs/analysis/A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md).
 
