@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P252)
+
+P252 atualiza P212: SBOMs CycloneDX Linux, hashes dos archives, reconciliação documental de licenças e atlas foram produzidos para três perfis selecionados. A cobertura continua parcial; não equivale a parecer legal, revisão integral, build/testes comparativos, interop, benchmark ou validação de runtime. Os pins de release dos SBOMs ficam separados das rechecagens atuais de FIPS `master` e Freenet `main`. Matriz N/D, sem seleção e sem mudança de arquitetura; Gate A00 PENDENTE. [Estado e pendências](../analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P251)
 
 P251 segue o envio de produção do FIPS `master` SHA `10c95bf`: `send_frame` chama `ActivePeer::seal` tanto no caminho com encrypt worker quanto no caminho inline, sem bloquear `Init`/`PendI`/`PendR`; forwarding usa o mesmo envio. Os testes-fonte atuais não contêm vetor `diff = 2^32 + 1` nem teste 32-bit localizado nesta revisão. Sem execução, mudança de dependência ou arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P251-FIPS-FMP-PRODUCTION-SEND-REKEY-TEST-COVERAGE-2026-12-13.md).

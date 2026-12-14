@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 13/12/2026 (P252): SBOMs, checksums, reconciliação documental de source/licenças e atlas cobrem perfis selecionados de FIPS `v0.5.3`, Freenet `v0.2.177` e rust-libp2p `v0.57.1`. Isso amplia o inventário, mas nenhum candidato foi aprovado: validação comparativa de runtime, laboratório, notas, fallback e revisão humana continuam pendentes. [Quadro A00](../analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md).
+
 Atualização de 11/12/2026: há leitura estática parcial, apenas nos commits de release, para FIPS, Freenet e rust-libp2p. Nenhuma auditoria A00 foi concluída, nenhuma nota foi atribuída e nenhuma adoção foi aprovada. Evidências e limites estão em [A00-P0-STATIC-REVIEW](../analysis/A00-P0-STATIC-REVIEW-2026-12-11.md).
 
 | Projeto | Prioridade | Linguagem | Área | Questão de auditoria |

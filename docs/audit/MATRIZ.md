@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P252 atualiza a fotografia P212: inventários SBOM, checksums, reconciliação de arquivos de licença e atlas existem para três perfis Linux. São evidências documentais parciais, sem nota ou aprovação. Faltam revisão legal independente, builds/testes negativos e interoperabilidade controlados, benchmarks/hardware, consolidação por critério e decisão/fallback. [Quadro atualizado](../analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md). Gate A00 PENDENTE.
+
 P251 confirma no FIPS `master` SHA `10c95bf` que o envio de produção, inclusive forwarding, chega a `Rekey::seal` durante ciclo pendente; nenhum gate em `send_frame` interrompe o counter atual. O inventário-fonte de testes não cobre a diferença `2^32 + 1` em `usize` de 32 bits; runtime não foi executado. Sem nota ou arquitetura alterada; Gate A00 PENDENTE. [Relatório](../analysis/A00-P251-FIPS-FMP-PRODUCTION-SEND-REKEY-TEST-COVERAGE-2026-12-13.md).
 
 P250 revalida no FIPS `master` SHA `10c95bf`: o gatilho default de 65.536 frames não interrompe o envio no epoch atual. `seal` mantém a reserva durante `Init`/`PendI`/`PendR` e recusa apenas em `hard`; um counter alto não é excluído se o cutover falhar ou atrasar. A condição segue estática e não medida; o downstream FMP de P249 continua condicional. Sem nota/arquitetura alterada; Gate A00 PENDENTE. [Relatório](../analysis/A00-P250-FIPS-MASTER-REPLAY-REKEY-COUNTER-REACHABILITY-2026-12-13.md).
