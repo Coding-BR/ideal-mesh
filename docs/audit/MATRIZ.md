@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P247 confirma por comparação estática que os 20 arquivos source e seus caminhos em `spin@0.9.9` coincidem com o commit declarado pelo archive. Os artifacts gerados pelo Cargo e a falha original de empacotamento P233 permanecem fora dessa conclusão; dados originais preservados. Nenhuma nota ou arquitetura muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
+
 P246 encontra no Codeberg o SHA exato de `spin@0.9.9`, com pacote e versão confirmados no manifesto da raiz; isso verifica disponibilidade, não equivalência de conteúdo. Os SHAs originais de `rand_core@0.9.5` e `directories@6.0.0` continuam sem recuperação. Nenhum candidato, nota ou arquitetura muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P246-UPSTREAM-PIN-ALTERNATE-REMOTE-TRIAGE-2026-12-13.md).
 
 P245 contextualiza os erros de lock e resolver de P233: versões raiz dos locks de `base256emoji`/`base45` antecedem os manifests, enquanto três archives incluem locks com dependências hoje yanked. `archive_vcs_dirty=absent` foi preenchido em falhas antes da leitura do `.crate`, então não confirma o estado dirty do archive. Nenhuma comparação foi promovida e nenhuma nota muda; sem mudança de arquitetura, Gate A00 PENDENTE. [Relatório](../analysis/A00-P245-CARGO-LOCK-AND-YANKED-RESOLUTION-TRIAGE-2026-12-13.md).

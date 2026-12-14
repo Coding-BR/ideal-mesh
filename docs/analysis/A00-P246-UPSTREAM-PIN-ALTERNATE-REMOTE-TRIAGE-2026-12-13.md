@@ -24,6 +24,6 @@ O resultado inicial P232 descreve fielmente o conjunto de remotes consultado naq
 
 ## Conclusão e continuidade
 
-Dos três pins, um agora tem objeto e manifesto de raiz confirmados em um remote alternativo; dois seguem sem recuperação. A existência de um SHA acessível não demonstra que os arquivos fonte do archive sejam iguais aos arquivos do commit. A próxima verificação desse caso deve comparar os membros do archive `spin-0.9.9.crate` com a árvore exata do Codeberg pelas regras de comparação P233, sem publicar novo pin. Para `rand_core` e `directories`, permanece necessária uma cópia pública do SHA original ou evidência equivalente, sem selecionar substitutos.
+Dos três pins, um agora tem objeto e manifesto de raiz confirmados em um remote alternativo; dois seguem sem recuperação. P247 comparou os membros source do archive `spin-0.9.9.crate` à árvore exata do Codeberg e encontrou caminhos e conteúdos coincidentes. Essa verificação estática não altera o resultado do comando de empacotamento P233 nem cobre os artifacts gerados. Para `rand_core` e `directories`, permanece necessária uma cópia pública do SHA original ou evidência equivalente, sem selecionar substitutos. [P247](A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
 
 P231/P232/P233 e seus CSVs/hashes permanecem preservados; nenhum status foi reescrito. Sem mudança de dependência, seleção, snapshot ou arquitetura. Notas N/D e Gate A00 PENDENTE.

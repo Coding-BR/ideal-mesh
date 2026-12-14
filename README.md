@@ -17,7 +17,7 @@
 - docs/analysis/A00-P230-CARGO-EVIDENCE-RECONCILIATION-2026-12-13.md: reconciliação reproduzível de hashes de archives e caminhos legais P219/P220 por pacote/perfil.
 - docs/analysis/A00-P231-CARGO-ARCHIVE-SOURCE-PINS-2026-12-13.md: extração verificável de `.cargo_vcs_info.json` nos 650 archives e confronto com pins do P225.
 - docs/analysis/A00-P232-UPSTREAM-PIN-AVAILABILITY-2026-12-13.md: disponibilidade pontual dos 664 commits/caminhos P225 nos repositórios consultados naquela rodada; P246 recupera depois o SHA de `spin` no Codeberg.
-- docs/analysis/A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.md: reproduz archives Cargo dos pins upstream e registra matches, divergências de manifests e limitações de empacotamento.
+- docs/analysis/A00-P233-CARGO-UPSTREAM-CONTENT-COMPARISON-2026-12-13.md: reproduz archives Cargo dos pins upstream e registra matches, divergências de manifests e limitações de empacotamento; P247 fecha a comparação estática source de `spin@0.9.9`.
 - docs/analysis/A00-P234-SUBMODULE-CARGO-ARCHIVE-RECONCILIATION-2026-12-13.md: reconcilia sete conjuntos de arquivos vendorizados com os gitlinks fixados nos commits upstream.
 - docs/analysis/A00-P235-RESIDUAL-CARGO-ARCHIVE-MEMBERSHIP-2026-12-13.md: reavalia os oito pins restantes; os arquivos comuns coincidem, mas diferenças de membros ainda impedem equivalência completa.
 - docs/analysis/A00-P236-RING-TRACING-ARCHIVE-EXTRA-FILES-2026-12-13.md: correlaciona os arquivos extras de `ring` ao modo documentado de geração e o caso de `tracing` a um issue upstream aberto.
@@ -31,6 +31,7 @@
 - docs/analysis/A00-P244-CARGO-PACKAGE-WORKSPACE-DEFAULT-MEMBERS-2026-12-13.md: rastreia três erros de dependência `path` aos membros default selecionados implicitamente por P233; não reempacota os crates nem promove equivalência.
 - docs/analysis/A00-P245-CARGO-LOCK-AND-YANKED-RESOLUTION-TRIAGE-2026-12-13.md: compara dois locks antigos e três falhas de resolver por versões yanked; corrige a leitura de metadata dirty ausente nos erros P233 sem alterar os CSVs.
 - docs/analysis/A00-P246-UPSTREAM-PIN-ALTERNATE-REMOTE-TRIAGE-2026-12-13.md: recupera o SHA exato de `spin@0.9.9` no Codeberg; `rand_core` e `directories` continuam indisponíveis e nenhum archive é promovido a equivalente.
+- docs/analysis/A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md: compara 20 arquivos source e todos os caminhos do archive `spin@0.9.9` ao commit pinado, sem alterar os dados originais P233.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.
