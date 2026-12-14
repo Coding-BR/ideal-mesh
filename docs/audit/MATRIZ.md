@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P285 confirma no source e no job v0.2.177 que os binários Windows são protegidos por Authenticode fail-closed, incluindo quando OpenSSL está ausente no instalador; a assinatura híbrida `.sigset` ainda não é consumida por `install.ps1`. P149 segue aberto para bootstrap. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).
+
 P284 confirma por source que recovery depende de procedimento manual, com validação em três versões e preflight explícito; o run v0.2.177 não o exerceu e pulou o artefato manual. O runbook não documenta como obter/autenticar o signer offline; custódia, critérios para cortar versões antigas e configuração real de secrets/protected refs permanecem pendentes. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md).
 
 P283 confirma, pelos logs públicos da v0.2.177, o sigset produzido e verificado antes da publicação pelo binário novo, predecessor v0.2.176 e primeiro release híbrido v0.2.172; o canário de autoatualização também passou. Isso não comprova custódia offline da recuperação nem fecha o bootstrap sem sigset. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P283-FREENET-HYBRID-SIGSET-SIGNING-AND-COMPATIBILITY-GATE-2026-12-14.md).

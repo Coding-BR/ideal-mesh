@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P285)
+
+P285 reavalia o bootstrap PowerShell Windows: sem OpenSSL 3+, a assinatura Ed25519 do manifesto não é verificada, mas os executáveis extraídos continuam sujeitos a Authenticode fail-closed; o job da v0.2.177 assinou e validou os dois arquivos no runner Windows. `install.ps1` não consome `.sigset`, então P149 continua aberto para o bootstrap híbrido. Gate A00 PENDENTE. [Relatório](../analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P284)
 
 P284 encontra documentação detalhada, mas não automação nem execução observada do recovery offline. O run público v0.2.177 pulou o artefato unsigned de recuperação; o procedimento exige assinatura offline, validação com binário novo, predecessor e híbrido mais antigo e preflight manual antes de publicar. O runbook não fixa como obter/autenticar o signer offline; custódia efetiva não foi verificada, o limiar para elevar PQ_SIGNING_FIRST_VERSION permanece indefinido e a configuração de secrets/protected refs não foi consultada. Gate A00 PENDENTE. [Relatório](../analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md).
