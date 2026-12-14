@@ -2,20 +2,24 @@
 
 Data: 11/12/2026.
 
+## Rebaseline de pins — P307, 14/12/2026
+
+A tabela abaixo preserva P25 como fotografia histórica: o SBOM Freenet foi coletado em `v0.2.176` e no host Windows→Linux. Para a primeira execução futura, usar os pins P292: FIPS `v0.5.3`, Freenet `v0.2.177` (`725d894a545d5c80abed12f53253413d800f336f`) e rust-libp2p `v0.57.1`. P217 fornece o perfil Freenet nativo Linux. Entre `.176` e `.177`, os triples dos workflows/toolchain consultados coincidem, mas os arquivos mudaram; revisar comandos e scripts no pin `.177`. [P307](A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md) · [Plano P292](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
+
 ## Rechecagem da opção Docker — P306, 14/12/2026
 
 A documentação oficial do Docker descreve `--network none` como namespace isolado com loopback; a rede normal do Docker Desktop usa o backend no host para conexões externas. Isso oferece uma opção de contenção para avaliação futura, mas não substitui digest de imagem, cache pré-carregado, mounts controlados, ausência de credenciais/socket e política de egress host/VM. O host atual não foi aceito como laboratório: a política efetiva de egress do host não foi validada e nenhuma regra foi alterada; nenhum contêiner/candidato foi iniciado. [P306](A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md) · [Docker `none`](https://docs.docker.com/engine/network/drivers/none/) · [Rede Docker Desktop](https://docs.docker.com/desktop/features/networking/).
 
 ## Objetivo e estado
 
-Converter as matrizes declaradas pelos três candidatos e os achados P29–P34 em uma proposta reproduzível de bancada isolada. Escopo documental: nenhum build, script, teste ou candidato foi executado. A primeira rodada planejada cobre somente os três perfis Linux P25; os alvos adicionais permanecem separados por projeto e não são evidência de compatibilidade.
+Converter as matrizes declaradas pelos três candidatos e os achados P29–P34 em uma proposta reproduzível de bancada isolada. Escopo documental: nenhum build, script, teste ou candidato foi executado. A primeira rodada futura cobre Linux x86_64 nativo com os pins P292; P25 permanece como inventário histórico, e os alvos adicionais continuam separados por projeto e não são evidência de compatibilidade.
 
-## Matriz derivada de P25 e dos workflows fixados
+## Matriz histórica derivada de P25 e dos workflows fixados
 
-| Candidato / perfil de referência | Host → alvo no P25 | Alvos adicionais declarados nas fontes fixadas | Leitura para a bancada |
+| Candidato / perfil histórico P25 | Host → alvo no P25 | Alvos adicionais declarados nas fontes históricas fixadas | Leitura para a bancada |
 |---|---|---|---|
 | FIPS `v0.5.3`, defaults | Linux x86_64 → `x86_64-unknown-linux-gnu` | CI nativo em Linux x86_64, Linux ARM64, macOS e Windows; pacote macOS para `aarch64-apple-darwin` e `x86_64-apple-darwin`; Android via Linux com `aarch64-linux-android` e `armv7-linux-androideabi`; OpenWrt musl para `aarch64-unknown-linux-musl` e `x86_64-unknown-linux-musl`. | Primeiro perfil P25. A CI principal usa build nativo no runner Windows sem declarar um `--target`; não assumir uma tripla além da que o runner/toolchain efetivamente fornece. Android e OpenWrt exigem SDK/toolchain por alvo. |
-| Freenet `v0.2.176`, defaults | Linux x86_64 → `x86_64-unknown-linux-gnu` | Linux musl `x86_64-unknown-linux-musl` em `ubuntu-24.04`; `aarch64-unknown-linux-musl` em runner ARM64; `aarch64-apple-darwin` nativo ARM64 e `x86_64-apple-darwin` cross em macOS; `x86_64-pc-windows-msvc`; `wasm32-unknown-unknown` declarado no toolchain. | Primeiro perfil P25. Separar musl, Windows e WASM: compilador C, plataforma e recursos diferem. O workflow Freenet constrói `freenet` e `fdev` em invocações distintas para evitar unificação da feature `testing`. |
+| Freenet `v0.2.176`, defaults (pin P25 histórico) | Linux x86_64 → `x86_64-unknown-linux-gnu` | Linux musl `x86_64-unknown-linux-musl` em `ubuntu-24.04`; `aarch64-unknown-linux-musl` em runner ARM64; `aarch64-apple-darwin` nativo ARM64 e `x86_64-apple-darwin` cross em macOS; `x86_64-pc-windows-msvc`; `wasm32-unknown-unknown` declarado no toolchain. | Perfil P25 histórico. A execução futura usa `v0.2.177` nativo Linux conforme P217 e os workflows daquele pin; não reaproveitar o BOM cruzado nem presumir equivalência de steps. |
 | rust-libp2p `v0.57.1`, sem defaults, `noise,quic` | Linux x86_64 → `x86_64-unknown-linux-gnu` | CI declara checks para `wasm32-unknown-unknown`, `wasm32-unknown-emscripten`, `wasm32-wasip1`, `x86_64-apple-darwin` e `x86_64-pc-windows-msvc`. | Primeiro perfil P25, com combinação exata de features. A matriz cross do workflow usa `--all-features`, portanto não valida por si só o perfil P25 `noise,quic`. |
 
 As linhas adicionais representam declarações YAML/manifests nos SHAs P25; não consultamos resultados de jobs nem provamos que executaram ou passaram. Alvos de workflows de release/empacotamento não viram requisitos Ideal Mesh automaticamente. A bancada normativa também pede Linux ARM64 físico, Android em hardware e LAN sem WAN; emulação ou cross-compilação não comprova esses cenários.

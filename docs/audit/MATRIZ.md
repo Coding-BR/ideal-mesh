@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; triagem parcial registrada até P306
+# Matriz de avaliação — notas N/D; triagem parcial registrada até P307
+
+P307 separa o perfil P25 histórico dos pins da primeira rodada: FIPS `v0.5.3`, Freenet `v0.2.177` e rust-libp2p `v0.57.1`. O Freenet usa P217 nativo Linux; workflows `.176`/`.177` têm os mesmos triples declarados, mas blobs distintos. Isso prepara a referência, sem validar bancada ou candidato. [P307](../analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md).
 
 P306 identifica Docker Desktop como opção potencial para executar um contêiner com `--network none`, mas não considera o host pronto: egress do backend/host, digest da imagem e limites de mounts ainda precisam de validação. Nenhum candidato foi executado; P35 e Gate A00 seguem pendentes. [P306](../analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md).
 

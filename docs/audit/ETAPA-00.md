@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Pins para a primeira rodada P35 — 14/12/2026 (P307)
+
+P307 confirma que Freenet `v0.2.176` é o pin histórico P25; a release mais recente consultada é `v0.2.177`, já com SBOM nativo em P217. FIPS `v0.5.3` e rust-libp2p `v0.57.1` seguem latest. A futura rodada usa os pins P292 e Linux x86_64; bancada permanece sem validação, matriz N/D e Gate A00 PENDENTE. [P307](../analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p307-p35-current-pin-rebaseline-2026-12-14.md).
+
 ## Opção de isolamento para P35 — 14/12/2026 (P306)
 
 P306 identifica Docker `--network none` como contenção potencial de um contêiner, com loopback, e distingue isso da rede normal Docker Desktop via backend/host. Ainda faltam validação de egress, digest de imagem e mounts; nenhuma regra ou imagem foi alterada, e nenhum contêiner/candidato foi iniciado. P35 não está pronto; matriz N/D e Gate A00 PENDENTE. [P306](../analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p306-p35-docker-desktop-isolation-review-2026-12-14.md).

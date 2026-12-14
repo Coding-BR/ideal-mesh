@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P307 preserva o SBOM Freenet `v0.2.176` como histórico P25 e aponta `v0.2.177`/P217 para a futura bancada nativa Linux; os outros pins P292 seguem latest. Nenhum candidato foi executado ou selecionado. [Análise](docs/analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md).
 - P306 delimita `--network none` do Docker Desktop como opção de contenção por contêiner, sem substituir os requisitos de P35 para digest, egress do host/backend e mounts. A bancada não foi executada nem declarada pronta. [Análise](docs/analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md).
 - P305 incorpora P301–P304 à matriz sem alterar notas: a cobertura recente refina P292-FRE-03, mas o workspace não tem runtime próprio e a integração depende de Gate A00/ADR. Os três candidatos seguem N/D e sem seleção. [Análise](docs/analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md).
 - P304 confirma que o workspace próprio ainda contém apenas a ferramenta de governança, sem daemon, cliente Freenet, contratos de aplicação ou cifra. Os critérios integrados de P292-FRE-03 ficam condicionados à decisão Gate A00/ADR e à futura implementação; nenhum candidato foi selecionado. [Análise](docs/analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md).

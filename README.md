@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md: preserva P25 como histórico e fixa os pins P292 para a futura primeira rodada da bancada.
 - docs/analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md: documenta `--network none` como opção condicionada para P35; o host não foi aceito como laboratório e nada foi executado.
 - docs/analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md: atualiza a matriz após P301–P304; Gate A00, notas e seleção continuam pendentes.
 - docs/analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md: confirma que o workspace atual só contém a ferramenta de governança; validação de aplicação de P292-FRE-03 depende da decisão A00 e de implementação futura.
