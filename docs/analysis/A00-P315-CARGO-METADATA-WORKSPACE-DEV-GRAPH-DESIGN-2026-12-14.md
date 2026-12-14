@@ -65,3 +65,7 @@ P324 mediu 1.856 linhas `dep_kinds` no `resolve` Linux; a chave por Package IDs 
 ## Contrato proposto do sidecar — P325
 
 P325 propõe schema v1 com seleção Cargo, hashes, roots/BOMs, Package IDs, features por pacote e edges agrupadas por destino/kind/target com declarações preservadas. O atlas validaria closures por root e a igualdade entre a projeção de edges e dependsOn. P315 não considera resolvida a origem exata de features workspace/exclusion/dev; semver, cfg, CLI multi-root e schema formal também permanecem pendentes. [P325](A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md).
+
+## Reconciliação de features — P326
+
+P326 comparou a saída real `cargo tree -f "{p} {f}"` com o metadata no pin Freenet/Cargo 1.95.0. No alvo Linux, 25/534 chaves têm features adicionais no metadata; `--no-dedupe` e remover a exclusão mantêm as mesmas 25, e a visão `--target all` ainda deixa 10. A origem de `resolved_features` continua sem prova; as listas solicitadas na CLI, observadas no tree e registradas pelo metadata devem continuar separadas no contrato. [P326](A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md).

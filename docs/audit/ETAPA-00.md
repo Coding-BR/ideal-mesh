@@ -932,3 +932,7 @@ P324 verificou no metadata Linux P321 que 1.856 relações resolvidas têm chave
 ## Atualização do estado — 14/12/2026 (P325)
 
 P325 propôs contrato v1 para sidecar com seleção, cfg, hashes, Package IDs, features, edges e declaração por proveniência, mais regras de validação CycloneDX/atlas. Ainda falta provar a origem das features na seleção workspace com exclusões/dev, avaliar parser Cargo-compatible, definir CLI multi-root e formalizar schema. Nenhum código, teste, dependência ou snapshot foi alterado; P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P326)
+
+P326 comparou a lista de features da árvore Cargo com o metadata real do Freenet P292. Em 534 pacotes do alvo Linux, 25 diferem e todos trazem features adicionais no metadata; desativar deduplicação e remover a exclusão não alteram o resultado. A comparação `--target all` reduz o delta a 10, mas não confirma paridade. `resolved_features` segue sem fonte validada; nenhum build, teste ou código foi executado/alterado. Container WSL2 não é aceite para P35 e Gate A00 segue pendente. [Relatório](../analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md) · [Registro](../changes/a00-p326-cargo-tree-resolved-feature-reconciliation-2026-12-14.md).
