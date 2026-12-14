@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rebaseline de prontidão — 14/12/2026 (P291)
+
+P291 incorpora P266–P290 à fotografia P265. FIPS tem lacunas condicionais de replay ARM32 e teste integrado; Freenet mantém P149 aberto; rust-libp2p ainda tem propostas Relay não integradas nos heads consultados. Proveniência/licenças, testes comparativos, notas, ADR de seleção/fallback e revisão humana continuam pendentes. Nenhum candidato aprovado; Gate A00 PENDENTE. [P291](../analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).
+
 ## Rechecagem ARM32 anti-replay — 14/12/2026 (P290)
 
 No FIPS `master` `10c95bf451af0ee4115f55a8a126242eec0b91aa`, o narrowing de counters antes da comparação continua no source e falta um teste da sequência acima de `2^32`. O CI desse SHA passou; o job armv7 executou Clippy da biblioteca, sem teste de replay em runtime. P205/P211 permanecem pertinentes; sem alteração de nota, matriz ou adoção. Gate A00 PENDENTE. [P290](../analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).

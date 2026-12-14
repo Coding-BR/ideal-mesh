@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md: consolida P266–P290; os três candidatos seguem sem validação comparativa, notas ou seleção e o Gate A00 permanece pendente.
 - docs/analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md: revalida o narrowing da replay window no FIPS `master`; CI passou, mas ARMv7 só roda Clippy. Sem teste runtime 32-bit, mudança de nota ou adoção.
 - docs/analysis/A00-P289-PUBLIC-REPO-LICENSING-DECISION-2026-12-14.md: verifica que o repositório público segue sem licença detectada e compara opções sem selecionar termos em nome do titular.
 - docs/analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md: oito critérios observáveis para fechar P149; Unix, Windows, release, compatibilidade e deploy seguem com pendências explícitas.
