@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P365): a regra do purge idle FIPS mede last_activity nos dois pins, mas o release recebe timestamps de SystemTime/Unix ms e o master de relógio monotônico. Ajustes do relógio civil podem alterar o prazo apenas no release, por consequência estática sem reprodução. Notas e seleção não mudam. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P364): no FIPS v0.5.3 e no master fixado em P360–P363, a expiração idle de sessão estabelecida mede last_activity de aplicação. rekey_completed_ms do release envelhece apenas o slot pending; as fontes dirigidas mantêm purge e transições de rekey em testes separados. Sem execução, falha demonstrada, nota ou seleção. [P364](../analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md).
 
 Atualização de 14/12/2026 (P363): no FIPS `master`, purge idle e rekey têm testes-fonte separados, sem o cenário combinado removido em P362. O teste removido usava dois nós in-process, não versões de binário diferentes. É uma lacuna de cobertura, não falha observada; release `v0.5.3` e seleção não mudam. [P363](../analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md).

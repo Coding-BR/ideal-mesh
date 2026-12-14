@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P364
+# Matriz de avaliação — notas N/D; revisão documental até P365
+
+P365 qualifica P364: FIPS release e master observam last_activity no purge, mas seus relógios diferem. Um salto de SystemTime pode afetar o release; HostClock monotônico do master não segue o relógio civil. Efeito não reproduzido; sem nota ou seleção. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md).
 
 P364 confirma nos pins fixados que FIPS v0.5.3 e master usam a mesma regra de purge por last_activity de aplicação; o timestamp release para rekey pending é separado. A cobertura localizada não combina purge idle com a sequência rekeyada. Sem falha demonstrada, execução, nota ou seleção. [P364](../analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md).
 

@@ -5,7 +5,9 @@
 
 ## Arquivos principais
 
-- docs/analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md: compara o purge idle do release FIPS v0.5.3 e do master; ambos usam last_activity de aplicação, e rekey_completed_ms é restrito ao estado pending.
+- docs/analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md: qualifica P364: o release usa relógio civil no purge idle; o master usa tempo monotônico.
+
+- docs/analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md: compara a origem de atividade do purge idle nos pins release e master; P365 qualifica a diferença entre os relógios usados.
 
 - docs/analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md: delimita a cobertura restante após a remoção do teste integrado idle/rekey no branch FIPS `master`.
 - docs/analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md: revisa a reversão do timeout pós-rekey no branch FIPS `master`; não reavalia cobertura integral nem o pin release.

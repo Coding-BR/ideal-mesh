@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P365): o release v0.5.3 alimenta last_activity e purge idle com SystemTime/Unix ms; o master b3f8910 usa SessionInstant/HostClock monotônico. Recuo do relógio pode adiar a expiração no release via saturating_sub; avanço pode antecipá-la. Consequência estática, sem reprodução ou mudança de nota/seleção. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P364): no pin release v0.5.3 e no master b3f8910, purge_idle_sessions remove sessões estabelecidas pelo tempo desde last_activity de aplicação. rekey_completed_ms do release mede envelhecimento de um slot pending, não atividade do sweep. Os testes-fonte dirigidos cobrem purge e rekey separadamente; não houve execução e nenhuma nota ou seleção mudou. [P364](../analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md).
 
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.

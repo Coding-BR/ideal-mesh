@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Domínio do relógio no timeout idle FIPS — 14/12/2026 (P365)
+
+P365 qualifica P364: ambos os pins expiram por last_activity de aplicação, mas o release usa SystemTime em Unix ms e o master usa HostClock monotônico. No release, avanço pode antecipar purge e recuo pode adiá-lo; consequência estática, não reproduzida. Sem mudança de nota ou seleção; P35 e Gate A00 pendentes. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p365-fips-session-idle-clock-domain-recheck-2026-12-14.md).
+
 ## Semântica idle/rekey do release FIPS v0.5.3 — 14/12/2026 (P364)
 
 Nos SHAs fixados, o release v0.5.3 e o master b3f8910 usam last_activity de aplicação no purge idle. rekey_completed_ms existe no release para envelhecer um estado pending, mas não altera o sweep. Testes do purge e do rekey aparecem separados nas fontes dirigidas; a lacuna não demonstra falha. Sem alteração de nota ou seleção; P35 e Gate A00 pendentes. [P364](../analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md) · [Registro](../changes/a00-p364-fips-v053-vs-master-idle-rekey-semantics-2026-12-14.md).
