@@ -36,6 +36,10 @@ Os logs registram os archives Nextest 0.9.143 (FIPS) e 0.9.152 (Freenet), com SH
 
 O gerador atual não registra features resolvidas por pacote e seu `cargo metadata` não recebe flags do perfil; `cargo tree` imprime `{p}` e inclui apenas normal/build. Em P35, as features devem vir da mesma seleção roots/exclusions do workspace e ficar separadas das features pedidas, com edge kinds/targets no sidecar. `cargo tree` aproxima `cargo test`, sem garantir grafo exato de compilação; revisar comportamento no Cargo fixado. Nenhuma implementação ou coleta ocorreu, cobertura SBOM do gerador não existe e P35/Gate A00 seguem pendentes. [P318](../analysis/A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md) · [Registro](../changes/a00-p318-sbom-workspace-feature-provenance-gap-2026-12-14.md).
 
+## Limite da união de árvores por kind — 14/12/2026 (P319)
+
+No FIPS pinado, Cargo 1.94.1 mostra que `normal,build` + `dev` omite 20 packages; no Freenet, Cargo 1.95.0 e a seleção `--workspace --exclude` omitem 52. As duas uniões também perdem features vistas na árvore combinada. Metadata Freenet lista 19 membros, contra 18 roots da seleção tree; os kinds/targets ainda não foram reconciliados. Coletas em Windows→Linux não provam host Linux nativo nem os targets exatos compilados por Nextest. Nenhum build ou teste; Gate A00 e aceite P35 pendentes. [P319](../analysis/A00-P319-CARGO-TREE-EDGE-KIND-UNION-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p319-cargo-tree-edge-kind-union-recheck-2026-12-14.md).
+
 ## Evidência de egress do host — 14/12/2026 (P309)
 
 Os perfis Firewall `Domain`/`Private`/`Public` têm saída padrão `Allow`; três regras de bloqueio incluem uma regra externa ampla, mas o push GitHub desta sessão também teve sucesso e o caminho não foi explicado. Não há evidência coerente do egress efetivo; host não aceito. Nenhuma regra foi alterada nem sonda de rede/candidato/teste/build foi executado. Matriz N/D e Gate A00 PENDENTE. [P309](../analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p309-p35-windows-firewall-egress-review-2026-12-14.md).

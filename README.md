@@ -15,6 +15,7 @@
 - docs/analysis/A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md: desenha coleta dev/workspace por Package ID, sidecar para edge kinds e entrada variável de atlas, sem alterar os perfis legados.
 - docs/analysis/A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md: identifica as versões/hashes observados em um job FIPS (0.9.143) e um Freenet (0.9.152); workflows ainda usam `latest`, com ressalva de segurança para `--rerun`.
 - docs/analysis/A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md: identifica que o SBOM atual não registra features resolvidas por dependência nem aplica a seleção exata do workspace; especifica proveniência adicional antes de implementar P315.
+- docs/analysis/A00-P319-CARGO-TREE-EDGE-KIND-UNION-RECHECK-2026-12-14.md: Cargo 1.94.1/1.95.0 mostra que unir árvores `normal,build` e `dev` perde 20 pacotes no FIPS e 52 no Freenet; atualiza P315 para começar pela árvore combinada.
 - docs/analysis/A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md: identifica que CI não fixa a versão/hash do Nextest; P35 offline precisa pré-posicionar o binário e registrar config/filtros.
 - docs/analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md: a política do Firewall do Windows e o push GitHub observado não comprovam isolamento de saída; P35 permanece sem host aceito.
 - docs/analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md: completa o delta P35 dos workflows Freenet .177; separa self-test sintético, interoperabilidade Docker com rede e timeout do canário, sem declarar CI aprovada.

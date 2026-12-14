@@ -14,6 +14,10 @@ Cargo metadata expõe Package IDs, `dep_kinds` e features; `cargo tree` expõe a
 
 A inspeção do gerador revela que metadata é invocado sem flags de feature/plataforma, `cargo tree` fixa normal/build e imprime só `{p}`, e o CycloneDX não registra features ativas nos componentes. Para o perfil P35, separar flags solicitados de features por pacote observadas sob a seleção Cargo, guardar kinds/targets no sidecar e não chamar a saída do tree de grafo exato de unidades compiladas: o Cargo Book a descreve como aproximação de `cargo test`. Reconciliar no Cargo 1.94.1/1.95.0 usado pelos pins, pois metadata não aplica `--exclude`. Sem código ou teste; nem saída de candidato foi gerada. [P318](A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md).
 
+## Adendo P319 — árvore dev combinada nos Cargos dos pins
+
+Nos commits FIPS/Freenet fixados, coletas offline/locked com Cargo 1.94.1/1.95.0 compararam a árvore combinada `normal,build,dev` com a união de `normal,build` e `dev`. FIPS: 326 contra 306 chaves `name@version`, 20 ausentes e cinco divergências de feature. Freenet: 537 contra 485, 52 ausentes e 15 divergências. Metadata Freenet lista 19 membros, enquanto a seleção tree P292 exclui um e emite 18 roots. Isso refuta usar a união filtrada como closure/feature set. Host Windows→alvo Linux e mapeamento metadata por target/kind continuam sem reconciliação completa; não houve build/teste nem validação Linux nativa. [P319](A00-P319-CARGO-TREE-EDGE-KIND-UNION-RECHECK-2026-12-14.md).
+
 ## Adendo P316 — fixação da ferramenta Nextest
 
 Nos dois pins, a CI instala Nextest por action, mas não declara a versão/hash do executável. FIPS fixa a action por SHA; Freenet usa `@v2`. Os perfis `.config/nextest.toml` aplicam retries/timeouts e grupos próprios, portanto o recibo P35 precisa de binário pré-posicionado com versão/SHA, hash da configuração e comando/filtros; não basta o Cargo.lock. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).
