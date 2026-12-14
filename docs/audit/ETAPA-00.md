@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Telemetria e egress no Freenet v0.2.177 — 14/12/2026 (P303)
+
+P303 confirma na CI do SHA pinado testes de precedência da configuração e do worker OTLP contra sink HTTP loopback. `prod_release_binary_emits_telemetry` verifica apenas a decisão de não suprimir, sem executar exportação pelo caminho de produção. Não há evidência de egress restrito, sink integrado no binário release ou deployment do collector; TOML compartilhado inválido permanece limite conhecido. O default central segue `true` e exige decisão contra G1; probes continuam separadas. Nenhum teste/build/tráfego foi iniciado localmente; matriz N/D e Gate A00 PENDENTE. [P303](../analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md).
+
 ## GET multi-peer e churn no Freenet v0.2.177 — 14/12/2026 (P302)
 
 P302 mapeia retries entre peers, recuperação de rota/stream, partição/heal e churn na suíte de simulação do pin. A CI `Simulation` ligada ao SHA passou: 332 testes executados/aprovados, 11.675 ignorados pelo filtro. O GET sob churn severo (100 nós, perda/latência/crash) está em `nightly_tests`, fora da CI de release, e apenas registra a taxa sem limite mínimo; crash/recover de simulação bloqueia mensagens, sem reiniciar processo. Refinar P292-FRE-03 com cenário de app, readback pós-rejoin e SLO pré-aprovado. Nenhum teste foi executado localmente; matriz N/D e Gate A00 PENDENTE. [P302](../analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md).
