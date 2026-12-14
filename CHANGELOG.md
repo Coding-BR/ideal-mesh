@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P305 incorpora P301–P304 à matriz sem alterar notas: a cobertura recente refina P292-FRE-03, mas o workspace não tem runtime próprio e a integração depende de Gate A00/ADR. Os três candidatos seguem N/D e sem seleção. [Análise](docs/analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md).
 - P304 confirma que o workspace próprio ainda contém apenas a ferramenta de governança, sem daemon, cliente Freenet, contratos de aplicação ou cifra. Os critérios integrados de P292-FRE-03 ficam condicionados à decisão Gate A00/ADR e à futura implementação; nenhum candidato foi selecionado. [Análise](docs/analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md).
 - P303 confirma no SHA fixado testes CI de precedência da configuração e exportação OTLP para sink loopback, mas o teste de produção só verifica a decisão de supressão. Egress, integração do binário release, TOML compartilhado inválido, deployment do collector e decisão do default permanecem pendentes. [Análise](docs/analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md).
 - P302 confirma cobertura simulada de multi-peer, partição/heal e recuperação de estado no pin Freenet v0.2.177; a CI Simulation passou 332 testes. O GET sob churn severo é nightly diagnóstico e não aplica limiar de sucesso. P292-FRE-03 exige critério de aplicação/SLO e readback pós-rejoin. [Análise](docs/analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md).

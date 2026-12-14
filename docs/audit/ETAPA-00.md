@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rebaseline da matriz — 14/12/2026 (P305)
+
+P305 incorpora P301–P304 à matriz central: cobertura upstream Freenet foi refinada, mas não demonstra comportamento do Ideal Mesh, cujo workspace ainda não tem runtime. FIPS, Freenet e rust-libp2p continuam sem nota ou seleção; os critérios de aplicação dependem de Gate A00/ADR e implementação posterior. Sem reconsulta aos candidatos, teste ou build. [P305](../analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p305-gate-matrix-rebaseline-2026-12-14.md).
+
 ## Fronteira do runtime Ideal Mesh — 14/12/2026 (P304)
 
 O workspace atual contém apenas `mesh-architecture`, ferramenta de governança Rust; os 21 nós do snapshot v0.9 seguem `planned`. Não há daemon, cliente Freenet, contrato de aplicação ou cifra próprios para executar P292-FRE-03. Seus critérios integrados ficam condicionados à conclusão do Gate A00, ADR de seleção e implementação futura; não são lacuna de testes de um app já existente. Sem mudança de arquitetura, nota ou seleção. Nenhum teste/build executado; matriz N/D e Gate A00 PENDENTE. [P304](../analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md) · [Registro de mudança](../changes/a00-p304-ideal-mesh-runtime-boundary-2026-12-14.md).

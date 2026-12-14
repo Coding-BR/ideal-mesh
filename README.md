@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md: atualiza a matriz após P301–P304; Gate A00, notas e seleção continuam pendentes.
 - docs/analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md: confirma que o workspace atual só contém a ferramenta de governança; validação de aplicação de P292-FRE-03 depende da decisão A00 e de implementação futura.
 - docs/analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md: confirma testes upstream de precedência e worker com sink loopback; caminho release integrado, política de egress, TOML inválido e decisão sobre default continuam pendentes.
 - docs/analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md: mapeia testes simulados GET/churn no pin v0.2.177 e confirma 332 testes na seleção Simulation da CI; o GET de alta churn é nightly diagnóstico, sem limiar mínimo.

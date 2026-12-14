@@ -1,4 +1,10 @@
-# Matriz de avaliação — notas N/D; triagem parcial registrada
+# Matriz de avaliação — notas N/D; triagem parcial registrada até P305
+
+P304 confirma que o workspace Ideal Mesh contém apenas a ferramenta `mesh-architecture`; os 21 nós do snapshot v0.9 seguem `planned`. Os testes de aplicação de P292-FRE-03 dependem de seleção por Gate A00/ADR e implementação futura. Sem nota ou candidato selecionado. [P304](../analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md).
+
+P303 confirma CI upstream para precedência de configuração e exportação do worker Freenet a sink HTTP loopback. Não há evidência de controle de egress, collector implantado ou caminho release integrado; default de telemetria continua decisão G1 pendente. Não é cobertura do Ideal Mesh. [P303](../analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md).
+
+P302 registra 332 testes aprovados na seleção Simulation do pin Freenet; GET sob churn severo é nightly diagnóstico sem limiar de sucesso. P301 confirma que o estado de contrato continua público nos caminhos examinados. São refinamentos de P292-FRE-03, não evidência comparativa ou de privacidade da aplicação. Notas N/D e Gate A00 PENDENTE. [P302](../analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md) · [P301](../analysis/A00-P301-FREENET-V02177-CONTRACT-STATE-READ-ACCESS-RECHECK-2026-12-14.md).
 
 P300 registra que `Test libp2p` passou no run do pin em all-features e build sem features, mas o perfil exato Noise+QUIC não foi declarado; os testes de transporte interop foram pulados porque as imagens falharam no build. Sem resultado de interop do produto, nota ou seleção; Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
 
