@@ -14,6 +14,10 @@ Cargo metadata expõe Package IDs, `dep_kinds` e features; `cargo tree` expõe a
 
 Nos dois pins, a CI instala Nextest por action, mas não declara a versão/hash do executável. FIPS fixa a action por SHA; Freenet usa `@v2`. Os perfis `.config/nextest.toml` aplicam retries/timeouts e grupos próprios, portanto o recibo P35 precisa de binário pré-posicionado com versão/SHA, hash da configuração e comando/filtros; não basta o Cargo.lock. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).
 
+## Adendo P317 — versões observadas em runs históricos
+
+Os logs públicos consultados registram Nextest 0.9.143 no job FIPS e 0.9.152 no job Freenet; os archives Linux x86_64 GNU tiveram SHA-256 `66786b9abe23920d022a182d1416b1bbc8130dd4872a9553d76985a1708dcd1e` e `d039b43c3e0958441b6ad0a39c8884d018b3d2e8fb9928f209074b1100b5e17a`, respectivamente. Ambos ainda pediram `latest`, então esses dados não pinam futuras execuções. A versão FIPS antecede a correção 0.9.150 para o caminho `--rerun` com portable recordings; os comandos P292 não usam esse caminho. P35 deve registrar se reproduz o Nextest histórico ou escolhe versão corrigida divergente. [P317](A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md).
+
 ## Adendo P310 — pré-requisitos de build FIPS
 
 A leitura do pin confirma que Linux GNU ativa BlueZ/DBus mesmo com default=[]; o runner CI instala libdbus-1-dev. O build.rs chama Git para versão/dirty. ci-local.sh --build-only inclui sudo nft -c e não impõe offline/locked. O comando candidato a P35 é CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen, após preposicionar toolchain 1.94.1, DBus/pkg-config, cache de dependências normais e dev exigidas pelos exemplos, e metadados Git. Nada foi executado. [P310](A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).

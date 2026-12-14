@@ -26,7 +26,11 @@ Cargo metadata contém Package IDs, `dep_kinds` e features; `cargo tree` control
 
 ## Pin do Nextest — 14/12/2026 (P316)
 
-As actions CI instalam Nextest sem fixar versão/hash do executável; Freenet também usa action por tag `v2`, e cada pin tem configuração de retries/timeouts própria. P35 precisa trazer o binário exato para cache offline e registrar versão, checksum, config e filtros. A versão usada em runs CI passados não foi determinada; nenhuma suite foi executada. [P316](../analysis/A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md) · [Registro](../changes/a00-p316-nextest-tool-pin-reproducibility-2026-12-14.md).
+As actions CI instalam Nextest sem fixar versão/hash do executável; Freenet também usa action por tag `v2`, e cada pin tem configuração de retries/timeouts própria. P35 precisa trazer o binário exato para cache offline e registrar versão, checksum, config e filtros. P317 consultou um job histórico de cada pin: FIPS usou 0.9.143 e Freenet 0.9.152; ambos os workflows continuam pedindo `latest`. A versão FIPS antecede uma correção ligada ao caminho `--rerun` com portable recordings, não usado pelos comandos P292. Nenhuma suite foi executada localmente. [P316](../analysis/A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md) · [P317](../analysis/A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md) · [Registro](../changes/a00-p316-nextest-tool-pin-reproducibility-2026-12-14.md).
+
+## Runs históricos do Nextest — 14/12/2026 (P317)
+
+Os logs registram os archives Nextest 0.9.143 (FIPS) e 0.9.152 (Freenet), com SHA-256 da API de releases GitHub; IDs de run/job constam no relatório. Isso é evidência para aqueles jobs, não pin futuro de workflows que usam `latest`. No recibo P35, registrar versão/hash histórica e versão/hash efetiva separadamente; se reproduzir FIPS 0.9.143, manter desativado `--rerun` com portable recordings. Sem instalação/teste local; cache, host, matriz e Gate A00 permanecem pendentes. [P317](../analysis/A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md) · [Registro](../changes/a00-p317-nextest-historical-ci-versions-2026-12-14.md).
 
 ## Evidência de egress do host — 14/12/2026 (P309)
 

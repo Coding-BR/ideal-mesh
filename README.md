@@ -13,6 +13,7 @@
 - docs/analysis/A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md: delimita SBOMs normal/build e registra grafos dev e alvo FIPS 32-bit pendentes para P35.
 - docs/analysis/A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md: identifica perfis dev de FIPS, Freenet e libp2p e confirma que o gerador SBOM ainda não cobre dev nem o workspace Freenet.
 - docs/analysis/A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md: desenha coleta dev/workspace por Package ID, sidecar para edge kinds e entrada variável de atlas, sem alterar os perfis legados.
+- docs/analysis/A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md: identifica as versões/hashes observados em um job FIPS (0.9.143) e um Freenet (0.9.152); workflows ainda usam `latest`, com ressalva de segurança para `--rerun`.
 - docs/analysis/A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md: identifica que CI não fixa a versão/hash do Nextest; P35 offline precisa pré-posicionar o binário e registrar config/filtros.
 - docs/analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md: a política do Firewall do Windows e o push GitHub observado não comprovam isolamento de saída; P35 permanece sem host aceito.
 - docs/analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md: completa o delta P35 dos workflows Freenet .177; separa self-test sintético, interoperabilidade Docker com rede e timeout do canário, sem declarar CI aprovada.
