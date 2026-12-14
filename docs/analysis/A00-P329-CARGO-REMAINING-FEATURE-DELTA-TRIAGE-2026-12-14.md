@@ -46,3 +46,9 @@ P329 localiza declarações relacionadas aos três valores metadata-only, mas n�
 ## Estado
 
 Foram lidos manifests e checksums dos archives cacheados e executadas apenas consultas Cargo offline/locked no container read-only. Nenhum build, teste, Nextest ou runtime ocorreu; não houve alteração de código, dependências, snapshot, ADR ou arquitetura. P35 e Gate A00 continuam pendentes.
+
+## Adendo P331 — proveniência por Package ID e aresta
+
+O crosswalk P331 refinou as atribuições. `phc@0.6.1` tem nó metadata `alloc` e feature direta `base64ct/alloc`; `spki@0.7.3` fornece uma segunda referência fraca no mesmo ramo metadata-only. Para `portable-atomic/require-cas`, a aresta metadata demonstrada vem de `portable-atomic-util@0.2.7` (`alloc`, dependência não opcional); as declarações opcionais de `bytes` e `futures-core` não aparecem como arestas de entrada correspondentes no crosswalk. Portanto, a tabela P329 que as listava como fontes possíveis foi refinada: não são causas ativas demonstradas.
+
+Para `rustc-demangle/std`, metadata lista a aresta opcional de `wasmtime-environ` com `std`, enquanto o tree seleciona o crate por `backtrace` sem features e deixa `wasmtime-environ` sem `demangle`. A referência fraca continua candidata, não causa fechada. P331 também cruza `serde_json/alloc` e `time/serde-well-known`; veja [P331](A00-P331-CARGO-METADATA-EDGE-FEATURE-CROSSWALK-2026-12-14.md). A origem global de `resolved_features` permanece em aberto.

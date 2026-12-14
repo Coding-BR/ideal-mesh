@@ -58,3 +58,9 @@ Registrar `time/serde-well-known → time/serde → deranged/serde,time-macros/s
 ## Estado
 
 Somente árvore Cargo offline/locked, manifests e checksums foram consultados. Nenhum build, teste, Nextest, runtime ou alteração de código ocorreu. Snapshot, ADR e arquitetura não mudaram; P35 e Gate A00 continuam pendentes.
+
+## Adendo P331 — origem de serde_json e rechecagem do candidato time
+
+O crosswalk por Package ID identificou `schemars@0.9.0` e `schemars@1.2.1` como nós metadata com arestas normais para `serde_json` que pedem `alloc`; ambos estão ausentes do tree `--target all`. A árvore inversa de `serde_json@1.0.154` mostra `tracing-subscriber` e `wasm-bindgen`, sem `schemars`, `tinystr` ou `serde_with`. A declaração `tinystr → serde_json/alloc` é apenas dev; a referência fraca de `serde_with` não constitui caminho na árvore consultada. Assim, `serde_json/alloc` é explicado por ramos metadata-only, não por uma aresta tree de `serde_with`.
+
+Para `time@0.3.47`, a árvore inversa contém `cookie`, `tracing-appender` e `zip`, sem `serde_with`. As declarações tree observadas nesses três pacotes não pedem `serde-well-known`; `serde_with` não tem `time_0_3` ativo no tree. A origem metadata de `time/serde-well-known` permanece sem atribuição. A cascata downstream registrada acima não muda. [P331](A00-P331-CARGO-METADATA-EDGE-FEATURE-CROSSWALK-2026-12-14.md).
