@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md: amplia P366 para toda a árvore Rust do release; não encontra teste de salto do relógio no purge, e separa o teste de cutover/rekey.
 - docs/analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md: compara os testes-fonte para saltos do relógio civil no purge idle; o master cobre os dois sentidos, e a fonte dirigida do release usa timestamps explícitos.
 - docs/analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md: qualifica P364: o release usa relógio civil no purge idle; o master usa tempo monotônico.
 

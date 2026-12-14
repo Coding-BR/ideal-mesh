@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P367): busca estática na árvore Rust completa do release v0.5.3 localizou as chamadas de purge em testes com timestamps explícitos; não encontrou hook de salto civil nos testes. O caso de cutover após silêncio verifica rekey pending, não `purge_idle_sessions`. Conclusão limitada ao source/padrões pesquisados, sem execução ou mudança de nota. [P367](../analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md).
+
 Atualização de 14/12/2026 (P366): o master b3f8910 inclui testes-fonte para passo do relógio civil nos dois sentidos, verificando diretamente retenção e purge idle com tempo monotônico. Na fonte de sessão dirigida do release v0.5.3, os testes usam timestamps explícitos e não simulam salto civil. Comparação estática limitada aos arquivos revistos; nenhum teste executado ou falha demonstrada. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P365): o release v0.5.3 alimenta last_activity e purge idle com SystemTime/Unix ms; o master b3f8910 usa SessionInstant/HostClock monotônico. Recuo do relógio pode adiar a expiração no release via saturating_sub; avanço pode antecipá-la. Consequência estática, sem reprodução ou mudança de nota/seleção. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md).

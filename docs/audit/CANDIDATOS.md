@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P367): a busca da árvore Rust completa do FIPS v0.5.3 localiza as chamadas de purge idle em `session.rs` com timestamps explícitos; o caso pós-silêncio cobre rekey pending, não o sweep. Nenhum hook de salto civil foi encontrado nos testes Rust segundo os padrões pesquisados. Resultado estático, sem execução e limitado ao source/padrões. Sem falha, nota ou seleção demonstrada. [P367](../analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md).
+
 Atualização de 14/12/2026 (P366): o FIPS master tem testes-fonte que verificam o purge idle após passos civis para frente e para trás; no arquivo de sessão dirigido do release v0.5.3, os casos de purge passam timestamps diretamente e não simulam o salto. Cobertura comparada por leitura estática, sem execução e limitada aos arquivos revisados. Sem falha, nota ou seleção demonstrada. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P365): a regra do purge idle FIPS mede last_activity nos dois pins, mas o release recebe timestamps de SystemTime/Unix ms e o master de relógio monotônico. Ajustes do relógio civil podem alterar o prazo apenas no release, por consequência estática sem reprodução. Notas e seleção não mudam. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md).

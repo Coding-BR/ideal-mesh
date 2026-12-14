@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Busca ampliada de testes de relógio no FIPS v0.5.3 — 14/12/2026 (P367)
+
+No checkout Rust do release `f4a5b4a`, todas as chamadas executáveis ao purge idle localizadas em testes estão em `session.rs` e recebem timestamps explícitos; a referência em `disconnect.rs` é comentário. Não foi encontrado hook de relógio civil nos testes. O caso de cutover após silêncio verifica rekey pending, sem invocar o purge. Busca estática limitada à árvore Rust e aos padrões registrados; nenhum teste executado. Sem mudança de nota/seleção. P35 e Gate A00 pendentes. [P367](../analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md) · [Registro](../changes/a00-p367-fips-v053-whole-tree-idle-clock-test-search-2026-12-14.md).
+
 ## Cobertura dos saltos do relógio civil no purge idle FIPS — 14/12/2026 (P366)
 
 O master `b3f8910` contém testes-fonte de passos civis para frente e para trás com verificação direta do purge monotônico. Na fonte de sessão dirigida do release v0.5.3, os testes do purge recebem timestamps numéricos; não foi localizado caso de salto nessa fonte. A conclusão de ausência é limitada ao arquivo revisado, e nenhum teste foi executado. Sem falha demonstrada, nota ou seleção. P35 e Gate A00 pendentes. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md) · [Registro](../changes/a00-p366-fips-idle-wall-clock-test-coverage-2026-12-14.md).
