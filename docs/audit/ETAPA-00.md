@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Consentimento de geolocalização no Freenet `main` — 14/12/2026 (P361)
+
+No SHA móvel `8b10914`, a shim do app encaminha a API ao shell, que mantém a decisão por app; há concessão persistente apenas fora de modo hosted e revogação local refletida em abas abertas. A shim não é a fronteira de segurança, e o broker não controla o uso de coordenadas após entregá-las ao app. A leitura é estática, separada do pin release `.177`; sem execução, teste, nota ou seleção. P35 e Gate A00 permanecem pendentes. [P361](../analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p361-freenet-main-geolocation-consent-static-review-2026-12-14.md).
+
 ## Rebaseline de releases e branches prioritários — 14/12/2026 (P360)
 
 FIPS `v0.5.3`, Freenet `v0.2.177` e rust-libp2p `v0.57.1` continuam releases estáveis mais recentes nos SHAs P292/P307. FIPS `master` avançou três commits desde P290 e reverteu a alteração de timeout pós-rekey, removendo o teste integrado `idle_rekey.rs`; Freenet `main` avançou três commits com correções de mensagens e geolocalização web com consentimento por app; rust-libp2p `master` segue em `7105dc9`, igual a P282. Branches móveis ficam separadas da base de release e ainda exigem análise específica. Nenhum candidato foi executado, pontuado ou selecionado; P35, P292 e Gate A00 pendentes. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p360-upstream-reference-rebaseline-2026-12-14.md).

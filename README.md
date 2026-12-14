@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md: revisa o consentimento e a revogação de geolocalização no Freenet `main`; não valida o pin `.177` nem executa candidato.
 - docs/analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md: confirma os pins release; atualiza FIPS `master` e Freenet `main` e registra que rust-libp2p `master` não mudou desde P282.
 - docs/analysis/G0-P359-ADR0004-GOVERNANCE-STATUS-ADDENDUM-2026-12-14.md: atualiza append-only o status desatualizado de compilação da ferramenta; runtime e candidatos continuam fora do escopo.
 - docs/analysis/G0-P358-GITHUB-ACTIONS-G0-CI-RESULT-2026-12-14.md: CI Linux do commit P357 passou em seis testes da ferramenta, nove snapshots e geração reprodutível do atlas; não valida candidatos nem P35.

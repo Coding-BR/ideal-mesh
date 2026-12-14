@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P360
+# Matriz de avaliação — notas N/D; revisão documental até P361
+
+P361 revisa a permissão de geolocalização no Freenet `main`: o shell pede consentimento por app e a UI oferece revogação local; o runtime não controla o que o app faz com coordenadas já recebidas. O SHA é branch móvel, fora do pin `.177`; sem impacto em nota ou seleção. [P361](../analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md).
 
 P360 confirma que os releases P292 permanecem atuais, mas rebaseia os branches móveis: FIPS `master` voltou ao timeout baseado em dados após rekey e removeu o teste correspondente; Freenet `main` adicionou API de geolocalização com consentimento por app; rust-libp2p `master` não mudou desde P282. São referências separadas, sem efeito na pontuação ou nos pins. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md).
 
