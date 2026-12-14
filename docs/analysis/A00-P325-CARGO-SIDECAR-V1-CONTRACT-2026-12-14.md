@@ -46,7 +46,10 @@ O sidecar contém cinco áreas: identificador/schema, seleção reproduzível, B
         {
           "package_id": "<Cargo Package ID opaco>",
           "bom_ref": "pkg:cargo/serde_with@3.25.0",
-          "resolved_features": ["<features efetivas do pacote na resolução selecionada>"]
+          "feature_observations": [
+            {"source": "cargo tree", "scope": "<selection.profile_id>", "features": ["<observadas>"]},
+            {"source": "cargo metadata resolve.nodes[].features", "scope": "<workspace metadata bruto>", "features": ["<observadas>"]}
+          ]
         }
       ],
       "edges": [
@@ -75,7 +78,7 @@ Os valores entre sinais <...> são placeholders; o exemplo não é um sidecar ge
 
 - **Seleção:** upstream_commit, manifest relativo, versões Cargo/rustc, host, triple alvo, cfg efetivo ordenado, hash de rustflags e configurações Cargo, hash LF de Cargo.lock, roots, exclusões, kinds e flags/features pedidas. O cfg gravado precisa incluir os valores usados pelo avaliador, inclusive cfg customizado. Hashes identificam entradas, mas não substituem valores necessários à avaliação; se cfg efetivo não puder ser determinado, falha fechada.
 - **BOMs:** um item por root real da seleção. component_package_ids identifica a closure efetivamente emitida naquele BOM; sha256 usa os bytes exatos do arquivo. Caminhos absolutos da máquina não entram no formato.
-- **Packages:** package_id conserva a string opaca de Cargo; bom_ref aponta para CycloneDX e resolved_features lista o conjunto efetivo da mesma seleção workspace unificada. Colisão entre Package IDs e PURL interrompe a geração.
+- **Packages:** package_id conserva a string opaca de Cargo; bom_ref aponta para CycloneDX. `feature_observations` identifica ferramenta, seleção/escopo e lista observada. Não há campo genérico `resolved_features` enquanto não existir evidência de que a fonte representa as unidades pretendidas. Colisão entre Package IDs e PURL interrompe a geração.
 - **Edges:** uma linha por (from Package ID, to Package ID, kind, target). Kind é normalizado para normal, build ou dev; target mantém a expressão original, com null para declaração sem predicate. A linha entra no perfil alvo apenas se ao menos uma declaração correspondente estiver ativa.
 - **Declarations:** array que preserva multiplicidade para cada edge, contendo req, optional, uses_default_features, features, rename e active_for_target. Em P323, as duas declarações serde_with continuam separadas porque os pedidos de features diferem.
 - **Identidade:** referências entre sidecar e BOM usam Package IDs e bom_ref; nunca reconstroem Package ID a partir de name@version. bom_ref deve resolver para exatamente um componente.
@@ -100,7 +103,7 @@ Os valores entre sinais <...> são placeholders; o exemplo não é um sidecar ge
 
 ## Pendências antes de implementar
 
-1. Demonstrar a origem correta de `resolved_features` no perfil workspace com exclusões e dev. P326 encontrou 25/534 diferenças de features na seleção Linux; `--target all` ainda deixou dez. P327/P335 mostram que o metadata precisa ser filtrado por feature ativa para excluir arestas opcionais que não são construídas; P335 reproduz exatamente os 534 nós do tree. P328 atribuiu `ring/std` e `tinyvec/grab_spare_slice`. P331 encontrou pedidos metadata-only de `base64ct/alloc` por `phc/alloc`, `portable-atomic/require-cas` por `portable-atomic-util`, e `serde_json/alloc` por `schemars`; `bytes`/`futures-core`, `tinystr` e os caminhos fracos de `serde_with` não explicam todos os pedidos. P332 deixa `time/serde-well-known` sem origem demonstrada. P333 confirma que a referência fraca de `wasmtime-environ` não é um caminho tree ativo para `rustc-demangle/std`; esse extra metadata também segue aberto. A prova de P335 é sobre conjunto de packages e não fecha as features adicionais em packages comuns. Não assumir igualdade nem escolher um campo sem explicar a semântica da seleção. [P326](A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md) · [P327](A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md) · [P328](A00-P328-CARGO-OPTIONAL-FEATURE-DELTA-TRIAGE-2026-12-14.md) · [P329](A00-P329-CARGO-REMAINING-FEATURE-DELTA-TRIAGE-2026-12-14.md) · [P330](A00-P330-CARGO-SERDE-TIME-FEATURE-DELTA-CHAIN-2026-12-14.md) · [P331](A00-P331-CARGO-METADATA-EDGE-FEATURE-CROSSWALK-2026-12-14.md) · [P332](A00-P332-CARGO-TIME-WEAK-FEATURE-SOURCE-RECHECK-2026-12-14.md) · [P333](A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md) · [P334](A00-P334-CARGO-METADATA-TREE-WORKSPACE-NODE-CROSSWALK-2026-12-14.md) · [P335](A00-P335-CARGO-METADATA-INACTIVE-OPTIONAL-EDGE-RECONCILIATION-2026-12-14.md).
+1. Definir observações de feature por ferramenta e preservar os seus escopos; não exigir que os vetores `cargo metadata` e `cargo tree` coincidam. P336 reproduz 25/534 pacotes comuns com diferenças (45 nomes extras no metadata), no workspace `resolver = "2"`. O RFC 2957 explica que `resolve.nodes[].features` mantém o resolver original e que o formato não representa seleção de packages/kinds/host-target; P336, portanto, retira o nome genérico `resolved_features` do contrato proposto. A origem individual de `time/serde-well-known` (P332) e `rustc-demangle/std` (P333) permanece sem prova e não deve ser inferida de edges listadas. Se o consumidor exigir features das unidades realmente compiladas/testadas, avaliar unit graph/recibo efetivo antes de fixar o campo. [P326](A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md) · [P332](A00-P332-CARGO-TIME-WEAK-FEATURE-SOURCE-RECHECK-2026-12-14.md) · [P333](A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md) · [P335](A00-P335-CARGO-METADATA-INACTIVE-OPTIONAL-EDGE-RECONCILIATION-2026-12-14.md) · [P336](A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).
 2. Escolher e revisar como avaliar version requirements com semântica Cargo. mesh-architecture ainda não declara uma dependência semver direta; qualquer crate novo requer análise de licença, manutenção e superfície. Não escrever parser parcial.
 3. Capturar cfg/rustflags customizados sem aceitar ambiente divergente ou valores não reproduzíveis; repetir crosswalk e cfg em cada alvo.
 4. Definir CLI multi-root, nomes determinísticos dos arquivos, migração do atlas e JSON Schema formal; validar o BOM contra CycloneDX 1.6.
@@ -109,3 +112,7 @@ Os valores entre sinais <...> são placeholders; o exemplo não é um sidecar ge
 ## Escopo e limites
 
 P325 define uma proposta de contrato, não decisão normativa, implementação, SBOM ou relatório de execução. Não muda arquitetura de produto, ADR, dependências ou snapshots. P35 permanece sem host Linux nativo aceito; Gate A00 segue pendente.
+
+## Adendo P336 — semântica de features
+
+P336 substitui a sugestão de `resolved_features` do exemplo P325 por `feature_observations` com ferramenta e escopo explícitos. `cargo metadata` e `cargo tree` continuam registros distintos; nenhum dos dois é chamado de vetor exato de unidade compilada neste contrato. [P336](A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).

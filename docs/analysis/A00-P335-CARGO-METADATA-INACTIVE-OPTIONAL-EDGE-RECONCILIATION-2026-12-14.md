@@ -47,3 +47,7 @@ P335 **não** valida `resolve.nodes[].features` como lista exata de features de 
 ## Estado
 
 Somente metadata/tree offline/locked, leitura de manifests e processamento estático de dados; nenhum build, teste, Nextest, benchmark ou runtime. Sem alteração de código, dependências, arquitetura, snapshot ou ADR. P35 e Gate A00 permanecem pendentes.
+
+## Adendo P336 — limites da lista de features
+
+P336 reproduz o delta de features e encontra um limite de contrato no próprio `cargo metadata`: o RFC 2957 mantém `resolve.nodes[].features` no resolver original, sem seleção equivalente a P292 para workspace/kinds/host-target. P335 continua explicando somente o conjunto de nós; a observação metadata não é convertida em features exatas do tree ou das unidades compiladas. [P336](A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).

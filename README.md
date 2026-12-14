@@ -23,6 +23,7 @@
 - docs/analysis/A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md: mostra que `wasmtime-environ` não ativa `demangle` nem chega a `rustc-demangle` no tree; a feature extra metadata segue sem origem demonstrada.
 - docs/analysis/A00-P334-CARGO-METADATA-TREE-WORKSPACE-NODE-CROSSWALK-2026-12-14.md: registra os 37 nós metadata-only; P335 depois reconcilia o conjunto por arestas opcionais inativas.
 - docs/analysis/A00-P335-CARGO-METADATA-INACTIVE-OPTIONAL-EDGE-RECONCILIATION-2026-12-14.md: demonstra que filtrar arestas opcionais sem feature ativa reproduz exatamente os 534 nós do tree; features agregadas seguem pendentes.
+- docs/analysis/A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md: confirma que `cargo metadata` e `cargo tree` não têm o mesmo contrato de seleção de features; define observações separadas no sidecar, sem semântica universal para `resolved_features`.
 - docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md: rastreia `syn/fold` a um ramo `borsh` opcional listado no metadata e ausente da árvore P292; atribui um dos deltas sem fechar os demais.
 - docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md: compara features de `cargo tree` e metadata reais no Freenet P292; encontra 25 diferenças no alvo Linux e mantém a origem de `resolved_features` em aberto.
 - docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md: propõe os campos, hashes e invariantes do sidecar Cargo workspace; deixa a coleta exata de features e o parser de versão em aberto.

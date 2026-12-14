@@ -55,3 +55,7 @@ P327 rastreou `syn/fold`, um dos dez deltas que persistiram na comparação `--t
 ## Adendo P335 — conjunto de nós após filtrar optionals inativos
 
 P335 reproduziu o conjunto de pacotes após comparar as features de cada node com os manifests: 55 registros de `dep_kinds` opcionais sem ativador foram removidos, e a caminhada dos 18 roots produziu 534 nós, exatamente o `cargo tree` P292/Linux. Assim, a diferença de 37 nós metadata-only foi explicada por arestas opcionais que a saída metadata ainda lista; as 25 diferenças de feature list nos nodes comuns continuam pendentes e não são cobertas por esse resultado. [P335](A00-P335-CARGO-METADATA-INACTIVE-OPTIONAL-EDGE-RECONCILIATION-2026-12-14.md).
+
+## Adendo P336 — limite de semântica do metadata
+
+P336 reproduziu os 25 pacotes divergentes e contou 45 nomes de feature a mais no metadata, todos sem correspondente no tree Linux. A diferença não deve ser resolvida por uma atribuição causal única por edge: o RFC 2957 documenta que `resolve.nodes[].features` preserva o resolver original, mesmo em workspace `resolver = "2"`, enquanto `cargo tree` expõe a seleção atual. O campo do metadata deixa de ser candidato a `resolved_features` universal; guardar observações específicas por ferramenta/escopo. A causa individual de `time/serde-well-known` e `rustc-demangle/std` permanece aberta. [P336](A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).

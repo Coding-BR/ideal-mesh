@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P336 reproduz 571 nós no metadata e 534 no tree, com 25 pacotes e 45 nomes de feature divergentes. O RFC do Cargo confirma que metadata não é uma lista de features do resolver v2 para a seleção; o sidecar deve separar observações por ferramenta. Sem build/teste ou código. [Análise](docs/analysis/A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).
 - P335 explica os 37 nós metadata-only: filtrando arestas opcionais sem feature ativa, a caminhada a partir dos roots reproduz exatamente os 534 nós do tree. Os deltas de features agregadas continuam abertos. Sem build/teste ou código. [Análise](docs/analysis/A00-P335-CARGO-METADATA-INACTIVE-OPTIONAL-EDGE-RECONCILIATION-2026-12-14.md).
 - P334 reconcilia os nós do metadata/tree em P292/Linux: 571 nós resolvidos contra 534 no tree, com 37 apenas no metadata por arestas `normal`; P335 depois atribui esse conjunto a arestas opcionais inativas. A fonte de `resolved_features` permanece pendente. Sem build/teste ou código. [Análise](docs/analysis/A00-P334-CARGO-METADATA-TREE-WORKSPACE-NODE-CROSSWALK-2026-12-14.md).
 - P333 rechecagem `rustc-demangle/std`: `wasmtime-environ` não resolve `demangle` e não aparece na árvore inversa; o feature extra metadata continua sem origem demonstrada. Sem build/teste ou código. [Análise](docs/analysis/A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md).
