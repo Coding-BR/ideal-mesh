@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Continuidade A00 — 14/12/2026 (sem release)
+
+- P263 confirma que os dois limites condicionais de P179 permanecem em `v0.2.177` e no `main` atual: TOML compartilhado inválido pode ocultar opt-out Local, e consumidores `open`/`report` não interpretam JSON local quando falha a persistência TOML. [Relatório](docs/analysis/A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md).
+
 ## Continuidade A00 — 13/12/2026 (sem release)
 
 - P262 limita P95 ao Freenet `v0.2.176`: #6785 está presente em `v0.2.177` e no `main` de P252, com CLI/env explícito precedendo o arquivo. A telemetria principal continua ligada por padrão; `freenet local` reaplica o opt-out do arquivo compartilhado sem override explícito. [Relatório](docs/analysis/A00-P262-FREENET-TELEMETRY-OPT-OUT-PRECEDENCE-RECHECK-2026-12-13.md).

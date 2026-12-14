@@ -39,3 +39,7 @@ O efeito aparece se houver apenas `local/config.json` com uma porta WS customiza
 ## Resultado para o Gate A00
 
 A separação dos arquivos resolve o problema principal: opções de `freenet local` e gateways deixam de regravar a configuração usada pelo serviço de rede, com seed inicial e resolução modeless cobertos por testes-fonte. Persistem os dois limites condicionais acima: falha aberta do opt-out compartilhado quando o TOML não parseia e divergência de formato JSON nos comandos consumidores quando a gravação local não ocorre. Nenhuma nota muda; matriz N/D e Gate A00 PENDENTE. Arquitetura do Ideal Mesh, ADRs e snapshots inalterados.
+
+## Recheck P263 — 14/12/2026
+
+P263 confirma que os dois limites condicionais permanecem no commit de release `725d894...` e no `main` corrente `50ebd68...`. O helper de opt-out ainda converte erro de leitura ou parse inválido em `false`, e `open`/`service report` ainda leem apenas TOML. Os dois vetores não constam nos testes-fonte consultados; leitura estática, sem execução. [P263](A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md).
