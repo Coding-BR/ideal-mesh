@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P300 confirma estaticamente que o CI não declara o perfil exato P25 Noise+QUIC; o harness de interop compila mais recursos e usa test plan externo `@master`, com QUIC v1 e Noise em composições distintas. Sem run ou seleção de transporte. [Análise](docs/analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
 - P299 confirma no pin rust-libp2p v0.57.1 que renovação é recusada com a cota global cheia e ainda passa pelos limitadores de taxa quando há vaga; os testes encontrados cobrem apenas renovação default e recusa global em zero. Sem execução nem decisão de política. [Análise](docs/analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
 - P298 corrige P292-FIP-03 para a semântica do pin FIPS v0.5.3 e separa teste da janela, recepção FMP autenticada, envio/retries e overflow terminal. Plano apenas; nenhum teste foi criado ou executado. [Critérios](docs/analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).
 - P297 confirma no pin FIPS v0.5.3 que o gatilho por 65.536 envios é solicitação de rekey, não hard stop do counter FMP; tentativas abandonadas removem o handshake pendente sem zerar a sessão de envio. Sem execução nem prova de frequência operacional. [Análise](docs/analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).

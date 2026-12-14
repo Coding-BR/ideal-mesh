@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Cobertura Noise+QUIC do rust-libp2p v0.57.1 — 14/12/2026 (P300)
+
+O CI não declara o perfil P25 sem defaults com `noise,quic`; seu teste principal usa `--all-features`. O harness separado de interop compila um conjunto maior, aciona `test-plans@master` e constrói QUIC v1 sem canal externo, enquanto as combinações Noise do harness usam TCP/WebSocket. Isso não prova interop do perfil mínimo ou cada pairing. Nenhum workflow/teste executado; transporte ainda não escolhido e Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
+
 ## Renovação Relay no pin rust-libp2p v0.57.1 — 14/12/2026 (P299)
 
 No pin, renovação ainda é recusada quando a cota global está cheia; quando há vaga, passa pelos limitadores de taxa e pode consumir tokens. Os testes consultados verificam renovação default e recusa global com limite zero, sem buckets esgotados ou cota cheia durante renovação. P292-LIB-02 permanece aberto para decisão de política e casos separados. Nenhum teste/build executado; Gate A00 PENDENTE. [P299](../analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).

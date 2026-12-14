@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P300 separa CI por todas as features da validação mínima Noise+QUIC; o harness de interop usa opções e referência externas móveis, e não prova os pairings exatos do produto. Nenhuma nota ou seleção; Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
+
 P299 fixa no release rust-libp2p v0.57.1 a recusa de renovação sob cota global cheia e o consumo potencial de rate limit quando há vaga. Comportamento e política customizada ainda precisam de validação; notas N/D e Gate A00 PENDENTE. [P299](../analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
 
 P298 corrige o caso FIP-03 para o release v0.5.3: rekey é gatilho, overflow u64 é terminal e o replay precisa de runtime 32-bit e fixture FMP autenticada. Nenhum resultado foi executado; matriz N/D, Gate A00 PENDENTE. [P298](../analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).
