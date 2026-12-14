@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md: proposta revisável para escopo mínimo G1; não altera SPEC nem seleciona candidato.
 - docs/analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md: confirma que o shell atual continua sem autenticar o manifesto quando falta verificador; os testes-fonte esperam sucesso nesse cenário e a release não publica `.sshsig`.
 - docs/analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md: revalida os endpoints Freenet; Unix ainda serve o script antigo sem SSHSIG, Windows permanece alinhado ao source/mirror mas sem `.sigset`.
 - docs/analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md: revalida que os limites de rekey no `master` contam TX local; RX autenticado pode avançar a janela sem teto de gap. Impacto condicionado, análise estática.

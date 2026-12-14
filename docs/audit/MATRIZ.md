@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P377
+# Matriz de avaliação — notas N/D; revisão documental até P378
+
+P378 propõe escopo G1 de dois peers e laboratório direto isolado; não altera critérios/pesos nem compara candidatos. Decisões D1–D8 aguardam revisão do titular, e notas seguem N/D. [Análise](../analysis/A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md).
 
 P377 confirma que o shell Unix atual continua se não há verificador de assinatura; o teste-fonte espera sucesso sem OpenSSL/SSH. A release `.177` não publica `.sshsig`. P149-C2/C4 não atendidos, C5 parcial; notas N/D e sem seleção. [Análise](../analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md).
 

@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Recomendação revisável para o escopo G1 — 14/12/2026 (P378)
+
+P378 propõe G1 com dois peers, bancada Linux x86_64 isolada, identidades sintéticas pré-provisionadas, conexão direta e processo Rust foreground. Smartphone/M1 e daemon/SDK/G2 continuam fases distintas. É proposta não normativa que exige revisão do titular; não escolhe candidato, aceita P35 ou inicia runtime. [P378](../analysis/A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md) · [Registro](../changes/a00-p378-g1-scope-recommendation-draft-2026-12-14.md).
+
 ## Fallback do verificador no bootstrap Unix Freenet — 14/12/2026 (P377)
 
 No `core/main` `8b10914`, o shell continua após aviso se não houver OpenSSL 3+ nem `ssh-keygen -Y verify`; os testes-fonte esperam retorno 0 nesse caso. A release `v0.2.177` contém `.sig` e `.sigset`, mas não `.sshsig`. P149-C2/C4 seguem não atendidos e C5 parcial. Leitura estática, sem execução. [P377](../analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p377-freenet-release-verifier-fallback-recheck-2026-12-14.md).

@@ -40,6 +40,8 @@ Esses critérios não substituem a matriz P292: eles definem o comportamento que
 
 ## Decisões de produto ainda necessárias
 
+**Atualização P378 (14/12/2026):** há um rascunho não vinculante para D1–D8 em [A00-P378](A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md). Ele propõe dois peers em bancada Linux x86_64 isolada e separa M1/smartphone de G1 e daemon/SDK de G2. A SPEC não foi alterada; a revisão do titular segue pendente.
+
 | Decisão | Ambiguidade encontrada | Opções que podem ser avaliadas, sem recomendação vinculante | Artefato a atualizar após decisão |
 |---|---|---|---|
 | **D1 — tamanho e participantes do G1** | v0.9 diz dois dispositivos; M1 v0.7 diz dois PCs e smartphone. | Mínimo de dois peers em PC; ou marco M1 completo com terceiro peer smartphone; manter a diferença como fases explicitamente distintas. | SPEC/roadmap e P292/P35. |
