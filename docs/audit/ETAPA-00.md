@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Pré-condições da CLI de governança — 14/12/2026 (P294)
+
+P294 classifica comandos read-only, geradores de artefato, SBOM offline e comparação upstream com fetch. `cargo-sourcecompare` força Cargo online e usa Git HTTPS; permanece sem execução na política P35 offline. Nenhum teste/build/script executado; Gate A00 PENDENTE. [P294](../analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md).
+
 ## Rastreabilidade dos critérios de produto G1 — 14/12/2026 (P293)
 
 P293 separa requisitos normativos de decisões ainda abertas para o primeiro protótipo autenticado: quantidade de peers, plataformas, bootstrap, transporte, IPC, ameaça, desempenho e exposição. Critérios são proposta; nenhum teste/build executado, candidatos sem ranking, Gate A00 PENDENTE. [P293](../analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).

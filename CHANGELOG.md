@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P294 mapeia subprocessos e efeitos da CLI de governança; `cargo-sourcecompare` acessa HTTPS e força Cargo online, incompatível com a bancada P35 offline até existir modo local-mirror ou política de rede revisada. Nenhum comando executado. [Análise](docs/analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md).
 - P293 rastreia requisitos para G1, propõe critérios testáveis e explicita oito decisões de escopo ainda sem aprovação; não altera a SPEC nem escolhe candidato. [Análise](docs/analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
 - P292 prepara a matriz de validação por pin: regressões FIPS ARM32/rekey, bootstrap/recovery Freenet e limites Relay/Noise+QUIC libp2p; todos os testes/builds seguem pendentes e nenhum candidato é escolhido. [Plano](docs/analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
 - P291 rebaseia P265 após P266–P290: riscos FIPS ainda sem validação runtime/comparativa, P149 Freenet aberto, PRs Relay não integradas nas consultas registradas e licenciamento do repositório pendente do titular. Matriz N/D; sem build, teste ou seleção. [Análise](docs/analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).

@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P294 identifica pré-condições da CLI de análise; não altera resultados dos candidatos. Matriz N/D, Gate A00 PENDENTE. [P294](../analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md).
+
 P293 documenta requisitos de G1 e decisões de produto em aberto. Os critérios ainda são proposta, matriz permanece N/D e sem seleção. [P293](../analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
 
 P292 define critérios de validação por papel e pin estável, inclusive FIPS ARM32/rekey, Freenet P149 e Relay rust-libp2p. Todos os resultados permanecem pendentes; notas N/D, sem seleção. [P292](../analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).

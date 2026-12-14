@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md: classifica efeitos e rede dos subcomandos; identifica que sourcecompare exige acesso online e não cabe na bancada P35 offline atual.
 - docs/analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md: rastreia requisitos do produto para G1, lista critérios propostos e decisões pendentes; não altera a norma nem seleciona candidato.
 - docs/analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md: define perfis fixos e critérios de teste por risco para os três candidatos; apenas documentação, sem execução ou seleção.
 - docs/analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md: consolida P266–P290; os três candidatos seguem sem validação comparativa, notas ou seleção e o Gate A00 permanece pendente.
