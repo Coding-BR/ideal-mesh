@@ -39,6 +39,7 @@
 - docs/analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md: atualiza P212 com SBOMs, checksums, reconciliação de licenças e atlas produzidos em P217–P230; builds comparativos, runtime, notas, seleção e revisão humana continuam pendentes.
 - docs/analysis/A00-P253-FREENET-FICHA-RELEASE-PIN-ALIGNMENT-2026-12-13.md: alinha o release-base da ficha Freenet a `v0.2.177`, preserva `v0.2.176` como histórico e distingue o ponteiro móvel `main`.
 - docs/analysis/A00-P254-DIRECTORIES-6.0.0-MIGRATED-HEAD-CONTENT-COMPARISON-2026-12-13.md: compara o archive de `directories@6.0.0` com o `main` migrado; 10 dos 11 arquivos comparados coincidem, mas o SHA original continua indisponível e não é substituído.
+- docs/analysis/A00-P255-WORKSPACE-CRATE-SOURCE-COMPARISON-2026-12-13.md: compara `rand_chacha@0.3.1` e `dirs-sys-next@0.1.2` pelos manifests corretos dos membros; 9/9 e 7/7 OIDs de source coincidem.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.
