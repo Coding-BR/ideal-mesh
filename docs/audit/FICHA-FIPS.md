@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P372): P292-FIP-01 foi corrigido à janela real 2048 e inclui counter intermediário 2048 antes de `2^32+1`; sem esse frame, `accept` também pode truncar o salto para 1 e mascarar a regressão. Runtime ARM32 permanece pendente. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md).
+
 Atualização de 14/12/2026 (P371): CI `maint` no run 49278500386 terminou verde; o job Android configura armv7 mas executa somente Clippy da biblioteca. O job unit tests roda Nextest no Linux padrão. Esse run não valida replay em runtime ARM32. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P370): o branch móvel `maint` em `968dc97` traz a guarda `a3615284` contra panic ao chamar `accept` diretamente com counter antigo fora da janela e rejeita ciphertexts Noise grandes. Porém, os casts de `diff` em `check`/`accept` e de `shift` no avanço continuam; não foi localizado teste `2^32`. Sem correção ARM32 ou execução demonstrada. [P370](../analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md).

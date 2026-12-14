@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P372): P292-FIP-01 foi corrigido à janela 2048 do pin: counters `0`, `2048` e `2^32+1`, depois replay autenticado de `0`. O intermediário é necessário por narrowing em `accept`. Sem execução, nota ou seleção. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md).
+
 Atualização de 14/12/2026 (P371): o run CI 49278500386 de `maint` passou, mas o job Android armv7 só executa `cargo ndk ... clippy --lib`; unit tests passam no runner Linux padrão. Isso não testa o alias ARM32 em runtime. P292-FIP-01 permanece aberto; sem nota ou seleção. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P370): o branch FIPS `maint` no SHA `968dc97` incorpora uma guarda para `accept` fora da janela e limite de ciphertext, mas `check` e o avanço de `accept` ainda estreitam counters para `usize`; não foi encontrado caso `2^32` nos testes direcionados. Não é release nem correção ARM32 demonstrada. [P370](../analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md).

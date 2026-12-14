@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Correção do caso P292-FIP-01 — 14/12/2026 (P372)
+
+O plano agora usa `REPLAY_WINDOW_SIZE = 2048` e a sequência `0`, `2048`, `2^32+1`, replay de `0`. O salto intermediário é indispensável: sem ele o narrowing de `shift` em `accept` evita o reset da bitmap ARM32 e o teste não reproduz o alias. Runtime de 32 bits, controle 64-bit e controles AEAD continuam pendentes. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md) · [Registro](../changes/a00-p372-p292-fip01-arm32-criterion-correction-2026-12-14.md).
+
 ## Resultado da CI armv7 no FIPS `maint` — 14/12/2026 (P371)
 
 O run 49278500386 do head `968dc97` terminou verde. O job Android instala armv7, mas executa somente `cargo ndk -t arm64-v8a -t armeabi-v7a clippy --lib`; Nextest corre no runner Linux padrão. A CI não executa o caso de replay em runtime ARM32 e não fecha P292-FIP-01. P35 e Gate A00 seguem pendentes. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md) · [Registro](../changes/a00-p371-fips-maint-arm32-ci-scope-2026-12-14.md).

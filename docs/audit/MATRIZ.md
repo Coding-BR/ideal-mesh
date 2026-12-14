@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P371
+# Matriz de avaliação — notas N/D; revisão documental até P372
+
+P372 corrige o critério P292-FIP-01 para a janela 2048: aceitar `0`, `2048`, `2^32+1` e rejeitar a cópia antiga de `0`. Isso cobre o narrowing em `check` e garante que o salto em `accept` limpe a bitmap. Sem runtime, nota N/D, seleção ou fechamento do gate. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md).
 
 P371 registra CI verde no FIPS `maint` `968dc97` (run 49278500386), mas armv7 só executa Clippy e a suite Nextest roda em runner Linux padrão. Nenhum replay ARM32 em runtime; não fecha P292-FIP-01. Notas N/D, sem seleção e Gate A00 pendente. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md).
 
