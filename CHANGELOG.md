@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P330 explica os deltas downstream `deranged/serde` e `time-macros/serde` como cascata de `time/serde-well-known`; a origem de `time/serde-well-known` e `serde_json/alloc` continua candidata. [Análise](docs/analysis/A00-P330-CARGO-SERDE-TIME-FEATURE-DELTA-CHAIN-2026-12-14.md).
 - P329 rastreia `base64ct/alloc`, `portable-atomic/require-cas` e `rustc-demangle/std` a declarações de features em manifests pinados; os caminhos confirmados e candidatos ficam separados até fechar a semântica por aresta. [Análise](docs/analysis/A00-P329-CARGO-REMAINING-FEATURE-DELTA-TRIAGE-2026-12-14.md).
 - P328 atribui `ring/std` e `tinyvec/grab_spare_slice` a declarações opcionais ausentes do tree; registra os caminhos fracos `serde_json/alloc` e `time/serde-well-known` como candidatos, sem fechar todos os deltas. [Análise](docs/analysis/A00-P328-CARGO-OPTIONAL-FEATURE-DELTA-TRIAGE-2026-12-14.md).
 - P327 atribui `syn/fold`, um dos 10 deltas residuais, ao ramo opcional `bit-vec → borsh → borsh-derive` presente no metadata e ausente do tree selecionado. Os outros deltas continuam em análise. [Análise](docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md).

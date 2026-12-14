@@ -17,6 +17,7 @@
 - docs/analysis/A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md: identifica que o SBOM atual não registra features resolvidas por dependência nem aplica a seleção exata do workspace; especifica proveniência adicional antes de implementar P315.
 - docs/analysis/A00-P328-CARGO-OPTIONAL-FEATURE-DELTA-TRIAGE-2026-12-14.md: atribui `ring/std` e `tinyvec/grab_spare_slice` a ramos opcionais não selecionados; registra caminhos fracos candidatos e deltas restantes.
 - docs/analysis/A00-P329-CARGO-REMAINING-FEATURE-DELTA-TRIAGE-2026-12-14.md: rastreia três deltas a declarações opcionais/fracas pinadas e mantém pendente a atribuição por aresta e a semântica de `resolved_features`.
+- docs/analysis/A00-P330-CARGO-SERDE-TIME-FEATURE-DELTA-CHAIN-2026-12-14.md: confirma a cascata `time/serde-well-known → time/serde → deranged/serde,time-macros/serde`; mantém pendentes as origens fracas em `serde_with`.
 - docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md: rastreia `syn/fold` a um ramo `borsh` opcional listado no metadata e ausente da árvore P292; atribui um dos deltas sem fechar os demais.
 - docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md: compara features de `cargo tree` e metadata reais no Freenet P292; encontra 25 diferenças no alvo Linux e mantém a origem de `resolved_features` em aberto.
 - docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md: propõe os campos, hashes e invariantes do sidecar Cargo workspace; deixa a coleta exata de features e o parser de versão em aberto.

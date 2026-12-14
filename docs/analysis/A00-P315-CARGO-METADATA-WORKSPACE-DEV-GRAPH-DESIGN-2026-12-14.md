@@ -81,3 +81,7 @@ P328 ligou `ring/std` à dependência opcional `hickory-proto → ring` (sem a f
 ## Deltas restantes no perfil amplo — P329
 
 P329 encontrou declarações ligadas a `base64ct/alloc` em `phc` e `spki`, pedidos opcionais de `portable-atomic/require-cas` em `bytes`/`futures-core`, e a referência fraca `rustc-demangle?/std` sob `wasmtime-environ/std`. As features extras do metadata não têm correspondência feature a feature no tree selecionado; a proveniência por aresta ainda precisa ser fechada. Isso reforça que o sidecar deve guardar features do tree e do metadata separadamente. [P329](A00-P329-CARGO-REMAINING-FEATURE-DELTA-TRIAGE-2026-12-14.md).
+
+## Cascata serde/time — P330
+
+P330 fecha a relação downstream dos deltas: `time/serde-well-known` inclui `time/serde`, que pede `deranged/serde` e `time-macros?/serde`; o tree já inclui a dependência `time-macros` por `time/macros`. A origem de `time/serde-well-known` permanece candidata em `serde_with/std → time_0_3?/serde-well-known`; `serde_json/alloc` continua candidato em `serde_with/alloc → serde_json?/alloc`. Os features `time_0_3` e `json` de `serde_with` não estão ativos no tree. [P330](A00-P330-CARGO-SERDE-TIME-FEATURE-DELTA-CHAIN-2026-12-14.md).

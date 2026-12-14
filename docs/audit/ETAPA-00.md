@@ -948,3 +948,7 @@ P328 relacionou `ring/std` à dependência opcional `hickory-proto → ring` nã
 ## Atualização do estado — 14/12/2026 (P329)
 
 P329 localizou fontes nos manifests para `base64ct/alloc` (`phc/alloc`, `spki/alloc`), `portable-atomic/require-cas` (dependências opcionais de `bytes` e `futures-core`) e `rustc-demangle/std` (`wasmtime-environ/std` com referência fraca). Os arquivos de origem foram conferidos contra os checksums do Cargo.lock; a atribuição exata por aresta ainda é candidata. Features do tree e do metadata continuam separadas, sem escolher fonte para `resolved_features`. Sem alteração em código, build, teste, snapshot, ADR ou arquitetura. P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P329-CARGO-REMAINING-FEATURE-DELTA-TRIAGE-2026-12-14.md) · [Registro](../changes/a00-p329-cargo-remaining-feature-delta-triage-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P330)
+
+P330 confirma que `time/serde-well-known` implica `time/serde`, que por sua vez propaga `deranged/serde` e `time-macros/serde`; essa cascata explica os deltas downstream. A origem da feature de time e `serde_json/alloc` continuam candidatas às referências fracas de `serde_with`; os features `json` e `time_0_3` não aparecem no tree selecionado. Sem alteração de código, build, teste, snapshot, ADR ou arquitetura. P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P330-CARGO-SERDE-TIME-FEATURE-DELTA-CHAIN-2026-12-14.md) · [Registro](../changes/a00-p330-cargo-serde-time-feature-delta-chain-2026-12-14.md).
