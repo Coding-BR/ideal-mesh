@@ -1,12 +1,16 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Seam virtual dos testes de relógio idle no FIPS master — 14/12/2026 (P368)
+
+Os testes `step_wall`/`advance` do master alteram offsets `cfg(test)` por thread, sem ajustar `SystemTime` do host; `step_wall` muda `wall_ms` e `advance` move o relógio monotônico injetado. Os casos chamam diretamente o purge e não exercitam tick loop/worker multi-thread. P366 foi qualificado; nenhum teste foi executado nesta análise. Sem mudança de nota/seleção. [P368](../analysis/A00-P368-FIPS-MASTER-IDLE-CLOCK-TEST-SEAM-QUALIFICATION-2026-12-14.md) · [Registro](../changes/a00-p368-fips-master-idle-clock-test-seam-qualification-2026-12-14.md).
+
 ## Busca ampliada de testes de relógio no FIPS v0.5.3 — 14/12/2026 (P367)
 
 No checkout Rust do release `f4a5b4a`, todas as chamadas executáveis ao purge idle localizadas em testes estão em `session.rs` e recebem timestamps explícitos; a referência em `disconnect.rs` é comentário. Não foi encontrado hook de relógio civil nos testes. O caso de cutover após silêncio verifica rekey pending, sem invocar o purge. Busca estática limitada à árvore Rust e aos padrões registrados; nenhum teste executado. Sem mudança de nota/seleção. P35 e Gate A00 pendentes. [P367](../analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md) · [Registro](../changes/a00-p367-fips-v053-whole-tree-idle-clock-test-search-2026-12-14.md).
 
 ## Cobertura dos saltos do relógio civil no purge idle FIPS — 14/12/2026 (P366)
 
-O master `b3f8910` contém testes-fonte de passos civis para frente e para trás com verificação direta do purge monotônico. Na fonte de sessão dirigida do release v0.5.3, os testes do purge recebem timestamps numéricos; não foi localizado caso de salto nessa fonte. A conclusão de ausência é limitada ao arquivo revisado, e nenhum teste foi executado. Sem falha demonstrada, nota ou seleção. P35 e Gate A00 pendentes. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md) · [Registro](../changes/a00-p366-fips-idle-wall-clock-test-coverage-2026-12-14.md).
+O master `b3f8910` contém casos-fonte com offsets virtuais para frente e para trás e verificação direta do purge monotônico; eles não mudam o relógio do host. Na fonte de sessão dirigida do release v0.5.3, os testes do purge recebem timestamps numéricos; não foi localizado caso de hook equivalente nessa fonte. A conclusão de ausência é limitada ao arquivo revisado, e nenhum teste foi executado. Sem falha demonstrada, nota ou seleção. P35 e Gate A00 pendentes. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md) · [Registro](../changes/a00-p366-fips-idle-wall-clock-test-coverage-2026-12-14.md).
 
 ## Domínio do relógio no timeout idle FIPS — 14/12/2026 (P365)
 

@@ -1,8 +1,10 @@
-# Matriz de avaliação — notas N/D; revisão documental até P367
+# Matriz de avaliação — notas N/D; revisão documental até P368
+
+P368 qualifica P366: os passos do master são offsets de teste por thread; não mudam `SystemTime` do host nem alcançam workers multi-thread. A chamada direta valida a independência da seam monotônica, sem reproduzir o SO ou tick loop. Nenhum teste executado; notas N/D e sem seleção. [P368](../analysis/A00-P368-FIPS-MASTER-IDLE-CLOCK-TEST-SEAM-QUALIFICATION-2026-12-14.md).
 
 P367 amplia a busca ao source Rust do release: as chamadas de purge nos testes usam timestamps explícitos; o cutover após silêncio é sobre rekey pending e não chama o sweep. Nenhum hook de salto civil encontrado nos testes pelos padrões pesquisados. Limite lexical/documental, sem execução, falha, nota ou seleção. [P367](../analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md).
 
-P366 confirma nos testes-fonte do master casos explícitos para saltos civis nos dois sentidos durante o purge idle; no `session.rs` do release, o purge é testado com timestamps explícitos, sem caso de salto localizado. Escopo limitado às fontes dirigidas, sem execução ou falha demonstrada; notas N/D, sem seleção. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md).
+P366 confirma nos testes-fonte do master casos para offsets virtuais nos dois sentidos durante o purge idle; no `session.rs` do release, o purge é testado com timestamps explícitos, sem hook equivalente localizado. Escopo limitado às fontes dirigidas, sem execução ou falha demonstrada; notas N/D, sem seleção. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md).
 
 P365 qualifica P364: FIPS release e master observam last_activity no purge, mas seus relógios diferem. Um salto de SystemTime pode afetar o release; HostClock monotônico do master não segue o relógio civil. Efeito não reproduzido; sem nota ou seleção. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md).
 
