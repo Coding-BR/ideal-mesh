@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P283)
+
+P283 rastreia a assinatura híbrida de v0.2.177 da preflight de keysets ao readback do draft. Os logs públicos mostram validação pelo binário novo, por v0.2.176 e v0.2.172, além do canário v0.2.176 -> v0.2.177; todos os passos consultados passaram. Custódia offline da recuperação não foi demonstrada e P149 continua aberto porque os instaladores não consomem .sigset. Gate A00 PENDENTE. [Relatório](../analysis/A00-P283-FREENET-HYBRID-SIGSET-SIGNING-AND-COMPATIBILITY-GATE-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P282)
 
 P282 confirma que #6365 e #6849 seguem abertos, sem aprovação e sem job de teste concluído nos heads consultados. #6849 está 7 commits atrás; a API de Actions continua mostrando CI/interop `action_required` e Semantic PR `startup_failure`, embora a lista resumida de check-runs mostre Summary success e fila neutra. O `master` permanece no mesmo SHA e ainda permite N+1 por peer. Gate A00 PENDENTE. [Relatório](../analysis/A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md).

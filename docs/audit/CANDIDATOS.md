@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P283): o fluxo híbrido v0.2.177 exige keysets não placeholder e gera .sigset Ed25519 + ML-DSA-87, auto-verificado e conferido pelo binário novo, v0.2.176 e v0.2.172; o canário v0.2.176 -> v0.2.177 passou. P149 permanece aberto porque os instaladores consultados não consomem .sigset; nenhuma nota ou seleção muda. [P283](../analysis/A00-P283-FREENET-HYBRID-SIGSET-SIGNING-AND-COMPATIBILITY-GATE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P282): #6365 e #6849 continuam abertos e sem aprovação; não há job de teste concluído nos heads. #6365 está 263 commits atrás e #6849, 7; Actions mantém CI/interop `action_required` e Semantic PR `startup_failure` no #6849. O limite N+1 segue no `master`. Sem mudança de nota ou seleção. [P282](../analysis/A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P281): a release Freenet `v0.2.177` publica `.sigset` híbrido para o updater, mas os instaladores não o consomem. O bootstrap shell mantém fallback permissivo sem `.sshsig`/verificador; o instalador PowerShell tem uma checagem Authenticode separada. P149 permanece aberto para o shell; nenhuma nota ou seleção muda. [P281](../analysis/A00-P281-FREENET-BOOTSTRAP-SIGSET-ROLLOUT-RECHECK-2026-12-14.md).
