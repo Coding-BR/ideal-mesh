@@ -2,6 +2,7 @@
 
 ## Rechecagem G0 — 14/12/2026
 
+- P358 consulta o Actions no SHA P357: CI Linux passou com seis testes da ferramenta, nove snapshots, diff e atlas determinístico. O job baixou crates; não é evidência P35 nem valida os candidatos A00. [Relatório](docs/analysis/G0-P358-GITHUB-ACTIONS-G0-CI-RESULT-2026-12-14.md).
 - P338 confirma por blob SHA-1 que architecture.yml está publicado e idêntico em origin/main; a ausência descrita pelo baseline ocorreu somente no envio inicial. Nenhuma execução atual do Actions foi consultada. [Relatório](docs/analysis/G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md).
 
 ## Continuidade A00 — 14/12/2026 (sem release)

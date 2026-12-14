@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/G0-P358-GITHUB-ACTIONS-G0-CI-RESULT-2026-12-14.md: CI Linux do commit P357 passou em seis testes da ferramenta, nove snapshots e geração reprodutível do atlas; não valida candidatos nem P35.
 - docs/analysis/A00-P357-RUST-LIBP2P-LINUX-CONTAINER-FEATURE-TREE-RECHECK-2026-12-14.md: repete as árvores P356 em container Linux, com digest fixado, rede off e mounts read-only; não constitui aceite P35.
 - docs/analysis/A00-P356-RUST-LIBP2P-EXACT-FEATURE-TREE-RECONCILIATION-2026-12-14.md: reproduz a árvore Rustls do harness e do perfil P25; Ring também chega pelo WebSocket no harness amplo.
 - docs/analysis/A00-P355-RUST-LIBP2P-CANDIDATE-WEBRTC-PROVIDER-SCOPE-2026-12-14.md: delimita o panic Rustls/WebRTC ao harness amplo e registra que o SBOM do perfil mínimo Noise+QUIC não inclui DTLS.
