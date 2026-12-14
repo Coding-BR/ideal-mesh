@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P253)
+
+P253 alinha a ficha Freenet ao release `v0.2.177` rechecado em P210/P215–P217; `v0.2.176` permanece como histórico, e `main` em `50ebd68` é apenas o ponteiro consultado em P252. Isso corrige identificação documental sem inferir equivalência ou mudar notas. Gate A00 PENDENTE. [Relatório](../analysis/A00-P253-FREENET-FICHA-RELEASE-PIN-ALIGNMENT-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P252)
 
 P252 atualiza P212: SBOMs CycloneDX Linux, hashes dos archives, reconciliação documental de licenças e atlas foram produzidos para três perfis selecionados. A cobertura continua parcial; não equivale a parecer legal, revisão integral, build/testes comparativos, interop, benchmark ou validação de runtime. Os pins de release dos SBOMs ficam separados das rechecagens atuais de FIPS `master` e Freenet `main`. Matriz N/D, sem seleção e sem mudança de arquitetura; Gate A00 PENDENTE. [Estado e pendências](../analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md).

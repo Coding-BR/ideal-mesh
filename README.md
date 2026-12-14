@@ -37,6 +37,7 @@
 - docs/analysis/A00-P250-FIPS-MASTER-REPLAY-REKEY-COUNTER-REACHABILITY-2026-12-13.md: qualifica o rekey default no SHA atual do FIPS: 65.536 frames iniciam tentativa, mas não limitam o envio no epoch atual até o hard; alcance operacional de counter alto segue sem medição.
 - docs/analysis/A00-P251-FIPS-FMP-PRODUCTION-SEND-REKEY-TEST-COVERAGE-2026-12-13.md: confirma que envio FMP de produção reserva counter na sessão atual durante rekey pendente; testes-fonte do pin atual não cobrem o vetor `2^32 + 1` em 32 bits.
 - docs/analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md: atualiza P212 com SBOMs, checksums, reconciliação de licenças e atlas produzidos em P217–P230; builds comparativos, runtime, notas, seleção e revisão humana continuam pendentes.
+- docs/analysis/A00-P253-FREENET-FICHA-RELEASE-PIN-ALIGNMENT-2026-12-13.md: alinha o release-base da ficha Freenet a `v0.2.177`, preserva `v0.2.176` como histórico e distingue o ponteiro móvel `main`.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.
