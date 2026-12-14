@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md: confirma os pins release; atualiza FIPS `master` e Freenet `main` e registra que rust-libp2p `master` não mudou desde P282.
 - docs/analysis/G0-P359-ADR0004-GOVERNANCE-STATUS-ADDENDUM-2026-12-14.md: atualiza append-only o status desatualizado de compilação da ferramenta; runtime e candidatos continuam fora do escopo.
 - docs/analysis/G0-P358-GITHUB-ACTIONS-G0-CI-RESULT-2026-12-14.md: CI Linux do commit P357 passou em seis testes da ferramenta, nove snapshots e geração reprodutível do atlas; não valida candidatos nem P35.
 - docs/analysis/A00-P357-RUST-LIBP2P-LINUX-CONTAINER-FEATURE-TREE-RECHECK-2026-12-14.md: repete as árvores P356 em container Linux, com digest fixado, rede off e mounts read-only; não constitui aceite P35.

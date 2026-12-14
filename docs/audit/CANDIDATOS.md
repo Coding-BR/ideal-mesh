@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P360): as releases fixadas em P292/P307 seguem nas mesmas tags e SHAs. FIPS `master` mudou desde P290; Freenet `main` mudou desde P265; rust-libp2p `master` segue no SHA P282. As diferenças atuais dos branches estão separadas dos releases e não mudam notas ou seleção. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P357): as árvores P356 foram repetidas no container Linux `rust:1.100.1-slim` por digest fixado, com rede desativada, mounts read-only e Cargo offline/locked; os resultados coincidem com Windows. Isso melhora a evidência de features host=target, mas não executa candidatos nem aceita P35. P292-LIB-03 e Gate A00 pendentes. [P357](../analysis/A00-P357-RUST-LIBP2P-LINUX-CONTAINER-FEATURE-TREE-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P356): `cargo tree -e features --locked --offline` no SHA v0.57.1 confirma que o harness amplo ativa `aws-lc-rs` e `ring` no Rustls 0.23.45. Ring vem por DTLS e também por WebSocket/`futures-rustls`; no perfil mínimo Noise+QUIC, Rustls ativa AWS-LC e não `ring`. Host Windows com target Linux; sem build/teste, P35 e Gate A00 pendentes. [P356](../analysis/A00-P356-RUST-LIBP2P-EXACT-FEATURE-TREE-RECONCILIATION-2026-12-14.md).

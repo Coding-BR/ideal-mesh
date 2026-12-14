@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; triagem parcial registrada até P307
+# Matriz de avaliação — notas N/D; revisão documental até P360
+
+P360 confirma que os releases P292 permanecem atuais, mas rebaseia os branches móveis: FIPS `master` voltou ao timeout baseado em dados após rekey e removeu o teste correspondente; Freenet `main` adicionou API de geolocalização com consentimento por app; rust-libp2p `master` não mudou desde P282. São referências separadas, sem efeito na pontuação ou nos pins. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md).
 
 P307 separa o perfil P25 histórico dos pins da primeira rodada: FIPS `v0.5.3`, Freenet `v0.2.177` e rust-libp2p `v0.57.1`. O Freenet usa P217 nativo Linux; workflows `.176`/`.177` têm os mesmos triples declarados, mas blobs distintos. Isso prepara a referência, sem validar bancada ou candidato. [P307](../analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md).
 

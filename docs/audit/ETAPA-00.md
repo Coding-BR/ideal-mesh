@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rebaseline de releases e branches prioritários — 14/12/2026 (P360)
+
+FIPS `v0.5.3`, Freenet `v0.2.177` e rust-libp2p `v0.57.1` continuam releases estáveis mais recentes nos SHAs P292/P307. FIPS `master` avançou três commits desde P290 e reverteu a alteração de timeout pós-rekey, removendo o teste integrado `idle_rekey.rs`; Freenet `main` avançou três commits com correções de mensagens e geolocalização web com consentimento por app; rust-libp2p `master` segue em `7105dc9`, igual a P282. Branches móveis ficam separadas da base de release e ainda exigem análise específica. Nenhum candidato foi executado, pontuado ou selecionado; P35, P292 e Gate A00 pendentes. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p360-upstream-reference-rebaseline-2026-12-14.md).
+
 ## Rechecagem Linux host=target das árvores Rustls — 14/12/2026 (P357)
 
 P357 repete as árvores de features do harness amplo e do perfil mínimo P25 no container Linux `rust:1.100.1-slim` fixado por digest. O container foi executado sem rede, com checkout/cache read-only, UID não-root e limites; os resultados coincidem com P356. Isso confirma o grafo para host=target Linux, mas não mede o egress efetivo do host, não roda código ou suites e não substitui aceite P35. P292-LIB-03, revisão cripto/FIPS e Gate A00 permanecem pendentes. [P357](../analysis/A00-P357-RUST-LIBP2P-LINUX-CONTAINER-FEATURE-TREE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p357-rust-libp2p-linux-container-feature-tree-2026-12-14.md).

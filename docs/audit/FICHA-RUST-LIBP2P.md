@@ -2,6 +2,8 @@
 
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
 
+Atualização de 14/12/2026 (P360): o branch `master` continua no SHA `7105dc9163976f9e748880f6b31a1c8e0bd3fa95` consultado em P282; o release `v0.57.1` também permanece no SHA pinado. Nenhuma nova versão ou mudança de branch identificada. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md).
+
 ## Identificação e escopo
 
 - **Projeto / papel:** [rust-libp2p](https://github.com/libp2p/rust-libp2p), biblioteca modular de transportes, multiplexação, Swarm e protocolos P2P. Papel: baseline de transporte. Não fornece sozinho daemon de malha IP, política de produto ou persistência local.
