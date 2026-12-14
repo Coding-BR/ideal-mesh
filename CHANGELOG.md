@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P313 confirma que P217/P218 excluem dev-dependencies; exemplos e testes P292 precisam de catálogo/cache suplementar, e FIPS 32-bit exige perfil próprio. [Análise](docs/analysis/A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md).
 - P312 identifica inputs de bindgen do rustables não fixados por Cargo.lock: headers UAPI, libclang e sys.rs gerado. Recomenda registrá-los no recibo P35; nenhuma incompatibilidade foi observada. [Análise](docs/analysis/A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md).
 - P311 fecha parte dos pré-requisitos transitivos FIPS: rustables executa bindgen e requer libclang/headers UAPI Linux; ring e secp256k1-sys compilam C. P35 segue sem host ou build aceito. [Análise](docs/analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md).
 - P310 revisa o entrypoint FIPS: Linux GNU ativa BlueZ/DBus apesar de `default=[]`; CI instala `libdbus-1-dev`, `build.rs` consulta Git, e `ci-local.sh --build-only` não satisfaz sozinho as flags P35. Comando offline apenas proposto; sem execução. [Análise](docs/analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).

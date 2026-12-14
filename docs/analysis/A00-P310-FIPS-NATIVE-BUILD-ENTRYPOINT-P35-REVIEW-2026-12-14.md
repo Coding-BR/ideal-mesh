@@ -30,4 +30,6 @@ A CI instala `libdbus-1-dev` nos jobs Clippy, pacote Linux e testes. O job de pa
 
 Após um laboratório P35 aceito e dependências preposicionadas, o comando de referência do job Linux pode ser adaptado sem mudar perfil/features para `CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen`. Essa é apenas uma proposta derivada do YAML, não foi executada nem aprovada como comando final. Antes dela, registrar Rust `1.94.1`, compilador/linker nativos, `pkg-config`, headers/biblioteca DBus, cache Cargo e commit/estado Git. Não executar `apt-get` depois do corte de rede.
 
+P313 qualifica o cache: como essa invocação inclui --examples, também requer dev-dependencies; os SBOMs P217/P218 as excluem. Cache normal/build isolado não prova a disponibilidade offline do comando.
+
 Não usar `ci-local.sh` inteiro como substituto do build offline. O `--build-only` também não satisfaz por si só a política P35 de Cargo travado/offline e de não-root. A revisão cobre o root `build.rs`, manifest, lock e etapas listadas; não fecha scripts ou build scripts de toda a árvore de dependências. P35 continua sem host aceito, sem build/teste local, sem candidato executado; matriz N/D e Gate A00 PENDENTE.

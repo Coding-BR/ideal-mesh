@@ -8,6 +8,8 @@ Atualização de 14/12/2026 (P311): o caminho ativo rustables → bindgen gera b
 
 Atualização de 14/12/2026 (P312): Cargo.lock fixa bindgen/clang-sys, mas não os headers UAPI do SO nem a libclang carregada para gerar rustables/src/sys.rs. P35 deve guardar versões e hashes desses inputs e do arquivo gerado; nenhuma saída foi comparada. [P312](../analysis/A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md).
 
+Atualização de 14/12/2026 (P313): os SBOMs nativos excluem dev-dependencies. O comando de build P310 inclui exemplos, e P292 prevê testes; preparar grafos/cache suplementares. O teste FIPS de runtime 32-bit precisa de alvo próprio. Nenhum perfil adicional foi gerado. [P313](../analysis/A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P290): no `master` `10c95bf`, a conversão de `diff`/`shift` para `usize` continua antes do limite da replay window; os testes-fonte não cobrem o alias acima de `2^32`. O CI público passou, mas o job armv7 só roda Clippy. Trata-se de rechecagem do branch de desenvolvimento, sem alteração do pin release `v0.5.3`, das notas ou da decisão de adoção. [P290](../analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).
 
 ## Identificação e escopo

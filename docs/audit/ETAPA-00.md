@@ -2,15 +2,19 @@
 
 ## Entrada de build FIPS v0.5.3 — 14/12/2026 (P310)
 
-No alvo Linux GNU, bluer/DBus permanece dependência apesar de default=[]; CI instala libdbus-1-dev. build.rs lê .git para embutir hash/estado. ci-local.sh --build-only inclui sudo nft -c e não impõe --locked/--offline; o runner completo inclui Docker/NAT. P35 exige cache e toolchain preposicionados; nenhuma execução local. Host não aceito, matriz N/D, Gate A00 PENDENTE. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p310-fips-native-build-entrypoint-p35-review-2026-12-14.md).
+No alvo Linux GNU, bluer/DBus permanece dependência apesar de default=[]; CI instala libdbus-1-dev. build.rs lê .git para embutir hash/estado. ci-local.sh --build-only inclui sudo nft -c e não impõe --locked/--offline; o runner completo inclui Docker/NAT. O comando offline candidato inclui --examples, então o cache precisa cobrir também dev-dependencies desses targets. P35 exige cache e toolchain preposicionados; nenhuma execução local. Host não aceito, matriz N/D, Gate A00 PENDENTE. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p310-fips-native-build-entrypoint-p35-review-2026-12-14.md).
 
 ## Scripts nativos transitivos FIPS — 14/12/2026 (P311)
+
+P218 alcança rustables → bindgen → clang-sys; o build script gera bindings a partir de headers UAPI Linux e precisa de libclang compartilhada. ring e secp256k1-sys compilam C; ring no archive registry usa assembly pregenerado em Linux x86_64, sem Perl/NASM nesse caminho. P35 deve preposicionar compilador/linker, libclang e headers junto a pkg-config/DBus; nenhum build/script foi executado e os demais scripts transitivos não foram todos revistos. [P311](../analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md) · [Registro](../changes/a00-p311-fips-native-build-dependency-scripts-2026-12-14.md).
 
 ## Proveniência da FFI rustables — 14/12/2026 (P312)
 
 rustables gera sys.rs em OUT_DIR com bindgen a partir de headers UAPI do host. Cargo.lock fixa bindgen/clang-sys, não o pacote de headers nem a libclang compartilhada; o resultado exato continua sem evidência. Na futura rodada P35, guardar versões e hashes dos headers/libclang e do sys.rs com commit/lock/alvo. Nenhum build ou teste foi executado. [P312](../analysis/A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md) · [Registro](../changes/a00-p312-rustables-bindgen-input-pinning-2026-12-14.md).
 
-P218 alcança rustables → bindgen → clang-sys; o build script gera bindings a partir de headers UAPI Linux e precisa de libclang compartilhada. ring e secp256k1-sys compilam C; ring no archive registry usa assembly pregenerado em Linux x86_64, sem Perl/NASM nesse caminho. P35 deve preposicionar compilador/linker, libclang e headers junto a pkg-config/DBus; nenhum build/script foi executado e os demais scripts transitivos não foram todos revistos. [P311](../analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md) · [Registro](../changes/a00-p311-fips-native-build-dependency-scripts-2026-12-14.md).
+## Cobertura SBOM para exemplos e testes — 14/12/2026 (P313)
+
+Os SBOMs P217/P218 incluem normal/build e excluem dev. Cargo usa dev-dependencies para compilar exemplos e testes; portanto P310/P292 precisam de cache e inventário ampliados. O teste FIPS de runtime com usize de 32 bits também exige perfil-alvo próprio. Nenhuma execução ocorreu. [P313](../analysis/A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md) · [Registro](../changes/a00-p313-sbom-test-profile-coverage-2026-12-14.md).
 
 ## Evidência de egress do host — 14/12/2026 (P309)
 

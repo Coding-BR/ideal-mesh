@@ -6,6 +6,8 @@ Atualização de 14/12/2026 (P311): o build transitivo FIPS Linux também precis
 
 Atualização de 14/12/2026 (P312): o lock Cargo não fixa headers UAPI Linux nem libclang usados no bindgen de rustables; o recibo P35 deve registrar versões/hashes dos inputs e do sys.rs gerado. Sem geração ou comparação. [P312](../analysis/A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md).
 
+Atualização de 14/12/2026 (P313): P217/P218 cobrem normal/build e excluem dev; exemplos e suites de teste P292 exigem cache suplementar. O runtime FIPS 32-bit também precisa de perfil próprio. [P313](../analysis/A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P300): no run do pin, `Test libp2p` passou com all-features e build sem features; as imagens de interop falharam antes dos testes por incompatibilidade com edition 2024. O CI não declara o perfil exato Noise+QUIC, e a matriz externa usa `test-plans@master`. Sem execução local ou escolha de transporte. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P299): no pin rust-libp2p v0.57.1, renovar com a cota global cheia é recusado; com vaga, renovação continua sujeita aos limitadores de taxa. Cobertura encontrada só usa defaults e não fecha buckets customizados. Política e validação pendentes. [P299](../analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
