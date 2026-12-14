@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P323 rastreia as duas declarações `serde_with` sobrepostas a manifests distintos em cada `freenet-stdlib`: uma desativa features padrão e outra as ativa. Recomenda reter os registros por declaração no sidecar. [Análise](docs/analysis/A00-P323-SERDE-WITH-OVERLAPPING-DECLARATION-PROVENANCE-2026-12-14.md).
 - P322 avalia predicates Linux para os 1.686 pares+kind Freenet: nenhum sem condição ativa; 14/16 grupos múltiplos reduzem a uma declaração e dois conservam `*` + `cfg(any(unix, windows))`. A política de sidecar ainda falta. [Análise](docs/analysis/A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).
 - P321 repete o tree Freenet P292 em container Linux host=alvo: remove 6 arestas/3 nós Windows-only, adiciona 2 arestas de build Linux e mantém features iguais nos 534 nós compartilhados. P35 segue pendente. [Análise](docs/analysis/A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
 - P320 cruza as 1.690 arestas tipadas Freenet P292 com metadata host+Linux sem arestas/kinds ausentes; 6 são host-only, 70 Linux-only, 1.614 comuns. 16 grupos par+kind selecionados têm vários predicates `target` (23 no metadata host+Linux inteiro); cfg e Linux nativo seguem pendentes. Sem build/teste.

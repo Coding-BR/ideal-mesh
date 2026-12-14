@@ -37,3 +37,7 @@ O resultado é específico a esse triple, pin, conjunto de features e ausência 
 ## Verificações
 
 Somente `cargo metadata`, `cargo tree` e `rustc --print cfg` no ambiente P321, todos offline e com o candidato read-only. Sem build, teste, benchmark ou runtime. Sem alteração de arquitetura, dependência, seleção, ADR ou snapshot.
+
+## Proveniência das duas sobreposições — P323
+
+P323 rastreou os dois casos `serde_with` aos manifests de `freenet-stdlib@0.1.40` e `@0.12.2`: cada um tem uma dependência global com `default-features = false` e features `macros, alloc`, além de outra sob `cfg(any(unix, windows))` com features padrão ativadas. São declarações ativas distintas, não duplicatas equivalentes. A recomendação do sidecar é preservar ambas por declaração e derivar a presença da aresta se qualquer uma estiver ativa. Assim, P322 tem 1.686 arestas par+kind e 1.688 declarações ativas somadas. [P323](A00-P323-SERDE-WITH-OVERLAPPING-DECLARATION-PROVENANCE-2026-12-14.md).

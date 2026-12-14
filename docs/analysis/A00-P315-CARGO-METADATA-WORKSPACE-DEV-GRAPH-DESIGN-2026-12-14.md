@@ -52,3 +52,7 @@ Os filtros Nextest determinam quais testes rodam; não são por si só um filtro
 ## Limites e próximo passo
 
 Esta análise não prova que cada saída CycloneDX proposta valida na versão de schema usada, não modifica o gerador e não produz grafo de candidato. P318 encontra a lacuna das features resolvidas; [P319](A00-P319-CARGO-TREE-EDGE-KIND-UNION-RECHECK-2026-12-14.md) demonstra em ambos os pins que a união de closures por kind perde nós e features, então o perfil deve partir da árvore combinada. Antes da implementação, definir CLI, identidade do componente raiz por arquivo, esquema/hash do sidecar de edges/features e entrada dedicada no atlas; resolver target/cfg no cruzamento metadata/tree; depois cobrir florestas, duplicidade de Package ID, edge kinds, feature/target, lock hash e compatibilidade dos comandos atuais. Nenhum teste, build, script, benchmark ou runtime foi executado nesta análise. Sem mudança de dependência, snapshot, ADR, seleção ou arquitetura; P35 e Gate A00 permanecem PENDENTES.
+
+## Proveniência sobreposta — P323
+
+P323 encontrou nos dois manifests `freenet-stdlib` declarações globais e Unix/Windows de `serde_with` com configurações de features diferentes. O sidecar deve preservar um registro por declaração, incluindo predicate e pedido de features; a presença da aresta par+kind é a projeção de pelo menos uma declaração ativa. O total de declarações ativas não deve ser confundido com o total de arestas. [P323](A00-P323-SERDE-WITH-OVERLAPPING-DECLARATION-PROVENANCE-2026-12-14.md).

@@ -919,3 +919,7 @@ P321 repetiu a seleção Cargo P292 em container Linux host=alvo, Docker Desktop
 ## Atualização do estado — 14/12/2026 (P322)
 
 P322 avaliou as condições `target` do perfil Freenet P292 contra os cfgs de rustc para Linux x86_64 GNU: todos os 1.686 pares+kind do tree têm ao menos uma condição ativa. Em 14 dos 16 grupos múltiplos há só uma ativa; duas relações `freenet-stdlib → serde_with` mantêm wildcard e `cfg(any(unix, windows))` simultaneamente ativos. A futura política de sidecar deve preservar ou normalizar essa origem. A avaliação é específica ao alvo/perfil, sem cfg/rustflags extras; P35/Gate A00 continuam pendentes. [Relatório](../analysis/A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P323)
+
+P323 rastreou as duas condições ativas de `serde_with` em `freenet-stdlib@0.1.40` e `@0.12.2` aos manifests publicados: cada pacote tem uma declaração global sem features padrão e com `macros`/`alloc`, além da declaração Unix/Windows com features padrão. Como os registros diferem, a recomendação para o sidecar é manter proveniência por declaração e derivar a aresta par+kind se ao menos uma estiver ativa. P322 conta 1.686 arestas e 1.688 declarações ativas. A evidência não inclui o archive `.crate`; P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P323-SERDE-WITH-OVERLAPPING-DECLARATION-PROVENANCE-2026-12-14.md).
