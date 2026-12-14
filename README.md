@@ -33,6 +33,7 @@
 - docs/analysis/A00-P246-UPSTREAM-PIN-ALTERNATE-REMOTE-TRIAGE-2026-12-13.md: recupera o SHA de `spin@0.9.9` no Codeberg; `rand_core` ainda não havia sido localizado naquele estágio (P248 o recupera) e `directories` segue sem recuperação.
 - docs/analysis/A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md: compara 20 arquivos source e todos os caminhos do archive `spin@0.9.9` ao commit pinado, sem alterar os dados originais P233.
 - docs/analysis/A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md: compara 11 arquivos source de `rand_core@0.9.5`; o SHA de `directories@6.0.0` segue indisponível após busca em 39 forks GitHub e uma fork Codeberg.
+- docs/analysis/A00-P249-FIPS-ARM32-REPLAY-DOWNSTREAM-IMPACT-2026-12-13.md: rastreia efeitos de estado FMP depois da reaceitação condicional de frame antigo: atualização de liveness e possível roaming em caminho único no mesmo transporte; sem efeito de aplicação ou exploração demonstrados.
 - docs/analysis/A00-P0-STATIC-REVIEW-2026-12-11.md: leitura estática parcial dos commits de release de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P87-FIPS-OUTBOUND-TCP-LIVENESS-CLEANUP-REVIEW-2026-12-11.md: remoção por link-dead/Disconnect não fecha TCP outbound; leitura estática, sem reprodução.
 - docs/analysis/A00-P88-RUST-LIBP2P-RESOURCE-ADMISSION-LIMITS-REVIEW-2026-12-11.md: limites de conexão exigem configuração/composição; guard opcional de memória é admission-only e best-effort.

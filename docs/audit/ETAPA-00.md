@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P249)
+
+P249 segue o replay FMP ARM32 depois da janela: um frame antigo reaceito passa pelo accounting sem segunda checagem, renova o estado de atividade do peer e pode, condicionalmente, alterar o endereço de saída de um link de caminho único quando chega no mesmo transporte com origem diferente. Não foram demonstrados efeito de aplicação, viabilidade da sequência alta de counters ou exploração por rede. P205 permanece pertinente; P211 registra a lacuna de testes. Sem mudança de nota/arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P249-FIPS-ARM32-REPLAY-DOWNSTREAM-IMPACT-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P248)
 
 P248 recupera o SHA original de `rand_core@0.9.5` no repositório próprio migrado e encontra correspondência byte a byte nos 11 arquivos source. Para `directories@6.0.0`, o pin não apareceu no Codeberg, no GitHub, nas 39 forks GitHub ou na única fork Codeberg consultada; não foi escolhido substituto. Dados originais P231/P232/P233 preservados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
