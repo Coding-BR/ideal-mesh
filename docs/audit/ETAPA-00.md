@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Cobertura de testes da CLI de análise — 14/12/2026 (P295)
+
+P295 encontra seis testes do crate focados em snapshots/diff e nenhum caso de regressão para SBOM, pins e sourcecompare; workflow CI também não chama esses subcomandos. P233/P234 são execuções históricas do corpus, não cobertura de falhas. Nenhum teste foi criado/executado. Gate A00 PENDENTE. [P295](../analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md).
+
 ## Pré-condições da CLI de governança — 14/12/2026 (P294)
 
 P294 classifica comandos read-only, geradores de artefato, SBOM offline e comparação upstream com fetch. `cargo-sourcecompare` força Cargo online e usa Git HTTPS; permanece sem execução na política P35 offline. Nenhum teste/build/script executado; Gate A00 PENDENTE. [P294](../analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md).

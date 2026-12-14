@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P295 delimita a cobertura G0: testes existentes de snapshots não cobrem a CLI de análise de dependências/fontes. Sem efeito nas notas; matriz N/D. [P295](../analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md).
+
 P294 identifica pré-condições da CLI de análise; não altera resultados dos candidatos. Matriz N/D, Gate A00 PENDENTE. [P294](../analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md).
 
 P293 documenta requisitos de G1 e decisões de produto em aberto. Os critérios ainda são proposta, matriz permanece N/D e sem seleção. [P293](../analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
