@@ -2,6 +2,8 @@
 
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
 
+Atualização de 14/12/2026 (P362): em `master` `b3f8910`, o sweep usa somente `last_activity` de dados de aplicação; o rekey concluído não reinicia o prazo de sessão ociosa. O revert declara que a alteração anterior permitia divergência com peers antigos em mesh mista. Isso é justificativa upstream, sem reprodução independente e sem efeito no pin `v0.5.3`. P290 permanece referente ao SHA anterior; sem execução nem mudança de nota. [P362](../analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md).
+
 Atualização de 14/12/2026 (P360): `master` avançou de `10c95bf` para `b3f8910` e reverteu o comportamento que reiniciava a inatividade na conclusão do rekey; o sweep volta a usar `last_activity`, e o teste `idle_rekey.rs` foi removido. Isso atualiza a referência móvel, não o pin release `v0.5.3` nem a análise P290. Sem execução. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P310): o perfil nativo Linux GNU ativa `bluer`/DBus embora `default=[]`; CI instala `libdbus-1-dev`, e o `build.rs` embute hash/dirty via Git. O runner `ci-local.sh --build-only` ainda usa `sudo nft -c` e não força Cargo offline/locked. Nenhum build/teste foi executado; P35 continua sem host aceito. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).

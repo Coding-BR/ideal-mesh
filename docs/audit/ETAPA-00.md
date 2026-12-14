@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Reversão do timeout pós-rekey no FIPS `master` — 14/12/2026 (P362)
+
+No head `b3f8910`, o sweep volta a expirar sessões por `last_activity` de aplicação, sem considerar rekey. A mensagem do revert aponta divergência entre peers novos e antigos como motivo; esta análise registra o rationale, sem reproduzir o cenário. Branch móvel separada do pin `v0.5.3`; nenhuma mudança de nota ou seleção. P35 e Gate A00 seguem pendentes. [P362](../analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p362-fips-master-idle-rekey-reversion-review-2026-12-14.md).
+
 ## Consentimento de geolocalização no Freenet `main` — 14/12/2026 (P361)
 
 No SHA móvel `8b10914`, a shim do app encaminha a API ao shell, que mantém a decisão por app; há concessão persistente apenas fora de modo hosted e revogação local refletida em abas abertas. A shim não é a fronteira de segurança, e o broker não controla o uso de coordenadas após entregá-las ao app. A leitura é estática, separada do pin release `.177`; sem execução, teste, nota ou seleção. P35 e Gate A00 permanecem pendentes. [P361](../analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p361-freenet-main-geolocation-consent-static-review-2026-12-14.md).

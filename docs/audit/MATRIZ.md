@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P361
+# Matriz de avaliação — notas N/D; revisão documental até P362
+
+P362 documenta que o FIPS `master` mede inatividade por dados de aplicação após reverter o reinício do prazo em rekeys, citando compatibilidade mista como rationale upstream não reproduzido. O branch segue separado de `v0.5.3`; nota e seleção não mudam. [P362](../analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md).
 
 P361 revisa a permissão de geolocalização no Freenet `main`: o shell pede consentimento por app e a UI oferece revogação local; o runtime não controla o que o app faz com coordenadas já recebidas. O SHA é branch móvel, fora do pin `.177`; sem impacto em nota ou seleção. [P361](../analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md).
 
