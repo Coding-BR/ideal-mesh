@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P276)
+
+P276 reavalia a janela de retries: burst 128 e taxa 6,4/s cobrem a média default de 120 s, não todas as cópias de uma onda curta se várias respostas se perdem; jitter desfasará o trigger temporal, mas não o trigger por mensagens. Estimativa máxima ilustrativa: 640 cópias em 45 s contra até 416 tokens. Corrige P272: o RX serial mantém no máximo um handshake `msg1` pendente, portanto `PendingLimit` não dispara no caminho de produção atual. Sem medição, execução ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P275)
 
 P275 confirma que o default INFO oculta os logs DEBUG de recusa/abandono do rekey. RUST_LOG pode habilitar os targets específicos, mas a recusa escreve o endereço de origem em cada evento. Sem medição de deployment, taxa/retention ou contador agregado. Gate A00 PENDENTE. [Relatório](../analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md).
@@ -10,11 +14,11 @@ P274 confirma que o iniciador de rekey de link FMP registra abandono sem respost
 
 ## Atualização do estado — 14/12/2026 (P273)
 
-P273 encontra sinal por motivo (`rate_limit`/`pending_limit`) no log DEBUG, mas o ramo não incrementa `HandshakeStats` nem `show_metrics` apresenta contador do limiter. Em paralelo, heartbeat pode renovar liveness; monitoramento por snapshot pode não apontar a recusa local. Filtros, retenção e sinais indiretos não foram auditados. Gate A00 PENDENTE. [Relatório](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md).
+P273 encontra sinal por motivo (`rate_limit`/`pending_limit`) no log DEBUG, mas o ramo não incrementa `HandshakeStats` nem `show_metrics` apresenta contador do limiter. P276 esclarece que apenas `rate_limit` é uma recusa alcançável no caminho de produção atual; `pending_limit` segue defensivo. Heartbeat pode renovar liveness durante recusa por taxa. Filtros, retenção e sinais indiretos não foram auditados. Gate A00 PENDENTE. [Relatório](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md).
 
 ## Atualização do estado — 14/12/2026 (P272)
 
-P272 refina P271: buckets de taxa são separados, mas `max_pending_inbound` é compartilhado. O check precede consumo de token; o handler mantém a vaga até retornar. Um teto cheio pode recusar rekey estabelecido enquanto heartbeats seguem, mas o default é 1.000 e a ocupação real não foi medida. Gate A00 PENDENTE. [Relatório](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md).
+P272 descreveu o contador compartilhado corretamente, mas inferiu ocupação concorrente de produção. P276 revalida o pin e corrige essa inferência: o RX serial mantém no máximo um handler e `PendingLimit` não ocorre no call path atual; o guard fica como defesa estrutural. [P272](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md), [correção P276](../analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md). Gate A00 PENDENTE.
 
 ## Atualização do estado — 14/12/2026 (P271)
 

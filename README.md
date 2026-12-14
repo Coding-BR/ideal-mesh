@@ -3,6 +3,7 @@
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+- docs/analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md: o bucket default cobre a média, mas pode recusar parte de uma onda de retries sob perdas seletivas; jitter reduz disparos por tempo, não por mensagens. Corrige P272: `PendingLimit` não é alcançável no RX serial atual.
 - docs/analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md: o filtro default INFO suprime os eventos DEBUG de recusa/abandono; RUST_LOG pode habilitar os targets específicos, mas a recusa inclui endereço por pacote.
 - `docs/Ideal_Mesh_Documento_Final_v0.9.pdf`: documento integral com adendo normativo inicial.
 - `docs/SPEC-v0.9.md`: regra atual, prevalece sobre o texto histórico.
@@ -53,8 +54,8 @@
 - docs/analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md: qualifica P268 pelo shell: retries podem ocorrer antes do timeout de silêncio; depois de vencido, o reap pode esperar o fim de um `Init` (até 30 s) e o sweep seguinte. O timeout é 30 s por padrão, mas pode ser aumentado; liveness sob tráfego contínuo e alcance operacional seguem sem medição.
 - docs/analysis/A00-P270-FIPS-PERIODIC-HEARTBEAT-REKEY-LIVENESS-2026-12-14.md: heartbeats autenticados a cada 10 s por padrão podem manter a liveness em um par idle bidirecional durante retries; eles não são eco. O teste-fonte cobre par idle por 40 s, não retries com resposta seletivamente perdida.
 - docs/analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md: o bucket estabelecido compartilhado pode recusar temporariamente `msg1` antes do core enquanto heartbeats seguem em outro caminho; buckets separados protegem contra consumo por estranhos. Sem falha permanente ou exploração demonstrada.
-- docs/analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md: embora os buckets de taxa sejam separados, o teto de handshakes pendentes é comum; se ficar cheio por handshakes admitidos, pode recusar temporariamente um `msg1` de rekey. Default 1.000; alcance do teto não foi medido.
-- docs/analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md: recusas por taxa ou `max_pending` aparecem em evento DEBUG, mas não incrementam contador de handshake exposto por `show_metrics`; heartbeats podem manter liveness sem esse sinal direto.
+- docs/analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md: hipótese original sobre ocupação do teto comum; P276 corrige que o loop de recebimento serial mantém o contador em no máximo 1 e `PendingLimit` não dispara no caminho de produção atual.
+- docs/analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md: recusa por taxa aparece em DEBUG sem contador `show_metrics`; P276 qualifica que a recusa `pending_limit` não é alcançável no caminho de produção atual. Heartbeats podem manter liveness durante recusa por taxa.
 - docs/analysis/A00-P274-FIPS-FMP-REKEY-INITIATOR-OBSERVABILITY-2026-12-14.md: abandono de rekey de link FMP também só gera log DEBUG, sem contador em `show_metrics`; `session.rekey_unanswered` conta o protocolo FSP, não o rekey FMP.
 - docs/analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md: compara redb, gimli e object com seleção explícita; 245/245 source blobs coincidem e a lista Cargo bate com cada archive.
 - docs/analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md: compara os dois últimos artifacts P243; 30/32 source blobs de http e 43/44 de reqwest coincidem com os commits pinados.
