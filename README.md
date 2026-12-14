@@ -29,6 +29,7 @@
 - docs/analysis/A00-P339-NEXTEST-FILTER-UNIT-GRAPH-SCOPE-2026-12-14.md: delimita filtros do Nextest frente ao escopo Cargo e registra que `--unit-graph` não tem coleta compatível demonstrada no fluxo de mensagens do Nextest.
 - docs/analysis/A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md: confirma que a política efetiva Hyper-V para WSL permite saída padrão; host Docker não é aceito como laboratório P35.
 - docs/analysis/A00-P341-P35-WINDOWS-FIREWALL-BLOCK-RULE-RECONCILIATION-2026-12-14.md: encontra regra de bloqueio externo para qualquer processo, mas o push GitHub conflita e os logs de fluxo estão desativados; P35 segue sem aceite.
+- docs/analysis/A00-P342-P35-WFP-AUDIT-READABILITY-RECHECK-2026-12-14.md: a política de auditoria WFP exige privilégio não disponível e a consulta não encontra eventos 5156/5157; telemetria não permite correlacionar o push, P35 segue sem aceite.
 - docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md: rastreia `syn/fold` a um ramo `borsh` opcional listado no metadata e ausente da árvore P292; atribui um dos deltas sem fechar os demais.
 - docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md: compara features de `cargo tree` e metadata reais no Freenet P292; encontra 25 diferenças no alvo Linux e mantém a origem de `resolved_features` em aberto.
 - docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md: propõe os campos, hashes e invariantes do sidecar Cargo workspace; deixa a coleta exata de features e o parser de versão em aberto.

@@ -31,3 +31,7 @@ P340 identifica o creator ID WSL no `ActiveStore`: o firewall Hyper-V está habi
 ## Regra Windows ampla e logs — P341, 14/12/2026
 
 P341 encontrou em `ActiveStore` uma regra Windows outbound `Block`, `Program=Any`, perfil `Any` e endereço remoto externo; o perfil de rede ativo é `Public` e o status da regra inclui `Enforced`. Ao mesmo tempo, o push autorizado ao GitHub teve sucesso e logging de conexões permitidas/bloqueadas está desativado. Sem identificação da rota nem log por fluxo, isso não prova que a regra tenha sido aplicada ao backend Docker ou que o tráfego a tenha contornado. O host P35 continua não aceito. [Relatório P341](A00-P341-P35-WINDOWS-FIREWALL-BLOCK-RULE-RECONCILIATION-2026-12-14.md).
+
+## Auditoria WFP não legível pela sessão — P342, 14/12/2026
+
+P342 identifica os nomes localizados das subcategorias WFP, mas `auditpol /get` retorna `0x00000522` por falta de privilégio. A consulta Security não encontrou eventos 5156/5157 nos três dias anteriores; sem leitura da política, isso não permite dizer se auditoria estava ativa nem correlacionar o push. P35 permanece sem aceite. [Relatório P342](A00-P342-P35-WFP-AUDIT-READABILITY-RECHECK-2026-12-14.md).

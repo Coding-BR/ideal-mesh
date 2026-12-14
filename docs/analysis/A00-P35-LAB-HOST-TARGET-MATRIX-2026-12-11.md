@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Auditoria WFP do host — P342, 14/12/2026
+
+`auditpol /get` não foi autorizado pela sessão (`0x00000522`); a consulta dos eventos Security 5156/5157 dos três dias anteriores não encontrou registros. Isso não determina o estado da auditoria nem associa o push a um fluxo. P35 segue não aceito; ver P342.
+
 ## Regra Windows e logging — P341, 14/12/2026
 
 P341 encontra regra de saída `Block` para qualquer programa e endereço externo, com status `Enforced`, mas o push GitHub teve sucesso e logs de fluxo estão desligados. Sem correlacionar o tráfego observado ao processo/caminho e à regra, não há evidência suficiente para aceitar Docker/WSL como ambiente P35 sem egress. Não foi feita sonda nem alteração; ver P341.
