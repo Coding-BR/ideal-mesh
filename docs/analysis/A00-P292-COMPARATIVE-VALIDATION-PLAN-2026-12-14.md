@@ -18,6 +18,10 @@ A inspeção do gerador revela que metadata é invocado sem flags de feature/pla
 
 Nos commits FIPS/Freenet fixados, coletas offline/locked com Cargo 1.94.1/1.95.0 compararam a árvore combinada `normal,build,dev` com a união de `normal,build` e `dev`. FIPS: 326 contra 306 chaves `name@version`, 20 ausentes e cinco divergências de feature. Freenet: 537 contra 485, 52 ausentes e 15 divergências. Metadata Freenet lista 19 membros, enquanto a seleção tree P292 exclui um e emite 18 roots. Isso refuta usar a união filtrada como closure/feature set. Host Windows→alvo Linux e mapeamento metadata por target/kind continuam sem reconciliação completa; não houve build/teste nem validação Linux nativa. [P319](A00-P319-CARGO-TREE-EDGE-KIND-UNION-RECHECK-2026-12-14.md).
 
+## Adendo P320 — reconciliação parcial metadata/tree
+
+Para Freenet .177 com flags P292, a árvore combinada de 18 roots foi cruzada com metadata filtrado para host Windows e Linux: os 1.690 pares source→dependency→kind observados tiveram correspondência, sem colisões `name@version`. Seis arestas são host-only, 70 Linux-only e 1.614 comuns. O metadata ainda oferece várias expressões `target` para 31 pares selecionados e, em 16 grupos par+kind da árvore (23 no metadata host+Linux inteiro), múltiplos predicates; isso não fecha o sidecar nem transforma o perfil em coleta P35. Host Linux nativo e decisão de cfg continuam pendentes. [P320](A00-P320-CARGO-TREE-METADATA-EDGE-KIND-RECONCILIATION-2026-12-14.md).
+
 ## Adendo P316 — fixação da ferramenta Nextest
 
 Nos dois pins, a CI instala Nextest por action, mas não declara a versão/hash do executável. FIPS fixa a action por SHA; Freenet usa `@v2`. Os perfis `.config/nextest.toml` aplicam retries/timeouts e grupos próprios, portanto o recibo P35 precisa de binário pré-posicionado com versão/SHA, hash da configuração e comando/filtros; não basta o Cargo.lock. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).

@@ -31,6 +31,10 @@ O `cargo metadata` usado hoje pelo gerador não recebe os flags de feature/targe
 
 O sidecar recomendado é JSON determinístico, com versão de schema, commit upstream, hash de lock, perfil/alvo, hash do SBOM, features por Package ID e arestas `{from, to, kind, target}` referenciadas por BOM-ref. Ordenar raízes/arestas, registrar a soma SHA-256 do sidecar no recibo e fazer o fluxo de atlas conferir que `from`/`to` existem no BOM e que a união tipada coincide com o `dependsOn` CycloneDX. Como o PURL local atual é `name@version`, qualquer colisão de identidade deve falhar antes de produzir BOM/sidecar, não ser resolvida por ordem de leitura. P318 define o requisito de features; P319 documenta que closure/feature sets devem vir da árvore combinada.
 
+## Rechecagem P320 do cruzamento Freenet
+
+No pin Freenet P292 em host Windows→alvo Linux, P320 associou todas as 1.690 arestas par+kind da árvore combinada à união de metadata filtrado para `host-tuple` e Linux; zero ausentes, colisões ou pares sem correspondência. Foram 6 host-only, 70 Linux-only e 1.614 comuns. Isso valida o cruzamento por kind para a seleção observada, não a aplicação de todo `dep_kinds[].target`: 31 pares selecionados têm declarações múltiplas; 16 grupos par+kind da árvore preservam múltiplas condições (23 no metadata host+Linux inteiro). Resolver cfg e repetir host=alvo Linux seguem critérios para o sidecar/P35. [P320](A00-P320-CARGO-TREE-METADATA-EDGE-KIND-RECONCILIATION-2026-12-14.md).
+
 ### Perfil Freenet usado como referência
 
 O comando CI P292 executa Nextest no workspace, exclui `freenet-ping-types`, desativa defaults e seleciona `trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network`, com filtros de testes/binários. Depois executa parte da suite test-network em série com a mesma seleção de workspace/features. Portanto, o primeiro catálogo deve ter uma identidade explícita para essa seleção; o build default anterior é outro perfil. [P292 e CI pinada](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md) · [P314 — cobertura atual](A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md).

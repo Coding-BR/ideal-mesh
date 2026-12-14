@@ -7,3 +7,7 @@
 - **Limites:** ambas as coletas em host Windows→target Linux, não bancada Linux nativa; contagens são `name@version`, não Package IDs; Cargo tree é aproximação, não prova de unidades compiladas pelo Nextest; a reconciliação completa metadata/tree por target/kind do Freenet ainda falta. Nenhum build, script do candidato, teste ou runtime foi executado.
 - **Arquitetura e snapshots:** sem mudança de arquitetura, dependência, ADR, seleção ou snapshot. P35 e Gate A00 permanecem pendentes.
 - **Verificações:** `cargo metadata`/`cargo tree` foram executados com `--offline --locked` nos clones temporários e `git diff --check` passou; nenhum teste de implementação/build/script/runtime foi adicionado/executado.
+
+## Complemento P320
+
+P320 fez o cruzamento Freenet host+alvo: 1.690 arestas tipadas e 1.675 pares da árvore encontraram metadata, sem kinds ou pares ausentes. Seis arestas são somente do host Windows, 70 somente do alvo Linux e 1.614 comuns. 31 pares selecionados ainda têm declarações metadata múltiplas; 16 grupos par+kind da árvore têm mais de um predicate `target` (23 no metadata host+Linux inteiro), sem resolução para sidecar. A limitação P319 foi reduzida, não encerrada: a coleta Linux nativa e a resolução de cfg continuam pendentes. [Relatório P320](../analysis/A00-P320-CARGO-TREE-METADATA-EDGE-KIND-RECONCILIATION-2026-12-14.md).

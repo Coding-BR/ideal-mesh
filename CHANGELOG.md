@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P320 cruza as 1.690 arestas tipadas Freenet P292 com metadata host+Linux sem arestas/kinds ausentes; 6 são host-only, 70 Linux-only, 1.614 comuns. 16 grupos par+kind selecionados têm vários predicates `target` (23 no metadata host+Linux inteiro); cfg e Linux nativo seguem pendentes. Sem build/teste.
 - P319 valida com Cargo 1.94.1/1.95.0 nos pins que a união de árvores `normal,build`+`dev` deixa 20 pacotes fora no FIPS e 52 no Freenet, além de features unificadas; corrige P315, sem executar build/teste. [Análise](docs/analysis/A00-P319-CARGO-TREE-EDGE-KIND-UNION-RECHECK-2026-12-14.md).
 - P318 descobre que o gerador não registra features resolvidas por pacote nem repassa a seleção P292 ao metadata; define os dados adicionais de seleção/features/kinds para a extensão workspace, sem mexer no código nem gerar SBOM dev. [Análise](docs/analysis/A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md).
 - P317 consulta os logs públicos: um job FIPS instalou Nextest 0.9.143 e um job Freenet 0.9.152; registra SHA-256 dos archives e ressalva de correção de segurança específica, enquanto os workflows continuam usando `latest`. Nenhuma suite/build local foi executada. [Análise](docs/analysis/A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md).
