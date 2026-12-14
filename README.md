@@ -7,6 +7,8 @@
 
 - docs/analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md: identifica BlueZ/DBus e `.git` como requisitos do FIPS Linux GNU; separa build offline de `ci-local.sh`, sem execução.
 - docs/analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md: confirma bindgen em rustables e acrescenta libclang/headers UAPI Linux aos pré-requisitos P35; somente leitura estática.
+
+- docs/analysis/A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md: lista headers do host, libclang e sys.rs gerado que Cargo.lock não fixa; leitura estática.
 - docs/analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md: a política do Firewall do Windows e o push GitHub observado não comprovam isolamento de saída; P35 permanece sem host aceito.
 - docs/analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md: completa o delta P35 dos workflows Freenet .177; separa self-test sintético, interoperabilidade Docker com rede e timeout do canário, sem declarar CI aprovada.
 - docs/analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md: preserva P25 como histórico e fixa os pins P292 para a futura primeira rodada da bancada.

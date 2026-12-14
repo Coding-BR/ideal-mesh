@@ -8,6 +8,10 @@ A leitura do pin confirma que Linux GNU ativa BlueZ/DBus mesmo com default=[]; o
 
 ## Adendo P311 — scripts transitivos do build FIPS
 
+## Adendo P312 — proveniência dos bindings rustables
+
+Cargo.lock fixa bindgen 0.72.1 e clang-sys 1.9.1, mas não os headers UAPI do host nem a biblioteca libclang. rustables gera sys.rs em OUT_DIR desses inputs. O recibo de P35 deve incluir pacote/versão e hashes de headers, caminho/versão/hash de libclang, BINDGEN_EXTRA_CLANG_ARGS e qualquer variante específica de alvo, além do hash do sys.rs. Não houve geração ou comparação; é uma lacuna de proveniência, sem incompatibilidade demonstrada. [P312](A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md).
+
 O grafo Linux normal/build alcança rustables → bindgen → clang-sys: o primeiro gera bindings dos headers UAPI Linux e exige libclang compartilhada. ring e secp256k1-sys compilam C via cc; ring no archive do registry usa assembly pré-gerados para Linux x86_64, sem Perl/NASM nesse caminho. Acrescentar compilador/linker, libclang e headers ao preparo P35. A varredura restante de scripts não foi fechada; nenhuma execução. [P311](A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md).
 
 ## Objetivo, escopo, riscos e aceite

@@ -12,6 +12,10 @@ No FIPS .5.3, default=[] não elimina BlueZ: o alvo Linux GNU ativa bluer → DB
 
 ## Dependências dos scripts transitivos — P311, 14/12/2026
 
+## Proveniência da FFI gerada — P312, 14/12/2026
+
+A geração rustables/bindgen usa headers UAPI Linux e libclang do host; ambos ficam fora do Cargo.lock. Para comparar a saída P35, registrar versão/hash dos headers, caminho/versão/hash da libclang, BINDGEN_EXTRA_CLANG_ARGS e SHA-256 do sys.rs em OUT_DIR. Nenhuma saída foi gerada nesta rodada; matriz N/D e host não aceito. [P312](A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md).
+
 P218 alcança rustables → bindgen → clang-sys: são necessários headers UAPI Linux e libclang compartilhada detectável. ring e secp256k1-sys compilam C via cc; no archive registry do ring, Linux x86_64 usa assembly pré-gerados e não precisa de Perl/NASM. Adicionar ao preparo P35 compilador/linker, libclang e headers; nome dos pacotes depende da distribuição escolhida. Leitura parcial, sem execução; host continua não aceito. [P311](A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md).
 
 ## Egress do host Windows — P309, 14/12/2026

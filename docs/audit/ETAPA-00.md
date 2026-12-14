@@ -6,6 +6,10 @@ No alvo Linux GNU, bluer/DBus permanece dependência apesar de default=[]; CI in
 
 ## Scripts nativos transitivos FIPS — 14/12/2026 (P311)
 
+## Proveniência da FFI rustables — 14/12/2026 (P312)
+
+rustables gera sys.rs em OUT_DIR com bindgen a partir de headers UAPI do host. Cargo.lock fixa bindgen/clang-sys, não o pacote de headers nem a libclang compartilhada; o resultado exato continua sem evidência. Na futura rodada P35, guardar versões e hashes dos headers/libclang e do sys.rs com commit/lock/alvo. Nenhum build ou teste foi executado. [P312](../analysis/A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md) · [Registro](../changes/a00-p312-rustables-bindgen-input-pinning-2026-12-14.md).
+
 P218 alcança rustables → bindgen → clang-sys; o build script gera bindings a partir de headers UAPI Linux e precisa de libclang compartilhada. ring e secp256k1-sys compilam C; ring no archive registry usa assembly pregenerado em Linux x86_64, sem Perl/NASM nesse caminho. P35 deve preposicionar compilador/linker, libclang e headers junto a pkg-config/DBus; nenhum build/script foi executado e os demais scripts transitivos não foram todos revistos. [P311](../analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md) · [Registro](../changes/a00-p311-fips-native-build-dependency-scripts-2026-12-14.md).
 
 ## Evidência de egress do host — 14/12/2026 (P309)
