@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Semântica idle/rekey do release FIPS v0.5.3 — 14/12/2026 (P364)
+
+Nos SHAs fixados, o release v0.5.3 e o master b3f8910 usam last_activity de aplicação no purge idle. rekey_completed_ms existe no release para envelhecer um estado pending, mas não altera o sweep. Testes do purge e do rekey aparecem separados nas fontes dirigidas; a lacuna não demonstra falha. Sem alteração de nota ou seleção; P35 e Gate A00 pendentes. [P364](../analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md) · [Registro](../changes/a00-p364-fips-v053-vs-master-idle-rekey-semantics-2026-12-14.md).
+
 ## Cobertura-fonte da interação idle/rekey no FIPS `master` — 14/12/2026 (P363)
 
 No SHA `b3f8910`, testes do purge idle e do rekey continuam em módulos separados; o cenário combinado `idle_rekey.rs` foi removido em P362. O teste antigo modelava dois nós in-process, não binários versionados. A lacuna de cobertura não demonstra defeito; nenhum teste foi executado. Pin `v0.5.3`, notas e seleção inalterados; P35 e Gate A00 pendentes. [P363](../analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p363-fips-idle-rekey-test-coverage-recheck-2026-12-14.md).

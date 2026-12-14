@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P364): no pin release v0.5.3 e no master b3f8910, purge_idle_sessions remove sessões estabelecidas pelo tempo desde last_activity de aplicação. rekey_completed_ms do release mede envelhecimento de um slot pending, não atividade do sweep. Os testes-fonte dirigidos cobrem purge e rekey separadamente; não houve execução e nenhuma nota ou seleção mudou. [P364](../analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md).
+
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
 
 Atualização de 14/12/2026 (P363): `session.rs` conserva testes-fonte para o purge idle e o relógio monotônico; há testes distintos para handshake/cutover de rekey. O cenário integrado `idle_rekey.rs` foi removido; a cobertura atual não combina o rekey vindo do peer e o sweep seguinte. É lacuna de cobertura, sem falha demonstrada; revisão parcial e sem execução. [P363](../analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md).

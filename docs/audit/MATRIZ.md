@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P363
+# Matriz de avaliação — notas N/D; revisão documental até P364
+
+P364 confirma nos pins fixados que FIPS v0.5.3 e master usam a mesma regra de purge por last_activity de aplicação; o timestamp release para rekey pending é separado. A cobertura localizada não combina purge idle com a sequência rekeyada. Sem falha demonstrada, execução, nota ou seleção. [P364](../analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md).
 
 P363 encontra cobertura-fonte separada para purge idle e rekey no FIPS `master`, mas não a interação combinada removida após P362. Isso limita a evidência sobre a sequência, sem demonstrar falha nem alterar nota/seleção ou pin `v0.5.3`. [P363](../analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md).
 
