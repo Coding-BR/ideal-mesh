@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P269 qualifica P268 no FIPS `master`: retries podem ocorrer até que o timeout de silêncio configurado vença; então um `Init` atual pode adiar reap por até 30 s e um tick. Frames autenticados renovam liveness; timeout default é 30 s, com valor maior presente em teste-fonte. Interação real não medida. Nenhuma nota ou seleção muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md).
+
 P268 confirma no FIPS `master` SHA `10c95bf` que falha de uma tentativa FMP retorna a `Idle` sem encerrar um link estabelecido; o backoff é limitado, não há teto total de retries, e o epoch atual continua enviando até `hard`. O source não limita o counter antes de `2^32`, mas não prova viabilidade em deployment ou replay explorável. Teste combinado 32-bit permanece pendente; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P268-FIPS-REKEY-RETRY-COUNTER-REACHABILITY-2026-12-14.md).
 
 P267 delimita que #6849 mantém rate limiting de renovações; o teste usa buckets default e não cobre bucket customizado esgotado. Sem defeito ou mudança de nota demonstrados; a política desejada fica sem decisão, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md).

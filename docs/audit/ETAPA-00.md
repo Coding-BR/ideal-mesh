@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P269)
+
+P269 qualifica P268 pelo lifecycle do shell FIPS: retries podem ocorrer antes do timeout de silêncio configurado; após o limiar, uma tentativa `Init` ativa pode adiar reap por até 30 s, mais o tick seguinte. O timeout default é 30 s e há configuração/teste-fonte com 300 s; frames autenticados renovam liveness. A interação e o alcance até `2^32` não foram medidos. Gate A00 PENDENTE. [Relatório](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P268)
 
 P268 confirma que o prazo FMP de 30s limita uma tentativa, não o epoch: se o link e o epoch atual permanecem alcançáveis, tentativas podem repetir após backoff limitado por `hold = 120s`, enquanto `seal` continua no counter atual até `hard`. Isso preserva estaticamente o alcance acima de `2^32`; deployment, vazão e replay não foram medidos. A suíte-fonte cobre retry e backoff em poucos ciclos e counters artificiais, sem executar a sequência longa em 32 bits. Gate A00 PENDENTE. [Relatório](../analysis/A00-P268-FIPS-REKEY-RETRY-COUNTER-REACHABILITY-2026-12-14.md).

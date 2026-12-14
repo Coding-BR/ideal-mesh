@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P269): o shell FIPS suprime reap apenas durante `Init`; retries podem ocorrer enquanto o timeout de silêncio configurado não venceu. Depois disso, um `Init` ativo pode adiar reap em até 30 s, seguido pelo sweep. Default de 30 s, sem teto de retries agregado no core; liveness contínua e alcance operacional não medidos. Sem adoção. [P269](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md).
+
 Atualização de 14/12/2026 (P268): no FIPS `master`, timeout e backoff tratam cada tentativa de rekey, mas tentativas podem se repetir sem cutover enquanto o epoch atual continua; o source não limita o counter antes de `2^32`. Alcance operacional, runtime 32-bit e exploração seguem sem demonstração; sem adoção. [P268](../analysis/A00-P268-FIPS-REKEY-RETRY-COUNTER-REACHABILITY-2026-12-14.md).
 
 Atualização de 14/12/2026 (P267): #6849 contorna o teto global durante renovações, mantendo os rate limiters configurados; o teste usa os defaults e não cobre esgotamento customizado. Nenhuma decisão de adoção ou política. [P267](../analysis/A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md).
