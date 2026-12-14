@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P256)
+
+P256 compara directories-next@2.0.0 com o membro directories/ do commit pinado: 11/11 blobs source coincidem, e a lista Cargo difere do archive apenas por Cargo.lock da workspace. Com P255, três das cinco linhas P243 de artifact esperado ausente têm comparação de source corrigida; restam http e reqwest. Os CSVs históricos P233/P243 permanecem intactos. Sem notas ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P256-DIRECTORIES-NEXT-WORKSPACE-SOURCE-COMPARISON-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P255)
 
 P255 fecha duas linhas P243 por caminho correto de subcrate: `rand_chacha@0.3.1` (9/9 source blobs) e `dirs-sys-next@0.1.2` (7/7) coincidem com os archives; `Cargo.lock` da workspace é o único item extra na lista de Cargo. Os registros originais P233/P243 e hashes permanecem preservados. Restam três artifacts P243 e três erros P244 sem comparação corrigida. Sem notas ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P255-WORKSPACE-CRATE-SOURCE-COMPARISON-2026-12-13.md).

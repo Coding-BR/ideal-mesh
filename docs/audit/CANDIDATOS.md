@@ -4,6 +4,8 @@ Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem explor
 
 Atualização de 13/12/2026 (P252): SBOMs, checksums, reconciliação documental de source/licenças e atlas cobrem perfis selecionados de FIPS `v0.5.3`, Freenet `v0.2.177` e rust-libp2p `v0.57.1`. Isso amplia o inventário, mas nenhum candidato foi aprovado: validação comparativa de runtime, laboratório, notas, fallback e revisão humana continuam pendentes. [Quadro A00](../analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md).
 
+Atualização de 13/12/2026 (P256): a comparação de directories-next@2.0.0 no subcrate correto encontrou 11/11 blobs source iguais ao archive. Com P255, três linhas P243 foram esclarecidas por comparação de conteúdo e membership; http e reqwest seguem pendentes. Nenhum candidato aprovado. [P256](../analysis/A00-P256-DIRECTORIES-NEXT-WORKSPACE-SOURCE-COMPARISON-2026-12-13.md).
+
 Atualização de 13/12/2026 (P255): duas dependências de workspace nos perfis FIPS/Freenet (`rand_chacha`, `dirs-sys-next`) foram comparadas pelos paths corretos e coincidem byte a byte com os crates. Isso corrige a seleção do comparador para essas linhas; não conclui a auditoria nem aprova dependências. [P255](../analysis/A00-P255-WORKSPACE-CRATE-SOURCE-COMPARISON-2026-12-13.md).
 
 Atualização de 11/12/2026: há leitura estática parcial, apenas nos commits de release, para FIPS, Freenet e rust-libp2p. Nenhuma auditoria A00 foi concluída, nenhuma nota foi atribuída e nenhuma adoção foi aprovada. Evidências e limites estão em [A00-P0-STATIC-REVIEW](../analysis/A00-P0-STATIC-REVIEW-2026-12-11.md).

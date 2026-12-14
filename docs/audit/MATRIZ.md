@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P256 compara directories-next@2.0.0 no membro de workspace directories/: os 11 blobs source coincidem com o archive e a lista Cargo tem apenas Cargo.lock a mais. Junto a P255, fecha a comparação corrigida de três das cinco linhas P243; http e reqwest permanecem sem comparação. Nenhuma nota muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P256-DIRECTORIES-NEXT-WORKSPACE-SOURCE-COMPARISON-2026-12-13.md).
+
 P255 reavalia `rand_chacha@0.3.1` e `dirs-sys-next@0.1.2` pelos manifests de subcrate: arquivos do pacote coincidem com os archives, com 9/9 e 7/7 OIDs iguais. Corrige a lacuna de seleção apontada por P243 sem mudar seus registros históricos; três outros artifacts P243 e os erros P244 permanecem abertos. Sem pontuação; Gate A00 PENDENTE. [Relatório](../analysis/A00-P255-WORKSPACE-CRATE-SOURCE-COMPARISON-2026-12-13.md).
 
 P254 amplia a reconciliação documental de `directories@6.0.0`: dez dos 11 arquivos comparados coincidem com o `main` migrado, mas o README difere e o SHA VCS original continua indisponível. Isso não autentica o archive ou autoriza substituição; nenhuma nota muda. Gate A00 PENDENTE. [Relatório](../analysis/A00-P254-DIRECTORIES-6.0.0-MIGRATED-HEAD-CONTENT-COMPARISON-2026-12-13.md).
