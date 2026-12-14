@@ -73,3 +73,7 @@ P326 comparou a saída real `cargo tree -f "{p} {f}"` com o metadata no pin Free
 ## Delta por dependência opcional — P327
 
 P327 explica um dos deltas: `syn/fold` chega no metadata pelo ramo `bit-vec → borsh → borsh-derive`, embora `borsh` seja opcional, não esteja nas features resolvidas de `bit-vec` e não apareça na árvore P292. A evidência direta favorece a árvore selecionada para descrever features visíveis do perfil; o metadata permanece fonte de IDs e declarações somente após filtrar/conciliar arestas ativas. Os outros deltas e a relação com unidades Nextest continuam sem prova. [P327](A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md).
+
+## Outros ramos opcionais — P328
+
+P328 ligou `ring/std` à dependência opcional `hickory-proto → ring` (sem a feature `dnssec-ring`) e `tinyvec/grab_spare_slice` à dependência opcional `bs58 → tinyvec`. Os manifests de `serde_with` contêm relações fracas que são candidatas para `serde_json/alloc` e `time/serde-well-known`, ainda sem atribuição confirmada. Assim, a reconciliação de features deve considerar status opcional/weak e alvo, e continuar separando metadata do tree selecionado. [P328](A00-P328-CARGO-OPTIONAL-FEATURE-DELTA-TRIAGE-2026-12-14.md).

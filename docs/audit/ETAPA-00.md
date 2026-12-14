@@ -940,3 +940,7 @@ P326 comparou a lista de features da árvore Cargo com o metadata real do Freene
 ## Atualização do estado — 14/12/2026 (P327)
 
 P327 explica `syn/fold`, um dos dez deltas que permaneceram com `--target all`: metadata conserva o ramo `bit-vec → borsh → borsh-derive`, mas `bit-vec` declara `borsh` opcional e o tree selecionado não o ativa. A exclusão da raiz não explica esse caso. Os demais deltas permanecem abertos; `resolved_features` ainda não tem fonte global validada. Sem código/build/teste; P35 e Gate A00 pendentes. [Relatório](../analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md) · [Registro](../changes/a00-p327-cargo-metadata-optional-edge-feature-delta-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P328)
+
+P328 relacionou `ring/std` à dependência opcional `hickory-proto → ring` não habilitada por `dnssec-ring`, e `tinyvec/grab_spare_slice` à dependência opcional `bs58 → tinyvec`. Os caminhos fracos de `serde_with` para `serde_json/alloc` e `time/serde-well-known` são candidatos, ainda sem confirmação causal. `base64ct`, `portable-atomic` e `rustc-demangle` continuam sem atribuição completa. Features da árvore e do metadata permanecem proveniências separadas. Sem alteração de código ou execução de build/teste. P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P328-CARGO-OPTIONAL-FEATURE-DELTA-TRIAGE-2026-12-14.md) · [Registro](../changes/a00-p328-cargo-optional-feature-delta-triage-2026-12-14.md).

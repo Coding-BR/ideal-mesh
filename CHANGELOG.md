@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P328 atribui `ring/std` e `tinyvec/grab_spare_slice` a declarações opcionais ausentes do tree; registra os caminhos fracos `serde_json/alloc` e `time/serde-well-known` como candidatos, sem fechar todos os deltas. [Análise](docs/analysis/A00-P328-CARGO-OPTIONAL-FEATURE-DELTA-TRIAGE-2026-12-14.md).
 - P327 atribui `syn/fold`, um dos 10 deltas residuais, ao ramo opcional `bit-vec → borsh → borsh-derive` presente no metadata e ausente do tree selecionado. Os outros deltas continuam em análise. [Análise](docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md).
 - P326 compara `cargo tree -f "{p} {f}"` com metadata no pin Freenet: 25/534 pacotes diferem no perfil Linux, sempre com features extras no metadata. Deduplicação e exclusão não explicam o resultado; `--target all` reduz a 10 e a proveniência exata segue aberta. [Análise](docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md).
 - P325 propõe o contrato versionado do sidecar: seleção, roots/BOMs, Package IDs, features, edges e declarações com hashes e invariantes de projeção. A origem de features e a avaliação semver continuam pendentes. [Análise](docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md).
