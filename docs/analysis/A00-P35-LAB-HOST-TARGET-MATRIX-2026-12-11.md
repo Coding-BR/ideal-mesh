@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Crosswalk source/archive dos build scripts Freenet — P347, 14/12/2026
+
+P347 fecha 55/55 entrypoints de dependências do Freenet `.177`: 51 em P233 (49 byte a byte, dois normalizados) e quatro fora do índice (object/redb exatos; serde/serde_core normalizados). O `build.rs` raiz consulta Git e admite overrides para hash, estado dirty e versão mínima compatível; `SOURCE_DATE_EPOCH` controla o timestamp e, ausente, usa o relógio atual. Registre/fixe esses valores, wrappers e `ISLE_SOURCE_DIR`; mantenha `FREENET_REGEN_FLATBUFFERS` ausente no padrão e controle `JEMALLOC_*`. Diferenças agregadas de outros membros e P35 seguem pendentes; ver [P347](A00-P347-FREENET-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md).
+
 ## Crosswalk source/archive dos build scripts — P346, 14/12/2026
 
 P346 confirma correspondência dos 43 entrypoints de build FIPS com os respectivos pins: 39 byte a byte e quatro após normalização LF/CRLF. As diferenças agregadas em outros membros de crates e P35 continuam pendentes; ver P346.

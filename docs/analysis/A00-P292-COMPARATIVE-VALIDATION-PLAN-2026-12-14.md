@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P347 — scripts de build Freenet v0.2.177
+
+P347 fecha o crosswalk de 55 scripts de dependências no perfil Linux normal/build: 51 em P233 (49 byte a byte, dois normalizados) e quatro fora do índice (object/redb byte a byte; serde/serde_core após normalização LF). P233 conserva diferenças/falhas no nível dos crates. O `build.rs` raiz também consulta Git e admite overrides de versão/estado; seu `BUILD_TIMESTAMP` usa `SOURCE_DATE_EPOCH` ou o relógio atual. O recibo P35 deve fixar ou registrar esses valores, preservar `.git` ou declarar overrides, registrar wrappers e `ISLE_SOURCE_DIR`, limpar `JEMALLOC_OVERRIDE` e manter ausentes `JEMALLOC_SYS_RUN_JEMALLOC_TESTS`/`FREENET_REGEN_FLATBUFFERS` no perfil padrão. Nenhum script/build/teste foi executado. [P347](A00-P347-FREENET-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md).
+
 ## Adendo P314 — perfis de dependências dev
 
 P314 confirma que P217/P218 não bastam para cache de testes: FIPS tem perfis Nextest, `profiling` e exemplos; Freenet testa um workspace com seleção própria de features e uma fase test-network serial; rust-libp2p separa o perfil P25, Relay e CI `all-features`. O gerador SBOM atual fixa `normal,build`, aceita uma raiz e não consegue representar diretamente o workspace Freenet. Inventários diretos de manifest não equivalem aos grafos transitivos. Nenhum BOM de teste foi gerado. [P314](A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md).

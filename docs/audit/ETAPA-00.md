@@ -1012,3 +1012,7 @@ P345 confirma que `serde/build.rs` e `serde_core/build.rs` coincidem com os arqu
 ## Crosswalk source/archive dos build scripts — 14/12/2026 (P346)
 
 P346 agrega os matches por arquivo de P233 e P345: 43/43 entrypoints correspondem ao source pinned (39 byte a byte, quatro normalizados). Isso não elimina diferenças/falhas de empacotamento no nível de crates nem aceita P35. Sem build, teste ou execução de script. [P346](../analysis/A00-P346-FIPS-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md) · [Registro](../changes/a00-p346-fips-build-script-source-crosswalk-2026-12-14.md).
+
+## Scripts de build do Freenet v0.2.177 — 14/12/2026 (P347)
+
+P347 fecha 55/55 scripts de dependências do perfil P217: 49 byte a byte e quatro normalizados; os quatro ausentes de P233 foram comparados contra seus pins. Diferenças em outros membros de crates continuam abertas. O build script raiz consulta Git, admite overrides de proveniência/piso compatível e usa `SOURCE_DATE_EPOCH` ou relógio atual. P35 deve controlar esses valores, wrappers, `ISLE_SOURCE_DIR` e auxiliares nativos; nenhum build/teste/candidato foi executado, e a busca lexical não prova egress. P35 e Gate A00 permanecem pendentes. [P347](../analysis/A00-P347-FREENET-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md) · [Registro](../changes/a00-p347-freenet-build-script-source-crosswalk-2026-12-14.md).
