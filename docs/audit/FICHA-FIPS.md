@@ -128,6 +128,7 @@
 - [P269 — reap do shell durante backoff](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md): tentativas podem se repetir enquanto o timeout configurado não venceu; após o limiar, um `Init` atual pode adiar reap por até 30 s e um tick. Frames autenticados renovam liveness. Timeout default de 30 s, configuração maior evidenciada em teste-fonte; interação e alcance até `2^32` não medidos.
 - [P270 — heartbeat idle e rekey](../analysis/A00-P270-FIPS-PERIODIC-HEARTBEAT-REKEY-LIVENESS-2026-12-14.md): cada peer envia heartbeat autenticado a cada 10 s por default; dois lados ativos e bidirecionais podem manter liveness sem dados de aplicação, mesmo durante o backoff. Não há eco e não foi localizada cobertura da combinação com retries seletivamente falhos.
 - [P271 — admissão de rekey e heartbeat](../analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md): um bucket estabelecido comum ao nó pode recusar `msg1` antes do core enquanto heartbeats mantêm liveness; bucket de estranhos é separado. Default derivado 128/6,4 s⁻¹; atraso sob consumo concorrente é condicional e não foi reproduzido.
+- [P272 — teto de handshakes pendentes](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md): a capacidade pendente é comum a `Stranger` e `EstablishedLink`, mesmo com buckets de taxa separados; handshakes admitidos podem ocupar vagas até o handler terminar. Default 1.000; teto alcançável em deployment não demonstrado.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

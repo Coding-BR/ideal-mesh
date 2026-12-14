@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P272)
+
+P272 refina P271: buckets de taxa são separados, mas `max_pending_inbound` é compartilhado. O check precede consumo de token; o handler mantém a vaga até retornar. Um teto cheio pode recusar rekey estabelecido enquanto heartbeats seguem, mas o default é 1.000 e a ocupação real não foi medida. Gate A00 PENDENTE. [Relatório](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P271)
 
 P271 rastreia a admissão inbound do `msg1`: as classes estranho/estabelecido usam buckets separados, mas o bucket estabelecido é comum aos links do nó e, esgotado, recusa antes do core de rekey. Heartbeats seguem por caminho separado e podem manter liveness. Default derivado 128/6,4 s⁻¹; overrides menores positivos são aceitos. Risco condicional de atraso, sem exploração ou falha persistente demonstrada; lacuna de teste integrado permanece. Gate A00 PENDENTE. [Relatório](analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md).
