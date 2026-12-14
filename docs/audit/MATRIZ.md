@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P362
+# Matriz de avaliação — notas N/D; revisão documental até P363
+
+P363 encontra cobertura-fonte separada para purge idle e rekey no FIPS `master`, mas não a interação combinada removida após P362. Isso limita a evidência sobre a sequência, sem demonstrar falha nem alterar nota/seleção ou pin `v0.5.3`. [P363](../analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md).
 
 P362 documenta que o FIPS `master` mede inatividade por dados de aplicação após reverter o reinício do prazo em rekeys, citando compatibilidade mista como rationale upstream não reproduzido. O branch segue separado de `v0.5.3`; nota e seleção não mudam. [P362](../analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md).
 

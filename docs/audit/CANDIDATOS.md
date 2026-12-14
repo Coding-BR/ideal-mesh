@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P363): no FIPS `master`, purge idle e rekey têm testes-fonte separados, sem o cenário combinado removido em P362. O teste removido usava dois nós in-process, não versões de binário diferentes. É uma lacuna de cobertura, não falha observada; release `v0.5.3` e seleção não mudam. [P363](../analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P362): FIPS `master` voltou a basear a expiração de sessão em dados de aplicação; o mantenedor cita incompatibilidade de comportamento em malha mista como razão para remover o prazo pós-rekey. É evidência do branch móvel, não do release `v0.5.3`; sem reprodução, nota ou seleção. [P362](../analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md).
 
 Atualização de 14/12/2026 (P361): leitura estática do Freenet `main` no SHA P360 confirma broker de geolocalização no shell com consentimento por app e revogação local; permanece o limite de uso posterior das coordenadas pelo app. Isso não altera a referência release `.177`, nota ou seleção. [P361](../analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md).

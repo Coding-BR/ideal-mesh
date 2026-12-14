@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Cobertura-fonte da interação idle/rekey no FIPS `master` — 14/12/2026 (P363)
+
+No SHA `b3f8910`, testes do purge idle e do rekey continuam em módulos separados; o cenário combinado `idle_rekey.rs` foi removido em P362. O teste antigo modelava dois nós in-process, não binários versionados. A lacuna de cobertura não demonstra defeito; nenhum teste foi executado. Pin `v0.5.3`, notas e seleção inalterados; P35 e Gate A00 pendentes. [P363](../analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p363-fips-idle-rekey-test-coverage-recheck-2026-12-14.md).
+
 ## Reversão do timeout pós-rekey no FIPS `master` — 14/12/2026 (P362)
 
 No head `b3f8910`, o sweep volta a expirar sessões por `last_activity` de aplicação, sem considerar rekey. A mensagem do revert aponta divergência entre peers novos e antigos como motivo; esta análise registra o rationale, sem reproduzir o cenário. Branch móvel separada do pin `v0.5.3`; nenhuma mudança de nota ou seleção. P35 e Gate A00 seguem pendentes. [P362](../analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p362-fips-master-idle-rekey-reversion-review-2026-12-14.md).

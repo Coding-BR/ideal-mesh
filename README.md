@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P363-FIPS-IDLE-REKEY-TEST-COVERAGE-RECHECK-2026-12-14.md: delimita a cobertura restante após a remoção do teste integrado idle/rekey no branch FIPS `master`.
 - docs/analysis/A00-P362-FIPS-MASTER-IDLE-REKEY-REVERSION-REVIEW-2026-12-14.md: revisa a reversão do timeout pós-rekey no branch FIPS `master`; não reavalia cobertura integral nem o pin release.
 - docs/analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md: revisa o consentimento e a revogação de geolocalização no Freenet `main`; não valida o pin `.177` nem executa candidato.
 - docs/analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md: confirma os pins release; atualiza FIPS `master` e Freenet `main` e registra que rust-libp2p `master` não mudou desde P282.
