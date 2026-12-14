@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Cobertura dos saltos do relógio civil no purge idle FIPS — 14/12/2026 (P366)
+
+O master `b3f8910` contém testes-fonte de passos civis para frente e para trás com verificação direta do purge monotônico. Na fonte de sessão dirigida do release v0.5.3, os testes do purge recebem timestamps numéricos; não foi localizado caso de salto nessa fonte. A conclusão de ausência é limitada ao arquivo revisado, e nenhum teste foi executado. Sem falha demonstrada, nota ou seleção. P35 e Gate A00 pendentes. [P366](../analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md) · [Registro](../changes/a00-p366-fips-idle-wall-clock-test-coverage-2026-12-14.md).
+
 ## Domínio do relógio no timeout idle FIPS — 14/12/2026 (P365)
 
 P365 qualifica P364: ambos os pins expiram por last_activity de aplicação, mas o release usa SystemTime em Unix ms e o master usa HostClock monotônico. No release, avanço pode antecipar purge e recuo pode adiá-lo; consequência estática, não reproduzida. Sem mudança de nota ou seleção; P35 e Gate A00 pendentes. [P365](../analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p365-fips-session-idle-clock-domain-recheck-2026-12-14.md).

@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P366-FIPS-IDLE-WALL-CLOCK-TEST-COVERAGE-2026-12-14.md: compara os testes-fonte para saltos do relógio civil no purge idle; o master cobre os dois sentidos, e a fonte dirigida do release usa timestamps explícitos.
 - docs/analysis/A00-P365-FIPS-SESSION-IDLE-CLOCK-DOMAIN-RECHECK-2026-12-14.md: qualifica P364: o release usa relógio civil no purge idle; o master usa tempo monotônico.
 
 - docs/analysis/A00-P364-FIPS-V053-VS-MASTER-IDLE-REKEY-SEMANTICS-2026-12-14.md: compara a origem de atividade do purge idle nos pins release e master; P365 qualifica a diferença entre os relógios usados.
