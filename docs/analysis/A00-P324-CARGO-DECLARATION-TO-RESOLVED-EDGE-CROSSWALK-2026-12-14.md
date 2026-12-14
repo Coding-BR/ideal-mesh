@@ -61,3 +61,8 @@ Antes da implementação, o teste de aceitação do crosswalk deverá provar: ca
 ## Limites e próximo passo
 
 A contagem de 1.856 é do metadata de workspace inteiro filtrado para Linux; ela não substitui a seleção P292, a árvore combinada nem o grafo exato de unidades compiladas. O comando atual em `sbom.rs` ainda limita a árvore a uma raiz e `normal,build`, sem dev, target/cfg nas arestas ou features resolvidas por Package ID. P324 define o requisito de crosswalk, não fecha CLI, serialização integral do sidecar nem compatibilidade de schema CycloneDX. O próximo trabalho documental é consolidar o schema determinístico e o fluxo de atlas; código segue antes do Gate A00 bloqueado. Sem nova dependência, mudança de arquitetura, snapshot ou ADR.
+
+
+## Atualização P325 — contrato de sidecar
+
+P325 propõe a separação de edges resolvidas, declarações, Package IDs, BOM refs e seleção/hash do perfil. O crosswalk P324 permanece requisito: cada declaração ativa deve mapear a um destino único, mantendo todas as declarações convergentes. P325 não resolve ainda a origem de features workspace nem escolhe parser semver; nenhuma implementação foi iniciada.

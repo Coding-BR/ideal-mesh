@@ -927,3 +927,8 @@ P323 rastreou as duas condições ativas de `serde_with` em `freenet-stdlib@0.1.
 ## Atualização do estado — 14/12/2026 (P324)
 
 P324 verificou no metadata Linux P321 que 1.856 relações resolvidas têm chaves distintas por Package ID/kind/target. A associação às declarações pede mais: duas relações usam nomes de alvo Rust diferentes do pacote Cargo, e 14 têm mais de uma declaração candidata até considerar `req`. O futuro sidecar deve guardar IDs opacos e todas as declarações; o crosswalk precisa de matching de versão compatível com Cargo, um Package ID de destino por declaração selecionada e erro fechado em destino ausente/ambíguo. Várias declarações do mesmo destino permanecem no sidecar. Nenhum parser ou mudança de código foi implementado; Gate A00 segue pendente. [Relatório](../analysis/A00-P324-CARGO-DECLARATION-TO-RESOLVED-EDGE-CROSSWALK-2026-12-14.md).
+
+
+## Atualização do estado — 14/12/2026 (P325)
+
+P325 propôs contrato v1 para sidecar com seleção, cfg, hashes, Package IDs, features, edges e declaração por proveniência, mais regras de validação CycloneDX/atlas. Ainda falta provar a origem das features na seleção workspace com exclusões/dev, avaliar parser Cargo-compatible, definir CLI multi-root e formalizar schema. Nenhum código, teste, dependência ou snapshot foi alterado; P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md).

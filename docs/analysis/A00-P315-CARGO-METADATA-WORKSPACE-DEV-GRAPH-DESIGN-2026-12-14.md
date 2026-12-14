@@ -60,3 +60,8 @@ P323 encontrou nos dois manifests `freenet-stdlib` declarações globais e Unix/
 ## Crosswalk de declarações — P324
 
 P324 mediu 1.856 linhas `dep_kinds` no `resolve` Linux; a chave por Package IDs + kind + target é única. Para ligar cada linha à declaração e preservar `req`/features, a chave de nome falha em dois aliases e pacote/source/kind/target ainda deixa 14 candidatos múltiplos. O crosswalk deve aplicar requisitos Cargo-compatible, exigir um único Package ID por declaração e falhar fechado se o destino for ausente/ambíguo; várias declarações do mesmo destino/kind/target ficam preservadas. [P324](A00-P324-CARGO-DECLARATION-TO-RESOLVED-EDGE-CROSSWALK-2026-12-14.md).
+
+
+## Contrato proposto do sidecar — P325
+
+P325 propõe schema v1 com seleção Cargo, hashes, roots/BOMs, Package IDs, features por pacote e edges agrupadas por destino/kind/target com declarações preservadas. O atlas validaria closures por root e a igualdade entre a projeção de edges e dependsOn. P315 não considera resolvida a origem exata de features workspace/exclusion/dev; semver, cfg, CLI multi-root e schema formal também permanecem pendentes. [P325](A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md).

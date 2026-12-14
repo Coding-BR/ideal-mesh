@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P325 propõe o contrato versionado do sidecar: seleção, roots/BOMs, Package IDs, features, edges e declarações com hashes e invariantes de projeção. A origem de features e a avaliação semver continuam pendentes. [Análise](docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md).
 - P324 analisa o cruzamento das declarações com `resolve` no metadata Linux: dois aliases escapam à chave de nome e 14 linhas exigem resolver `req` para identificar uma declaração. Define Package IDs, preservação e falha fechada. [Análise](docs/analysis/A00-P324-CARGO-DECLARATION-TO-RESOLVED-EDGE-CROSSWALK-2026-12-14.md).
 - P323 rastreia as duas declarações `serde_with` sobrepostas a manifests distintos em cada `freenet-stdlib`: uma desativa features padrão e outra as ativa. Recomenda reter os registros por declaração no sidecar. [Análise](docs/analysis/A00-P323-SERDE-WITH-OVERLAPPING-DECLARATION-PROVENANCE-2026-12-14.md).
 - P322 avalia predicates Linux para os 1.686 pares+kind Freenet: nenhum sem condição ativa; 14/16 grupos múltiplos reduzem a uma declaração e dois conservam `*` + `cfg(any(unix, windows))`. A política de sidecar ainda falta. [Análise](docs/analysis/A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).
@@ -31,7 +32,6 @@
 - P298 corrige P292-FIP-03 para a semântica do pin FIPS v0.5.3 e separa teste da janela, recepção FMP autenticada, envio/retries e overflow terminal. Plano apenas; nenhum teste foi criado ou executado. [Critérios](docs/analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).
 - P297 confirma no pin FIPS v0.5.3 que o gatilho por 65.536 envios é solicitação de rekey, não hard stop do counter FMP; tentativas abandonadas removem o handshake pendente sem zerar a sessão de envio. Sem execução nem prova de frequência operacional. [Análise](docs/analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
 - P296 rastreia no FIPS v0.5.3 o narrowing ARM32 da ReplayWindow até os caminhos Noise e worker FMP; descreve a reaceitação potencial de frame antigo autenticado e confirma que os jobs consultados não executam a regressão em runtime ARM32. P292-FIP-01 ganha o caminho de produção como evidência necessária; sem execução, correção ou seleção. [Análise](docs/analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
-
 - P295 encontra seis testes no crate, todos sobre snapshots/diff; CI não exercita SBOM, source pins ou sourcecompare. P233/P234 são execuções de corpus, não cobertura de regressão para falhas/archives hostis. Sem testes criados/executados nesta rodada. [Análise](docs/analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md).
 - P294 mapeia subprocessos e efeitos da CLI de governança; `cargo-sourcecompare` acessa HTTPS e força Cargo online, incompatível com a bancada P35 offline até existir modo local-mirror ou política de rede revisada. Nenhum comando executado. [Análise](docs/analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md).
 - P293 rastreia requisitos para G1, propõe critérios testáveis e explicita oito decisões de escopo ainda sem aprovação; não altera a SPEC nem escolhe candidato. [Análise](docs/analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
@@ -65,7 +65,6 @@
 - P265 rebaseia a prontidão P252 após P253–P264: branches e pins prioritários continuam nos SHAs consultados; comparações de archives esclareceram subconjuntos, mas proveniência, segurança, testes comparativos, benchmarks, notas e revisão humana seguem pendentes. Gate A00 continua PENDENTE. [Relatório](docs/analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md).
 - P264 confirma que as flags de probes P99/P100 continuam `false` por padrão, mas `true` persistido vence estado falso/ausente em CLI/env. Início também exige telemetria principal e ambiente não-teste; payloads atuais seguem por `peer_id`. [Relatório](docs/analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
 - P263 confirma que os dois limites condicionais de P179 permanecem em `v0.2.177` e no `main` atual: TOML compartilhado inválido pode ocultar opt-out Local, e consumidores `open`/`report` não interpretam JSON local quando falha a persistência TOML. [Relatório](docs/analysis/A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md).
-
 ## Continuidade A00 — 13/12/2026 (sem release)
 
 - P262 limita P95 ao Freenet `v0.2.176`: #6785 está presente em `v0.2.177` e no `main` de P252, com CLI/env explícito precedendo o arquivo. A telemetria principal continua ligada por padrão; `freenet local` reaplica o opt-out do arquivo compartilhado sem override explícito. [Relatório](docs/analysis/A00-P262-FREENET-TELEMETRY-OPT-OUT-PRECEDENCE-RECHECK-2026-12-13.md).
