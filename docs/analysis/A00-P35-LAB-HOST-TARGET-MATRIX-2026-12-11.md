@@ -30,6 +30,10 @@ O cache FIPS deve cobrir dev-dependencies do Nextest e dos exemplos, feature `pr
 
 P315 aponta metadata Cargo como fonte de IDs/edge kinds/features e `cargo tree` como fonte de seleção `--workspace`, `--exclude`, alvo e features. O método mantém a seleção do teste, emite BOM por pacote raiz e preserva kind por aresta num sidecar, sem criar aresta artificial entre membros. O atlas atual exige três perfis, então o corpus workspace precisa de entrada separada. Compatibilidade, colisões de identidade e cobertura ainda precisam ser validadas; nenhum grafo foi coletado. [P315](A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
 
+## Features resolvidas e seleção exata — P318, 14/12/2026
+
+O gerador atual não repassa features/alvo a metadata, imprime só `{p}` no tree e não registra features ativas por dependência no CycloneDX. A nova proveniência deve conter flags pedidos e features resolvidas por Package ID, junto a seleção roots/exclusions e edges tipadas; metadata sem `--exclude` não pode ser tratada como grafo da suite. `cargo tree` continua aproximação do grafo de `cargo test`, não prova exata das unidades compiladas. Compatibilidade com Cargo 1.94.1/1.95.0 e sidecar ainda precisam ser especificados/testados; nenhum código, teste ou grafo de candidato foi produzido. [P318](A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md).
+
 ## Ferramenta Nextest fora do lockfile — P316, 14/12/2026
 
 FIPS fixa o SHA da action de instalação, mas não versão/hash do executável Nextest; Freenet usa a tag `@v2` sem versão explícita do binário. Os dois perfis `.config/nextest.toml` mudam retries, timeout e serialização. Para P35 offline, pré-posicionar Nextest por release e SHA-256 e guardar hash da configuração, do comando/filtros e, em FIPS, do checker de flaky. Nenhuma suite foi executada; host/cache P35 seguem sem aceite. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).

@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P318 descobre que o gerador não registra features resolvidas por pacote nem repassa a seleção P292 ao metadata; define os dados adicionais de seleção/features/kinds para a extensão workspace, sem mexer no código nem gerar SBOM dev. [Análise](docs/analysis/A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md).
 - P317 consulta os logs públicos: um job FIPS instalou Nextest 0.9.143 e um job Freenet 0.9.152; registra SHA-256 dos archives e ressalva de correção de segurança específica, enquanto os workflows continuam usando `latest`. Nenhuma suite/build local foi executada. [Análise](docs/analysis/A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md).
 - P316 identifica Nextest sem versão/hash fixados nos workflows: FIPS fixa a action, Freenet usa tag `v2`, e ambos têm configurações de retry/timeout próprias. P317 depois consultou um job por pin e registrou 0.9.143 (FIPS)/0.9.152 (Freenet); o `latest` futuro segue móvel. [Análise](docs/analysis/A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).
 - P315 desenha coleta dev/workspace por Package ID, sidecar de edge kinds e BOM por root real; o atlas atual aceita só três perfis e precisa de fluxo separado. Sem código ou grafo gerado. [Análise](docs/analysis/A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).

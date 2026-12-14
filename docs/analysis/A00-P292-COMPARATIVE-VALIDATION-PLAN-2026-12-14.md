@@ -10,6 +10,10 @@ P314 confirma que P217/P218 não bastam para cache de testes: FIPS tem perfis Ne
 
 Cargo metadata expõe Package IDs, `dep_kinds` e features; `cargo tree` expõe a seleção `--workspace`/`--exclude` e features por invocação. A extensão proposta usa IDs para mapear componentes, preserva a seleção da suite, mantém edge kinds num sidecar e não inventa edge entre roots. O atlas atual aceita exatamente três perfis; o conjunto de roots Freenet exige fluxo próprio. Ainda não há saída produzida nem compatibilidade de schema verificada. [P315](A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
 
+## Adendo P318 — registrar features resolvidas por pacote
+
+A inspeção do gerador revela que metadata é invocado sem flags de feature/plataforma, `cargo tree` fixa normal/build e imprime só `{p}`, e o CycloneDX não registra features ativas nos componentes. Para o perfil P35, separar flags solicitados de features por pacote observadas sob a seleção Cargo, guardar kinds/targets no sidecar e não chamar a saída do tree de grafo exato de unidades compiladas: o Cargo Book a descreve como aproximação de `cargo test`. Reconciliar no Cargo 1.94.1/1.95.0 usado pelos pins, pois metadata não aplica `--exclude`. Sem código ou teste; nem saída de candidato foi gerada. [P318](A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md).
+
 ## Adendo P316 — fixação da ferramenta Nextest
 
 Nos dois pins, a CI instala Nextest por action, mas não declara a versão/hash do executável. FIPS fixa a action por SHA; Freenet usa `@v2`. Os perfis `.config/nextest.toml` aplicam retries/timeouts e grupos próprios, portanto o recibo P35 precisa de binário pré-posicionado com versão/SHA, hash da configuração e comando/filtros; não basta o Cargo.lock. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).
