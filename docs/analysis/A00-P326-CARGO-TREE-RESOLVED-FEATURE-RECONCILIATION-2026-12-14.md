@@ -47,3 +47,7 @@ Próximo passo: rastrear as diferenças restantes em pacotes representativos e e
 ## Escopo e estado
 
 Foram executadas apenas consultas `cargo tree` e `cargo metadata` offline/locked; nenhum binário, script do candidato, build, teste, benchmark, Nextest ou runtime foi iniciado. O candidato, snapshots, ADRs, dependências e arquitetura não mudaram. Container WSL2 não foi aceito como laboratório Linux P35; P35 e Gate A00 seguem pendentes.
+
+## Adendo P327 — ramo opcional `borsh`
+
+P327 rastreou `syn/fold`, um dos dez deltas que persistiram na comparação `--target all`: metadata mantém `bit-vec → borsh → borsh-derive → syn`, embora `bit-vec` tenha apenas `default,std` e declare `borsh` opcional. O tree P292 e o controle de todos os membros sem deduplicação não incluem esse ramo. Isso explica um caso específico; os demais deltas permanecem sem atribuição. [P327](A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md).

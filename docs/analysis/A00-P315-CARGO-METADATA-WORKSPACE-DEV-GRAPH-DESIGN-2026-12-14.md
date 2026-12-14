@@ -69,3 +69,7 @@ P325 propõe schema v1 com seleção Cargo, hashes, roots/BOMs, Package IDs, fea
 ## Reconciliação de features — P326
 
 P326 comparou a saída real `cargo tree -f "{p} {f}"` com o metadata no pin Freenet/Cargo 1.95.0. No alvo Linux, 25/534 chaves têm features adicionais no metadata; `--no-dedupe` e remover a exclusão mantêm as mesmas 25, e a visão `--target all` ainda deixa 10. A origem de `resolved_features` continua sem prova; as listas solicitadas na CLI, observadas no tree e registradas pelo metadata devem continuar separadas no contrato. [P326](A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md).
+
+## Delta por dependência opcional — P327
+
+P327 explica um dos deltas: `syn/fold` chega no metadata pelo ramo `bit-vec → borsh → borsh-derive`, embora `borsh` seja opcional, não esteja nas features resolvidas de `bit-vec` e não apareça na árvore P292. A evidência direta favorece a árvore selecionada para descrever features visíveis do perfil; o metadata permanece fonte de IDs e declarações somente após filtrar/conciliar arestas ativas. Os outros deltas e a relação com unidades Nextest continuam sem prova. [P327](A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md).

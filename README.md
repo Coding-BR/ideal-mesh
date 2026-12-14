@@ -15,6 +15,7 @@
 - docs/analysis/A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md: desenha coleta dev/workspace por Package ID, sidecar para edge kinds e entrada variável de atlas, sem alterar os perfis legados.
 - docs/analysis/A00-P317-NEXTEST-HISTORICAL-CI-VERSIONS-2026-12-14.md: identifica as versões/hashes observados em um job FIPS (0.9.143) e um Freenet (0.9.152); workflows ainda usam `latest`, com ressalva de segurança para `--rerun`.
 - docs/analysis/A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md: identifica que o SBOM atual não registra features resolvidas por dependência nem aplica a seleção exata do workspace; especifica proveniência adicional antes de implementar P315.
+- docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md: rastreia `syn/fold` a um ramo `borsh` opcional listado no metadata e ausente da árvore P292; atribui um dos deltas sem fechar os demais.
 - docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md: compara features de `cargo tree` e metadata reais no Freenet P292; encontra 25 diferenças no alvo Linux e mantém a origem de `resolved_features` em aberto.
 - docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md: propõe os campos, hashes e invariantes do sidecar Cargo workspace; deixa a coleta exata de features e o parser de versão em aberto.
 - docs/analysis/A00-P324-CARGO-DECLARATION-TO-RESOLVED-EDGE-CROSSWALK-2026-12-14.md: identifica requisitos de nome/versão para cruzar declarações Cargo com Package IDs e define falha fechada no sidecar.

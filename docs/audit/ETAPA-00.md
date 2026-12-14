@@ -936,3 +936,7 @@ P325 propôs contrato v1 para sidecar com seleção, cfg, hashes, Package IDs, f
 ## Atualização do estado — 14/12/2026 (P326)
 
 P326 comparou a lista de features da árvore Cargo com o metadata real do Freenet P292. Em 534 pacotes do alvo Linux, 25 diferem e todos trazem features adicionais no metadata; desativar deduplicação e remover a exclusão não alteram o resultado. A comparação `--target all` reduz o delta a 10, mas não confirma paridade. `resolved_features` segue sem fonte validada; nenhum build, teste ou código foi executado/alterado. Container WSL2 não é aceite para P35 e Gate A00 segue pendente. [Relatório](../analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md) · [Registro](../changes/a00-p326-cargo-tree-resolved-feature-reconciliation-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P327)
+
+P327 explica `syn/fold`, um dos dez deltas que permaneceram com `--target all`: metadata conserva o ramo `bit-vec → borsh → borsh-derive`, mas `bit-vec` declara `borsh` opcional e o tree selecionado não o ativa. A exclusão da raiz não explica esse caso. Os demais deltas permanecem abertos; `resolved_features` ainda não tem fonte global validada. Sem código/build/teste; P35 e Gate A00 pendentes. [Relatório](../analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md) · [Registro](../changes/a00-p327-cargo-metadata-optional-edge-feature-delta-2026-12-14.md).
