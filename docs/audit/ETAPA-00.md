@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P258)
+
+P258 seleciona redb, gimli e object explicitamente: as listas de package coincidem com os archives (88/88, 56/56, 110/110) e 245/245 source blobs coincidem com os commits pinados. Os três erros de membro auxiliar default P244 ficam esclarecidos no nível de listagem; Cargo.lock do archive object difere do pin. Nenhum archive foi recriado; Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P257)
 
 P257 completa as comparações estáticas de http@1.5.0 e reqwest@0.12.28. As listagens Cargo coincidem com os archives; 30/32 e 43/44 membros source coincidem com os commits pinados, com diferenças nos manifests de versão e no changelog de http. Com P255/P256, as cinco linhas P243 foram comparadas, mas nenhum archive foi declarado integralmente reproduzido. CSVs históricos intactos; Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md).

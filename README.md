@@ -39,6 +39,7 @@
 - docs/analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md: atualiza P212 com SBOMs, checksums, reconciliação de licenças e atlas produzidos em P217–P230; builds comparativos, runtime, notas, seleção e revisão humana continuam pendentes.
 - docs/analysis/A00-P253-FREENET-FICHA-RELEASE-PIN-ALIGNMENT-2026-12-13.md: alinha o release-base da ficha Freenet a `v0.2.177`, preserva `v0.2.176` como histórico e distingue o ponteiro móvel `main`.
 - docs/analysis/A00-P254-DIRECTORIES-6.0.0-MIGRATED-HEAD-CONTENT-COMPARISON-2026-12-13.md: compara o archive de `directories@6.0.0` com o `main` migrado; 10 dos 11 arquivos comparados coincidem, mas o SHA original continua indisponível e não é substituído.
+- docs/analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md: compara redb, gimli e object com seleção explícita; 245/245 source blobs coincidem e a lista Cargo bate com cada archive.
 - docs/analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md: compara os dois últimos artifacts P243; 30/32 source blobs de http e 43/44 de reqwest coincidem com os commits pinados.
 - docs/analysis/A00-P256-DIRECTORIES-NEXT-WORKSPACE-SOURCE-COMPARISON-2026-12-13.md: compara directories-next@2.0.0 no membro directories/; 11/11 OIDs de source coincidem com o archive.
 - docs/analysis/A00-P255-WORKSPACE-CRATE-SOURCE-COMPARISON-2026-12-13.md: compara `rand_chacha@0.3.1` e `dirs-sys-next@0.1.2` pelos manifests corretos dos membros; 9/9 e 7/7 OIDs de source coincidem.
