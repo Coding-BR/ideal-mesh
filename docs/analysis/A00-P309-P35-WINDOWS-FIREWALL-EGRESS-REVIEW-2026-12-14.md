@@ -27,3 +27,7 @@ A próxima preparação deve usar ambiente descartável cujo bloqueio efetivo de
 ## Rechecagem do Hyper-V Firewall WSL — P340, 14/12/2026
 
 P340 identifica o creator ID WSL no `ActiveStore`: o firewall Hyper-V está habilitado, mas `DefaultOutboundAction` é `Allow` nos perfis Domain, Private e Public. As regras default de saída também permitem qualquer protocolo/endereço/porta; nenhuma regra explícita de saída `Block` apareceu para WSL. Isso confirma que essa camada não comprova egress negado para o backend Docker ativo. Não prova conectividade efetiva de um processo e não substitui a inspeção da política Windows/processo; o host continua não aceito. [Relatório P340](A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md).
+
+## Regra Windows ampla e logs — P341, 14/12/2026
+
+P341 encontrou em `ActiveStore` uma regra Windows outbound `Block`, `Program=Any`, perfil `Any` e endereço remoto externo; o perfil de rede ativo é `Public` e o status da regra inclui `Enforced`. Ao mesmo tempo, o push autorizado ao GitHub teve sucesso e logging de conexões permitidas/bloqueadas está desativado. Sem identificação da rota nem log por fluxo, isso não prova que a regra tenha sido aplicada ao backend Docker ou que o tráfego a tenha contornado. O host P35 continua não aceito. [Relatório P341](A00-P341-P35-WINDOWS-FIREWALL-BLOCK-RULE-RECONCILIATION-2026-12-14.md).

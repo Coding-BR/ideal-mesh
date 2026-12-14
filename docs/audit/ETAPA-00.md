@@ -988,3 +988,7 @@ P339 revisa a fonte da tag Nextest 0.9.152: depois da preparação dos binários
 ## Hyper-V Firewall WSL e egress P35 — 14/12/2026 (P340)
 
 P340 identifica a política efetiva do creator ID WSL: o firewall Hyper-V está habilitado, mas a saída padrão é `Allow` nos três perfis e as regras default de saída também permitem qualquer protocolo/endereço/porta. Nenhuma regra de saída `Block` apareceu para WSL. Isso não comprova egress negado no backend Docker; tampouco prova conectividade efetiva ou resolve regras no processo Windows. Host P35 segue não aceito; sem alteração de política, sonda, contêiner, build ou teste. [P340](../analysis/A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md) · [Registro](../changes/a00-p340-p35-wsl-hyperv-egress-check-2026-12-14.md).
+
+## Regra Windows e conflito de egress P35 — 14/12/2026 (P341)
+
+P341 encontra regra de saída Windows `Block` ampla para qualquer programa/endereço externo e status incluindo `Enforced`; o perfil ativo é `Public`. O push GitHub teve sucesso, mas a rota não foi identificada e os logs de permitidos/bloqueados estão desligados. Portanto, o bloqueio configurado não basta para aceitar o processo/backend Docker como isolado e a contradição permanece aberta. Sem mudança de firewall, sonda, contêiner, build ou teste. [P341](../analysis/A00-P341-P35-WINDOWS-FIREWALL-BLOCK-RULE-RECONCILIATION-2026-12-14.md) · [Registro](../changes/a00-p341-p35-windows-firewall-block-rule-reconciliation-2026-12-14.md).

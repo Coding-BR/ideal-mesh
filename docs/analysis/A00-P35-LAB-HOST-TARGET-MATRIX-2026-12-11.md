@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Regra Windows e logging — P341, 14/12/2026
+
+P341 encontra regra de saída `Block` para qualquer programa e endereço externo, com status `Enforced`, mas o push GitHub teve sucesso e logs de fluxo estão desligados. Sem correlacionar o tráfego observado ao processo/caminho e à regra, não há evidência suficiente para aceitar Docker/WSL como ambiente P35 sem egress. Não foi feita sonda nem alteração; ver P341.
+
 ## Hyper-V Firewall WSL — P340, 14/12/2026
 
 O creator ID WSL ativo foi identificado no `ActiveStore`; Hyper-V Firewall está habilitado, mas a saída padrão é `Allow` nos perfis Domain, Private e Public. As regras default de saída também permitem qualquer protocolo/endereço/porta; nenhuma regra de saída `Block` apareceu para WSL. Assim, esta camada não aceita o Docker Desktop como ambiente sem egress. A política efetiva de processo/backend continua sem comprovação e nenhuma regra foi alterada. [P340](A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md).
