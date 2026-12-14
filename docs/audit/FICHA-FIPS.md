@@ -2,6 +2,8 @@
 
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
 
+Atualização de 14/12/2026 (P310): o perfil nativo Linux GNU ativa `bluer`/DBus embora `default=[]`; CI instala `libdbus-1-dev`, e o `build.rs` embute hash/dirty via Git. O runner `ci-local.sh --build-only` ainda usa `sudo nft -c` e não força Cargo offline/locked. Nenhum build/teste foi executado; P35 continua sem host aceito. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).
+
 Atualização de 14/12/2026 (P290): no `master` `10c95bf`, a conversão de `diff`/`shift` para `usize` continua antes do limite da replay window; os testes-fonte não cobrem o alias acima de `2^32`. O CI público passou, mas o job armv7 só roda Clippy. Trata-se de rechecagem do branch de desenvolvimento, sem alteração do pin release `v0.5.3`, das notas ou da decisão de adoção. [P290](../analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).
 
 ## Identificação e escopo

@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P310 — pré-requisitos de build FIPS
+
+A leitura do pin confirma que Linux GNU ativa BlueZ/DBus mesmo com `default=[]`; o runner CI instala `libdbus-1-dev`. O `build.rs` chama Git para versão/dirty. `ci-local.sh --build-only` inclui `sudo nft -c` e não impõe offline/locked. O comando candidato a P35 é `CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen`, após preposicionar toolchain 1.94.1, DBus/pkg-config, cache e metadados Git. Nada foi executado. [P310](A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).
+
 ## Objetivo, escopo, riscos e aceite
 
 **Objetivo:** transformar P291 e a bancada P35 em uma sequência reproduzível de validação dos pins de referência, com testes específicos para os riscos já identificados.

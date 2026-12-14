@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Entrada de build FIPS v0.5.3 — 14/12/2026 (P310)
+
+No alvo Linux GNU, `bluer`/DBus permanece dependência apesar de `default=[]`; CI instala `libdbus-1-dev`. `build.rs` lê `.git` para embutir hash/estado. `ci-local.sh --build-only` inclui `sudo nft -c` e não impõe `--locked`/`--offline`; o runner completo inclui Docker/NAT. P35 exige cache e toolchain preposicionados; nenhuma execução local. Host não aceito, matriz N/D, Gate A00 PENDENTE. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p310-fips-native-build-entrypoint-p35-review-2026-12-14.md).
+
 ## Evidência de egress do host — 14/12/2026 (P309)
 
 Os perfis Firewall `Domain`/`Private`/`Public` têm saída padrão `Allow`; três regras de bloqueio incluem uma regra externa ampla, mas o push GitHub desta sessão também teve sucesso e o caminho não foi explicado. Não há evidência coerente do egress efetivo; host não aceito. Nenhuma regra foi alterada nem sonda de rede/candidato/teste/build foi executado. Matriz N/D e Gate A00 PENDENTE. [P309](../analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p309-p35-windows-firewall-egress-review-2026-12-14.md).

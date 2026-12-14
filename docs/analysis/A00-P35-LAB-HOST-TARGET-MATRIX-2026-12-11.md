@@ -6,6 +6,10 @@ Data: 11/12/2026.
 
 A tabela abaixo preserva P25 como fotografia histórica: o SBOM Freenet foi coletado em `v0.2.176` e no host Windows→Linux. Para a primeira execução futura, usar os pins P292: FIPS `v0.5.3`, Freenet `v0.2.177` (`725d894a545d5c80abed12f53253413d800f336f`) e rust-libp2p `v0.57.1`. P217 fornece o perfil Freenet nativo Linux. Entre `.176` e `.177`, os triples dos workflows/toolchain consultados coincidem, mas os arquivos mudaram; revisar comandos e scripts no pin `.177`. [P307](A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md) · [Plano P292](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
 
+## Pré-requisitos de build FIPS — P310, 14/12/2026
+
+No FIPS `.5.3`, `default=[]` não elimina BlueZ: o alvo Linux GNU ativa `bluer` → DBus/`libdbus-sys`/`pkg-config`; a CI instala `libdbus-1-dev`. `build.rs` chama Git para embutir commit e estado, então `.git` deve ser preservado. O `ci-local.sh --build-only` também executa `sudo nft -c` e não fixa Cargo em offline/locked; não equivale à bancada P35. O comando proposto para rodada futura é `CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen`, após preposicionar Rust `1.94.1`, DBus/pkg-config, toolchain e cache. Nenhum build/script foi executado; P35 segue sem host aceito. [P310](A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md) · [P35](A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md).
+
 ## Egress do host Windows — P309, 14/12/2026
 
 Os três perfis Windows estão habilitados com saída padrão `Allow`; também existem três regras `codex_sandbox_offline_block_*`, incluindo uma regra ampla de bloqueio externo. Mesmo assim, o push autorizado ao GitHub concluiu nesta sessão. Sem determinar o caminho/escopo, a política efetiva de saída permanece ambígua; `.wslconfig` não existe e isso não prova o modo de rede WSL. Host não aceito, nenhuma regra alterada, nenhum candidato iniciado. [P309](A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [P308](A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md).
