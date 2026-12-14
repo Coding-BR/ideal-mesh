@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P353): o panic de `CryptoProvider` nos casos WebRTC Direct do P352 coincide com `ring` ativado pelo DTLS webrtc-rs e `aws-lc-rs` por `libp2p-tls`; o lock mostra ambos no Rustls 0.23. A causa é explicação estática forte, ainda sem feature-tree reproduzida ou correção validada. A escolha de provider depende de revisão cripto/FIPS. [P353](../analysis/A00-P353-RUST-LIBP2P-WEBRTC-RUSTLS-PROVIDER-FEATURE-RECONCILIATION-2026-12-14.md).
+
 Atualização de 14/12/2026 (P352): no `master` upstream SHA `7105dc9`, os builders Edition 2024 passaram; o job Chromium registrou 10/10 sucessos. Native registrou 22/25 pares QUIC v1 bem-sucedidos e falhou 23/23 WebRTC Direct, com panic de provider Rustls; três pares QUIC falharam sem causa atribuída. Esse SHA não é o candidato v0.57.1 e não satisfaz P35. [P352](../analysis/A00-P352-RUST-LIBP2P-POST-CANDIDATE-INTEROP-RESULTS-2026-12-14.md).
 
 Atualização de 14/12/2026 (P351): a falha Chromium P350 vem do parser do `cargo-chef` v0.1.62, apesar do estágio Rust 1.88; a falha native vem de Cargo 1.84.0 frente ao requisito 1.88.0 do workspace. Ambos param em `cargo chef prepare`; os testes continuam sem execução. A correção precisa atualizar e fixar os dois caminhos de imagem e repetir os jobs. [P351](../analysis/A00-P351-RUST-LIBP2P-INTEROP-EDITION-2024-IMAGE-FAILURE-ROOT-CAUSE-2026-12-14.md).

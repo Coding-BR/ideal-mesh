@@ -1036,3 +1036,7 @@ P351 separa os erros do P350: o estágio Chromium usa Rust 1.88, mas baixa `carg
 ## Resultados de interop em `master` posterior — 14/12/2026 (P352)
 
 O run 48765916100 no upstream SHA `7105dc9` usa imagens Cargo/Rust 1.89: ambas constroem e Chromium conclui 10/10 resultados. O job native roda 48 pares: 22/25 QUIC v1 passam; 23/23 WebRTC Direct falham, com panics do Rustls por `CryptoProvider` não selecionado; a causa das outras três falhas QUIC continua sem atribuição. Este SHA e test plan não são o candidato P292; CI hospedado tampouco aceita P35. P292-LIB-03 e Gate A00 seguem pendentes. [P352](../analysis/A00-P352-RUST-LIBP2P-POST-CANDIDATE-INTEROP-RESULTS-2026-12-14.md) · [Registro](../changes/a00-p352-rust-libp2p-post-candidate-interop-results-2026-12-14.md).
+
+## Features Rustls no caminho WebRTC native — 14/12/2026 (P353)
+
+No SHA `7105dc9`, o teste native ativa o transporte TLS libp2p e WebRTC. `libp2p-tls` ativa `aws-lc-rs`; o DTLS de `webrtc` 0.17.2 ativa `ring`; o lock resolve ambos para Rustls 0.23.46. Essa união explica o panic automático de provider observado em WebRTC Direct, mas a causa e a eventual correção ainda exigem grafo de features e revisão de seleção de backend. Não desativar provider por inferência; P40 registra a rota AWS-LC. P35, P292-LIB-03 e Gate A00 seguem pendentes. [P353](../analysis/A00-P353-RUST-LIBP2P-WEBRTC-RUSTLS-PROVIDER-FEATURE-RECONCILIATION-2026-12-14.md) · [Registro](../changes/a00-p353-rust-libp2p-webrtc-rustls-provider-feature-reconciliation-2026-12-14.md).
