@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md: o branch FIPS `maint` evita panic em `accept` fora da janela, mas mantém os casts que podem aliasar counters ARM32; sem teste específico no source consultado.
 - docs/analysis/A00-P369-FIPS-V053-ARM32-REPLAY-FIXTURE-QUALIFICATION-2026-12-14.md: corrige o tamanho da replay window de P296 (2048, não 8192) e descreve fixtures Noise/FMP viáveis; nenhum runtime ARM32 foi executado.
 - docs/analysis/A00-P368-FIPS-MASTER-IDLE-CLOCK-TEST-SEAM-QUALIFICATION-2026-12-14.md: esclarece que os testes do master usam offsets por thread e não mudam o relógio do SO nem exercitam o worker multi-thread.
 - docs/analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md: amplia P366 para toda a árvore Rust do release; não encontra teste de salto do relógio no purge, e separa o teste de cutover/rekey.

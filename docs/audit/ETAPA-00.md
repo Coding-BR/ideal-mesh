@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Follow-up da replay window no FIPS `maint` — 14/12/2026 (P370)
+
+No head `968dc97`, `maint` inclui `a3615284`: `accept` ignora counters antigos fora da janela em chamadas diretas e o decrypt explícito limita ciphertexts grandes. Os casts `diff`/`shift` para `usize` continuam antes dos limites; a busca de testes dirigidos não achou regressão `2^32`. P369 segue como fixture proposta, sem execução ARM32. Sem nota/seleção; Gate A00 e P35 pendentes. [P370](../analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md) · [Registro](../changes/a00-p370-fips-maint-replay-window-followup-2026-12-14.md).
+
 ## Fixtures para replay FIPS ARM32 — 14/12/2026 (P369)
 
 P369 confirma no pin v0.5.3 que a janela tem 2048 posições (corrige o número 8192 em P296), identifica fixtures Noise/FMP e exige um counter intermediário 2048 porque `accept` também estreita `shift`. É plano estático; falta executar em runtime com `usize` de 32 bits e validar controles de falha AEAD. Gate A00, P35, notas e seleção continuam pendentes. [P369](../analysis/A00-P369-FIPS-V053-ARM32-REPLAY-FIXTURE-QUALIFICATION-2026-12-14.md) · [Registro](../changes/a00-p369-fips-v053-arm32-replay-fixture-qualification-2026-12-14.md).

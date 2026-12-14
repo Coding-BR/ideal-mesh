@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P369
+# Matriz de avaliação — notas N/D; revisão documental até P370
+
+P370 revalida o FIPS `maint` `968dc97`: a guarda nova de `accept` protege contra panic em chamadas diretas fora da janela, mas o narrowing nos caminhos `check` e avanço de `accept` permanece, sem teste `2^32` localizado. Release `v0.5.3`, notas N/D, sem seleção e Gate A00 pendente. [P370](../analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md).
 
 P369 corrige em P296 o tamanho da janela do pin FIPS v0.5.3 para 2048 e qualifica fixtures Noise/FMP autenticadas possíveis no source. A sequência precisa do counter intermediário 2048 porque `accept` também estreita o salto alto. Alias permanece deduzido estaticamente; nenhuma execução ARM32 ocorreu. Notas N/D, sem seleção e Gate A00 pendente. [P369](../analysis/A00-P369-FIPS-V053-ARM32-REPLAY-FIXTURE-QUALIFICATION-2026-12-14.md).
 

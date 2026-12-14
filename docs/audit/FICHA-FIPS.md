@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P370): o branch móvel `maint` em `968dc97` traz a guarda `a3615284` contra panic ao chamar `accept` diretamente com counter antigo fora da janela e rejeita ciphertexts Noise grandes. Porém, os casts de `diff` em `check`/`accept` e de `shift` no avanço continuam; não foi localizado teste `2^32`. Sem correção ARM32 ou execução demonstrada. [P370](../analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md).
+
 Atualização de 14/12/2026 (P369): P296 descreveu incorretamente a janela como 8192; o pin v0.5.3 define 2048. A sequência de alias ARM32 requer um counter autenticado intermediário 2048 porque `accept` também estreita `shift`. O source oferece seams para fixtures Noise pós-handshake e FMP worker; runtime ARM32 e controles de falha AEAD ainda precisam de execução. [P369](../analysis/A00-P369-FIPS-V053-ARM32-REPLAY-FIXTURE-QUALIFICATION-2026-12-14.md).
 
 Atualização de 14/12/2026 (P368): os casos de P366 alteram offsets thread-local sob `cfg(test)`: `step_wall` muda a leitura simulada `wall_ms`, sem mexer em `SystemTime`; `advance` move `HostClock` de teste. Os testes chamam o purge diretamente e não cobrem o tick loop/worker multi-thread. [P368](../analysis/A00-P368-FIPS-MASTER-IDLE-CLOCK-TEST-SEAM-QUALIFICATION-2026-12-14.md).
