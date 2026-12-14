@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P266 revalida Circuit Relay: `master` ainda permite N+1 no teto por peer; PR #6365 propõe correção e teste, sem merge/CI de teste visível. PR #6849 corrige um caso distinto de renovação quando a cota global está cheia, também sem integração e com workflows públicos não concluídos. Sem pontuação ou seleção; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).
+
 P265 rebaseia P252 após P253–P264 e confirma os ponteiros atuais dos três comparadores. As evidências adicionais esclarecem subconjuntos sem provar cadeia de publicação ou runtime; licenças, segurança, testes comparativos, benchmarks e revisão humana seguem pendentes. Sem pontuação ou seleção; matriz N/D e Gate A00 PENDENTE. [Rebaseline](../analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md).
 
 P264 revalida P99/P100 em `v0.2.177` e `main`: probes são opt-in por padrão e gated pela telemetria principal, mas uma flag `true` persistida não pode ser desligada individualmente via CLI/env. Payloads continuam ligados ao `peer_id`; deployment real não verificado. Sem mudança de nota; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).

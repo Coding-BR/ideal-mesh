@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P266): PRs #6365 e #6849 propõem correções distintas de admissão/renovação do Circuit Relay. Ambos permanecem abertos e não alteram os pins integrados; nenhum candidato aprovado. [P266](../analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P265): rebaseline após P253–P264; branches prioritárias permanecem nos SHAs registrados, mas proveniência, revisão integral, testes comparativos, interop, benchmarks e avaliação humana seguem pendentes. Nenhum candidato aprovado. [P265](../analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P264): recheck P99/P100 confirma que as flags de probes continuam opt-in por padrão, mas `true` persistido não pode ser desligado individualmente via CLI/env. Deployment de gateways não verificado; nenhum candidato aprovado. [P264](../analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).

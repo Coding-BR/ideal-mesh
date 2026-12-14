@@ -28,3 +28,9 @@ A comparação de arquivos entre `v0.57.1` e o `master` consultado não mostra a
 O baseline estável continua fixado em `v0.57.1`. P139 precisa ser lido por versão: ambos os limites por peer permitem N+1 no release estável; no `master`, o limite de circuitos foi corrigido e ganhou teste-fonte, mas o limite de reservas permanece N+1 sem teste de fronteira localizado. P140–P144 não tiveram mudança relevante nas fontes Kademlia examinadas. O branch `master` não foi promovido a versão candidata aprovada; todos os achados e a pontuação da ficha continuam sujeitos ao gate A00.
 
 Sem testes/builds executados, nota, adoção ou mudança arquitetural. Gate A00 continua pendente.
+
+## Recheck P266 — propostas de correção de reservas — 14/12/2026
+
+P266 encontrou o [PR #6365](https://github.com/libp2p/rust-libp2p/pull/6365), aberto e sem merge, que propõe mudar o limite por peer de `>` para `>=` e acrescenta teste de duas conexões com o mesmo PeerId. A conversa de revisão discute se uma estratégia alternativa de teste reproduz as duas conexões; o único workflow público visível para o head era validação semântica do PR, sem execução de teste relay indicada. O `master` `7105dc9` continua com `>` e não contém a regressão proposta. [Recheck completo](A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).
+
+P266 também separa o [PR #6849](https://github.com/libp2p/rust-libp2p/pull/6849), que trata de renovar uma reserva existente quando a cota global está cheia. Esse PR relata testes locais, mas permanece aberto; CI e interop aparecem como `action_required`, e Semantic PR como `startup_failure` na consulta pública. Ele não substitui nem corrige, no branch integrado, o achado per-peer P139/P213. Nenhum teste ou build foi executado por esta auditoria.

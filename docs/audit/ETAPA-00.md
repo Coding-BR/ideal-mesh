@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P266)
+
+P266 encontra duas propostas Relay ainda abertas: #6365 busca corrigir o off-by-one da cota por peer (`>` para `>=`), mas o `master` continua com `>` e o head do PR não mostra execução de teste no CI consultado; #6849 aborda renovações quando a cota global está cheia e seus workflows públicos aparecem como `action_required`/`startup_failure`. Nenhuma proposta foi integrada ou publicada; `v0.57.1` mantém os limites per-peer N+1 descritos em P213. Matriz N/D; Gate A00 PENDENTE. [Relatório](../analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P265)
 
 P265 atualiza a fotografia P252 após P253–P264 e confirma que os ponteiros de FIPS `master`, Freenet `main` e rust-libp2p `master` permanecem nos SHAs registrados. As comparações de archives avançaram em subconjuntos, sem autenticar a publicação; continuam pendentes pin `directories@6.0.0`, revisão integral de licenças/segurança, execução comparativa, interoperabilidade, benchmarks, notas, seleção/fallback e revisão humana. Gate A00 PENDENTE. [Rebaseline](../analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md).
