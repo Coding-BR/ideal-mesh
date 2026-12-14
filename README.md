@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md: documenta `--network none` como opção condicionada para P35; o host não foi aceito como laboratório e nada foi executado.
 - docs/analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md: atualiza a matriz após P301–P304; Gate A00, notas e seleção continuam pendentes.
 - docs/analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md: confirma que o workspace atual só contém a ferramenta de governança; validação de aplicação de P292-FRE-03 depende da decisão A00 e de implementação futura.
 - docs/analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md: confirma testes upstream de precedência e worker com sink loopback; caminho release integrado, política de egress, TOML inválido e decisão sobre default continuam pendentes.

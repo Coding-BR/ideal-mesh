@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Opção de isolamento para P35 — 14/12/2026 (P306)
+
+P306 identifica Docker `--network none` como contenção potencial de um contêiner, com loopback, e distingue isso da rede normal Docker Desktop via backend/host. Ainda faltam validação de egress, digest de imagem e mounts; nenhuma regra ou imagem foi alterada, e nenhum contêiner/candidato foi iniciado. P35 não está pronto; matriz N/D e Gate A00 PENDENTE. [P306](../analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p306-p35-docker-desktop-isolation-review-2026-12-14.md).
+
 ## Rebaseline da matriz — 14/12/2026 (P305)
 
 P305 incorpora P301–P304 à matriz central: cobertura upstream Freenet foi refinada, mas não demonstra comportamento do Ideal Mesh, cujo workspace ainda não tem runtime. FIPS, Freenet e rust-libp2p continuam sem nota ou seleção; os critérios de aplicação dependem de Gate A00/ADR e implementação posterior. Sem reconsulta aos candidatos, teste ou build. [P305](../analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p305-gate-matrix-rebaseline-2026-12-14.md).

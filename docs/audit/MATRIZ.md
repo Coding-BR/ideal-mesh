@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; triagem parcial registrada até P305
+# Matriz de avaliação — notas N/D; triagem parcial registrada até P306
+
+P306 identifica Docker Desktop como opção potencial para executar um contêiner com `--network none`, mas não considera o host pronto: egress do backend/host, digest da imagem e limites de mounts ainda precisam de validação. Nenhum candidato foi executado; P35 e Gate A00 seguem pendentes. [P306](../analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md).
 
 P304 confirma que o workspace Ideal Mesh contém apenas a ferramenta `mesh-architecture`; os 21 nós do snapshot v0.9 seguem `planned`. Os testes de aplicação de P292-FRE-03 dependem de seleção por Gate A00/ADR e implementação futura. Sem nota ou candidato selecionado. [P304](../analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md).
 
