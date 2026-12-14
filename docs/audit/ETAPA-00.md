@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P267)
+
+P267 examina o escopo de #6849: a mudança proposta ignora `max_reservations` para renovações, mas rate limiters seguem aplicados. O teste usa configuração default e não cobre bucket customizado esgotado; isso limita a cobertura, sem demonstrar defeito. A política do Ideal Mesh para renovação sob rate limit permanece sem decisão. Gate A00 PENDENTE. [Relatório](../analysis/A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P266)
 
 P266 encontra duas propostas Relay ainda abertas: #6365 busca corrigir o off-by-one da cota por peer (`>` para `>=`), mas o `master` continua com `>` e o head do PR não mostra execução de teste no CI consultado; #6849 aborda renovações quando a cota global está cheia e seus workflows públicos aparecem como `action_required`/`startup_failure`. Nenhuma proposta foi integrada ou publicada; `v0.57.1` mantém os limites per-peer N+1 descritos em P213. Matriz N/D; Gate A00 PENDENTE. [Relatório](../analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).

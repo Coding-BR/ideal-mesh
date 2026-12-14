@@ -29,3 +29,7 @@ P213 permanece correto ao afirmar que o limite per-peer ainda usa `>` no branch 
 O comportamento de renovação no teto global é um achado distinto do limite por peer e permanece no `master` atual. #6849 contém uma regressão e relata execução local, mas as execuções de CI públicas consultadas não concluíram os workflows de teste. Não inferir a presença de qualquer correção em release a partir desses PRs abertos.
 
 Sem mudança em notas, seleção, dependências, ADRs, snapshots ou arquitetura do Ideal Mesh. Nenhum teste ou build foi executado nesta auditoria. A matriz continua N/D; Gate A00 permanece PENDENTE.
+
+## Complemento P267 — rate limiter durante renovações
+
+P267 confirma que o diff #6849 contorna somente a checagem do teto global para `renewed`; o fluxo continua chamando os rate limiters. O teste proposto usa `Config::default()` e não verifica renovação com bucket customizado esgotado. Isso delimita o escopo da proposta, sem concluir que a política de frequência seja defeituosa. [Análise estática P267](A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md).

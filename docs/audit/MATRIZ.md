@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P267 delimita que #6849 mantém rate limiting de renovações; o teste usa buckets default e não cobre bucket customizado esgotado. Sem defeito ou mudança de nota demonstrados; a política desejada fica sem decisão, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md).
+
 P266 revalida Circuit Relay: `master` ainda permite N+1 no teto por peer; PR #6365 propõe correção e teste, sem merge/CI de teste visível. PR #6849 corrige um caso distinto de renovação quando a cota global está cheia, também sem integração e com workflows públicos não concluídos. Sem pontuação ou seleção; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).
 
 P265 rebaseia P252 após P253–P264 e confirma os ponteiros atuais dos três comparadores. As evidências adicionais esclarecem subconjuntos sem provar cadeia de publicação ou runtime; licenças, segurança, testes comparativos, benchmarks e revisão humana seguem pendentes. Sem pontuação ou seleção; matriz N/D e Gate A00 PENDENTE. [Rebaseline](../analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md).

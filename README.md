@@ -47,6 +47,7 @@
 - docs/analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md: revalida configuração/gates das probes P99/P100; ambas seguem opt-in por padrão, mas `true` persistido não pode ser desligado individualmente por CLI/env.
 - docs/analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md: atualiza P252 após P253–P264, revalida os ponteiros dos três comparadores e consolida entregas e pendências do Gate A00 sem atribuir notas ou aprovar candidato.
 - docs/analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md: revalida os limites Relay no `master` e acompanha PRs abertos separados para o teto per-peer e para renovações na cota global; nenhum está integrado.
+- docs/analysis/A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md: delimita que o PR #6849 só contorna o teto global; renovações continuam sujeitas aos rate limiters, e o teste proposto cobre apenas a configuração default.
 - docs/analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md: compara redb, gimli e object com seleção explícita; 245/245 source blobs coincidem e a lista Cargo bate com cada archive.
 - docs/analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md: compara os dois últimos artifacts P243; 30/32 source blobs de http e 43/44 de reqwest coincidem com os commits pinados.
 - docs/analysis/A00-P256-DIRECTORIES-NEXT-WORKSPACE-SOURCE-COMPARISON-2026-12-13.md: compara directories-next@2.0.0 no membro directories/; 11/11 OIDs de source coincidem com o archive.

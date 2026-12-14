@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P267 delimita o PR #6849: renovações deixam de contar no teto global, mas continuam passando pelos rate limiters; o teste proposto usa buckets default e não cobre configuração customizada esgotada. Sem conclusão de defeito ou mudança de arquitetura. [Relatório](docs/analysis/A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md).
 - P266 confirma no rust-libp2p `master` `7105dc9` que o limite per-peer Relay ainda usa `>`; PR #6365 propõe `>=` e teste, mas segue aberto, atrasado e sem CI de teste visível. PR #6849 trata separadamente da renovação no teto global; também aberto, com workflows públicos em `action_required`/`startup_failure`. Nenhum PR conta como correção integrada. [Relatório](docs/analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).
 - P265 rebaseia a prontidão P252 após P253–P264: branches e pins prioritários continuam nos SHAs consultados; comparações de archives esclareceram subconjuntos, mas proveniência, segurança, testes comparativos, benchmarks, notas e revisão humana seguem pendentes. Gate A00 continua PENDENTE. [Relatório](docs/analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md).
 - P264 confirma que as flags de probes P99/P100 continuam `false` por padrão, mas `true` persistido vence estado falso/ausente em CLI/env. Início também exige telemetria principal e ambiente não-teste; payloads atuais seguem por `peer_id`. [Relatório](docs/analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
