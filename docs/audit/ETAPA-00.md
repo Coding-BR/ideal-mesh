@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P278)
+
+P278 constata que a derivação do bucket EstablishedLink não considera after_messages, embora o rekey comece por tempo ou contador. Um cenário alinhado (128 peers, 1.000 quadros/s, sem respostas) oferece até 640 msg1 em 15 s frente a 224 tokens; cálculo condicional, sem teste ou falha observada. Gate A00 PENDENTE. [Relatório](../analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P277)
 
 P277 confere as fixtures do limiter, da escada de rekey e do handler: os componentes têm testes separados, mas os casos dirigidos não combinam vários peers, recusas pelo bucket EstablishedLink compartilhado e progresso depois do backoff. Lacuna de cobertura limitada às fontes examinadas; sem evidência de defeito ou exploração. Nenhum teste foi executado; Gate A00 PENDENTE. [Relatório](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md).
