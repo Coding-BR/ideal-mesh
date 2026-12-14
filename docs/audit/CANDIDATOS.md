@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P376): Freenet `core/main` `8b10914` tem instalador Unix com SSHSIG, mas `web/main` e endpoint ainda servem o blob `bdc988e` sem o fallback. Windows segue com paridade de blob `c5f5448`, porém sem `.sigset`. P149 continua aberto; sem execução ou seleção. [P376](../analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P375): no FIPS `master`, a máquina marca um counter recebido só após AEAD, mas os limites counter-based de rekey (`messages`/`soft`/`hard`) são sobre o TX local. Counter RX alto pode avançar janela sem teto de gap; possível efeito requer peer autenticado e não foi demonstrado. Não muda nota/seleção. [P375](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P374): no `master` FIPS `b3f8910`, a janela aumentou para 8192 e os três casts ARM32 permanecem; os testes vistos não contêm counters `2^32` e CI armv7 faz Clippy apenas. P292 exige o valor local de cada branch. Leitura estática, sem execução/seleção. [P374](../analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md).

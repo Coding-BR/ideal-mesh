@@ -2,6 +2,8 @@
 
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
 
+**Atualização P376 (14/12/2026):** os GETs públicos atuais retornam o antigo `install.sh` (`bdc988e`), igual ao mirror web e diferente do `core/main` `8b10914`, cujo script inclui SSHSIG. `Last-Modified` avançou, mas o hash do corpo Unix não mudou. `install.ps1` coincide entre source, mirror e endpoint em `c5f5448`, mas ainda não verifica `.sigset`. P149-C7 Unix segue não atendido; Windows parcial. Sem execução ou mudança de nota. [P376](../analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md).
+
 **Atualização P361 (14/12/2026):** leitura estática do SHA de `main` `8b10914` confirma que a shim não é fronteira de segurança; o shell broker exige decisão de consentimento por app, mantém concessões locais fora de modo hosted e a página permite revogação refletida nas abas abertas. Após receber coordenadas, o app ainda pode usá-las ou transmiti-las; o broker não governa esse uso. Branch móvel separado de `v0.2.177`, sem execução/teste nem mudança de nota. [P361](../analysis/A00-P361-FREENET-MAIN-GEOLOCATION-CONSENT-STATIC-REVIEW-2026-12-14.md).
 
 **Atualização P360 (14/12/2026):** `main` avançou de `50ebd68` para `8b10914` com mensagens de incompatibilidade mais claras e geolocalização para web apps com consentimento por app, incluindo mudanças no shell bridge e prompts de permissões. É superfície do branch móvel, fora do pin release `.177`; requer leitura própria se `main` for considerado. Sem execução nem mudança de nota. [P360](../analysis/A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md).

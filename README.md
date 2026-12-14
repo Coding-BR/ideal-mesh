@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md: revalida os endpoints Freenet; Unix ainda serve o script antigo sem SSHSIG, Windows permanece alinhado ao source/mirror mas sem `.sigset`.
 - docs/analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md: revalida que os limites de rekey no `master` contam TX local; RX autenticado pode avançar a janela sem teto de gap. Impacto condicionado, análise estática.
 - docs/analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md: revalida `master` em janela 8192; os três casts persistem, e a CI armv7 só faz Clippy. O plano usa a constante de cada branch.
 - docs/analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md: recomenda comparar os três `diff`/`shift` em `u64` antes do cast e adiciona regressões separadas; análise estática, sem patch upstream ou execução ARM32.

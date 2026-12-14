@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rechecagem dos instaladores Freenet servidos — 14/12/2026 (P376)
+
+Os endpoints atuais respondem 200. `install.sh` segue no blob antigo `bdc988e` (mirror/web), enquanto `core/main` em `8b10914` tem o blob `d550fde` com SSHSIG; o `Last-Modified` avançou sem mudar o conteúdo Unix. `install.ps1` coincide em source/mirror/endpoint (`c5f5448`), mas ainda não consome `.sigset`. P149-C7 Unix continua não atendido; Windows continua parcial. [P376](../analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p376-freenet-live-installer-recheck-2026-12-14.md).
+
 ## Counter inbound e limites de rekey no FIPS `master` — 14/12/2026 (P375)
 
 No SHA `b3f8910`, FMP transporta counter u64 no header; o fluxo testa fresh, autentica e só então marca. Um counter futuro até `u64::MAX - 1` pode avançar a janela. Os thresholds `messages`, `soft` e `hard` consultam `session.sent()` local, não RX. A condição é de disponibilidade para peer autenticado e não foi reproduzida; não se conclui bypass nem falta de recovery. [P375](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p375-fips-master-inbound-counter-rekey-rebaseline-2026-12-14.md).

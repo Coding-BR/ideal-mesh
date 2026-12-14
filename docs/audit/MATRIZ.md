@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P375
+# Matriz de avaliação — notas N/D; revisão documental até P376
+
+P376 confirma que o script Unix servido continua atrasado em relação ao `core/main`; Windows está em paridade de conteúdo, ainda sem `.sigset`. A evidência não fecha P149 e não altera notas. [Análise](../analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md).
 
 P375 revalida no `master` que os limites de rekey observam envio local; counter remoto autenticado alto não tem teto de gap no receive examinado. Condição de disponibilidade e impacto permanecem não demonstrados. Notas N/D e sem seleção. [Análise](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md).
 
