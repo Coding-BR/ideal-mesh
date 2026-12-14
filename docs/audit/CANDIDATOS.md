@@ -1,6 +1,6 @@
 # Inventário de projetos candidatos — v0.9
 
-Atualização de 14/12/2026 (P300): CI fixada não declara teste do perfil exato Noise+QUIC; a interop compila features adicionais e delega a matriz a `test-plans@master`. QUIC v1 e Noise são construídos como composições distintas no harness. Sem execução ou escolha de transporte. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
+Atualização de 14/12/2026 (P300): no run do pin, `Test libp2p` passou com all-features e build sem features; as imagens de interop falharam antes dos testes por incompatibilidade com edition 2024. O CI não declara o perfil exato Noise+QUIC, e a matriz externa usa `test-plans@master`. Sem execução local ou escolha de transporte. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P299): no pin rust-libp2p v0.57.1, renovar com a cota global cheia é recusado; com vaga, renovação continua sujeita aos limitadores de taxa. Cobertura encontrada só usa defaults e não fecha buckets customizados. Política e validação pendentes. [P299](../analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
 

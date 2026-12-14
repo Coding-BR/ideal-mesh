@@ -2,7 +2,7 @@
 
 ## Cobertura Noise+QUIC do rust-libp2p v0.57.1 — 14/12/2026 (P300)
 
-O CI não declara o perfil P25 sem defaults com `noise,quic`; seu teste principal usa `--all-features`. O harness separado de interop compila um conjunto maior, aciona `test-plans@master` e constrói QUIC v1 sem canal externo, enquanto as combinações Noise do harness usam TCP/WebSocket. Isso não prova interop do perfil mínimo ou cada pairing. Nenhum workflow/teste executado; transporte ainda não escolhido e Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
+O run do pin passou no job `Test libp2p` com all-features e build sem features, mas não declara o perfil P25 exato. As imagens do teste de transporte interop falharam ao interpretar `edition = 2024`, e os testes foram pulados; não há resultado de interop nesse run. As combinações Noise/QUIC do harness são distintas. Sem execução local ou escolha de transporte; Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
 
 ## Renovação Relay no pin rust-libp2p v0.57.1 — 14/12/2026 (P299)
 

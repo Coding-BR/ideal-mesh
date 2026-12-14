@@ -1,6 +1,6 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
-P300 separa CI por todas as features da validação mínima Noise+QUIC; o harness de interop usa opções e referência externas móveis, e não prova os pairings exatos do produto. Nenhuma nota ou seleção; Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
+P300 registra que `Test libp2p` passou no run do pin em all-features e build sem features, mas o perfil exato Noise+QUIC não foi declarado; os testes de transporte interop foram pulados porque as imagens falharam no build. Sem resultado de interop do produto, nota ou seleção; Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
 
 P299 fixa no release rust-libp2p v0.57.1 a recusa de renovação sob cota global cheia e o consumo potencial de rate limit quando há vaga. Comportamento e política customizada ainda precisam de validação; notas N/D e Gate A00 PENDENTE. [P299](../analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
 

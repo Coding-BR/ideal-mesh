@@ -5,7 +5,7 @@
 
 ## Arquivos principais
 
-- docs/analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md: separa a cobertura declarada de CI, o harness interop ampliado e o perfil P25 Noise+QUIC; nenhum workflow ou teste foi executado.
+- docs/analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md: separa CI, perfil P25 e interop; consulta os runs públicos do SHA, em que a suíte do pacote libp2p passou, mas os testes de transporte foram impedidos por falha no build das imagens.
 - docs/analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md: no pin rust-libp2p v0.57.1, cota global cheia rejeita renovação; com vaga, renovação ainda passa pelos limitadores de taxa. Leitura estática, sem execução.
 - docs/analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md: corrige os critérios P292-FIP-03 à semântica do release e separa as evidências necessárias para replay, recepção, envio/retries e overflow.
 - docs/analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md: no pin do release, separa o gatilho de rekey do limite do counter FMP e segue o envio durante retries sem cutover; leitura estática.
