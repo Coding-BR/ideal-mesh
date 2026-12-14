@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P250)
+
+P250 revalida no FIPS `master` SHA `10c95bf`: `messages = 65.536` inicia tentativa de rekey, mas `seal` permite reservar counters da sessão atual em ciclos pendentes e só recusa no limite `hard`. Portanto, se não houver cutover, o código não impede alcançar a diferença ARM32 acima de `2^32`; viabilidade operacional não foi medida. O downstream condicional de P249 permanece no SHA atual. Sem execução, dependência ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P250-FIPS-MASTER-REPLAY-REKEY-COUNTER-REACHABILITY-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P249)
 
 P249 segue o replay FMP ARM32 depois da janela: um frame antigo reaceito passa pelo accounting sem segunda checagem, renova o estado de atividade do peer e pode, condicionalmente, alterar o endereço de saída de um link de caminho único quando chega no mesmo transporte com origem diferente. Não foram demonstrados efeito de aplicação, viabilidade da sequência alta de counters ou exploração por rede. P205 permanece pertinente; P211 registra a lacuna de testes. Sem mudança de nota/arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P249-FIPS-ARM32-REPLAY-DOWNSTREAM-IMPACT-2026-12-13.md).
