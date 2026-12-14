@@ -24,6 +24,6 @@ O resultado inicial P232 descreve fielmente o conjunto de remotes consultado naq
 
 ## Conclusão e continuidade
 
-Dos três pins, um agora tem objeto e manifesto de raiz confirmados em um remote alternativo; dois seguem sem recuperação. P247 comparou os membros source do archive `spin-0.9.9.crate` à árvore exata do Codeberg e encontrou caminhos e conteúdos coincidentes. Essa verificação estática não altera o resultado do comando de empacotamento P233 nem cobre os artifacts gerados. Para `rand_core` e `directories`, permanece necessária uma cópia pública do SHA original ou evidência equivalente, sem selecionar substitutos. [P247](A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
+Dos três pins, P246 recuperou `spin` em um remote alternativo; P247 comparou seus membros source e encontrou caminhos e conteúdos coincidentes. Depois, P248 recuperou `rand_core` no repositório próprio do projeto e comparou seus membros source com resultado coincidente. `directories` permanece sem recuperação após consultar Codeberg e as forks públicas disponíveis. As comparações estáticas não alteram o resultado do comando de empacotamento P233 nem cobrem os artifacts gerados. [P247](A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md) · [P248](A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
 
 P231/P232/P233 e seus CSVs/hashes permanecem preservados; nenhum status foi reescrito. Sem mudança de dependência, seleção, snapshot ou arquitetura. Notas N/D e Gate A00 PENDENTE.

@@ -1,12 +1,16 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P248)
+
+P248 recupera o SHA original de `rand_core@0.9.5` no repositório próprio migrado e encontra correspondência byte a byte nos 11 arquivos source. Para `directories@6.0.0`, o pin não apareceu no Codeberg, no GitHub ou nas 39 forks públicas consultadas; não foi escolhido substituto. Dados originais P231/P232/P233 preservados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P247)
 
 P247 compara o conteúdo source de `spin-0.9.9.crate` com o commit exato recuperado em Codeberg: 20/20 arquivos têm OID blob igual, e os caminhos source do archive coincidem com os 20 caminhos da árvore. Os três artifacts gerados pelo Cargo não entram na comparação; o resultado do comando P233 e seus CSVs permanecem como registrados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
 
 ## Atualização do estado — 13/12/2026 (P246)
 
-P246 recupera o SHA fixado de `spin@0.9.9` no upstream migrado para Codeberg; a árvore raiz declara o pacote e a versão esperados. O archive ainda não foi comparado com os blobs desse commit. Os pins originais de `rand_core@0.9.5` e `directories@6.0.0` continuam sem recuperação; nenhuma tag ou versão alternativa os substitui. CSVs e hashes P231/P232/P233 preservados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P246-UPSTREAM-PIN-ALTERNATE-REMOTE-TRIAGE-2026-12-13.md).
+P246 recupera o SHA fixado de `spin@0.9.9` no upstream migrado para Codeberg; a árvore raiz declara o pacote e a versão esperados. Naquele estágio, o archive ainda não havia sido comparado e `rand_core@0.9.5` seguia sem recuperação; P247/P248 fazem as comparações e P248 recupera esse pin. `directories@6.0.0` permanece pendente. CSVs e hashes P231/P232/P233 preservados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P246-UPSTREAM-PIN-ALTERNATE-REMOTE-TRIAGE-2026-12-13.md).
 
 ## Atualização do estado — 13/12/2026 (P245)
 
