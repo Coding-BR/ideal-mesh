@@ -45,6 +45,7 @@
 - docs/analysis/A00-P262-FREENET-TELEMETRY-OPT-OUT-PRECEDENCE-RECHECK-2026-12-13.md: limita P95 a `v0.2.176` e confirma a precedência corrigida em `v0.2.177`/`main`, mantendo explícito que o default de telemetria segue ligado.
 - docs/analysis/A00-P263-FREENET-LOCAL-CONFIG-FINDINGS-RECHECK-2026-12-14.md: revalida P179 nos pins atuais; permanecem dois limites condicionais de opt-out e leitores locais restritos a TOML.
 - docs/analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md: revalida configuração/gates das probes P99/P100; ambas seguem opt-in por padrão, mas `true` persistido não pode ser desligado individualmente por CLI/env.
+- docs/analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md: atualiza P252 após P253–P264, revalida os ponteiros dos três comparadores e consolida entregas e pendências do Gate A00 sem atribuir notas ou aprovar candidato.
 - docs/analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md: compara redb, gimli e object com seleção explícita; 245/245 source blobs coincidem e a lista Cargo bate com cada archive.
 - docs/analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md: compara os dois últimos artifacts P243; 30/32 source blobs de http e 43/44 de reqwest coincidem com os commits pinados.
 - docs/analysis/A00-P256-DIRECTORIES-NEXT-WORKSPACE-SOURCE-COMPARISON-2026-12-13.md: compara directories-next@2.0.0 no membro directories/; 11/11 OIDs de source coincidem com o archive.

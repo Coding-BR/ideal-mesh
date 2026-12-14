@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P265)
+
+P265 atualiza a fotografia P252 após P253–P264 e confirma que os ponteiros de FIPS `master`, Freenet `main` e rust-libp2p `master` permanecem nos SHAs registrados. As comparações de archives avançaram em subconjuntos, sem autenticar a publicação; continuam pendentes pin `directories@6.0.0`, revisão integral de licenças/segurança, execução comparativa, interoperabilidade, benchmarks, notas, seleção/fallback e revisão humana. Gate A00 PENDENTE. [Rebaseline](../analysis/A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P264)
 
 P264 revalida P99/P100 no release `v0.2.177` e no `main`: as flags seguem `false` por padrão, mas `true` persistido vence estado falso/ausente em CLI/env. Os probes também dependem de telemetria principal ativa e ambiente não-teste; payloads enviados associam medidas a `peer_id`. Deployment real não verificado; Gate A00 PENDENTE. [Relatório](../analysis/A00-P264-FREENET-PROBE-OPT-OUT-PRECEDENCE-RECHECK-2026-12-14.md).
