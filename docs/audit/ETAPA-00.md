@@ -2,7 +2,7 @@
 
 ## Atualização do estado — 13/12/2026 (P248)
 
-P248 recupera o SHA original de `rand_core@0.9.5` no repositório próprio migrado e encontra correspondência byte a byte nos 11 arquivos source. Para `directories@6.0.0`, o pin não apareceu no Codeberg, no GitHub ou nas 39 forks públicas consultadas; não foi escolhido substituto. Dados originais P231/P232/P233 preservados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
+P248 recupera o SHA original de `rand_core@0.9.5` no repositório próprio migrado e encontra correspondência byte a byte nos 11 arquivos source. Para `directories@6.0.0`, o pin não apareceu no Codeberg, no GitHub, nas 39 forks GitHub ou na única fork Codeberg consultada; não foi escolhido substituto. Dados originais P231/P232/P233 preservados. Sem mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
 
 ## Atualização do estado — 13/12/2026 (P247)
 

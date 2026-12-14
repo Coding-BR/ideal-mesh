@@ -23,7 +23,7 @@ Após a normalização Cargo descrita acima, todos os membros source do archive 
 
 ## Busca alternativa de `directories`
 
-O perfil do projeto `dirs-dev` aponta o upstream atual para [dirs/directories-rs no Codeberg](https://codeberg.org/dirs/directories-rs), após os redirects observados por P232. Fetch direto do SHA original `7ff1b6d3222e752c76d0e9aa786b399f620320af` continuou retornando `not our ref` nessa origem, no URL GitHub legado e no GitHub atual. Também foram enumeradas e consultadas por fetch exato as 39 forks públicas listadas pela API do GitHub; nenhuma forneceu o objeto. GitHub Commit Search não retornou resultado. Não foi selecionado tag ou commit substituto.
+O perfil do projeto `dirs-dev` aponta o upstream atual para [dirs/directories-rs no Codeberg](https://codeberg.org/dirs/directories-rs), após os redirects observados por P232. Fetch direto do SHA original `7ff1b6d3222e752c76d0e9aa786b399f620320af` continuou retornando `not our ref` nessa origem, no URL GitHub legado e no GitHub atual. Também foram enumeradas e consultadas por fetch exato as 39 forks públicas listadas pela API do GitHub e a única fork listada pela API do Codeberg; nenhuma forneceu o objeto. GitHub Commit Search não retornou resultado. Não foi selecionado tag ou commit substituto.
 
 ## Conclusão e limites
 

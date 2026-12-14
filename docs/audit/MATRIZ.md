@@ -1,6 +1,6 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
-P248 recupera o SHA de `rand_core@0.9.5` no upstream próprio e confirma correspondência dos 11 membros source. `directories@6.0.0` segue sem recuperação após consulta ao Codeberg e a 39 forks; nenhum commit alternativo foi escolhido. Sem mudança de nota ou arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
+P248 recupera o SHA de `rand_core@0.9.5` no upstream próprio e confirma correspondência dos 11 membros source. `directories@6.0.0` segue sem recuperação após consulta ao Codeberg, às 39 forks GitHub e à única fork Codeberg; nenhum commit alternativo foi escolhido. Sem mudança de nota ou arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P248-RAND-CORE-0.9.5-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
 
 P247 confirma por comparação estática que os 20 arquivos source e seus caminhos em `spin@0.9.9` coincidem com o commit declarado pelo archive. Os artifacts gerados pelo Cargo e a falha original de empacotamento P233 permanecem fora dessa conclusão; dados originais preservados. Nenhuma nota ou arquitetura muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P247-SPIN-0.9.9-ARCHIVE-SOURCE-CONTENT-COMPARISON-2026-12-13.md).
 
