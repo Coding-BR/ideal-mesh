@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P373): na branch FIPS `maint` `968dc97`, os três caminhos ainda convertem `diff`/`shift` para `usize` antes do limite. P373 recomenda comparar em `u64` e acrescenta regressões isoladas no P292; proposta documental sem patch/teste, execução ARM32, nota ou seleção. [P373](../analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md).
+
 Atualização de 14/12/2026 (P372): P292-FIP-01 foi corrigido à janela 2048 do pin: counters `0`, `2048` e `2^32+1`, depois replay autenticado de `0`. O intermediário é necessário por narrowing em `accept`. Sem execução, nota ou seleção. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md).
 
 Atualização de 14/12/2026 (P371): o run CI 49278500386 de `maint` passou, mas o job Android armv7 só executa `cargo ndk ... clippy --lib`; unit tests passam no runner Linux padrão. Isso não testa o alias ARM32 em runtime. P292-FIP-01 permanece aberto; sem nota ou seleção. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md).

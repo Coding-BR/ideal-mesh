@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P372
+# Matriz de avaliação — notas N/D; revisão documental até P373
+
+P373 recomenda comparar em `u64` antes dos três casts de `ReplayWindow` e acrescenta testes dirigidos por caminho ao plano; a proposta não foi implementada nem executada. Notas continuam N/D; nenhum candidato selecionado. [Análise](../analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md).
 
 P372 corrige o critério P292-FIP-01 para a janela 2048: aceitar `0`, `2048`, `2^32+1` e rejeitar a cópia antiga de `0`. Isso cobre o narrowing em `check` e garante que o salto em `accept` limpe a bitmap. Sem runtime, nota N/D, seleção ou fechamento do gate. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md).
 

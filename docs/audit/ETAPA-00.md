@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Recomendação de correção ARM32 da replay window — 14/12/2026 (P373)
+
+P373 propõe comparar em `u64` antes do cast nos três caminhos (`check.diff`, `accept.shift` e `accept.diff`) e amplia P292 com casos que isolam cada um. É somente revisão estática da branch `maint`; nenhum patch do candidato ou teste foi executado. `usize::BITS == 32`, controle 64-bit, Noise/FMP e AEAD inválida seguem pendentes. [P373](../analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md) · [Registro](../changes/a00-p373-fips-maint-arm32-replay-narrowing-remediation-2026-12-14.md).
+
 ## Correção do caso P292-FIP-01 — 14/12/2026 (P372)
 
 O plano agora usa `REPLAY_WINDOW_SIZE = 2048` e a sequência `0`, `2048`, `2^32+1`, replay de `0`. O salto intermediário é indispensável: sem ele o narrowing de `shift` em `accept` evita o reset da bitmap ARM32 e o teste não reproduz o alias. Runtime de 32 bits, controle 64-bit e controles AEAD continuam pendentes. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md) · [Registro](../changes/a00-p372-p292-fip01-arm32-criterion-correction-2026-12-14.md).

@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P373): `maint` em `968dc97` conserva narrowing-before-check em `ReplayWindow::check.diff`, `accept.shift` e `accept.diff`. P373 recomenda comparar em `u64` antes de estreitar e lista regressões separadas para cada caminho; não houve patch nem execução. A validação ARM32, controle 64-bit e fixtures autenticadas continuam pendentes. [P373](../analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md).
+
 Atualização de 14/12/2026 (P372): P292-FIP-01 foi corrigido à janela real 2048 e inclui counter intermediário 2048 antes de `2^32+1`; sem esse frame, `accept` também pode truncar o salto para 1 e mascarar a regressão. Runtime ARM32 permanece pendente. [P372](../analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md).
 
 Atualização de 14/12/2026 (P371): CI `maint` no run 49278500386 terminou verde; o job Android configura armv7 mas executa somente Clippy da biblioteca. O job unit tests roda Nextest no Linux padrão. Esse run não valida replay em runtime ARM32. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md).
