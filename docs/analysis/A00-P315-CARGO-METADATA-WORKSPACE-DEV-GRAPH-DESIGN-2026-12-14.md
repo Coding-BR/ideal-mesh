@@ -77,3 +77,7 @@ P327 explica um dos deltas: `syn/fold` chega no metadata pelo ramo `bit-vec → 
 ## Outros ramos opcionais — P328
 
 P328 ligou `ring/std` à dependência opcional `hickory-proto → ring` (sem a feature `dnssec-ring`) e `tinyvec/grab_spare_slice` à dependência opcional `bs58 → tinyvec`. Os manifests de `serde_with` contêm relações fracas que são candidatas para `serde_json/alloc` e `time/serde-well-known`, ainda sem atribuição confirmada. Assim, a reconciliação de features deve considerar status opcional/weak e alvo, e continuar separando metadata do tree selecionado. [P328](A00-P328-CARGO-OPTIONAL-FEATURE-DELTA-TRIAGE-2026-12-14.md).
+
+## Deltas restantes no perfil amplo — P329
+
+P329 encontrou declarações ligadas a `base64ct/alloc` em `phc` e `spki`, pedidos opcionais de `portable-atomic/require-cas` em `bytes`/`futures-core`, e a referência fraca `rustc-demangle?/std` sob `wasmtime-environ/std`. As features extras do metadata não têm correspondência feature a feature no tree selecionado; a proveniência por aresta ainda precisa ser fechada. Isso reforça que o sidecar deve guardar features do tree e do metadata separadamente. [P329](A00-P329-CARGO-REMAINING-FEATURE-DELTA-TRIAGE-2026-12-14.md).
