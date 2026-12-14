@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P355-RUST-LIBP2P-CANDIDATE-WEBRTC-PROVIDER-SCOPE-2026-12-14.md: delimita o panic Rustls/WebRTC ao harness amplo e registra que o SBOM do perfil mínimo Noise+QUIC não inclui DTLS.
 - docs/analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md: identifica BlueZ/DBus e `.git` como requisitos do FIPS Linux GNU; separa build offline de `ci-local.sh`, sem execução.
 - docs/analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md: confirma bindgen em rustables e acrescenta libclang/headers UAPI Linux aos pré-requisitos P35; somente leitura estática.
 

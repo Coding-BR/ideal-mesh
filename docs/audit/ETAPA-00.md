@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Escopo do provider Rustls no candidato rust-libp2p — 14/12/2026 (P355)
+
+No candidato v0.57.1, o harness nativo amplo ativa TLS libp2p e WebRTC DTLS; a composição de features do lock converge em Rustls 0.23 com AWS-LC e Ring, e o construtor DTLS pede provider automático. O SBOM Linux do perfil mínimo Noise+QUIC não contém `webrtc` nem `dtls`; P40 localiza provider AWS-LC explícito para o TLS do QUIC e usos separados de Ring. Essa evidência estática restringe P353 ao harness amplo: não há árvore de features reproduzida nem execução do candidato. Revisão cripto/FIPS, P292-LIB-03, P35 e Gate A00 permanecem pendentes. [P355](../analysis/A00-P355-RUST-LIBP2P-CANDIDATE-WEBRTC-PROVIDER-SCOPE-2026-12-14.md) · [Registro](../changes/a00-p355-rust-libp2p-candidate-webrtc-provider-scope-2026-12-14.md).
+
 ## Entrada de build FIPS v0.5.3 — 14/12/2026 (P310)
 
 No alvo Linux GNU, bluer/DBus permanece dependência apesar de default=[]; CI instala libdbus-1-dev. build.rs lê .git para embutir hash/estado. ci-local.sh --build-only inclui sudo nft -c e não impõe --locked/--offline; o runner completo inclui Docker/NAT. O comando offline candidato inclui --examples, então o cache precisa cobrir também dev-dependencies desses targets. P35 exige cache e toolchain preposicionados; nenhuma execução local. Host não aceito, matriz N/D, Gate A00 PENDENTE. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p310-fips-native-build-entrypoint-p35-review-2026-12-14.md).
