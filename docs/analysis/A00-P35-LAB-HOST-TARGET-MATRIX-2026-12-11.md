@@ -6,6 +6,10 @@ Data: 11/12/2026.
 
 A tabela abaixo preserva P25 como fotografia histórica: o SBOM Freenet foi coletado em `v0.2.176` e no host Windows→Linux. Para a primeira execução futura, usar os pins P292: FIPS `v0.5.3`, Freenet `v0.2.177` (`725d894a545d5c80abed12f53253413d800f336f`) e rust-libp2p `v0.57.1`. P217 fornece o perfil Freenet nativo Linux. Entre `.176` e `.177`, os triples dos workflows/toolchain consultados coincidem, mas os arquivos mudaram; revisar comandos e scripts no pin `.177`. [P307](A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md) · [Plano P292](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
 
+## Egress do host Windows — P309, 14/12/2026
+
+Os três perfis Windows estão habilitados com saída padrão `Allow`; também existem três regras `codex_sandbox_offline_block_*`, incluindo uma regra ampla de bloqueio externo. Mesmo assim, o push autorizado ao GitHub concluiu nesta sessão. Sem determinar o caminho/escopo, a política efetiva de saída permanece ambígua; `.wslconfig` não existe e isso não prova o modo de rede WSL. Host não aceito, nenhuma regra alterada, nenhum candidato iniciado. [P309](A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [P308](A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md).
+
 ## Delta de workflows Freenet — P308, 14/12/2026
 
 A revisão completa encontrou mudança também em `mixed-version.yml`, que não constava no escopo inicial P307. A CI `.177` chama o self-test sintético `gateway_joins_below_floor_test.sh` e inclui helper/teste no ShellCheck; a opção `--reporter` não autentica o endereço declarado no log. O workflow mixed-version adiciona logs `info` de transport/connect/network bridge e executa cenários que baixam releases/imagens e usam Docker NAT; fica fora da bancada P35 offline. O canário de autoatualização amplia o timeout de 35 para 45 minutos. Targets continuam iguais e `rust-toolchain.toml` não mudou. [P308](A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md) · [P307](A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md).

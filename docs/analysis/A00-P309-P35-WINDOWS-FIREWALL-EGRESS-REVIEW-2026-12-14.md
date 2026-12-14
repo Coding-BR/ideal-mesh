@@ -1,0 +1,25 @@
+# A00 P309 — evidência de egress do host Windows para P35
+
+Data: 14/12/2026. **Inventário read-only de política local; sem alteração de firewall, sonda de rede, contêiner ou candidato.**
+
+## Objetivo, escopo, riscos e aceite
+
+- **Objetivo:** decidir se o host Windows pode ser aceito para a primeira rodada P35 com base na política de saída atualmente observável.
+- **Escopo:** consulta a perfis e regras efetivas do Windows Firewall (`ActiveStore`), existência de `.wslconfig` e presença de configuração de proxy no ambiente/Git. Nenhuma tentativa adicional de conexão foi feita.
+- **Interfaces afetadas:** documentação P35 e Etapa 00; nenhuma interface de código, snapshot ou regra de sistema.
+- **Riscos e limites:** o inventário de regras não prova sua aplicação ao caminho de rede usado por cada processo. O envio autorizado do commit P308 ao GitHub teve sucesso nesta sessão, mas não determinou se houve túnel, proxy externo ao processo ou outro caminho de rede. Não inferir isolamento a partir do nome de uma regra.
+- **Aceite:** aceitar o host apenas com política de egress efetiva e verificável no SO/VM/backend Docker, sem caminho alternativo de saída. Esse critério não foi demonstrado.
+
+## Estado observado
+
+- Os perfis `Domain`, `Private` e `Public` estão habilitados; todos exibem saída padrão `Allow` e entrada padrão `Block`.
+- Há três regras de saída habilitadas chamadas `codex_sandbox_offline_block_*`. Duas restringem TCP/UDP para loopback; a terceira usa qualquer programa/protocolo e lista faixas IPv4/IPv6 externas como destino bloqueado. A presença e os filtros foram lidos, não alterados.
+- Não existe `C:\Users\adria\.wslconfig`. A ausência desse arquivo não identifica, por si só, o modo de rede efetivo do WSL.
+- Não há variáveis `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` no processo nem `http.proxy` do Git para `github.com`. O arquivo de configurações do Docker Desktop existe, mas a leitura das chaves de nível superior não revelou configuração de rede suficiente para concluir a política efetiva.
+- Apesar das regras acima, `git push` para `https://github.com/Coding-BR/ideal-mesh.git` foi concluído durante a mesma sessão. Esse fato demonstra uma rota disponível ao GitHub; não identifica o caminho nem prova acesso geral à Internet. Não fiz uma sonda adicional.
+
+## Decisão para P35
+
+Os perfis de firewall, regras amplas de bloqueio e conectividade GitHub observada não formam evidência coerente de que o host/backend esteja sem egress. Pode haver diferenças de escopo, encaminhamento ou integração de rede, mas esta leitura não as resolve. Portanto, o host continua **não aceito** como bancada P35. Não alterar as regras existentes como parte deste registro.
+
+A próxima preparação deve usar ambiente descartável cujo bloqueio efetivo de saída — incluindo backend Docker/VM e processos filhos — possa ser comprovado sem depender apenas de `CARGO_NET_OFFLINE` ou de nomes de regras. Nenhum candidato foi iniciado; nenhum teste, build ou medição de rede foi executado. Matriz segue N/D e Gate A00 PENDENTE.

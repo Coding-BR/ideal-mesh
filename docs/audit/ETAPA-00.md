@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Evidência de egress do host — 14/12/2026 (P309)
+
+Os perfis Firewall `Domain`/`Private`/`Public` têm saída padrão `Allow`; três regras de bloqueio incluem uma regra externa ampla, mas o push GitHub desta sessão também teve sucesso e o caminho não foi explicado. Não há evidência coerente do egress efetivo; host não aceito. Nenhuma regra foi alterada nem sonda de rede/candidato/teste/build foi executado. Matriz N/D e Gate A00 PENDENTE. [P309](../analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p309-p35-windows-firewall-egress-review-2026-12-14.md).
+
 ## Delta da CI Freenet para P35 — 14/12/2026 (P308)
 
 P308 inclui o self-test sintético do piso de versões, o aumento do timeout do canário 35→45 minutos e a mudança omitida inicialmente em `mixed-version.yml`, que eleva logs de diagnósticos num cenário que baixa releases/imagens e usa Docker NAT. Esse workflow não cabe na rodada offline. O helper não autentica o `peer_id`; YAML não equivale a resultado de CI. P35 continua sem teste/build e sem aceite do host, matriz N/D e Gate A00 PENDENTE. [P308](../analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md) · [Registro](../changes/a00-p308-freenet-gateway-floor-ci-delta-2026-12-14.md).

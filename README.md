@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md: a política do Firewall do Windows e o push GitHub observado não comprovam isolamento de saída; P35 permanece sem host aceito.
 - docs/analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md: completa o delta P35 dos workflows Freenet .177; separa self-test sintético, interoperabilidade Docker com rede e timeout do canário, sem declarar CI aprovada.
 - docs/analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md: preserva P25 como histórico e fixa os pins P292 para a futura primeira rodada da bancada.
 - docs/analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md: documenta `--network none` como opção condicionada para P35; o host não foi aceito como laboratório e nada foi executado.
