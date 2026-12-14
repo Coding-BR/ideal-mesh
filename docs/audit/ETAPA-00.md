@@ -1032,3 +1032,7 @@ P350 identifica nos logs do run P300 o commit f5a4177001670e956befacc63c3fc97ab8
 ## Causa das falhas de imagem de interop — 14/12/2026 (P351)
 
 P351 separa os erros do P350: o estágio Chromium usa Rust 1.88, mas baixa `cargo-chef` v0.1.62, cujo parser rejeita `edition = "2024"`; a imagem native usa Cargo 1.84.0, que não aceita a edição exigida pelo workspace (Rust mínimo 1.88). Ambos param em `cargo chef prepare`, e os testes de transporte são pulados. A tentativa futura precisa atualizar/fixar tanto o parser quanto o toolchain e repetir os jobs. P292-LIB-03, P35 e Gate A00 seguem pendentes. [P351](../analysis/A00-P351-RUST-LIBP2P-INTEROP-EDITION-2024-IMAGE-FAILURE-ROOT-CAUSE-2026-12-14.md) · [Registro](../changes/a00-p351-rust-libp2p-interop-edition-2024-image-failure-root-cause-2026-12-14.md).
+
+## Resultados de interop em `master` posterior — 14/12/2026 (P352)
+
+O run 48765916100 no upstream SHA `7105dc9` usa imagens Cargo/Rust 1.89: ambas constroem e Chromium conclui 10/10 resultados. O job native roda 48 pares: 22/25 QUIC v1 passam; 23/23 WebRTC Direct falham, com panics do Rustls por `CryptoProvider` não selecionado; a causa das outras três falhas QUIC continua sem atribuição. Este SHA e test plan não são o candidato P292; CI hospedado tampouco aceita P35. P292-LIB-03 e Gate A00 seguem pendentes. [P352](../analysis/A00-P352-RUST-LIBP2P-POST-CANDIDATE-INTEROP-RESULTS-2026-12-14.md) · [Registro](../changes/a00-p352-rust-libp2p-post-candidate-interop-results-2026-12-14.md).

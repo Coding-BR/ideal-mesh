@@ -39,6 +39,7 @@
 - docs/analysis/A00-P349-RUST-LIBP2P-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md: fecha 28 scripts do perfil rust-libp2p; registra wrappers/toolchain AWS-LC e mantém ring com membros sem proveniência integral.
 - docs/analysis/A00-P350-RUST-LIBP2P-INTEROP-ACTION-PIN-RECONCILIATION-2026-12-14.md: fixa a revisão test-plans baixada pelo run, reconstrói 216 pares potenciais e confirma que os testes de transporte foram pulados.
 - docs/analysis/A00-P351-RUST-LIBP2P-INTEROP-EDITION-2024-IMAGE-FAILURE-ROOT-CAUSE-2026-12-14.md: identifica a causa distinta em cada imagem P350: parser do cargo-chef Chromium antigo e Cargo 1.84 na imagem native.
+- docs/analysis/A00-P352-RUST-LIBP2P-POST-CANDIDATE-INTEROP-RESULTS-2026-12-14.md: confirma imagens compatíveis no master posterior; Chromium passa, enquanto Native expõe falhas de CryptoProvider em WebRTC Direct e três pares QUIC.
 - docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md: rastreia `syn/fold` a um ramo `borsh` opcional listado no metadata e ausente da árvore P292; atribui um dos deltas sem fechar os demais.
 - docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md: compara features de `cargo tree` e metadata reais no Freenet P292; encontra 25 diferenças no alvo Linux e mantém a origem de `resolved_features` em aberto.
 - docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md: propõe os campos, hashes e invariantes do sidecar Cargo workspace; deixa a coleta exata de features e o parser de versão em aberto.

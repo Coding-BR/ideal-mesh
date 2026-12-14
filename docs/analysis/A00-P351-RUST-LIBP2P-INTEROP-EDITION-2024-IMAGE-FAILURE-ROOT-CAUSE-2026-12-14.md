@@ -31,3 +31,5 @@ O pin de `libp2p/test-plans` continua recuperado em P350; a falha de preparaçã
 ## Limites e estado
 
 Análise estática dos logs e arquivos pinados. Nenhum teste ou build foi executado localmente; os testes upstream foram pulados por falha ao preparar as imagens. Sem mudança de arquitetura, dependência ou código próprio. P292-LIB-03, P35 e Gate A00 continuam pendentes.
+
+Uma revisão de run posterior no upstream `master` encontrou imagens Edition 2024 compatíveis, mas novos resultados de interop pendentes; ver [P352](A00-P352-RUST-LIBP2P-POST-CANDIDATE-INTEROP-RESULTS-2026-12-14.md). Esse run não usa o SHA candidato P292/P350.
