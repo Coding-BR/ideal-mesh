@@ -97,3 +97,7 @@ O nó metadata de `serde_with` tem `alloc,default,macros,std`, sem `time_0_3`; n
 ## Rechecagem da feature de rustc-demangle — P333
 
 O nó metadata `wasmtime-environ` tem `std`, sem `demangle`; a feature `demangle` é que habilita a dependência opcional `rustc-demangle`. A árvore inversa mostra `rustc-demangle` somente via `backtrace` e sem features. Assim, a referência fraca `rustc-demangle?/std` não demonstra a origem do extra metadata. P332 e P333 deixam dois deltas sem proveniência, reforçando que a lista metadata não deve ser tratada como grafo de unidades compiladas sem reconciliar sua seleção. [P333](A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md).
+
+## Crosswalk do conjunto de nós — P334
+
+P334 confirma 571 nós metadata contra 534 no tree Linux; 37 chaves aparecem apenas no metadata e têm entradas por arestas `normal`, sem explicação por `build`/`dev` ou por predicate de target inativo. O metadata lista 19 membros padrão, enquanto o tree P292 exclui um root; retirar a exclusão não muda as 534 chaves. A seleção de roots, portanto, não explica sozinha o delta. A causa dos nós e dos features correspondentes segue aberta; não classificar como bug do Cargo. [P334](A00-P334-CARGO-METADATA-TREE-WORKSPACE-NODE-CROSSWALK-2026-12-14.md).

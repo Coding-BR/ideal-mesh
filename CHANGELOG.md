@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P334 reconcilia os nós do metadata/tree em P292/Linux: 571 nós resolvidos contra 534 no tree, com 37 apenas no metadata por arestas `normal`; a seleção de workspace não explica sozinha a diferença. A fonte de `resolved_features` permanece pendente. Sem build/teste ou código. [Análise](docs/analysis/A00-P334-CARGO-METADATA-TREE-WORKSPACE-NODE-CROSSWALK-2026-12-14.md).
 - P333 rechecagem `rustc-demangle/std`: `wasmtime-environ` não resolve `demangle` e não aparece na árvore inversa; o feature extra metadata continua sem origem demonstrada. Sem build/teste ou código. [Análise](docs/analysis/A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md).
 - P332 rechecagem `time/serde-well-known`: `serde_with` não resolve `time_0_3`, nenhum package pede esse feature e a única declaração é fraca; a origem metadata continua sem atribuição. Sem build/teste ou código. [Análise](docs/analysis/A00-P332-CARGO-TIME-WEAK-FEATURE-SOURCE-RECHECK-2026-12-14.md).
 - P331 cruza arestas metadata com manifests e árvores inversas: `phc`, `portable-atomic-util` e `schemars` explicam pedidos de features em ramos metadata-only; as declarações opcionais de `bytes`/`futures-core` e dev de `tinystr` não explicam a seleção do tree. `time/serde-well-known` continua sem origem demonstrada. Sem build/teste ou código. [Análise](docs/analysis/A00-P331-CARGO-METADATA-EDGE-FEATURE-CROSSWALK-2026-12-14.md).
