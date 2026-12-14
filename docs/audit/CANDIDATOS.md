@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 13/12/2026 (P260): o recheck público de `ring` e `tracing` acrescenta um pedido de proveniência sem resposta e confirma que o issue de `tracing` segue sem retorno humano. As diferenças de archive P235 continuam abertas; nenhum candidato ou crate é aprovado. [P260](../analysis/A00-P260-RING-TRACING-PUBLIC-PROVENANCE-RECHECK-2026-12-13.md).
+
 Atualização de 13/12/2026 (P252): SBOMs, checksums, reconciliação documental de source/licenças e atlas cobrem perfis selecionados de FIPS `v0.5.3`, Freenet `v0.2.177` e rust-libp2p `v0.57.1`. Isso amplia o inventário, mas nenhum candidato foi aprovado: validação comparativa de runtime, laboratório, notas, fallback e revisão humana continuam pendentes. [Quadro A00](../analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md).
 
 Atualização de 13/12/2026 (P259): os cinco crates P245 têm 91/91 source blobs iguais aos pins; diferenças de Cargo.lock e da listagem hex-conservative permanecem explícitas. Nenhum candidato é aprovado. [P259](../analysis/A00-P259-LOCK-YANKED-ARCHIVE-SOURCE-COMPARISON-2026-12-13.md).

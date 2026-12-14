@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P260)
+
+P260 reconsulta as discussões públicas de `ring@0.17.14` e `tracing@0.1.44`. Em `ring`, um comentário pede logs de release, identificação de toolchain e correspondência dos 17 objetos `.o`; não há resposta visível. O issue de `tracing` permanece aberto sem resposta humana. Isso não confirma a origem dos arquivos extras: contagens e hashes P235 permanecem preservados, e ambos os crates continuam sem equivalência integral. Nenhum código foi executado; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P260-RING-TRACING-PUBLIC-PROVENANCE-RECHECK-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P259)
 
 P259 compara os cinco archives P245 com os commits/subpaths fixados: 91/91 source blobs coincidem. Cargo.lock e listagens foram separados: os pins de base256emoji/base45 têm locks incompatíveis com os manifests, e os locks yanked aparecem nos archives; a listagem atual de hex-conservative tem quatro paths adicionais. Com P257/P258, os 13 diagnósticos de processo/membership P233 têm análises estáticas, mas nenhum archive foi declarado integralmente reproduzido. Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P259-LOCK-YANKED-ARCHIVE-SOURCE-COMPARISON-2026-12-13.md).

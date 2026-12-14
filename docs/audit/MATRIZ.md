@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P260 reconsulta as discussões públicas sobre a proveniência de `ring@0.17.14` e `tracing@0.1.44`: o pedido de registros para `ring` está sem resposta, e o issue de `tracing` segue sem resposta humana. Isso não altera as divergências de membership nem as notas. Gate A00 PENDENTE. [Relatório](../analysis/A00-P260-RING-TRACING-PUBLIC-PROVENANCE-RECHECK-2026-12-13.md).
+
 P259 compara os cinco archives de lock/yanked de P245: 91/91 blobs source coincidem, com Cargo.lock e quatro paths listados a mais por Cargo em hex-conservative registrados separadamente. Nenhuma nota muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P259-LOCK-YANKED-ARCHIVE-SOURCE-COMPARISON-2026-12-13.md).
 
 P258 compara redb, gimli e object com seleção explícita de package; listas e archives coincidem e 245/245 source blobs são iguais aos pins. Cargo.lock de object difere do lockfile upstream. Nenhuma nota muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md).
