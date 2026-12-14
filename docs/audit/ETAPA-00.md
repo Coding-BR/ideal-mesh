@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P282)
+
+P282 confirma que #6365 e #6849 seguem abertos, sem aprovação e sem job de teste concluído nos heads consultados. #6849 está 7 commits atrás; a API de Actions continua mostrando CI/interop `action_required` e Semantic PR `startup_failure`, embora a lista resumida de check-runs mostre Summary success e fila neutra. O `master` permanece no mesmo SHA e ainda permite N+1 por peer. Gate A00 PENDENTE. [Relatório](../analysis/A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P281)
 
 P281 confirma que o `.sigset` híbrido de `v0.2.177` se destina ao updater e não é consumido pelos bootstraps shell/PowerShell. Release e endpoint shell ainda coincidem no blob antigo; o fallback sem assinatura verificável continua warn-only. PowerShell tem verificação Authenticode separada. P149 permanece aberto no caminho shell; Gate A00 PENDENTE. [Relatório](../analysis/A00-P281-FREENET-BOOTSTRAP-SIGSET-ROLLOUT-RECHECK-2026-12-14.md).

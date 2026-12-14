@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P282): #6365 e #6849 continuam abertos e sem aprovação; não há job de teste concluído nos heads. #6365 está 263 commits atrás e #6849, 7; Actions mantém CI/interop `action_required` e Semantic PR `startup_failure` no #6849. O limite N+1 segue no `master`. Sem mudança de nota ou seleção. [P282](../analysis/A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P281): a release Freenet `v0.2.177` publica `.sigset` híbrido para o updater, mas os instaladores não o consomem. O bootstrap shell mantém fallback permissivo sem `.sshsig`/verificador; o instalador PowerShell tem uma checagem Authenticode separada. P149 permanece aberto para o shell; nenhuma nota ou seleção muda. [P281](../analysis/A00-P281-FREENET-BOOTSTRAP-SIGSET-ROLLOUT-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P280): FIPS v0.5.3 tem cobertura de rekey com um par e perda de msg2, mas a revisão dirigida não encontrou integração multi-peer com recusa do bucket EstablishedLink e recuperação após refill/backoff. Sem mudança de nota ou seleção. [P280](../analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md).

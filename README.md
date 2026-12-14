@@ -3,6 +3,7 @@
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+- docs/analysis/A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md: revalida #6365/#6849; ambos seguem abertos, sem aprovação ou job de teste concluído; #6849 continua com CI/interop `action_required` e o limite N+1 permanece no master.
 - docs/analysis/A00-P281-FREENET-BOOTSTRAP-SIGSET-ROLLOUT-RECHECK-2026-12-14.md: a release publica `.sigset` para o updater, mas os bootstraps `install.sh`/`install.ps1` não o consomem; o fallback shell ainda aceita continuar sem verificar o manifest. O caminho Windows tem verificação Authenticode separada.
 - docs/analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md: o release v0.5.3 testa retries e recuperação de rekey entre um par; não foi localizada integração multi-peer que esgote o bucket EstablishedLink, recuse msg1 e verifique retomada.
 - docs/analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md: confirma que a pressão de bucket P278 também vale para o FIPS v0.5.3 na janela inicial de 15 s; no release, a escada FMP pode incluir o rung adicional de 31 s, diferente do master.
