@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md: corrige os critérios P292-FIP-03 à semântica do release e separa as evidências necessárias para replay, recepção, envio/retries e overflow.
 - docs/analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md: no pin do release, separa o gatilho de rekey do limite do counter FMP e segue o envio durante retries sem cutover; leitura estática.
 - docs/analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md: conecta estaticamente o alias de replay ARM32 do FIPS v0.5.3 aos caminhos Noise/FMP e delimita testes e CI; nenhuma execução ou seleção.
 - docs/analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md: inventaria os seis testes do crate e a ausência de cobertura CI para a CLI de SBOM e comparação de fontes.

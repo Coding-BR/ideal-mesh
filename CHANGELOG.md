@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P298 corrige P292-FIP-03 para a semântica do pin FIPS v0.5.3 e separa teste da janela, recepção FMP autenticada, envio/retries e overflow terminal. Plano apenas; nenhum teste foi criado ou executado. [Critérios](docs/analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).
 - P297 confirma no pin FIPS v0.5.3 que o gatilho por 65.536 envios é solicitação de rekey, não hard stop do counter FMP; tentativas abandonadas removem o handshake pendente sem zerar a sessão de envio. Sem execução nem prova de frequência operacional. [Análise](docs/analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
 - P296 rastreia no FIPS v0.5.3 o narrowing ARM32 da ReplayWindow até os caminhos Noise e worker FMP; descreve a reaceitação potencial de frame antigo autenticado e confirma que os jobs consultados não executam a regressão em runtime ARM32. P292-FIP-01 ganha o caminho de produção como evidência necessária; sem execução, correção ou seleção. [Análise](docs/analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
 

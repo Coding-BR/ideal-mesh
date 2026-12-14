@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Critérios runtime para FIPS FMP v0.5.3 — 14/12/2026 (P298)
+
+P298 substitui a formulação genérica de soft/hard stop em P292-FIP-03 por critérios fixados ao release: gatilhos de tempo/mensagens, nonce terminal, retries sem cutover e reset em novo epoch. Separa unidade da janela, recepção FMP autenticada e envio/rekey; counter seeded em teste não demonstra alcançabilidade natural. P292-FIP-01 continua pedindo runtime ARM32. Nenhum teste criado/executado; Gate A00 PENDENTE. [P298](../analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).
+
 ## Counters FMP e rekey no FIPS v0.5.3 — 14/12/2026 (P297)
 
 P297 confirma estaticamente que o snapshot/rekey FMP observa o counter local de envio e que o limiar default 65.536 dispara a negociação, sem cap de counter próximo de 2^32. O caminho de envio continua na NoiseSession atual; abandono de msg1 limpa o estado da tentativa, não a sessão. Isso não mede retries prolongados nem fecha o comportamento de peer honesto. P292-FIP-03 segue dependente de fixture autenticada e runtime ARM32. Sem execução ou alteração upstream; Gate A00 PENDENTE. [P297](../analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).

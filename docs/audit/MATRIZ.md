@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P298 corrige o caso FIP-03 para o release v0.5.3: rekey é gatilho, overflow u64 é terminal e o replay precisa de runtime 32-bit e fixture FMP autenticada. Nenhum resultado foi executado; matriz N/D, Gate A00 PENDENTE. [P298](../analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).
+
 P297 confirma no pin FIPS v0.5.3 que o limite default de rekey não é teto do contador FMP e o nonce só para no limite de u64; retries sem cutover deixam essa condição possível no source, sem medição. P292-FIP-03 segue aberto, notas N/D e sem seleção. [P297](../analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
 
 P296 conecta estaticamente o narrowing ARM32 do FIPS v0.5.3 aos caminhos Noise/FMP; o alias exige counter alto autenticado e ainda depende de teste em runtime ARM32. Notas N/D, sem seleção, Gate A00 PENDENTE. [P296](../analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
