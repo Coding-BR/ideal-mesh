@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P308 completa a revisão do Freenet `.177`: CI inclui self-test sintético do piso de versões, `mixed-version.yml` adiciona logs diagnósticos e o canário passa de 35 para 45 minutos. O workflow mixed-version baixa artefatos e usa Docker NAT; não é evidência da bancada offline. Nenhum teste/build local, nota ou seleção. [Análise](docs/analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md).
 - P307 preserva o SBOM Freenet `v0.2.176` como histórico P25 e aponta `v0.2.177`/P217 para a futura bancada nativa Linux; os outros pins P292 seguem latest. Nenhum candidato foi executado ou selecionado. [Análise](docs/analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md).
 - P306 delimita `--network none` do Docker Desktop como opção de contenção por contêiner, sem substituir os requisitos de P35 para digest, egress do host/backend e mounts. A bancada não foi executada nem declarada pronta. [Análise](docs/analysis/A00-P306-P35-DOCKER-DESKTOP-ISOLATION-REVIEW-2026-12-14.md).
 - P305 incorpora P301–P304 à matriz sem alterar notas: a cobertura recente refina P292-FRE-03, mas o workspace não tem runtime próprio e a integração depende de Gate A00/ADR. Os três candidatos seguem N/D e sem seleção. [Análise](docs/analysis/A00-P305-GATE-MATRIX-REBASELINE-2026-12-14.md).

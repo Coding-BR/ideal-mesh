@@ -2,6 +2,8 @@
 
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
 
+**Atualização P308 (14/12/2026):** no pin `v0.2.177`, a CI declara self-test sintético do parser de piso e ShellCheck; o workflow mixed-version adiciona logs diagnósticos a um cenário Docker NAT que baixa releases/imagens. O helper não autentica `peer_id`, e o resultado de YAML não prova execução/aprovação. P35 segue sem execução e sem aceite do host. [Delta de CI](../analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md).
+
 **Atualização P288 (14/12/2026):** P149 foi decomposto em oito critérios verificáveis. O caminho Unix ainda pode continuar sem autenticar o manifesto e o endpoint não acompanha `core/main`; no Windows, Authenticode protege os executáveis, mas o instalador não verifica `.sigset`. Testes de instalação e revisão independente seguem pendentes. Sem alteração de nota ou decisão. [Critérios de fechamento](../analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md).
 
 ## Identificação e escopo

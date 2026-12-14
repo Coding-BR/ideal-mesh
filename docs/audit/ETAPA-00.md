@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Delta da CI Freenet para P35 — 14/12/2026 (P308)
+
+P308 inclui o self-test sintético do piso de versões, o aumento do timeout do canário 35→45 minutos e a mudança omitida inicialmente em `mixed-version.yml`, que eleva logs de diagnósticos num cenário que baixa releases/imagens e usa Docker NAT. Esse workflow não cabe na rodada offline. O helper não autentica o `peer_id`; YAML não equivale a resultado de CI. P35 continua sem teste/build e sem aceite do host, matriz N/D e Gate A00 PENDENTE. [P308](../analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md) · [Registro](../changes/a00-p308-freenet-gateway-floor-ci-delta-2026-12-14.md).
+
 ## Pins para a primeira rodada P35 — 14/12/2026 (P307)
 
 P307 confirma que Freenet `v0.2.176` é o pin histórico P25; a release mais recente consultada é `v0.2.177`, já com SBOM nativo em P217. FIPS `v0.5.3` e rust-libp2p `v0.57.1` seguem latest. A futura rodada usa os pins P292 e Linux x86_64; bancada permanece sem validação, matriz N/D e Gate A00 PENDENTE. [P307](../analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p307-p35-current-pin-rebaseline-2026-12-14.md).
