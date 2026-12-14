@@ -2,6 +2,8 @@
 
 **Estado:** parcial; auditoria, revisão humana e gate A00 pendentes. Nenhuma nota ou decisão de adoção.
 
+**Atualização P288 (14/12/2026):** P149 foi decomposto em oito critérios verificáveis. O caminho Unix ainda pode continuar sem autenticar o manifesto e o endpoint não acompanha `core/main`; no Windows, Authenticode protege os executáveis, mas o instalador não verifica `.sigset`. Testes de instalação e revisão independente seguem pendentes. Sem alteração de nota ou decisão. [Critérios de fechamento](../analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md).
+
 ## Identificação e escopo
 
 - **Projeto / papel:** [Freenet core](https://github.com/freenet/freenet-core), nó P2P para serviços, contratos WASM e estado compartilhado. É comparador de fundação de serviços, não roteador IP nem substituto direto de um motor de transporte.

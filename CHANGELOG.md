@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P288 transforma P149 em oito critérios verificáveis para política, autenticação por plataforma, testes, publicação, compatibilidade, paridade de deploy e revisão. As lacunas continuam abertas; nenhum teste/build/instalador foi executado e a matriz de pontuação não muda. [Critérios e estados](docs/analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md).
 - P287 confirma por GET e Git blob que `freenet.org/install.ps1` coincide com source e mirror atuais; o caminho servido usa Authenticode, mas não `.sigset`. P149 segue aberto. Sem instalação ou testes locais. [Relatório](docs/analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).
 - P286 confirma que `core/main` agora gera e exige `.sshsig`, mas a release `v0.2.177` e o endpoint público ainda servem o instalador antigo, cujo fallback OpenSSL ausente continua sem autenticação. `main` também prossegue com aviso se nenhum verificador existe. P149 segue aberto. Sem testes/build local. [Relatório](docs/analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
 - P285 confirma no source e no job público v0.2.177 que `install.ps1` exige Authenticode válido, timestamp e publicador esperado nos executáveis, mesmo se OpenSSL 3+ não existir; o `.sigset` híbrido ainda não é verificado pelo instalador. P149 segue aberto. Sem execução local. [Relatório](docs/analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).

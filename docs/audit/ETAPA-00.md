@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Critérios de fechamento do bootstrap — 14/12/2026 (P288)
+
+P288 converte P149 e P283–P287 em oito critérios verificáveis para política, autenticação Unix/Windows, testes do fluxo de instalação, release, downgrade/recovery, paridade do deploy e revisão independente. O estado permanece aberto: o Unix ainda tem caminho permissivo e endpoint antigo; Windows verifica Authenticode nos binários, mas não `.sigset`; a execução de instalação não foi demonstrada. Não há mudança de nota, ADR ou snapshot. [Matriz P288](../analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md). Gate A00 PENDENTE.
+
 ## Atualização do estado — 14/12/2026 (P287)
 
 P287 confirma que `freenet.org/install.ps1` responde HTTP 200 e o script servido tem o mesmo Git blob do `core/main` e do mirror `freenet/web/main`. O endpoint atual executa Authenticode nos binários, mas não consome `.sigset`; P149 e Gate A00 seguem PENDENTES. [Relatório](../analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).

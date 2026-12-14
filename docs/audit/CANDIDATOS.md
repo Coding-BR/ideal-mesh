@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P288): oito critérios verificáveis agora definem a evidência necessária para fechar P149 no bootstrap Freenet. Unix segue sem fail-closed na falta de autenticação e o endpoint não acompanha `core/main`; Windows tem Authenticode nos executáveis, mas não `.sigset`. Sem mudança de nota, seleção ou estado N/D da matriz. [P288](../analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md).
+
 Atualização de 14/12/2026 (P287): o endpoint PowerShell servido coincide por Git blob com `freenet-core/main` e o mirror atual. Confirma que o código de Authenticode de P285 é o publicado, embora `.sigset` não seja verificado. Nenhuma nota ou seleção muda. [P287](../analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P286): a branch `core/main` configura geração e gates para `.sshsig`, mas a release e o endpoint Unix servem script antigo sem usá-la. A branch também permite seguir sem assinatura quando falta qualquer verificador. Nenhuma nota ou seleção muda. [P286](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
