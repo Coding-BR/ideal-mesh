@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Resultado da CI armv7 no FIPS `maint` — 14/12/2026 (P371)
+
+O run 49278500386 do head `968dc97` terminou verde. O job Android instala armv7, mas executa somente `cargo ndk -t arm64-v8a -t armeabi-v7a clippy --lib`; Nextest corre no runner Linux padrão. A CI não executa o caso de replay em runtime ARM32 e não fecha P292-FIP-01. P35 e Gate A00 seguem pendentes. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md) · [Registro](../changes/a00-p371-fips-maint-arm32-ci-scope-2026-12-14.md).
+
 ## Follow-up da replay window no FIPS `maint` — 14/12/2026 (P370)
 
 No head `968dc97`, `maint` inclui `a3615284`: `accept` ignora counters antigos fora da janela em chamadas diretas e o decrypt explícito limita ciphertexts grandes. Os casts `diff`/`shift` para `usize` continuam antes dos limites; a busca de testes dirigidos não achou regressão `2^32`. P369 segue como fixture proposta, sem execução ARM32. Sem nota/seleção; Gate A00 e P35 pendentes. [P370](../analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md) · [Registro](../changes/a00-p370-fips-maint-replay-window-followup-2026-12-14.md).

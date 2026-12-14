@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P370
+# Matriz de avaliação — notas N/D; revisão documental até P371
+
+P371 registra CI verde no FIPS `maint` `968dc97` (run 49278500386), mas armv7 só executa Clippy e a suite Nextest roda em runner Linux padrão. Nenhum replay ARM32 em runtime; não fecha P292-FIP-01. Notas N/D, sem seleção e Gate A00 pendente. [P371](../analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md).
 
 P370 revalida o FIPS `maint` `968dc97`: a guarda nova de `accept` protege contra panic em chamadas diretas fora da janela, mas o narrowing nos caminhos `check` e avanço de `accept` permanece, sem teste `2^32` localizado. Release `v0.5.3`, notas N/D, sem seleção e Gate A00 pendente. [P370](../analysis/A00-P370-FIPS-MAINT-REPLAY-WINDOW-FOLLOWUP-2026-12-14.md).
 
