@@ -10,6 +10,10 @@ P347 fecha 55/55 entrypoints de dependências do Freenet `.177`: 51 em P233 (49 
 
 P234 reproduz integralmente os archives de `lzma-sys`, `tikv-jemalloc-sys` e `zstd-sys` após carregar seus submódulos fixados. `ring@0.17.14` conserva 106 membros `pregenerated/` sem reprodução no commit limpo; P242 encontra a rotina `RING_PREGENERATE_ASM=1` e cronologia compatível, mas não um recibo da publicação. P35 deve guardar o checksum exato do `.crate` e declarar se exige também reprodução source/archive completa. [P348](A00-P348-FREENET-NATIVE-ARCHIVE-FOLLOWUP-2026-12-14.md).
 
+## Crosswalk source/archive dos build scripts rust-libp2p — P349, 14/12/2026
+
+P349 confirma 28/28 entrypoints no perfil Linux rust-libp2p noise+quic: 25 byte a byte e três após normalização de quebras de linha. Os 195 archives registry coincidem com P219; root e 10 crates locais não adicionam scripts. A busca lexical encontra zero assinaturas diretas de rede, 12 scripts com APIs de processo e seis com wrappers Rust, sem provar egress. Para P35, registrar os wrappers e controlar a escolha AWS-LC entre instalação de sistema, cc e CMake; fixar/registrar AWS_LC_SYS_USE_SYSTEM, AWS_LC_SYS_SYSTEM_DIR, AWS_LC_SYS_CMAKE_BUILDER, AWS_LC_SYS_NO_PREGENERATED_SRC, pkg-config se utilizado, CC/flags e ferramentas escolhidas. NASM pré-montado é condicionado a Windows x86_64 e não corresponde ao alvo deste perfil. A comparação integral de ring mantém 106 membros pregenerated/ sem recibo; guardar o checksum P219 e tratar reprodução completa como critério separado. P35 e Gate A00 seguem pendentes. Ver [P349](A00-P349-RUST-LIBP2P-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md), [P234](A00-P234-SUBMODULE-CARGO-ARCHIVE-RECONCILIATION-2026-12-13.md), [P348](A00-P348-FREENET-NATIVE-ARCHIVE-FOLLOWUP-2026-12-14.md) e [P36](A00-P36-NATIVE-HELPER-SOURCE-REVIEW-2026-12-11.md).
+
 ## Crosswalk source/archive dos build scripts — P346, 14/12/2026
 
 P346 confirma correspondência dos 43 entrypoints de build FIPS com os respectivos pins: 39 byte a byte e quatro após normalização LF/CRLF. As diferenças agregadas em outros membros de crates e P35 continuam pendentes; ver P346.

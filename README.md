@@ -36,6 +36,7 @@
 - docs/analysis/A00-P346-FIPS-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md: confirma correspondência source/archive dos 43 build scripts no grafo normal/build FIPS; isso não fecha as divergências de outros arquivos nem aceita P35.
 - docs/analysis/A00-P347-FREENET-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md: fecha 55 scripts de dependências do Freenet `.177` contra os pins; registra overrides, Git e timestamp exigidos no recibo P35, sem aceitar o laboratório.
 - docs/analysis/A00-P348-FREENET-NATIVE-ARCHIVE-FOLLOWUP-2026-12-14.md: reavalia as diferenças de archives Freenet: três foram fechadas com submódulos pinados; os 106 membros `pregenerated/` de `ring` seguem sem recibo de origem/publicação.
+- docs/analysis/A00-P349-RUST-LIBP2P-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md: fecha 28 scripts do perfil rust-libp2p; registra wrappers/toolchain AWS-LC e mantém ring com membros sem proveniência integral.
 - docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md: rastreia `syn/fold` a um ramo `borsh` opcional listado no metadata e ausente da árvore P292; atribui um dos deltas sem fechar os demais.
 - docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md: compara features de `cargo tree` e metadata reais no Freenet P292; encontra 25 diferenças no alvo Linux e mantém a origem de `resolved_features` em aberto.
 - docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md: propõe os campos, hashes e invariantes do sidecar Cargo workspace; deixa a coleta exata de features e o parser de versão em aberto.
