@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rastreabilidade dos critérios de produto G1 — 14/12/2026 (P293)
+
+P293 separa requisitos normativos de decisões ainda abertas para o primeiro protótipo autenticado: quantidade de peers, plataformas, bootstrap, transporte, IPC, ameaça, desempenho e exposição. Critérios são proposta; nenhum teste/build executado, candidatos sem ranking, Gate A00 PENDENTE. [P293](../analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
+
 ## Plano de validação comparativa — 14/12/2026 (P292)
 
 P292 transforma P35/P291 em casos e critérios por camada e pin estável, separando FIPS, Freenet e rust-libp2p. O plano exige isolamento, recibos, execução das suites completas e casos de segurança dirigidos; nenhum comando de build/teste foi executado. Gate A00 continua PENDENTE. [P292](../analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).

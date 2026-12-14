@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P293 documenta requisitos de G1 e decisões de produto em aberto. Os critérios ainda são proposta, matriz permanece N/D e sem seleção. [P293](../analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
+
 P292 define critérios de validação por papel e pin estável, inclusive FIPS ARM32/rekey, Freenet P149 e Relay rust-libp2p. Todos os resultados permanecem pendentes; notas N/D, sem seleção. [P292](../analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
 
 P291 consolida P266–P290: nenhum candidato tem evidência comparativa suficiente para nota ou seleção. FIPS mantém lacunas ARM32/integradas; P149 Freenet segue aberto; Relay rust-libp2p depende de propostas não integradas nas consultas registradas. Proveniência, execução comparativa e revisão humana pendentes. Matriz N/D; Gate A00 PENDENTE. [P291](../analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).

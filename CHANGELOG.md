@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P293 rastreia requisitos para G1, propõe critérios testáveis e explicita oito decisões de escopo ainda sem aprovação; não altera a SPEC nem escolhe candidato. [Análise](docs/analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
 - P292 prepara a matriz de validação por pin: regressões FIPS ARM32/rekey, bootstrap/recovery Freenet e limites Relay/Noise+QUIC libp2p; todos os testes/builds seguem pendentes e nenhum candidato é escolhido. [Plano](docs/analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
 - P291 rebaseia P265 após P266–P290: riscos FIPS ainda sem validação runtime/comparativa, P149 Freenet aberto, PRs Relay não integradas nas consultas registradas e licenciamento do repositório pendente do titular. Matriz N/D; sem build, teste ou seleção. [Análise](docs/analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).
 - P290 revalida no FIPS `master` o narrowing da replay window ARM32 e a ausência de teste para o alias acima de `2^32`; o CI do SHA passou, mas o job armv7 só roda Clippy. Sem execução local, mudança de nota ou adoção. [Análise](docs/analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).

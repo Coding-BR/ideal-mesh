@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P293): critérios G1 continuam propostos até decisão do titular sobre escopo, plataformas, pareamento e aceite; perfis P25/P35 são de bancada. Sem pontuação ou seleção. [P293](../analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
+
 Atualização de 14/12/2026 (P292): plano por pin define testes de replay ARM32/rekey, bootstrap/recovery, Relay e transporte Noise+QUIC, sem tratar os candidatos como equivalentes. É plano documental; nenhum teste/build ou nota foi produzido. [P292](../analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
 
 Atualização de 14/12/2026 (P291): rebaseline após P266–P290. Os três comparadores seguem sem builds/testes/interoperabilidade local, notas ou seleção; os bloqueios de P149, Relay, replay ARM32 e revisão independente continuam explícitos. Gate A00 pendente. [P291](../analysis/A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).
