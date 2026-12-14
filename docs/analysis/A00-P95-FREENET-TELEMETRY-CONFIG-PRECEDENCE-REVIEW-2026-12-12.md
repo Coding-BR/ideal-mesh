@@ -20,3 +20,5 @@ A assimetria torna `false` uma escolha conservadora que prevalece entre as fonte
 Para telemetria do Ideal Mesh, manter o default desligado e representar valores explícitos separadamente do default (por exemplo, `Option<bool>`), com ordem documentada entre arquivo, ambiente e CLI. Cobrir com testes de tabela as combinações `true`/`false` explícitas em cada fonte e a ausência de valor. Isso é recomendação de revisão, não implementação ou mudança arquitetural aprovada.
 
 P95 não altera notas, seleção, requisitos ou snapshots. A matriz continua N/D e o gate A00 permanece PENDENTE.
+
+**Recheck de versão:** P95 examina somente `v0.2.176`. [P262](A00-P262-FREENET-TELEMETRY-OPT-OUT-PRECEDENCE-RECHECK-2026-12-13.md) confirma que o PR #6785 corrige a precedência no release `v0.2.177` e no `main` consultado em P252; o default principal continua ligado. O achado histórico permanece aplicável ao SHA descrito acima.

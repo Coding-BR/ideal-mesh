@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 13/12/2026 (P262): o problema de precedência da telemetria principal P95 é do release antigo `v0.2.176`; #6785 corrige o release-base `v0.2.177` e o `main` consultado. Ainda assim, o default segue ligado e há comportamento especial de opt-out em `freenet local`. Sem aprovação de candidato. [P262](../analysis/A00-P262-FREENET-TELEMETRY-OPT-OUT-PRECEDENCE-RECHECK-2026-12-13.md).
+
 Atualização de 13/12/2026 (P261): `directories@6.0.0` no perfil Freenet continua sem o objeto Git do SHA declarado; a busca adicional localizou apenas metadata vendorizado, sem fonte independente. Nenhum commit alternativo foi escolhido e nenhum candidato é aprovado. [P261](../analysis/A00-P261-DIRECTORIES-PIN-PUBLIC-CODE-SEARCH-2026-12-13.md).
 
 Atualização de 13/12/2026 (P260): o recheck público de `ring` e `tracing` acrescenta um pedido de proveniência sem resposta e confirma que o issue de `tracing` segue sem retorno humano. As diferenças de archive P235 continuam abertas; nenhum candidato ou crate é aprovado. [P260](../analysis/A00-P260-RING-TRACING-PUBLIC-PROVENANCE-RECHECK-2026-12-13.md).
