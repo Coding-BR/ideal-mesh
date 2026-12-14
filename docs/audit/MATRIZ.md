@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P286 confirma que `core/main` configura a geração de `.sshsig`, mas `v0.2.177` e o endpoint vivo ainda não a servem/consomem. O script servido prossegue sem verificação quando OpenSSL 3 falta; o source atual continua permissivo se não existe verificador SSH. P149 permanece aberto. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
+
 P285 confirma no source e no job v0.2.177 que os binários Windows são protegidos por Authenticode fail-closed, incluindo quando OpenSSL está ausente no instalador; a assinatura híbrida `.sigset` ainda não é consumida por `install.ps1`. P149 segue aberto para bootstrap. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).
 
 P284 confirma por source que recovery depende de procedimento manual, com validação em três versões e preflight explícito; o run v0.2.177 não o exerceu e pulou o artefato manual. O runbook não documenta como obter/autenticar o signer offline; custódia, critérios para cortar versões antigas e configuração real de secrets/protected refs permanecem pendentes. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md).

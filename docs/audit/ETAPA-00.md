@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P286)
+
+P286 confirma que `core/main` assina/exige `.sshsig`, mas a release `v0.2.177`, o mirror `freenet/web/main` e o endpoint ainda servem um `install.sh` idêntico ao do release, sem fallback SSHSIG. O novo source também continua para checksum não autenticado quando não há verificador. P149 e Gate A00 permanecem PENDENTES. [Relatório](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P285)
 
 P285 reavalia o bootstrap PowerShell Windows: sem OpenSSL 3+, a assinatura Ed25519 do manifesto não é verificada, mas os executáveis extraídos continuam sujeitos a Authenticode fail-closed; o job da v0.2.177 assinou e validou os dois arquivos no runner Windows. `install.ps1` não consome `.sigset`, então P149 continua aberto para o bootstrap híbrido. Gate A00 PENDENTE. [Relatório](../analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).

@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P286): a branch `core/main` configura geração e gates para `.sshsig`, mas a release e o endpoint Unix servem script antigo sem usá-la. A branch também permite seguir sem assinatura quando falta qualquer verificador. Nenhuma nota ou seleção muda. [P286](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P285): no bootstrap PowerShell, Authenticode protege os executáveis extraídos mesmo sem OpenSSL 3+, mas o instalador não verifica `.sigset`; o job Windows da v0.2.177 passou assinatura e validação. P149 continua aberto; nenhuma nota ou seleção muda. [P285](../analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P284): a recuperação Freenet é manual; o run v0.2.177 passou pelo fluxo normal e pulou o artefato de recovery. A documentação pede assinatura offline, mas não fixa como obter/autenticar o signer; também faltam ensaio público, prova de custódia ou limiar objetivo de adoção antes de elevar PQ_SIGNING_FIRST_VERSION. Sem mudança de nota ou seleção. [P284](../analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md).
