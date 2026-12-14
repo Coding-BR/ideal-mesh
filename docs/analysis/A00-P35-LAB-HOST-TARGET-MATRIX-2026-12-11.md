@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Source pin de build scripts serde — P345, 14/12/2026
+
+P345 compara os dois `build.rs` de `serde`/`serde_core` ao commit pinado e encontra texto idêntico após normalização LF. Os demais arquivos dos crates continuam sem comparação upstream completa por causa dos erros `cargo package` de P233. P35 segue pendente; ver P345.
+
 ## Entry points de build FIPS — P344, 14/12/2026
 
 P344 encontra 43 scripts de build de dependências no grafo normal/build FIPS; todos os archives locais coincidem com P219. `serde` e `serde_core` ainda não têm comparação de conteúdo com upstream em P233. A busca não acha assinatura direta de rede, mas encontra referências a APIs de subprocesso e wrappers; registrar `RUSTC_WRAPPER`/toolchain no futuro recibo P35. Ver P344.

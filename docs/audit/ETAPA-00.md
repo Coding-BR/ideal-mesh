@@ -1004,3 +1004,7 @@ P343 encontra hypervisor presente, mas apenas `docker-desktop` no WSL. O módulo
 ## Triagem estática de build scripts FIPS — 14/12/2026 (P344)
 
 P344 enumera 43 entrypoints de dependências no grafo FIPS P218 e confere os hashes dos archives contra P219. P233 ainda não comparou os conteúdos de `serde`/`serde_core` ao source, pois versões yanked bloquearam o empacotamento. A busca textual não encontrou assinatura direta de rede, mas 17 scripts referenciam APIs de processo e sete referenciam `RUSTC_WRAPPER`; nenhum foi executado. P35 segue sem aceite. [P344](../analysis/A00-P344-FIPS-BUILD-SCRIPT-STATIC-SCREEN-2026-12-14.md) · [Registro](../changes/a00-p344-fips-build-script-static-screen-2026-12-14.md).
+
+## Comparação pontual de build scripts serde — 14/12/2026 (P345)
+
+P345 confirma que `serde/build.rs` e `serde_core/build.rs` coincidem com os arquivos do commit VCS pinado após normalização LF. A evidência cobre somente esses dois arquivos; P233 segue sem comparação integral dos crates porque `cargo package` não resolveu versões exatas yanked. Sem build ou teste; P35 permanece não aceito. [P345](../analysis/A00-P345-SERDE-BUILD-SCRIPT-PIN-COMPARISON-2026-12-14.md) · [Registro](../changes/a00-p345-serde-build-script-pin-comparison-2026-12-14.md).
