@@ -915,3 +915,7 @@ P320 cruza a árvore combinada Freenet P292 com `cargo metadata` filtrado para h
 ## Atualização do estado — 14/12/2026 (P321)
 
 P321 repetiu a seleção Cargo P292 em container Linux host=alvo, Docker Desktop/WSL2, sem rede e com checkout/cache read-only. Metadata host e alvo são byte-identical; 1.686 arestas tipadas e 534 nós do tree reconciliam sem falta. Contra Windows→Linux: seis arestas/três nós Windows-only e duas arestas de build Linux-only; os 534 nós comuns mantêm features. Container WSL2 não é host P35 aceito; predicates `target`, execução Nextest e validação nativa continuam pendentes. Gate A00 permanece PENDENTE. [Relatório](../analysis/A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P322)
+
+P322 avaliou as condições `target` do perfil Freenet P292 contra os cfgs de rustc para Linux x86_64 GNU: todos os 1.686 pares+kind do tree têm ao menos uma condição ativa. Em 14 dos 16 grupos múltiplos há só uma ativa; duas relações `freenet-stdlib → serde_with` mantêm wildcard e `cfg(any(unix, windows))` simultaneamente ativos. A futura política de sidecar deve preservar ou normalizar essa origem. A avaliação é específica ao alvo/perfil, sem cfg/rustflags extras; P35/Gate A00 continuam pendentes. [Relatório](../analysis/A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).

@@ -46,6 +46,10 @@ No Freenet .177, Cargo 1.95.0 e seleção P292, a comparação da árvore combin
 
 A seleção Freenet P292 foi repetida em container Linux x86_64/Rust 1.95.0 sob Docker Desktop/WSL2, com rede desativada e checkout/cache read-only. Metadata `host-tuple` e alvo Linux foram byte-identical, e as 1.686 arestas tipadas do tree tiveram match. Comparada à árvore Windows→Linux, houve 6 arestas/3 nós só no Windows e 2 arestas de build só no Linux; os 534 nós comuns mantiveram features. Serve como evidência isolada host=alvo; não aceita o host P35 físico/VM, não executa Nextest e não fecha os predicates `target`. [P321](A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
 
+## Avaliação de cfg Linux — P322, 14/12/2026
+
+P322 avaliou os predicates `target` contra `rustc --print cfg` do triple Linux x86_64 GNU, sem `.cargo/config`, `RUSTFLAGS` ou `CARGO_ENCODED_RUSTFLAGS`. Todos os 1.686 pares+kind do tree têm condição ativa; 14 de 16 grupos múltiplos têm um predicate ativo. Dois edges `serde_with` conservam wildcard + `cfg(any(unix, windows))` simultâneos. Isso reduz a ambiguidade do sidecar P292/Linux, mas exige regra para sobreposição e não aceita o container WSL2 como host P35. [P322](A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).
+
 ## Ferramenta Nextest fora do lockfile — P316, 14/12/2026
 
 FIPS fixa o SHA da action de instalação, mas não versão/hash do executável Nextest; Freenet usa a tag `@v2` sem versão explícita do binário. Os dois perfis `.config/nextest.toml` mudam retries, timeout e serialização. Para P35 offline, pré-posicionar Nextest por release e SHA-256 e guardar hash da configuração, do comando/filtros e, em FIPS, do checker de flaky. Nenhuma suite foi executada; host/cache P35 seguem sem aceite. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).

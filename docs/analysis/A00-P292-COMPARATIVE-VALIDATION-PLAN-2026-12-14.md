@@ -26,6 +26,10 @@ Para Freenet .177 com flags P292, a árvore combinada de 18 roots foi cruzada co
 
 A repetição Cargo 1.95.0 no Docker Desktop Linux/WSL2 mantém os 18 roots da seleção P292 e concilia 1.686 arestas tipadas. Frente ao tree Windows→Linux, remove seis arestas e três nós Windows-only, adiciona duas arestas de build Linux; as features dos 534 nós comuns não mudam. Isso não aprova o host P35, e os predicates `target` ainda precisam ser avaliados. [P321](A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
 
+## Adendo P322 — cfg ativa para Linux GNU
+
+No perfil P292/Freenet Linux x86_64 GNU, os 1.686 pares+kind têm declaration target ativa. Quatorze dos 16 grupos com predicates múltiplos reduzem a uma condição ativa; dois pares `freenet-stdlib → serde_with` mantêm `*` e `cfg(any(unix, windows))` verdadeiros. A política de proveniência dessas duas declarações segue antes do sidecar. [P322](A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).
+
 ## Adendo P316 — fixação da ferramenta Nextest
 
 Nos dois pins, a CI instala Nextest por action, mas não declara a versão/hash do executável. FIPS fixa a action por SHA; Freenet usa `@v2`. Os perfis `.config/nextest.toml` aplicam retries/timeouts e grupos próprios, portanto o recibo P35 precisa de binário pré-posicionado com versão/SHA, hash da configuração e comando/filtros; não basta o Cargo.lock. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).

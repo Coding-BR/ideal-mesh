@@ -56,3 +56,7 @@ Próximo passo documental: resolver as 16 famílias selecionadas com vários pre
 ## Estado
 
 Sem mudança no candidato, no snapshot, no ADR ou na arquitetura. Cargo metadata/tree foram somente leitura, offline e locked; nenhum build ou teste foi executado. [P320 — cruzamento Windows/metadata](A00-P320-CARGO-TREE-METADATA-EDGE-KIND-RECONCILIATION-2026-12-14.md) · [P35 — matriz de laboratório](A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md).
+
+## Adendo P322 — predicates target no perfil Linux
+
+P322 avaliou contra `rustc --print cfg` do Linux x86_64 GNU todas as declarações target dos 1.686 pares+kind do tree. Nenhum ficou sem predicate ativo. Dos 16 grupos múltiplos, 14 têm uma declaração ativa; dois pares `freenet-stdlib → serde_with` têm as declarações `*` e `cfg(any(unix, windows))` ativas. O sidecar precisa manter essa sobreposição ou normalizá-la por regra explícita. A conclusão é só para P292/Linux, sem rustflags nem cfg custom; P35 permanece pendente. [P322](A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).

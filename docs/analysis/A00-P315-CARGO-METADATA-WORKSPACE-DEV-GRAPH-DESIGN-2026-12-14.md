@@ -39,6 +39,10 @@ No pin Freenet P292 em host Windows→alvo Linux, P320 associou todas as 1.690 a
 
 P321 mostra que a mesma seleção P292 sob host Cargo Linux/target Linux retorna metadata idêntico para `host-tuple` e alvo explícito, e concilia 1.686 arestas tipadas sem nó/aresta ausente. A árvore remove seis arestas e três nós exclusivos do host Windows e acrescenta duas arestas de build Linux; features permanecem iguais nos 534 nós comuns. A comparação é útil para cobertura e host=alvo, mas Docker Desktop/WSL2 não foi aceito como laboratório P35, e predicates `target` múltiplos ainda precisam de resolução. [P321](A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
 
+## Rechecagem P322 dos predicates Linux
+
+Para o alvo Linux GNU, P322 encontrou predicate ativo para todos os 1.686 pairs+kind; 14 dos 16 grupos múltiplos ficaram com uma única declaração ativa. Dois pares `freenet-stdlib → serde_with` conservam `*` e `cfg(any(unix, windows))` ativos e exigem política explícita de proveniência. A resolução vale só para esse triple sem cfg/rustflags adicionais; o coletor deve repetir a avaliação e validar o crosswalk antes de emitir sidecar. [P322](A00-P322-CARGO-TARGET-CFG-PREDICATE-RESOLUTION-2026-12-14.md).
+
 ### Perfil Freenet usado como referência
 
 O comando CI P292 executa Nextest no workspace, exclui `freenet-ping-types`, desativa defaults e seleciona `trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network`, com filtros de testes/binários. Depois executa parte da suite test-network em série com a mesma seleção de workspace/features. Portanto, o primeiro catálogo deve ter uma identidade explícita para essa seleção; o build default anterior é outro perfil. [P292 e CI pinada](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md) · [P314 — cobertura atual](A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md).
