@@ -1,0 +1,31 @@
+# A00 P281 — rechecagem do `.sigset` no bootstrap Freenet
+
+Data: 14/12/2026. Gate A00 continua PENDENTE; nenhuma nota ou seleção muda.
+
+## Objetivo, escopo e critérios
+
+Revalidar P149/P210 após a release `v0.2.177` listar `SHA256SUMS.txt.sigset` e após avanço de `freenet-core/main`. Distinguir o verificador híbrido usado pelo updater dos verificadores usados pelos instaladores Unix e Windows, e conferir o instalador shell espelhado/servido.
+
+Escopo: fontes estáticas fixadas de `freenet-core` `v0.2.177` (`725d894a545d5c80abed12f53253413d800f336f`) e `main` consultado em `fc82e81bf8f3bc5f692ffb16448d2f028b4a8eb0`; `freenet/web/main` em `c2427b9f8345c21161194e37a875080c9a4d38ff`; metadados públicos dos assets e GET somente leitura a `https://freenet.org/install.sh`.
+
+Critérios: rastrear quais assets cada bootstrap baixa, qual assinatura verifica e o que ocorre quando o verificador/asset falta; comparar o script servido com os blobs fixados; limitar conclusões a essas plataformas e caminhos. Nenhum script foi executado; o texto de `install.sh` servido foi obtido por GET somente leitura para comparação de hash. Nenhum binário foi baixado.
+
+## Evidências
+
+| Camada | Evidência | Conclusão e limite |
+|---|---|---|
+| Release `v0.2.177` | A consulta pública da release lista `SHA256SUMS.txt.sig`, `SHA256SUMS.txt.sigset` e não lista `SHA256SUMS.txt.sshsig`. `release_keys.rs` descreve `.sigset` como assinatura do manifest consumida pelo updater, que requer todos os algoritmos do conjunto de chaves escolhido (Ed25519 e ML-DSA-87). O mesmo arquivo declara que `.sig` legado continua publicado para `install.sh`, `install.ps1`, gateway auto-update e Docker. [Release/assets](https://github.com/freenet/freenet-core/releases/expanded_assets/v0.2.177) · [Política do updater](https://github.com/freenet/freenet-core/blob/v0.2.177/crates/core/src/bin/commands/update/release_keys.rs#L1-L29) | `.sigset` fortalece o caminho de update do binário instalado; sua publicação, sozinha, não autentica o bootstrap. |
+| `install.sh` do release | O script fixado em `v0.2.177` baixa `.sig` e não referencia `.sigset` nem `.sshsig`. Exige `.sig` de 64 bytes; sem OpenSSL 3 avisa que não verificou a assinatura Ed25519 e retorna sucesso para continuar com os checksums. [Fonte do release](https://github.com/freenet/freenet-core/blob/v0.2.177/scripts/install.sh#L141-L208) | Em hosts sem OpenSSL 3, o checksum do manifest não autentica sua origem. O asset `.sigset` não é fallback desse script. Esta constatação é do bootstrap shell do tag fixado. |
+| `install.sh` em `main` | O `main` consultado avançou para `fc82e81`. O script usa `.sig` com OpenSSL 3; sem esse caminho tenta `.sshsig` com `ssh-keygen`. Se `.sshsig` faltar ou não houver verificador compatível, `warn_unverified` declara manifest não verificado e o fluxo retorna sucesso. O script não referencia `.sigset`. Os testes-fonte codificam sucesso/aviso para ausência de `.sshsig` e de verificador; não foram executados. [Fonte](https://github.com/freenet/freenet-core/blob/fc82e81bf8f3bc5f692ffb16448d2f028b4a8eb0/scripts/install.sh#L462-L543) · [Testes-fonte](https://github.com/freenet/freenet-core/blob/fc82e81bf8f3bc5f692ffb16448d2f028b4a8eb0/scripts/test-install-sh.sh#L821-L925) | O aviso ficou explícito, mas o fallback continua permissivo. Como `v0.2.177` não publica `.sshsig`, OpenSSH sem OpenSSL 3 não verifica o `.sigset` por este caminho. `main` é branch móvel, não release. |
+| `install.ps1` Windows | O arquivo em `v0.2.177` e `main` tem o mesmo blob `c5f5448b199317e790ea94adc74ff404481a0289`. Baixa somente `.sig`; sem OpenSSL 3, pula a verificação Ed25519 do manifest e segue para validar os executáveis por Authenticode, exigindo status `Valid`, timestamp e subject compatível com `CN=Freenet Project Inc`. Não referencia `.sigset`. [Fonte PowerShell](https://github.com/freenet/freenet-core/blob/v0.2.177/scripts/install.ps1#L141-L257) | É uma fronteira de confiança distinta da do instalador shell. A leitura do código não valida os binários publicados nem executa a cadeia Authenticode no Windows. |
+| Mirror e endpoint shell | `freenet/web/main` permanece em `c2427b9`; `hugo-site/static/install.sh` tem Git blob `bdc988e7802e00f2f4cd9a907fc2916afad5f6bc`. GET de `https://freenet.org/install.sh` respondeu HTTP 200; o corpo tem 61.566 bytes e o mesmo Git blob `bdc988e7802e00f2f4cd9a907fc2916afad5f6bc`, sem `.sshsig` ou `.sigset`. `Last-Modified`: 13/12/2026 18:25:20 GMT. [Mirror fixado](https://github.com/freenet/web/blob/c2427b9f8345c21161194e37a875080c9a4d38ff/hugo-site/static/install.sh) · [Endpoint consultado](https://freenet.org/install.sh) | Site e endpoint coincidem entre si e com o script do release `v0.2.177`; não coincidem com `install.sh` do `core/main` (blob `d550fdeeca3baae948932e33b8ae91b7f132abc4`). O resultado do endpoint é temporal. |
+
+## Resultado e alcance
+
+P149 permanece aberto para o bootstrap Unix: a release publica um `.sigset` híbrido para o updater, mas os instaladores consultados não leem esse asset. O release e o script servido usam `.sig`; o release continua permissivo sem OpenSSL 3, e o script mais novo do `core/main` também permite prosseguir quando falta `.sshsig`/verificador. O mirror servido ainda não recebeu essa versão mais nova.
+
+No Windows, o PowerShell tem uma checagem adicional de Authenticode com sujeito esperado para os executáveis; isso não torna o manifest verificado e não foi validado contra os binários reais nesta revisão. Portanto, o achado shell não é generalizado a todos os caminhos Windows nem demonstra execução maliciosa, comprometimento de TLS ou ataque de rede genérico. Nenhum impacto é atribuído ao runtime Ideal Mesh, que ainda não implementa rede.
+
+## Limites
+
+Consulta pontual da API pública de releases, leitura dos fontes fixados, busca textual de referências aos assets e comparação Git blob do conteúdo obtido por GET. Não verifiquei configuração/workflow de Pages, CDN/proxy, assinatura criptográfica dos assets, Authenticode nos binários, instalações por plataforma ou deploy futuro. Nenhum script, teste, build, binário ou tráfego de instalação foi executado; nenhum binário foi baixado. Gate A00 continua pendente; nenhuma matriz, nota, ADR, snapshot ou arquitetura muda.

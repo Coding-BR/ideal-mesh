@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P281)
+
+P281 confirma que o `.sigset` híbrido de `v0.2.177` se destina ao updater e não é consumido pelos bootstraps shell/PowerShell. Release e endpoint shell ainda coincidem no blob antigo; o fallback sem assinatura verificável continua warn-only. PowerShell tem verificação Authenticode separada. P149 permanece aberto no caminho shell; Gate A00 PENDENTE. [Relatório](../analysis/A00-P281-FREENET-BOOTSTRAP-SIGSET-ROLLOUT-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P280)
 
 P280 confirma integração de rekey em um par no release FIPS, inclusive perda de msg2 e recuperação por resend. Nas fixtures dirigidas, não foi localizado o caso multi-peer com bucket EstablishedLink compartilhado esgotado, recusa `RateLimit` e progresso após refill/backoff. Gate A00 PENDENTE. [Relatório](../analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md).

@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P281 revalida o bootstrap Freenet: `.sigset` da release é consumido pelo updater, não pelos instaladores consultados; o shell ainda permite continuar sem verificação do manifest e o caminho Windows tem Authenticode separado. Evidência documental, sem teste ou validação de binário; nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P281-FREENET-BOOTSTRAP-SIGSET-ROLLOUT-RECHECK-2026-12-14.md).
+
 P280 encontra no FIPS v0.5.3 cobertura de rekey e recuperação em um par, mas não a interação dirigida de vários peers sobre o bucket EstablishedLink compartilhado com recusa por taxa e progresso após refill/backoff. Lacuna de cobertura limitada às fixtures examinadas; nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md).
 
 P279 confirma no release candidato FIPS v0.5.3 que o gatilho por mensagens não entra na derivação do bucket. A janela P278 de 640 ofertas/até 224 admissões em 15 s mantém-se sob as hipóteses; o release pode acrescentar o rung de 31 s. Nenhuma nota muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md).
