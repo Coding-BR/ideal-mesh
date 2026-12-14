@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P297 confirma no pin FIPS v0.5.3 que o gatilho por 65.536 envios é solicitação de rekey, não hard stop do counter FMP; tentativas abandonadas removem o handshake pendente sem zerar a sessão de envio. Sem execução nem prova de frequência operacional. [Análise](docs/analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
 - P296 rastreia no FIPS v0.5.3 o narrowing ARM32 da ReplayWindow até os caminhos Noise e worker FMP; descreve a reaceitação potencial de frame antigo autenticado e confirma que os jobs consultados não executam a regressão em runtime ARM32. P292-FIP-01 ganha o caminho de produção como evidência necessária; sem execução, correção ou seleção. [Análise](docs/analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
 
 - P295 encontra seis testes no crate, todos sobre snapshots/diff; CI não exercita SBOM, source pins ou sourcecompare. P233/P234 são execuções de corpus, não cobertura de regressão para falhas/archives hostis. Sem testes criados/executados nesta rodada. [Análise](docs/analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md).

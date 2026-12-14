@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Counters FMP e rekey no FIPS v0.5.3 — 14/12/2026 (P297)
+
+P297 confirma estaticamente que o snapshot/rekey FMP observa o counter local de envio e que o limiar default 65.536 dispara a negociação, sem cap de counter próximo de 2^32. O caminho de envio continua na NoiseSession atual; abandono de msg1 limpa o estado da tentativa, não a sessão. Isso não mede retries prolongados nem fecha o comportamento de peer honesto. P292-FIP-03 segue dependente de fixture autenticada e runtime ARM32. Sem execução ou alteração upstream; Gate A00 PENDENTE. [P297](../analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
+
 ## Replay ARM32 nos caminhos de produção FIPS v0.5.3 — 14/12/2026 (P296)
 
 P296 acompanha estaticamente a conversão da distância da ReplayWindow até Noise e worker FMP. Em 32 bits, após um counter acima de 2^32 ser autenticado, um frame antigo pode aliasar para uma posição livre do bitmap; isso não demonstra falsificação de AEAD nem alcance por peer honesto. Os testes consultados não cobrem a sequência, e o job armv7 do pin executa Clippy, não teste de replay em runtime. Refinar P292-FIP-01 com teste ARM32 real e fixture dos dois caminhos. Sem build, teste ou alteração upstream; Gate A00 PENDENTE. [P296](../analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).

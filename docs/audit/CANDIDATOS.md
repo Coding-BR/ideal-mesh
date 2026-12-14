@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P297): no FIPS v0.5.3, 65.536 envios disparam rekey, mas não limitam o nonce FMP; abandono de tentativa preserva estaticamente a sessão atual. Isso não demonstra que retries falhem continuamente em deployment. Sem nota ou seleção. [P297](../analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
+
 Atualização de 14/12/2026 (P296): no FIPS v0.5.3, a conversão da distância para usize no caminho de produção Noise/FMP pode aliasar um counter antigo após a aceitação autenticada de um valor acima de 2^32 em ARM32. A análise é estática, não demonstra alcance por peer honesto e não altera notas ou seleção. [P296](../analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.

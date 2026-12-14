@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md: no pin do release, separa o gatilho de rekey do limite do counter FMP e segue o envio durante retries sem cutover; leitura estática.
 - docs/analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md: conecta estaticamente o alias de replay ARM32 do FIPS v0.5.3 aos caminhos Noise/FMP e delimita testes e CI; nenhuma execução ou seleção.
 - docs/analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md: inventaria os seis testes do crate e a ausência de cobertura CI para a CLI de SBOM e comparação de fontes.
 - docs/analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md: classifica efeitos e rede dos subcomandos; identifica que sourcecompare exige acesso online e não cabe na bancada P35 offline atual.

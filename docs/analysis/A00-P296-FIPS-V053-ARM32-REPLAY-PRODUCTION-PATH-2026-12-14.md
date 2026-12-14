@@ -17,7 +17,7 @@ Sequência deduzida estaticamente para uma window de 8192 posições e usize de 
 3. Receber um frame autenticado com counter 4294967297 (2^32 + 1). check o considera maior; após a autenticação, accept move o maior contador e limpa o bitmap.
 4. Reapresentar o frame autenticado antigo de counter 0. A distância matemática é 4294967297, mas sua conversão para usize de 32 bits resulta em 1. A checagem consulta a posição 1 do bitmap recém-limpo, em vez de reconhecer que o counter está muito atrás; portanto, esse replay pode passar pela janela.
 
-Isso depende de frames autenticados e de estado de sessão. O caminho não demonstra falsificação de AEAD nem bypass de autenticação: Noise e FMP só atualizam o estado anti-replay depois da descriptografia autenticada. O efeito analisado é a possível aceitação repetida de um frame antigo quando um counter alto já foi aceito. A revisão não prova que um peer honesto alcance essa sequência sob o agendamento de rekey normal; alcance operacional permanece uma questão separada.
+Isso depende de frames autenticados e de estado de sessão. O caminho não demonstra falsificação de AEAD nem bypass de autenticação: Noise e FMP só atualizam o estado anti-replay depois da descriptografia autenticada. O efeito analisado é a possível aceitação repetida de um frame antigo quando um counter alto já foi aceito. P297 confirma estaticamente que o gatilho de rekey FMP não é um hard stop do counter, mas não prova retries contínuos em deployment nem alcance por um peer honesto. [Análise de alcance do counter no release](A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
 
 ## Caminhos de produção examinados
 

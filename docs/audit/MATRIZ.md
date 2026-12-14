@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P297 confirma no pin FIPS v0.5.3 que o limite default de rekey não é teto do contador FMP e o nonce só para no limite de u64; retries sem cutover deixam essa condição possível no source, sem medição. P292-FIP-03 segue aberto, notas N/D e sem seleção. [P297](../analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
+
 P296 conecta estaticamente o narrowing ARM32 do FIPS v0.5.3 aos caminhos Noise/FMP; o alias exige counter alto autenticado e ainda depende de teste em runtime ARM32. Notas N/D, sem seleção, Gate A00 PENDENTE. [P296](../analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
 
 P295 delimita a cobertura G0: testes existentes de snapshots não cobrem a CLI de análise de dependências/fontes. Sem efeito nas notas; matriz N/D. [P295](../analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md).
