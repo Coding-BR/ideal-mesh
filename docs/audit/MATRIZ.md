@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P374
+# Matriz de avaliação — notas N/D; revisão documental até P375
+
+P375 revalida no `master` que os limites de rekey observam envio local; counter remoto autenticado alto não tem teto de gap no receive examinado. Condição de disponibilidade e impacto permanecem não demonstrados. Notas N/D e sem seleção. [Análise](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md).
 
 P374 atualiza o FIPS `master`: janela 8192, narrowing persistente e sem execução ARM32 na CI consultada. O plano conserva 2048 nos pins release/`maint` e usa a constante do branch para a referência móvel. Notas N/D e sem seleção. [Análise](../analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md).
 

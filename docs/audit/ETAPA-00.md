@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Counter inbound e limites de rekey no FIPS `master` — 14/12/2026 (P375)
+
+No SHA `b3f8910`, FMP transporta counter u64 no header; o fluxo testa fresh, autentica e só então marca. Um counter futuro até `u64::MAX - 1` pode avançar a janela. Os thresholds `messages`, `soft` e `hard` consultam `session.sent()` local, não RX. A condição é de disponibilidade para peer autenticado e não foi reproduzida; não se conclui bypass nem falta de recovery. [P375](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p375-fips-master-inbound-counter-rekey-rebaseline-2026-12-14.md).
+
 ## Rebaseline da replay window FIPS `master` — 14/12/2026 (P374)
 
 O `master` observado em `b3f8910` usa janela 8192 na nova árvore `fips-core`; release `v0.5.3` e `maint` usam 2048. Os três casts antes do limite permanecem no `master`. Os testes atuais cobrem limites usuais, não o alias `2^32`; a etapa CI armv7 executa somente Clippy. O plano P292 passa a exigir `W` específico por branch e runtime com `usize::BITS == 32`. [P374](../analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p374-fips-master-arm32-replay-rebaseline-2026-12-14.md).

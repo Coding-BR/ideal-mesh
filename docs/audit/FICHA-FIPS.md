@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P375): em `master` `b3f8910`, o counter FMP do header chega a `FrameHint`; a máquina verifica replay, autentica e marca depois. Não há teto de gap além do `u64::MAX` rejeitado. `messages`/`soft`/`hard` usam `session.sent()` (TX local). Um peer autenticado pode potencialmente deslocar a janela; impacto/recovery não demonstrados, sem bypass de AEAD. [P375](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P374): o `master` `b3f8910` já usa a árvore `crates/fips-core` e janela 8192. O source mantém narrowing nos mesmos três pontos; testes normais de replay não cobrem `2^32`, e o job armv7 segue apenas em Clippy. P292 distingue a janela 2048 de release/`maint` da 8192 de `master`. Sem teste runtime ou mudança de nota. [P374](../analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P373): `maint` em `968dc97` conserva narrowing-before-check em `ReplayWindow::check.diff`, `accept.shift` e `accept.diff`. P373 recomenda comparar em `u64` antes de estreitar e lista regressões separadas para cada caminho; não houve patch nem execução. A validação ARM32, controle 64-bit e fixtures autenticadas continuam pendentes. [P373](../analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md).
