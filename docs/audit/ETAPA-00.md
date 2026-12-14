@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Árvore exata de features Rustls — 14/12/2026 (P356)
+
+No SHA candidato v0.57.1, `cargo tree` offline/locked confirma Rustls 0.23.45 com `aws-lc-rs` e `ring` no harness amplo. A origem de Ring inclui DTLS/WebRTC e `futures-rustls`/WebSocket; portanto, remover apenas WebRTC não elimina a feature no harness. O perfil P25 Noise+QUIC ativa AWS-LC e não ativa `rustls/ring`, embora Ring permaneça em outros ramos. Host Windows com target Linux; sem build, testes ou execução Linux nativa. Política cripto/FIPS, P292-LIB-03, P35 e Gate A00 pendentes. [P356](../analysis/A00-P356-RUST-LIBP2P-EXACT-FEATURE-TREE-RECONCILIATION-2026-12-14.md) · [Registro](../changes/a00-p356-rust-libp2p-feature-tree-verification-2026-12-14.md).
+
 ## Escopo do provider Rustls no candidato rust-libp2p — 14/12/2026 (P355)
 
 No candidato v0.57.1, o harness nativo amplo ativa TLS libp2p e WebRTC DTLS; a composição de features do lock converge em Rustls 0.23 com AWS-LC e Ring, e o construtor DTLS pede provider automático. O SBOM Linux do perfil mínimo Noise+QUIC não contém `webrtc` nem `dtls`; P40 localiza provider AWS-LC explícito para o TLS do QUIC e usos separados de Ring. Essa evidência estática restringe P353 ao harness amplo: não há árvore de features reproduzida nem execução do candidato. Revisão cripto/FIPS, P292-LIB-03, P35 e Gate A00 permanecem pendentes. [P355](../analysis/A00-P355-RUST-LIBP2P-CANDIDATE-WEBRTC-PROVIDER-SCOPE-2026-12-14.md) · [Registro](../changes/a00-p355-rust-libp2p-candidate-webrtc-provider-scope-2026-12-14.md).
