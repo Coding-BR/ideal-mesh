@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P277): testes dirigidos cobrem limiter, retries e handler em fixtures separadas; não encontramos integração multi-peer para recusas do bucket estabelecido e progresso após backoff. Conclusão limitada às fontes examinadas, sem execução ou indicação de defeito. [P277](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P276): bucket estabelecido default atende a taxa média, mas uma onda de retries sem resposta pode exceder a janela curta; trigger temporal tem jitter e trigger por mensagens não. P276 também corrige P272: o RX serial torna `PendingLimit` inalcançável no caminho de produção atual. Sem medição ou execução. [P276](../analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P275): filtro default INFO suprime logs DEBUG de recusa/rekey; há override por target em RUST_LOG, mas a recusa inclui endereço por evento. [P275](../analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md).

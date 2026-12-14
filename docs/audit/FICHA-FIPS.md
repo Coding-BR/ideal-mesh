@@ -133,6 +133,7 @@
 - [P274 — observabilidade do iniciador FMP](../analysis/A00-P274-FIPS-FMP-REKEY-INITIATOR-OBSERVABILITY-2026-12-14.md): abandono de rekey de link FMP emite DEBUG sem contador; `session.rekey_unanswered` conta rekey FSP. Retry/timeout têm teste-fonte, mas visibilidade da métrica não.
 - [P275 — filtro dos logs DEBUG](../analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md): INFO é o default; esses sinais dependem de override. Diretivas RUST_LOG por target habilitam diagnóstico, mas o evento de recusa inclui endereço e é por pacote.
 - [P276 — rajada de retries e concorrência do limiter](../analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md): 6,4 msg1/s default é taxa média; com 128 peers, retries sem resposta podem exceder o bucket em uma janela curta apesar do jitter temporal. O trigger por mensagens não espera jitter. `PendingLimit` não dispara no RX serial de produção atual.
+- [P277 — cobertura da rajada nos testes](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md): testes do bucket EstablishedLink e de retries existem em fixtures separadas; não foi encontrado, nas fontes dirigidas, cenário integrado multi-peer de recusa por taxa e retomada após backoff. Sem execução e sem conclusão de defeito.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

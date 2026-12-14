@@ -3,6 +3,7 @@
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+- docs/analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md: testes unitários exercitam o bucket e uma fixture separada exercita retries de um rekey sem resposta; a revisão não encontrou integração multi-peer com recusas do bucket estabelecido e retomada por backoff.
 - docs/analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md: o bucket default cobre a média, mas pode recusar parte de uma onda de retries sob perdas seletivas; jitter reduz disparos por tempo, não por mensagens. Corrige P272: `PendingLimit` não é alcançável no RX serial atual.
 - docs/analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md: o filtro default INFO suprime os eventos DEBUG de recusa/abandono; RUST_LOG pode habilitar os targets específicos, mas a recusa inclui endereço por pacote.
 - `docs/Ideal_Mesh_Documento_Final_v0.9.pdf`: documento integral com adendo normativo inicial.

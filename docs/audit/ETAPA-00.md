@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P277)
+
+P277 confere as fixtures do limiter, da escada de rekey e do handler: os componentes têm testes separados, mas os casos dirigidos não combinam vários peers, recusas pelo bucket EstablishedLink compartilhado e progresso depois do backoff. Lacuna de cobertura limitada às fontes examinadas; sem evidência de defeito ou exploração. Nenhum teste foi executado; Gate A00 PENDENTE. [Relatório](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P276)
 
 P276 reavalia a janela de retries: burst 128 e taxa 6,4/s cobrem a média default de 120 s, não todas as cópias de uma onda curta se várias respostas se perdem; jitter desfasará o trigger temporal, mas não o trigger por mensagens. Estimativa máxima ilustrativa: 640 cópias em 45 s contra até 416 tokens. Corrige P272: o RX serial mantém no máximo um handshake `msg1` pendente, portanto `PendingLimit` não dispara no caminho de produção atual. Sem medição, execução ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório](../analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md).

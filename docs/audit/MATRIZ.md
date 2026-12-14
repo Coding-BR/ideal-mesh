@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P277 encontra, na revisão dirigida, testes unitários do limiter e teste de retries sem resposta em fixtures distintas, mas não a integração multi-peer com recusas do bucket estabelecido e progresso após backoff. A cobertura permanece parcial sem demonstrar defeito; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md).
+
 P276 identifica limite temporal no limiter: 128 tokens de burst e 6,4/s cobrem a média sobre 120 s, não necessariamente uma onda de até 640 cópias em 45 s sob resposta perdida. Jitter ±15 s atua no trigger temporal, não no trigger por mensagens. Corrige P272: `PendingLimit` não é atingido no call path serial de produção atual. Sem medição ou mudança de nota/seleção; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md).
 
 P275 confirma que no filtro default INFO os sinais DEBUG de recusa/abandono não aparecem; RUST_LOG por target pode habilitá-los, com endereço por evento de recusa. Diagnóstico via log não é métrica agregada e depende de configuração/retention, não examinadas. Nenhuma nota/seleção muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md).
