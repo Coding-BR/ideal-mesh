@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Renovação Relay no pin rust-libp2p v0.57.1 — 14/12/2026 (P299)
+
+No pin, renovação ainda é recusada quando a cota global está cheia; quando há vaga, passa pelos limitadores de taxa e pode consumir tokens. Os testes consultados verificam renovação default e recusa global com limite zero, sem buckets esgotados ou cota cheia durante renovação. P292-LIB-02 permanece aberto para decisão de política e casos separados. Nenhum teste/build executado; Gate A00 PENDENTE. [P299](../analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
+
 ## Critérios runtime para FIPS FMP v0.5.3 — 14/12/2026 (P298)
 
 P298 substitui a formulação genérica de soft/hard stop em P292-FIP-03 por critérios fixados ao release: gatilhos de tempo/mensagens, nonce terminal, retries sem cutover e reset em novo epoch. Separa unidade da janela, recepção FMP autenticada e envio/rekey; counter seeded em teste não demonstra alcançabilidade natural. P292-FIP-01 continua pedindo runtime ARM32. Nenhum teste criado/executado; Gate A00 PENDENTE. [P298](../analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).

@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P299): no pin rust-libp2p v0.57.1, renovar com a cota global cheia é recusado; com vaga, renovação continua sujeita aos limitadores de taxa. Cobertura encontrada só usa defaults e não fecha buckets customizados. Política e validação pendentes. [P299](../analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
+
 Atualização de 14/12/2026 (P298): P292-FIP-03 agora separa o gatilho de rekey e o overflow do nonce no release, e pede runtime ARM32 para a janela e fixtures distintas para recepção/envio FMP. Plano documental, sem nota ou seleção. [P298](../analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).
 
 Atualização de 14/12/2026 (P297): no FIPS v0.5.3, 65.536 envios disparam rekey, mas não limitam o nonce FMP; abandono de tentativa preserva estaticamente a sessão atual. Isso não demonstra que retries falhem continuamente em deployment. Sem nota ou seleção. [P297](../analysis/A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
