@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P284 confirma por source que recovery depende de procedimento manual, com validação em três versões e preflight explícito; o run v0.2.177 não o exerceu e pulou o artefato manual. O runbook não documenta como obter/autenticar o signer offline; custódia, critérios para cortar versões antigas e configuração real de secrets/protected refs permanecem pendentes. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md).
+
 P283 confirma, pelos logs públicos da v0.2.177, o sigset produzido e verificado antes da publicação pelo binário novo, predecessor v0.2.176 e primeiro release híbrido v0.2.172; o canário de autoatualização também passou. Isso não comprova custódia offline da recuperação nem fecha o bootstrap sem sigset. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P283-FREENET-HYBRID-SIGSET-SIGNING-AND-COMPATIBILITY-GATE-2026-12-14.md).
 
 P282 confirma que #6365/#6849 seguem abertos sem aprovação e sem job de teste concluído. A API de Actions mantém `action_required` em CI/interop e `startup_failure` em Semantic PR para #6849; `master` permanece em `7105dc9` com `>` no limite per-peer. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md).

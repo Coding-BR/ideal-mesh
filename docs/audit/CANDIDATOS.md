@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P284): a recuperação Freenet é manual; o run v0.2.177 passou pelo fluxo normal e pulou o artefato de recovery. A documentação pede assinatura offline, mas não fixa como obter/autenticar o signer; também faltam ensaio público, prova de custódia ou limiar objetivo de adoção antes de elevar PQ_SIGNING_FIRST_VERSION. Sem mudança de nota ou seleção. [P284](../analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md).
+
 Atualização de 14/12/2026 (P283): o fluxo híbrido v0.2.177 exige keysets não placeholder e gera .sigset Ed25519 + ML-DSA-87, auto-verificado e conferido pelo binário novo, v0.2.176 e v0.2.172; o canário v0.2.176 -> v0.2.177 passou. P149 permanece aberto porque os instaladores consultados não consomem .sigset; nenhuma nota ou seleção muda. [P283](../analysis/A00-P283-FREENET-HYBRID-SIGSET-SIGNING-AND-COMPATIBILITY-GATE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P282): #6365 e #6849 continuam abertos e sem aprovação; não há job de teste concluído nos heads. #6365 está 263 commits atrás e #6849, 7; Actions mantém CI/interop `action_required` e Semantic PR `startup_failure` no #6849. O limite N+1 segue no `master`. Sem mudança de nota ou seleção. [P282](../analysis/A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md).

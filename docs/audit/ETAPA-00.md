@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P284)
+
+P284 encontra documentação detalhada, mas não automação nem execução observada do recovery offline. O run público v0.2.177 pulou o artefato unsigned de recuperação; o procedimento exige assinatura offline, validação com binário novo, predecessor e híbrido mais antigo e preflight manual antes de publicar. O runbook não fixa como obter/autenticar o signer offline; custódia efetiva não foi verificada, o limiar para elevar PQ_SIGNING_FIRST_VERSION permanece indefinido e a configuração de secrets/protected refs não foi consultada. Gate A00 PENDENTE. [Relatório](../analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P283)
 
 P283 rastreia a assinatura híbrida de v0.2.177 da preflight de keysets ao readback do draft. Os logs públicos mostram validação pelo binário novo, por v0.2.176 e v0.2.172, além do canário v0.2.176 -> v0.2.177; todos os passos consultados passaram. Custódia offline da recuperação não foi demonstrada e P149 continua aberto porque os instaladores não consomem .sigset. Gate A00 PENDENTE. [Relatório](../analysis/A00-P283-FREENET-HYBRID-SIGSET-SIGNING-AND-COMPATIBILITY-GATE-2026-12-14.md).
