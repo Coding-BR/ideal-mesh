@@ -24,6 +24,10 @@ P314 identifica os comandos e dependências `dev` consultados para FIPS, Freenet
 
 Cargo metadata contém Package IDs, `dep_kinds` e features; `cargo tree` controla workspace, exclusões e seleção. P315 recomenda combinar essas fontes, rejeitar colisões `name@version`, guardar kind por aresta num sidecar e entregar um BOM por root real. Como atlas atual aceita três perfis, o corpus workspace exige entrada separada; a coleta ainda não está implementada nem validada. [P315](../analysis/A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p315-cargo-metadata-workspace-dev-graph-design-2026-12-14.md).
 
+## Pin do Nextest — 14/12/2026 (P316)
+
+As actions CI instalam Nextest sem fixar versão/hash do executável; Freenet também usa action por tag `v2`, e cada pin tem configuração de retries/timeouts própria. P35 precisa trazer o binário exato para cache offline e registrar versão, checksum, config e filtros. A versão usada em runs CI passados não foi determinada; nenhuma suite foi executada. [P316](../analysis/A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md) · [Registro](../changes/a00-p316-nextest-tool-pin-reproducibility-2026-12-14.md).
+
 ## Evidência de egress do host — 14/12/2026 (P309)
 
 Os perfis Firewall `Domain`/`Private`/`Public` têm saída padrão `Allow`; três regras de bloqueio incluem uma regra externa ampla, mas o push GitHub desta sessão também teve sucesso e o caminho não foi explicado. Não há evidência coerente do egress efetivo; host não aceito. Nenhuma regra foi alterada nem sonda de rede/candidato/teste/build foi executado. Matriz N/D e Gate A00 PENDENTE. [P309](../analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p309-p35-windows-firewall-egress-review-2026-12-14.md).

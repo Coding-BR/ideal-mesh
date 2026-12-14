@@ -10,6 +10,10 @@ P314 confirma que P217/P218 não bastam para cache de testes: FIPS tem perfis Ne
 
 Cargo metadata expõe Package IDs, `dep_kinds` e features; `cargo tree` expõe a seleção `--workspace`/`--exclude` e features por invocação. A extensão proposta usa IDs para mapear componentes, preserva a seleção da suite, mantém edge kinds num sidecar e não inventa edge entre roots. O atlas atual aceita exatamente três perfis; o conjunto de roots Freenet exige fluxo próprio. Ainda não há saída produzida nem compatibilidade de schema verificada. [P315](A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
 
+## Adendo P316 — fixação da ferramenta Nextest
+
+Nos dois pins, a CI instala Nextest por action, mas não declara a versão/hash do executável. FIPS fixa a action por SHA; Freenet usa `@v2`. Os perfis `.config/nextest.toml` aplicam retries/timeouts e grupos próprios, portanto o recibo P35 precisa de binário pré-posicionado com versão/SHA, hash da configuração e comando/filtros; não basta o Cargo.lock. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).
+
 ## Adendo P310 — pré-requisitos de build FIPS
 
 A leitura do pin confirma que Linux GNU ativa BlueZ/DBus mesmo com default=[]; o runner CI instala libdbus-1-dev. O build.rs chama Git para versão/dirty. ci-local.sh --build-only inclui sudo nft -c e não impõe offline/locked. O comando candidato a P35 é CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen, após preposicionar toolchain 1.94.1, DBus/pkg-config, cache de dependências normais e dev exigidas pelos exemplos, e metadados Git. Nada foi executado. [P310](A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).

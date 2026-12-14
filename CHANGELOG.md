@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P316 identifica Nextest sem versão/hash fixados nos workflows: FIPS fixa a action, Freenet usa tag `v2`, e ambos têm configurações de retry/timeout próprias. P35 precisa pré-posicionar o binário e registrar config/filtros; versão histórica CI não foi determinada. [Análise](docs/analysis/A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).
 - P315 desenha coleta dev/workspace por Package ID, sidecar de edge kinds e BOM por root real; o atlas atual aceita só três perfis e precisa de fluxo separado. Sem código ou grafo gerado. [Análise](docs/analysis/A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
 - P314 separa perfis de teste FIPS, Freenet e libp2p e encontra um limite do gerador: arestas `normal,build`, pacote único e uma raiz. Nenhum SBOM dev foi produzido; P35 e Gate A00 seguem pendentes. [Análise](docs/analysis/A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md).
 - P313 confirma que P217/P218 excluem dev-dependencies; exemplos e testes P292 precisam de catálogo/cache suplementar, e FIPS 32-bit exige perfil próprio. [Análise](docs/analysis/A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md).

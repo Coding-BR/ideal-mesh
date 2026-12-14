@@ -30,6 +30,10 @@ O cache FIPS deve cobrir dev-dependencies do Nextest e dos exemplos, feature `pr
 
 P315 aponta metadata Cargo como fonte de IDs/edge kinds/features e `cargo tree` como fonte de seleção `--workspace`, `--exclude`, alvo e features. O método mantém a seleção do teste, emite BOM por pacote raiz e preserva kind por aresta num sidecar, sem criar aresta artificial entre membros. O atlas atual exige três perfis, então o corpus workspace precisa de entrada separada. Compatibilidade, colisões de identidade e cobertura ainda precisam ser validadas; nenhum grafo foi coletado. [P315](A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
 
+## Ferramenta Nextest fora do lockfile — P316, 14/12/2026
+
+FIPS fixa o SHA da action de instalação, mas não versão/hash do executável Nextest; Freenet usa a tag `@v2` sem versão explícita do binário. Os dois perfis `.config/nextest.toml` mudam retries, timeout e serialização. Para P35 offline, pré-posicionar Nextest por release e SHA-256 e guardar hash da configuração, do comando/filtros e, em FIPS, do checker de flaky. Nenhuma suite foi executada; host/cache P35 seguem sem aceite. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).
+
 ## Egress do host Windows — P309, 14/12/2026
 
 Os três perfis Windows estão habilitados com saída padrão `Allow`; também existem três regras `codex_sandbox_offline_block_*`, incluindo uma regra ampla de bloqueio externo. Mesmo assim, o push autorizado ao GitHub concluiu nesta sessão. Sem determinar o caminho/escopo, a política efetiva de saída permanece ambígua; `.wslconfig` não existe e isso não prova o modo de rede WSL. Host não aceito, nenhuma regra alterada, nenhum candidato iniciado. [P309](A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [P308](A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md).
