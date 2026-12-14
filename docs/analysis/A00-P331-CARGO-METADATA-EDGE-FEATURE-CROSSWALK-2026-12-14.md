@@ -47,3 +47,7 @@ Os SHA-256 abaixo foram comparados com o checksum correspondente em `Cargo.lock`
 ## Estado
 
 Foram executadas apenas consultas de metadata/tree e leitura estática de manifests/checksums offline e locked. Nenhum build, teste, Nextest, runtime, código ou dependência foi alterado. Snapshot, ADR e arquitetura permanecem sem mudança. P35 e Gate A00 continuam pendentes.
+
+## Rechecagem da feature de time — P332
+
+P332 confirma que o nó metadata `serde_with@3.25.0` resolve `alloc,default,macros,std`, sem `time_0_3`; nenhum package pede `serde_with/time_0_3` e a única declaração de dependente que encaminha `serde-well-known` é a referência fraca em `serde_with/std`. Pela regra Cargo de `?/`, essa declaração não ativa sozinha a dependência opcional. A árvore inversa de `time@0.3.47` também não mostra `serde_with`. Portanto, a origem de `time/serde-well-known` segue sem proveniência demonstrada. [P332](A00-P332-CARGO-TIME-WEAK-FEATURE-SOURCE-RECHECK-2026-12-14.md).

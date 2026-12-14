@@ -89,3 +89,7 @@ P330 fecha a relação downstream dos deltas: `time/serde-well-known` inclui `ti
 ## Crosswalk por aresta — P331
 
 P331 demonstra pedidos metadata de `base64ct/alloc` por `phc/alloc`, `portable-atomic/require-cas` por `portable-atomic-util`, e `serde_json/alloc` por duas versões de `schemars`; esses nós não fazem parte do tree amplo consultado. `bytes`/`futures-core` não têm arestas de entrada correspondentes e `tinystr` só declara `serde_json` como dev-dependency. `wasmtime-environ` continua candidato para `rustc-demangle/std`; a origem de `time/serde-well-known` não foi encontrada. O sidecar ainda não pode tratar as listas de features metadata como features exatas das unidades compiladas. [P331](A00-P331-CARGO-METADATA-EDGE-FEATURE-CROSSWALK-2026-12-14.md).
+
+## Rechecagem da feature de time — P332
+
+O nó metadata de `serde_with` tem `alloc,default,macros,std`, sem `time_0_3`; nenhum package pede `serde_with/time_0_3` e não há declaração direta para `time/serde-well-known`. A única referência de dependente é `time_0_3?/serde-well-known` em `serde_with/std`; segundo a semântica Cargo, `?/` só propaga a feature quando outra coisa já ativou a dependência opcional. Mesmo assim, metadata lista `time/serde-well-known`; a proveniência e o alcance exato da seleção metadata seguem pendentes. [P332](A00-P332-CARGO-TIME-WEAK-FEATURE-SOURCE-RECHECK-2026-12-14.md).
