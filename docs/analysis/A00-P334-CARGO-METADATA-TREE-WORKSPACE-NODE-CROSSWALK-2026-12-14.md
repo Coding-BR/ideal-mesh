@@ -75,3 +75,7 @@ Cargo documenta que o metadata resolve o grafo do workspace, que `--filter-platf
 ## Estado
 
 Somente `cargo metadata`, `cargo tree` e inspeção de saída no pin P321, todos offline/locked; nenhuma compilação, execução de script do candidato, teste, Nextest, benchmark ou runtime. Sem alteração de código, dependências, arquitetura, snapshots ou ADRs. P35 e Gate A00 permanecem pendentes.
+
+## Atualização P335
+
+P335 filtrou as arestas opcionais sem feature ativa e reproduziu exatamente os 534 nós do tree. A conclusão provisória desta nota de que a causa permanecia aberta foi substituída por esse resultado para o conjunto de pacotes. Os deltas de features em nodes compartilhados continuam em análise. [P335](A00-P335-CARGO-METADATA-INACTIVE-OPTIONAL-EDGE-RECONCILIATION-2026-12-14.md).

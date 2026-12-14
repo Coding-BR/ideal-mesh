@@ -101,3 +101,7 @@ O nó metadata `wasmtime-environ` tem `std`, sem `demangle`; a feature `demangle
 ## Crosswalk do conjunto de nós — P334
 
 P334 confirma 571 nós metadata contra 534 no tree Linux; 37 chaves aparecem apenas no metadata e têm entradas por arestas `normal`, sem explicação por `build`/`dev` ou por predicate de target inativo. O metadata lista 19 membros padrão, enquanto o tree P292 exclui um root; retirar a exclusão não muda as 534 chaves. A seleção de roots, portanto, não explica sozinha o delta. A causa dos nós e dos features correspondentes segue aberta; não classificar como bug do Cargo. [P334](A00-P334-CARGO-METADATA-TREE-WORKSPACE-NODE-CROSSWALK-2026-12-14.md).
+
+## Arestas opcionais inativas — P335
+
+P335 filtra o grafo metadata pelo estado das features e das declarações opcionais. A caminhada a partir dos 18 roots P292/Linux reproduz o conjunto do tree: 534 nós, sem extras ou ausências. Isso resolve a divergência de package set reportada em P326/P334. Os deltas de features agregadas em pacotes compartilhados, incluindo `time/serde-well-known` e `rustc-demangle/std`, continuam sem origem por aresta demonstrada; as features metadata não são tratadas como unidade de compilação. [P335](A00-P335-CARGO-METADATA-INACTIVE-OPTIONAL-EDGE-RECONCILIATION-2026-12-14.md).
