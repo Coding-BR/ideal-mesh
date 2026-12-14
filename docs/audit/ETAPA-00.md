@@ -923,3 +923,7 @@ P322 avaliou as condições `target` do perfil Freenet P292 contra os cfgs de ru
 ## Atualização do estado — 14/12/2026 (P323)
 
 P323 rastreou as duas condições ativas de `serde_with` em `freenet-stdlib@0.1.40` e `@0.12.2` aos manifests publicados: cada pacote tem uma declaração global sem features padrão e com `macros`/`alloc`, além da declaração Unix/Windows com features padrão. Como os registros diferem, a recomendação para o sidecar é manter proveniência por declaração e derivar a aresta par+kind se ao menos uma estiver ativa. P322 conta 1.686 arestas e 1.688 declarações ativas. A evidência não inclui o archive `.crate`; P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P323-SERDE-WITH-OVERLAPPING-DECLARATION-PROVENANCE-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P324)
+
+P324 verificou no metadata Linux P321 que 1.856 relações resolvidas têm chaves distintas por Package ID/kind/target. A associação às declarações pede mais: duas relações usam nomes de alvo Rust diferentes do pacote Cargo, e 14 têm mais de uma declaração candidata até considerar `req`. O futuro sidecar deve guardar IDs opacos e todas as declarações; o crosswalk precisa de matching de versão compatível com Cargo, um Package ID de destino por declaração selecionada e erro fechado em destino ausente/ambíguo. Várias declarações do mesmo destino permanecem no sidecar. Nenhum parser ou mudança de código foi implementado; Gate A00 segue pendente. [Relatório](../analysis/A00-P324-CARGO-DECLARATION-TO-RESOLVED-EDGE-CROSSWALK-2026-12-14.md).

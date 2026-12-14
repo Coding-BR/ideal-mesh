@@ -56,3 +56,7 @@ Esta análise não prova que cada saída CycloneDX proposta valida na versão de
 ## Proveniência sobreposta — P323
 
 P323 encontrou nos dois manifests `freenet-stdlib` declarações globais e Unix/Windows de `serde_with` com configurações de features diferentes. O sidecar deve preservar um registro por declaração, incluindo predicate e pedido de features; a presença da aresta par+kind é a projeção de pelo menos uma declaração ativa. O total de declarações ativas não deve ser confundido com o total de arestas. [P323](A00-P323-SERDE-WITH-OVERLAPPING-DECLARATION-PROVENANCE-2026-12-14.md).
+
+## Crosswalk de declarações — P324
+
+P324 mediu 1.856 linhas `dep_kinds` no `resolve` Linux; a chave por Package IDs + kind + target é única. Para ligar cada linha à declaração e preservar `req`/features, a chave de nome falha em dois aliases e pacote/source/kind/target ainda deixa 14 candidatos múltiplos. O crosswalk deve aplicar requisitos Cargo-compatible, exigir um único Package ID por declaração e falhar fechado se o destino for ausente/ambíguo; várias declarações do mesmo destino/kind/target ficam preservadas. [P324](A00-P324-CARGO-DECLARATION-TO-RESOLVED-EDGE-CROSSWALK-2026-12-14.md).
