@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P271 rastreia recusas de `msg1` pelo bucket estabelecido comum ao nó: heartbeats usam outro caminho e podem manter liveness, enquanto a mensagem não chega à máquina de rekey. O bucket de estranhos é separado; overrides restritivos são válidos, sem falha permanente ou exploração demonstrada. Risco operacional condicional; sem execução, nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md).
+
 P270 qualifica P269: heartbeats periódicos de ambos os peers renovam liveness sem tráfego de aplicação quando entregues bidirecionalmente; o envio é independente, sem eco. Um teste-fonte cobre 40 s de par idle, não combina falhas repetidas de rekey e heartbeats ativos. Possibilidade estática, sem execução; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P270-FIPS-PERIODIC-HEARTBEAT-REKEY-LIVENESS-2026-12-14.md).
 
 P269 qualifica P268 no FIPS `master`: retries podem ocorrer até que o timeout de silêncio configurado vença; então um `Init` atual pode adiar reap por até 30 s e um tick. Frames autenticados renovam liveness; timeout default é 30 s, com valor maior presente em teste-fonte. Interação real não medida. Nenhuma nota ou seleção muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P269-FIPS-REKEY-LIVENESS-SHELL-REAP-2026-12-14.md).

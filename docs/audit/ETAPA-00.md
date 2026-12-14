@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P271)
+
+P271 rastreia a admissão inbound do `msg1`: as classes estranho/estabelecido usam buckets separados, mas o bucket estabelecido é comum aos links do nó e, esgotado, recusa antes do core de rekey. Heartbeats seguem por caminho separado e podem manter liveness. Default derivado 128/6,4 s⁻¹; overrides menores positivos são aceitos. Risco condicional de atraso, sem exploração ou falha persistente demonstrada; lacuna de teste integrado permanece. Gate A00 PENDENTE. [Relatório](analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P270)
 
 P270 qualifica P269: heartbeats periódicos default (10 s) são tráfego autenticado de liveness mesmo sem aplicação; cada peer envia o próprio, sem eco. Um teste-fonte simula par idle além do timeout; outro rekey-silent deixa o par remoto sem tick. Nenhum cobre retries falhos com heartbeats recíprocos. Essa interação é possível no shell, mas não foi executada ou medida. Gate A00 PENDENTE. [Relatório](../analysis/A00-P270-FIPS-PERIODIC-HEARTBEAT-REKEY-LIVENESS-2026-12-14.md).
