@@ -4,7 +4,11 @@ Data: 11/12/2026.
 
 ## Crosswalk source/archive dos build scripts Freenet — P347, 14/12/2026
 
-P347 fecha 55/55 entrypoints de dependências do Freenet `.177`: 51 em P233 (49 byte a byte, dois normalizados) e quatro fora do índice (object/redb exatos; serde/serde_core normalizados). O `build.rs` raiz consulta Git e admite overrides para hash, estado dirty e versão mínima compatível; `SOURCE_DATE_EPOCH` controla o timestamp e, ausente, usa o relógio atual. Registre/fixe esses valores, wrappers e `ISLE_SOURCE_DIR`; mantenha `FREENET_REGEN_FLATBUFFERS` ausente no padrão e controle `JEMALLOC_*`. Diferenças agregadas de outros membros e P35 seguem pendentes; ver [P347](A00-P347-FREENET-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md).
+P347 fecha 55/55 entrypoints de dependências do Freenet `.177`: 51 em P233 (49 byte a byte, dois normalizados) e quatro fora do índice (object/redb exatos; serde/serde_core normalizados). O `build.rs` raiz consulta Git e admite overrides para hash, estado dirty e versão mínima compatível; `SOURCE_DATE_EPOCH` controla o timestamp e, ausente, usa o relógio atual. Registre/fixe esses valores, wrappers e `ISLE_SOURCE_DIR`; mantenha `FREENET_REGEN_FLATBUFFERS` ausente no padrão e controle `JEMALLOC_*`. P234 resolve as diferenças submodule de lzma, jemalloc e zstd; P235/P242 deixam a origem dos 106 arquivos `pregenerated/` de `ring` sem prova. Ver [P347](A00-P347-FREENET-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md) e [P348](A00-P348-FREENET-NATIVE-ARCHIVE-FOLLOWUP-2026-12-14.md).
+
+## Rebaseline de membros nativos Freenet — P348, 14/12/2026
+
+P234 reproduz integralmente os archives de `lzma-sys`, `tikv-jemalloc-sys` e `zstd-sys` após carregar seus submódulos fixados. `ring@0.17.14` conserva 106 membros `pregenerated/` sem reprodução no commit limpo; P242 encontra a rotina `RING_PREGENERATE_ASM=1` e cronologia compatível, mas não um recibo da publicação. P35 deve guardar o checksum exato do `.crate` e declarar se exige também reprodução source/archive completa. [P348](A00-P348-FREENET-NATIVE-ARCHIVE-FOLLOWUP-2026-12-14.md).
 
 ## Crosswalk source/archive dos build scripts — P346, 14/12/2026
 
