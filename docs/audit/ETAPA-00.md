@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P275)
+
+P275 confirma que o default INFO oculta os logs DEBUG de recusa/abandono do rekey. RUST_LOG pode habilitar os targets específicos, mas a recusa escreve o endereço de origem em cada evento. Sem medição de deployment, taxa/retention ou contador agregado. Gate A00 PENDENTE. [Relatório](../analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P274)
 
 P274 confirma que o iniciador de rekey de link FMP registra abandono sem resposta em DEBUG, sem contador dedicado em `HandshakeStats`/`show_metrics`. O contador `session.rekey_unanswered` acompanha outro protocolo, FSP. Fixture-fonte valida resends e prazo, não a visibilidade da métrica. Gate A00 PENDENTE. [Relatório](../analysis/A00-P274-FIPS-FMP-REKEY-INITIATOR-OBSERVABILITY-2026-12-14.md).

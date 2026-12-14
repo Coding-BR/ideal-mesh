@@ -3,6 +3,7 @@
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+- docs/analysis/A00-P275-FIPS-DEBUG-LOG-DEFAULT-FILTER-RECHECK-2026-12-14.md: o filtro default INFO suprime os eventos DEBUG de recusa/abandono; RUST_LOG pode habilitar os targets específicos, mas a recusa inclui endereço por pacote.
 - `docs/Ideal_Mesh_Documento_Final_v0.9.pdf`: documento integral com adendo normativo inicial.
 - `docs/SPEC-v0.9.md`: regra atual, prevalece sobre o texto histórico.
 - `AGENTS.md` e `SECURITY.md`: instruções obrigatórias para IA.
