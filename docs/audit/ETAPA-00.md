@@ -1040,3 +1040,7 @@ O run 48765916100 no upstream SHA `7105dc9` usa imagens Cargo/Rust 1.89: ambas c
 ## Features Rustls no caminho WebRTC native — 14/12/2026 (P353)
 
 No SHA `7105dc9`, o teste native ativa o transporte TLS libp2p e WebRTC. `libp2p-tls` ativa `aws-lc-rs`; o DTLS de `webrtc` 0.17.2 ativa `ring`; o lock resolve ambos para Rustls 0.23.46. Essa união explica o panic automático de provider observado em WebRTC Direct, mas a causa e a eventual correção ainda exigem grafo de features e revisão de seleção de backend. Não desativar provider por inferência; P40 registra a rota AWS-LC. P35, P292-LIB-03 e Gate A00 seguem pendentes. [P353](../analysis/A00-P353-RUST-LIBP2P-WEBRTC-RUSTLS-PROVIDER-FEATURE-RECONCILIATION-2026-12-14.md) · [Registro](../changes/a00-p353-rust-libp2p-webrtc-rustls-provider-feature-reconciliation-2026-12-14.md).
+
+## Direção das três falhas QUIC v1 — 14/12/2026 (P354)
+
+O gerador P352 define o primeiro ID como dialer. As três falhas QUIC ocorreram com native iniciando contra Python, JVM e C; cada par correspondente passou quando o peer externo iniciou e native escutou. O run delimita assim a assimetria observada, mas os logs paralelos não atribuem uma causa por par nem indicam qual extremidade a provoca. P352 é outro SHA upstream e não satisfaz P35. [P354](../analysis/A00-P354-RUST-LIBP2P-QUIC-INTEROP-DIRECTIONAL-RESULTS-2026-12-14.md) · [Registro](../changes/a00-p354-rust-libp2p-quic-interop-directional-results-2026-12-14.md).

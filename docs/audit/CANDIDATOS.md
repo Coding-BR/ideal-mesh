@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P354): as três falhas QUIC v1 do native em P352 ocorreram quando `native-rust-libp2p-head` era o dialer; Python, JVM e C tiveram sucesso como dialers contra o native. A assimetria delimita o próximo diagnóstico, mas não identifica qual extremidade causou a falha nem valida o SHA candidato. [P354](../analysis/A00-P354-RUST-LIBP2P-QUIC-INTEROP-DIRECTIONAL-RESULTS-2026-12-14.md).
+
 Atualização de 14/12/2026 (P353): o panic de `CryptoProvider` nos casos WebRTC Direct do P352 coincide com `ring` ativado pelo DTLS webrtc-rs e `aws-lc-rs` por `libp2p-tls`; o lock mostra ambos no Rustls 0.23. A causa é explicação estática forte, ainda sem feature-tree reproduzida ou correção validada. A escolha de provider depende de revisão cripto/FIPS. [P353](../analysis/A00-P353-RUST-LIBP2P-WEBRTC-RUSTLS-PROVIDER-FEATURE-RECONCILIATION-2026-12-14.md).
 
 Atualização de 14/12/2026 (P352): no `master` upstream SHA `7105dc9`, os builders Edition 2024 passaram; o job Chromium registrou 10/10 sucessos. Native registrou 22/25 pares QUIC v1 bem-sucedidos e falhou 23/23 WebRTC Direct, com panic de provider Rustls; três pares QUIC falharam sem causa atribuída. Esse SHA não é o candidato v0.57.1 e não satisfaz P35. [P352](../analysis/A00-P352-RUST-LIBP2P-POST-CANDIDATE-INTEROP-RESULTS-2026-12-14.md).

@@ -42,4 +42,4 @@ Próximas questões técnicas: rastrear o provider Rustls habilitado e sua inici
 
 Revisão de arquivos e logs existentes, sem reprodução local. Os resultados refletem outro commit do upstream, um plano de testes obtido por referência móvel e o ambiente CI público; não são nota, aprovação, benchmark, auditoria independente ou prova de isolamento. Sem mudança de arquitetura, código ou dependências do Ideal Mesh.
 
-A reconciliação estática das features que explicam o panic Rustls em WebRTC Direct está no [P353](A00-P353-RUST-LIBP2P-WEBRTC-RUSTLS-PROVIDER-FEATURE-RECONCILIATION-2026-12-14.md); a seleção de backend continua pendente de revisão.
+A reconciliação estática das features que explicam o panic Rustls em WebRTC Direct está no [P353](A00-P353-RUST-LIBP2P-WEBRTC-RUSTLS-PROVIDER-FEATURE-RECONCILIATION-2026-12-14.md); a seleção de backend continua pendente de revisão. A direção das três falhas QUIC foi delimitada no [P354](A00-P354-RUST-LIBP2P-QUIC-INTEROP-DIRECTIONAL-RESULTS-2026-12-14.md): falham com native como dialer e passam no sentido inverso, sem causa isolada.
