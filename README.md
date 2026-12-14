@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md: confirma que o workspace atual só contém a ferramenta de governança; validação de aplicação de P292-FRE-03 depende da decisão A00 e de implementação futura.
 - docs/analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md: confirma testes upstream de precedência e worker com sink loopback; caminho release integrado, política de egress, TOML inválido e decisão sobre default continuam pendentes.
 - docs/analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md: mapeia testes simulados GET/churn no pin v0.2.177 e confirma 332 testes na seleção Simulation da CI; o GET de alta churn é nightly diagnóstico, sem limiar mínimo.
 - docs/analysis/A00-P301-FREENET-V02177-CONTRACT-STATE-READ-ACCESS-RECHECK-2026-12-14.md: revalida no pin Freenet v0.2.177 que estado compartilhado é público e refina P292-FRE-03 para exigir cifra de aplicação e marcador sintético sem exposição em claro.

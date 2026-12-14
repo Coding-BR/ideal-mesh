@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P304 confirma que o workspace próprio ainda contém apenas a ferramenta de governança, sem daemon, cliente Freenet, contratos de aplicação ou cifra. Os critérios integrados de P292-FRE-03 ficam condicionados à decisão Gate A00/ADR e à futura implementação; nenhum candidato foi selecionado. [Análise](docs/analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md).
 - P303 confirma no SHA fixado testes CI de precedência da configuração e exportação OTLP para sink loopback, mas o teste de produção só verifica a decisão de supressão. Egress, integração do binário release, TOML compartilhado inválido, deployment do collector e decisão do default permanecem pendentes. [Análise](docs/analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md).
 - P302 confirma cobertura simulada de multi-peer, partição/heal e recuperação de estado no pin Freenet v0.2.177; a CI Simulation passou 332 testes. O GET sob churn severo é nightly diagnóstico e não aplica limiar de sucesso. P292-FRE-03 exige critério de aplicação/SLO e readback pós-rejoin. [Análise](docs/analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md).
 - P301 revalida no Freenet v0.2.177 que o estado compartilhado continua público e sem ACL por contrato nos caminhos consultados; P292-FRE-03 passa a exigir marcador sintético ausente em claro no armazenamento, replicação, logs e telemetria para payload privado. Sem teste, build ou adoção. [Análise](docs/analysis/A00-P301-FREENET-V02177-CONTRACT-STATE-READ-ACCESS-RECHECK-2026-12-14.md).

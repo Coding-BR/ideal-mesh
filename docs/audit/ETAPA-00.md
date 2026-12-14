@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Fronteira do runtime Ideal Mesh — 14/12/2026 (P304)
+
+O workspace atual contém apenas `mesh-architecture`, ferramenta de governança Rust; os 21 nós do snapshot v0.9 seguem `planned`. Não há daemon, cliente Freenet, contrato de aplicação ou cifra próprios para executar P292-FRE-03. Seus critérios integrados ficam condicionados à conclusão do Gate A00, ADR de seleção e implementação futura; não são lacuna de testes de um app já existente. Sem mudança de arquitetura, nota ou seleção. Nenhum teste/build executado; matriz N/D e Gate A00 PENDENTE. [P304](../analysis/A00-P304-IDEAL-MESH-RUNTIME-BOUNDARY-2026-12-14.md) · [Registro de mudança](../changes/a00-p304-ideal-mesh-runtime-boundary-2026-12-14.md).
+
 ## Telemetria e egress no Freenet v0.2.177 — 14/12/2026 (P303)
 
 P303 confirma na CI do SHA pinado testes de precedência da configuração e do worker OTLP contra sink HTTP loopback. `prod_release_binary_emits_telemetry` verifica apenas a decisão de não suprimir, sem executar exportação pelo caminho de produção. Não há evidência de egress restrito, sink integrado no binário release ou deployment do collector; TOML compartilhado inválido permanece limite conhecido. O default central segue `true` e exige decisão contra G1; probes continuam separadas. Nenhum teste/build/tráfego foi iniciado localmente; matriz N/D e Gate A00 PENDENTE. [P303](../analysis/A00-P303-FREENET-TELEMETRY-EGRESS-TEST-COVERAGE-2026-12-14.md).
