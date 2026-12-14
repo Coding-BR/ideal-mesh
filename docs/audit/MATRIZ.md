@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P290 revalida o FIPS `master`: narrowing em `ReplayWindow` continua no head consultado, sem teste ARM32 para o alias acima de `2^32`; CI armv7 executa Clippy da biblioteca. Sem execução local, mudança de nota ou adoção; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).
+
 P287 confirma que o PowerShell servido tem, após normalização, o mesmo Git blob do source e mirror atuais; Authenticode está no caminho de instalação, mas o `.sigset` não é consumido. P149 segue aberto; nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).
 
 P286 confirma que `core/main` configura a geração de `.sshsig`, mas `v0.2.177` e o endpoint vivo ainda não a servem/consomem. O script servido prossegue sem verificação quando OpenSSL 3 falta; o source atual continua permissivo se não existe verificador SSH. P149 permanece aberto. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).

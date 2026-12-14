@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P290 revalida no FIPS `master` o narrowing da replay window ARM32 e a ausência de teste para o alias acima de `2^32`; o CI do SHA passou, mas o job armv7 só roda Clippy. Sem execução local, mudança de nota ou adoção. [Análise](docs/analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).
 - P289 confirma por árvore local e API pública que `Coding-BR/ideal-mesh` não tem licença detectada. Registra opções e escopo de decisão, sem adicionar termos ou escolher titular. [Análise](docs/analysis/A00-P289-PUBLIC-REPO-LICENSING-DECISION-2026-12-14.md).
 - P288 transforma P149 em oito critérios verificáveis para política, autenticação por plataforma, testes, publicação, compatibilidade, paridade de deploy e revisão. As lacunas continuam abertas; nenhum teste/build/instalador foi executado e a matriz de pontuação não muda. [Critérios e estados](docs/analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md).
 - P287 confirma por GET e Git blob que `freenet.org/install.ps1` coincide com source e mirror atuais; o caminho servido usa Authenticode, mas não `.sigset`. P149 segue aberto. Sem instalação ou testes locais. [Relatório](docs/analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).

@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rechecagem ARM32 anti-replay — 14/12/2026 (P290)
+
+No FIPS `master` `10c95bf451af0ee4115f55a8a126242eec0b91aa`, o narrowing de counters antes da comparação continua no source e falta um teste da sequência acima de `2^32`. O CI desse SHA passou; o job armv7 executou Clippy da biblioteca, sem teste de replay em runtime. P205/P211 permanecem pertinentes; sem alteração de nota, matriz ou adoção. Gate A00 PENDENTE. [P290](../analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md).
+
 ## Licença do repositório público — 14/12/2026 (P289)
 
 A API do GitHub e a árvore local confirmam que `Coding-BR/ideal-mesh` segue público sem licença detectada. P289 prepara opções e perguntas de titularidade/escopo, sem decidir ou adicionar termos. Antes de aceitar contribuições externas ou anunciar reutilização, o titular precisa definir licença do código, documentos/artefatos e contribuições. Isso não altera a seleção técnica: matriz N/D e Gate A00 PENDENTE. [P289](../analysis/A00-P289-PUBLIC-REPO-LICENSING-DECISION-2026-12-14.md).

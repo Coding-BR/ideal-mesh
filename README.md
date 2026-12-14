@@ -1,8 +1,11 @@
 # Ideal Mesh — kit único v0.9 | Rust nativo
 
+
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+
+- docs/analysis/A00-P290-FIPS-ARM32-REPLAY-CURRENT-CI-RECHECK-2026-12-14.md: revalida o narrowing da replay window no FIPS `master`; CI passou, mas ARMv7 só roda Clippy. Sem teste runtime 32-bit, mudança de nota ou adoção.
 - docs/analysis/A00-P289-PUBLIC-REPO-LICENSING-DECISION-2026-12-14.md: verifica que o repositório público segue sem licença detectada e compara opções sem selecionar termos em nome do titular.
 - docs/analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md: oito critérios observáveis para fechar P149; Unix, Windows, release, compatibilidade e deploy seguem com pendências explícitas.
 - docs/analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md: o install.ps1 servido coincide com o source e mirror atuais; Authenticode está presente, mas .sigset híbrido segue fora do bootstrap. P149 aberto.
