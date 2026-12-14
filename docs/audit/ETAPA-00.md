@@ -911,3 +911,7 @@ P224 consulta os 18 pins restantes de P222: os SHA-256 conferem em 18/18; 44/45 
 ## Atualização do estado — 14/12/2026 (P320)
 
 P320 cruza a árvore combinada Freenet P292 com `cargo metadata` filtrado para host Windows e Linux. Todos os 1.690 pares source→dependency→kind correspondem; 6 arestas existem só no host, 70 só no alvo e 1.614 em ambos. Há 31 pares selecionados com mais de uma declaração metadata e 16 grupos par+kind da árvore com múltiplos predicates `target` (23 no metadata host+Linux inteiro), então a associação do kind não basta para gerar sidecar de alvo sem cfg ativa. Próxima evidência: repetir em Linux nativo e fechar host=alvo; nenhum build/teste ou collector foi executado. P35 e Gate A00 permanecem PENDENTES. [Relatório](../analysis/A00-P320-CARGO-TREE-METADATA-EDGE-KIND-RECONCILIATION-2026-12-14.md).
+
+## Atualização do estado — 14/12/2026 (P321)
+
+P321 repetiu a seleção Cargo P292 em container Linux host=alvo, Docker Desktop/WSL2, sem rede e com checkout/cache read-only. Metadata host e alvo são byte-identical; 1.686 arestas tipadas e 534 nós do tree reconciliam sem falta. Contra Windows→Linux: seis arestas/três nós Windows-only e duas arestas de build Linux-only; os 534 nós comuns mantêm features. Container WSL2 não é host P35 aceito; predicates `target`, execução Nextest e validação nativa continuam pendentes. Gate A00 permanece PENDENTE. [Relatório](../analysis/A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).

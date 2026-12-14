@@ -51,3 +51,7 @@ A próxima coleta P35 deve repetir a seleção num host Linux nativo com Cargo 1
 ## Arquitetura e verificações
 
 Sem mudança de arquitetura, dependência, seleção, ADR ou snapshot. `cargo tree` e `cargo metadata` foram executados offline/locked somente para leitura; não houve build, teste, benchmark, script do candidato ou execução upstream. A verificação documental desta mudança será `git diff --check`.
+
+## Adendo P321 — container Linux host=alvo sob WSL2
+
+P321 repetiu o tree P292 no host Cargo `x86_64-unknown-linux-gnu` dentro de Docker Desktop/WSL2, com rede desativada e checkout/cache read-only. A árvore caiu de 537 para 534 nós e de 1.690 para 1.686 arestas tipadas: seis arestas/três nós só apareciam no tree Windows; duas arestas de build Linux só aparecem no tree Linux. Os 534 nós comuns mantiveram as features. Este container não satisfaz por si só o host P35; os 16 grupos par+kind com vários predicates `target` também permanecem. [P321](A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).

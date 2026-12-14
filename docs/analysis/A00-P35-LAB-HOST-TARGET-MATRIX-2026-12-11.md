@@ -42,6 +42,10 @@ No FIPS `v0.5.3` com Cargo 1.94.1, `normal,build,dev` produziu 326 chaves `name@
 
 No Freenet .177, Cargo 1.95.0 e seleção P292, a comparação da árvore combinada contra metadata host Windows + alvo Linux encontrou todas as 1.690 arestas par+kind; nenhuma colisão ou aresta sem correspondência. Seis são somente host, 70 somente Linux e 1.614 comuns. Isso reduz a lacuna de mapeamento, mas 31 pares selecionados ainda têm declarações metadata múltiplas e 16 grupos par+kind da árvore têm condições `target` distintas (23 no metadata host+Linux inteiro). A matriz P35 continua sem host aceito: falta a repetição nativa Linux e avaliar quais condições target estão ativas no perfil para excluir as demais do sidecar. Sem build/teste ou grafo gerado para o Ideal Mesh. [P320](A00-P320-CARGO-TREE-METADATA-EDGE-KIND-RECONCILIATION-2026-12-14.md).
 
+## Cargo host=alvo Linux em container — P321, 14/12/2026
+
+A seleção Freenet P292 foi repetida em container Linux x86_64/Rust 1.95.0 sob Docker Desktop/WSL2, com rede desativada e checkout/cache read-only. Metadata `host-tuple` e alvo Linux foram byte-identical, e as 1.686 arestas tipadas do tree tiveram match. Comparada à árvore Windows→Linux, houve 6 arestas/3 nós só no Windows e 2 arestas de build só no Linux; os 534 nós comuns mantiveram features. Serve como evidência isolada host=alvo; não aceita o host P35 físico/VM, não executa Nextest e não fecha os predicates `target`. [P321](A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
+
 ## Ferramenta Nextest fora do lockfile — P316, 14/12/2026
 
 FIPS fixa o SHA da action de instalação, mas não versão/hash do executável Nextest; Freenet usa a tag `@v2` sem versão explícita do binário. Os dois perfis `.config/nextest.toml` mudam retries, timeout e serialização. Para P35 offline, pré-posicionar Nextest por release e SHA-256 e guardar hash da configuração, do comando/filtros e, em FIPS, do checker de flaky. Nenhuma suite foi executada; host/cache P35 seguem sem aceite. [P316](A00-P316-NEXTEST-TOOL-PIN-REPRODUCIBILITY-2026-12-14.md).

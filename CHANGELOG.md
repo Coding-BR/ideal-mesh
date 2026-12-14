@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P321 repete o tree Freenet P292 em container Linux host=alvo: remove 6 arestas/3 nós Windows-only, adiciona 2 arestas de build Linux e mantém features iguais nos 534 nós compartilhados. P35 segue pendente. [Análise](docs/analysis/A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
 - P320 cruza as 1.690 arestas tipadas Freenet P292 com metadata host+Linux sem arestas/kinds ausentes; 6 são host-only, 70 Linux-only, 1.614 comuns. 16 grupos par+kind selecionados têm vários predicates `target` (23 no metadata host+Linux inteiro); cfg e Linux nativo seguem pendentes. Sem build/teste.
 - P319 valida com Cargo 1.94.1/1.95.0 nos pins que a união de árvores `normal,build`+`dev` deixa 20 pacotes fora no FIPS e 52 no Freenet, além de features unificadas; corrige P315, sem executar build/teste. [Análise](docs/analysis/A00-P319-CARGO-TREE-EDGE-KIND-UNION-RECHECK-2026-12-14.md).
 - P318 descobre que o gerador não registra features resolvidas por pacote nem repassa a seleção P292 ao metadata; define os dados adicionais de seleção/features/kinds para a extensão workspace, sem mexer no código nem gerar SBOM dev. [Análise](docs/analysis/A00-P318-SBOM-WORKSPACE-FEATURE-PROVENANCE-GAP-2026-12-14.md).

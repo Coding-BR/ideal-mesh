@@ -35,6 +35,10 @@ O sidecar recomendado é JSON determinístico, com versão de schema, commit ups
 
 No pin Freenet P292 em host Windows→alvo Linux, P320 associou todas as 1.690 arestas par+kind da árvore combinada à união de metadata filtrado para `host-tuple` e Linux; zero ausentes, colisões ou pares sem correspondência. Foram 6 host-only, 70 Linux-only e 1.614 comuns. Isso valida o cruzamento por kind para a seleção observada, não a aplicação de todo `dep_kinds[].target`: 31 pares selecionados têm declarações múltiplas; 16 grupos par+kind da árvore preservam múltiplas condições (23 no metadata host+Linux inteiro). Resolver cfg e repetir host=alvo Linux seguem critérios para o sidecar/P35. [P320](A00-P320-CARGO-TREE-METADATA-EDGE-KIND-RECONCILIATION-2026-12-14.md).
 
+## Rechecagem P321 em container Linux
+
+P321 mostra que a mesma seleção P292 sob host Cargo Linux/target Linux retorna metadata idêntico para `host-tuple` e alvo explícito, e concilia 1.686 arestas tipadas sem nó/aresta ausente. A árvore remove seis arestas e três nós exclusivos do host Windows e acrescenta duas arestas de build Linux; features permanecem iguais nos 534 nós comuns. A comparação é útil para cobertura e host=alvo, mas Docker Desktop/WSL2 não foi aceito como laboratório P35, e predicates `target` múltiplos ainda precisam de resolução. [P321](A00-P321-CARGO-LINUX-CONTAINER-HOST-TARGET-RECONCILIATION-2026-12-14.md).
+
 ### Perfil Freenet usado como referência
 
 O comando CI P292 executa Nextest no workspace, exclui `freenet-ping-types`, desativa defaults e seleciona `trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network`, com filtros de testes/binários. Depois executa parte da suite test-network em série com a mesma seleção de workspace/features. Portanto, o primeiro catálogo deve ter uma identidade explícita para essa seleção; o build default anterior é outro perfil. [P292 e CI pinada](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md) · [P314 — cobertura atual](A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md).
