@@ -58,3 +58,8 @@ P336 fecha a questão de nomenclatura/escopo para não tratar metadata como font
 ## Estado
 
 Somente `cargo metadata`/`cargo tree` offline e locked, leitura estática do manifest, do código do gerador e das interfaces Cargo. Nenhum build, teste, Nextest, benchmark, runtime, código ou dependência foi alterado. Nenhum snapshot ou ADR mudou. P35 e Gate A00 permanecem pendentes.
+
+
+## Adendo P337 — evidência do unit graph
+
+P337 executa duas vezes cargo test com unit graph no perfil de teste P292, em Cargo nightly, e as emissões coincidem byte a byte: 796 unidades, 534 packages e 16 packages com variantes de features por unidade. A união por package coincide com cargo tree. O flag não compila nada; o JSON representa o plano de unidades dessa invocação. A seleção não equivale ao Nextest do workflow, que usa filtros e uma etapa serial separada. O schema permanece instável/nightly e o resultado não afirma que unidades foram compiladas ou executadas. [Relatório P337](A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md).

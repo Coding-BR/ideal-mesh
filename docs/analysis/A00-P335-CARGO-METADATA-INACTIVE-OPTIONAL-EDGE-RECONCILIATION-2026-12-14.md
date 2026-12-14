@@ -51,3 +51,8 @@ Somente metadata/tree offline/locked, leitura de manifests e processamento está
 ## Adendo P336 — limites da lista de features
 
 P336 reproduz o delta de features e encontra um limite de contrato no próprio `cargo metadata`: o RFC 2957 mantém `resolve.nodes[].features` no resolver original, sem seleção equivalente a P292 para workspace/kinds/host-target. P335 continua explicando somente o conjunto de nós; a observação metadata não é convertida em features exatas do tree ou das unidades compiladas. [P336](A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).
+
+
+## Adendo P337 — limite do unit graph
+
+P337 confirma que Cargo pode emitir um plano de 796 unidades sem compilação e que a agregação das suas features coincide com cargo tree para P292/Linux. Isso qualifica o uso futuro de unit graph: ele descreve uma invocação planejada, não evidência de build/teste ocorrido, nem a execução exata com filtros do Nextest. [P337](A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md).

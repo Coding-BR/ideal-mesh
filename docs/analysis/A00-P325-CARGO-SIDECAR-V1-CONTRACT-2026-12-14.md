@@ -116,3 +116,8 @@ P325 define uma proposta de contrato, não decisão normativa, implementação, 
 ## Adendo P336 — semântica de features
 
 P336 substitui a sugestão de `resolved_features` do exemplo P325 por `feature_observations` com ferramenta e escopo explícitos. `cargo metadata` e `cargo tree` continuam registros distintos; nenhum dos dois é chamado de vetor exato de unidade compilada neste contrato. [P336](A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).
+
+
+## Adendo P337 — observação por unidade
+
+P337 emite o unit graph sob a seleção Cargo de teste P292 sem compilar. A união das features por Package ID coincide com cargo tree, mas 16 packages têm mais de um vetor entre unidades. Se essa fonte entrar no sidecar, preservar registros por unidade e nomeá-la cargo_unit_graph, com versão/hash da ferramenta, invocação, alvo, schema e hash do arquivo. É um plano Cargo, não prova de compilação ou execução Nextest. O workflow Nextest também aplica filtros que o comando de coleta não reproduziu. [P337](A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md).
