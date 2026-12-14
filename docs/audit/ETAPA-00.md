@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P274)
+
+P274 confirma que o iniciador de rekey de link FMP registra abandono sem resposta em DEBUG, sem contador dedicado em `HandshakeStats`/`show_metrics`. O contador `session.rekey_unanswered` acompanha outro protocolo, FSP. Fixture-fonte valida resends e prazo, não a visibilidade da métrica. Gate A00 PENDENTE. [Relatório](../analysis/A00-P274-FIPS-FMP-REKEY-INITIATOR-OBSERVABILITY-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P273)
 
 P273 encontra sinal por motivo (`rate_limit`/`pending_limit`) no log DEBUG, mas o ramo não incrementa `HandshakeStats` nem `show_metrics` apresenta contador do limiter. Em paralelo, heartbeat pode renovar liveness; monitoramento por snapshot pode não apontar a recusa local. Filtros, retenção e sinais indiretos não foram auditados. Gate A00 PENDENTE. [Relatório](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md).

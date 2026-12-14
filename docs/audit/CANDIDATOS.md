@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P274): timeout do rekey de link FMP gera log DEBUG no iniciador, sem contador `show_metrics`; `session.rekey_unanswered` é específico de FSP. [P274](../analysis/A00-P274-FIPS-FMP-REKEY-INITIATOR-OBSERVABILITY-2026-12-14.md).
+
 Atualização de 14/12/2026 (P273): o limiter de `msg1` diferencia `rate_limit`/`pending_limit` somente em evento DEBUG; o ramo não atualiza `HandshakeStats` e `show_metrics` não traz contador dedicado. Heartbeat ainda pode renovar liveness. [P273](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md).
 
 Atualização de 14/12/2026 (P272): o teto de handshakes pendentes FIPS é compartilhado entre as classes, embora os buckets de taxa sejam separados. Vagas ocupadas podem recusar temporariamente `msg1` de rekey; default de 1.000, alcance não medido. [P272](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md).

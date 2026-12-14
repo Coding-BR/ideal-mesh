@@ -130,6 +130,7 @@
 - [P271 — admissão de rekey e heartbeat](../analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md): um bucket estabelecido comum ao nó pode recusar `msg1` antes do core enquanto heartbeats mantêm liveness; bucket de estranhos é separado. Default derivado 128/6,4 s⁻¹; atraso sob consumo concorrente é condicional e não foi reproduzido.
 - [P272 — teto de handshakes pendentes](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md): a capacidade pendente é comum a `Stranger` e `EstablishedLink`, mesmo com buckets de taxa separados; handshakes admitidos podem ocupar vagas até o handler terminar. Default 1.000; teto alcançável em deployment não demonstrado.
 - [P273 — observabilidade do limiter de `msg1`](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md): recusas por taxa/concorrência têm motivo em DEBUG, sem contador `HandshakeStats` dedicado em `show_metrics`. Heartbeat pode manter liveness; filtros e sinais indiretos permanecem fora do escopo.
+- [P274 — observabilidade do iniciador FMP](../analysis/A00-P274-FIPS-FMP-REKEY-INITIATOR-OBSERVABILITY-2026-12-14.md): abandono de rekey de link FMP emite DEBUG sem contador; `session.rekey_unanswered` conta rekey FSP. Retry/timeout têm teste-fonte, mas visibilidade da métrica não.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|

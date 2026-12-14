@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P274 segue o rekey FMP no iniciador: falta de resposta ao último resend gera log DEBUG genérico, sem contador de abandono em `show_metrics`; o contador parecido `session.rekey_unanswered` é FSP. O período é coberto em teste-fonte, não a observabilidade; nenhuma nota/seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P274-FIPS-FMP-REKEY-INITIATOR-OBSERVABILITY-2026-12-14.md).
+
 P273 encontra uma lacuna condicional de observabilidade: DEBUG distingue `rate_limit` de `pending_limit`, mas a recusa não incrementa `HandshakeStats` e `show_metrics` não expõe um contador do limiter. Heartbeat pode manter o peer vivo sem esse sinal local. Filtros não verificados; nenhuma nota/seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md).
 
 P272 refina P271: o teto comum de handshakes pendentes pode rejeitar `msg1` estabelecido mesmo que o bucket de taxa esteja disponível. O guard libera a vaga ao fim do handler; default 1.000 e alcance em deployment não medido. Possível intervalo de rekey com liveness mantida por heartbeat; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md).
