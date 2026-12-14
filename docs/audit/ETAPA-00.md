@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P254)
+
+P254 encontrou no `main` migrado do Codeberg dez arquivos idênticos entre os 11 membros comparados do archive `directories@6.0.0`; o README e a URL do manifest original refletem atualização/migração. O SHA VCS exato segue indisponível, sem tag `6.0.0`; P233 não é promovido de `source-unavailable`. Sem nota, substituição ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P254-DIRECTORIES-6.0.0-MIGRATED-HEAD-CONTENT-COMPARISON-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P253)
 
 P253 alinha a ficha Freenet ao release `v0.2.177` rechecado em P210/P215–P217; `v0.2.176` permanece como histórico, e `main` em `50ebd68` é apenas o ponteiro consultado em P252. Isso corrige identificação documental sem inferir equivalência ou mudar notas. Gate A00 PENDENTE. [Relatório](../analysis/A00-P253-FREENET-FICHA-RELEASE-PIN-ALIGNMENT-2026-12-13.md).

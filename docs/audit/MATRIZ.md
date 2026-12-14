@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P254 amplia a reconciliação documental de `directories@6.0.0`: dez dos 11 arquivos comparados coincidem com o `main` migrado, mas o README difere e o SHA VCS original continua indisponível. Isso não autentica o archive ou autoriza substituição; nenhuma nota muda. Gate A00 PENDENTE. [Relatório](../analysis/A00-P254-DIRECTORIES-6.0.0-MIGRATED-HEAD-CONTENT-COMPARISON-2026-12-13.md).
+
 P252 atualiza a fotografia P212: inventários SBOM, checksums, reconciliação de arquivos de licença e atlas existem para três perfis Linux. São evidências documentais parciais, sem nota ou aprovação. Faltam revisão legal independente, builds/testes negativos e interoperabilidade controlados, benchmarks/hardware, consolidação por critério e decisão/fallback. [Quadro atualizado](../analysis/A00-P252-GATE-READINESS-UPDATE-2026-12-13.md). Gate A00 PENDENTE.
 
 P251 confirma no FIPS `master` SHA `10c95bf` que o envio de produção, inclusive forwarding, chega a `Rekey::seal` durante ciclo pendente; nenhum gate em `send_frame` interrompe o counter atual. O inventário-fonte de testes não cobre a diferença `2^32 + 1` em `usize` de 32 bits; runtime não foi executado. Sem nota ou arquitetura alterada; Gate A00 PENDENTE. [Relatório](../analysis/A00-P251-FIPS-FMP-PRODUCTION-SEND-REKEY-TEST-COVERAGE-2026-12-13.md).
