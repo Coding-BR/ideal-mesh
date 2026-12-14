@@ -2,13 +2,17 @@
 
 Data: 11/12/2026.
 
+## Crosswalk source/archive dos build scripts — P346, 14/12/2026
+
+P346 confirma correspondência dos 43 entrypoints de build FIPS com os respectivos pins: 39 byte a byte e quatro após normalização LF/CRLF. As diferenças agregadas em outros membros de crates e P35 continuam pendentes; ver P346.
+
 ## Source pin de build scripts serde — P345, 14/12/2026
 
 P345 compara os dois `build.rs` de `serde`/`serde_core` ao commit pinado e encontra texto idêntico após normalização LF. Os demais arquivos dos crates continuam sem comparação upstream completa por causa dos erros `cargo package` de P233. P35 segue pendente; ver P345.
 
 ## Entry points de build FIPS — P344, 14/12/2026
 
-P344 encontra 43 scripts de build de dependências no grafo normal/build FIPS; todos os archives locais coincidem com P219. `serde` e `serde_core` ainda não têm comparação de conteúdo com upstream em P233. A busca não acha assinatura direta de rede, mas encontra referências a APIs de subprocesso e wrappers; registrar `RUSTC_WRAPPER`/toolchain no futuro recibo P35. Ver P344.
+P344 encontra 43 scripts de build de dependências no grafo normal/build FIPS; todos os archives locais coincidem com P219. A comparação integral dos crates `serde`/`serde_core` segue pendente em P233; P345 compara seus `build.rs`. A busca não acha assinatura direta de rede, mas encontra referências a APIs de subprocesso e wrappers; registrar `RUSTC_WRAPPER`/toolchain no futuro recibo P35. Ver P344–P346.
 
 ## Inventário de isolamento local — P343, 14/12/2026
 

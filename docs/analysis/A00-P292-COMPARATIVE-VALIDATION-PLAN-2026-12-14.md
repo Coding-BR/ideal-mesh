@@ -62,6 +62,10 @@ P344 identifica 43 entrypoints de dependências no grafo normal/build FIPS: 41 e
 
 P345 compara `serde/build.rs` e `serde_core/build.rs` dos archives P219 ao commit/path VCS pinado e encontra texto idêntico após normalização LF. Isso fecha somente esses dois arquivos; `cargo package` e a comparação integral dos dois crates continuam pendentes em P233 por dependências yanked. [P345](A00-P345-SERDE-BUILD-SCRIPT-PIN-COMPARISON-2026-12-14.md).
 
+## Adendo P346 — crosswalk source/archive dos build scripts
+
+P346 agrega 41 resultados por arquivo do P233 (39 byte a byte, dois normalizados) e os dois scripts de serde comparados por P345. Os 43 entrypoints têm correspondência no source pinado. Diferenças e falhas de empacotamento no nível de alguns crates seguem abertas; o resultado não prova segurança do script nem aceitação de P35. [P346](A00-P346-FIPS-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md).
+
 ## Objetivo, escopo, riscos e aceite
 
 **Objetivo:** transformar P291 e a bancada P35 em uma sequência reproduzível de validação dos pins de referência, com testes específicos para os riscos já identificados.

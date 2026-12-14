@@ -5,6 +5,7 @@
 - P338 confirma por blob SHA-1 que architecture.yml está publicado e idêntico em origin/main; a ausência descrita pelo baseline ocorreu somente no envio inicial. Nenhuma execução atual do Actions foi consultada. [Relatório](docs/analysis/G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md).
 
 ## Continuidade A00 — 14/12/2026 (sem release)
+- P346 fecha o crosswalk source/archive dos 43 build scripts de dependências FIPS: 39 matches byte a byte, quatro após normalização LF/CRLF; divergências agregadas de crates permanecem. [Análise](docs/analysis/A00-P346-FIPS-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md).
 - P345 compara `serde/build.rs` e `serde_core/build.rs` com o commit VCS pinado; ambos coincidem após normalização LF, sem fechar a comparação integral dos crates. [Análise](docs/analysis/A00-P345-SERDE-BUILD-SCRIPT-PIN-COMPARISON-2026-12-14.md).
 - P344 inventaria 43 scripts de build de dependências no grafo FIPS; 17 referenciam APIs de processo e sete consultam `RUSTC_WRAPPER`. A comparação integral de `serde`/`serde_core` segue pendente por dependências yanked; nenhum script foi executado. [Análise](docs/analysis/A00-P344-FIPS-BUILD-SCRIPT-STATIC-SCREEN-2026-12-14.md).
 - P343 encontra hypervisor ativo, mas só lista o distro WSL do Docker; enumeração de VMs/recursos exige privilégios, sem alternativa de isolamento aceita. [Análise](docs/analysis/A00-P343-P35-LOCAL-ISOLATION-INVENTORY-2026-12-14.md).
