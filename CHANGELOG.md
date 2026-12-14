@@ -5,6 +5,7 @@
 - P338 confirma por blob SHA-1 que architecture.yml está publicado e idêntico em origin/main; a ausência descrita pelo baseline ocorreu somente no envio inicial. Nenhuma execução atual do Actions foi consultada. [Relatório](docs/analysis/G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md).
 
 ## Continuidade A00 — 14/12/2026 (sem release)
+- P343 encontra hypervisor ativo, mas só lista o distro WSL do Docker; enumeração de VMs/recursos exige privilégios, sem alternativa de isolamento aceita. [Análise](docs/analysis/A00-P343-P35-LOCAL-ISOLATION-INVENTORY-2026-12-14.md).
 - P342 não consegue ler a política de auditoria WFP sem privilégio e não encontra eventos 5156/5157 no período consultado; telemetria inconclusiva, sem mudança de política. [Análise](docs/analysis/A00-P342-P35-WFP-AUDIT-READABILITY-RECHECK-2026-12-14.md).
 - P341 encontra regra Windows `Block` ampla com status `Enforced`, mas o push GitHub observado e a ausência de logs por fluxo impedem concluir que o processo/backend Docker esteja isolado. Sem sonda ou mudança de firewall. [Análise](docs/analysis/A00-P341-P35-WINDOWS-FIREWALL-BLOCK-RULE-RECONCILIATION-2026-12-14.md).
 - P340 confirma no `ActiveStore` que Hyper-V Firewall do WSL está ativo, mas permite saída padrão em todos os perfis e não tem regra de bloqueio de saída; o backend Docker segue sem evidência de egress negado. Sem sonda, contêiner, build ou teste. [Análise](docs/analysis/A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md).

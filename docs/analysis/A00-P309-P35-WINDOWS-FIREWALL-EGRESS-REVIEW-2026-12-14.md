@@ -35,3 +35,7 @@ P341 encontrou em `ActiveStore` uma regra Windows outbound `Block`, `Program=Any
 ## Auditoria WFP não legível pela sessão — P342, 14/12/2026
 
 P342 identifica os nomes localizados das subcategorias WFP, mas `auditpol /get` retorna `0x00000522` por falta de privilégio. A consulta Security não encontrou eventos 5156/5157 nos três dias anteriores; sem leitura da política, isso não permite dizer se auditoria estava ativa nem correlacionar o push. P35 permanece sem aceite. [Relatório P342](A00-P342-P35-WFP-AUDIT-READABILITY-RECHECK-2026-12-14.md).
+
+## Inventário de isolamento local — P343, 14/12/2026
+
+P343 encontra hypervisor ativo, mas WSL só lista `docker-desktop`; o módulo Hyper-V não está disponível e consultar recursos Windows requer elevação. Não há outra VM ou Windows Sandbox verificada para aceitar como laboratório. P35 permanece não aceito. [Relatório P343](A00-P343-P35-LOCAL-ISOLATION-INVENTORY-2026-12-14.md).

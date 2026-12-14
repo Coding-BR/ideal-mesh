@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Inventário de isolamento local — P343, 14/12/2026
+
+Hypervisor está presente, mas o WSL lista somente `docker-desktop`; o módulo Hyper-V não está disponível e consultar os recursos Windows requer elevação. Não foi possível identificar outra VM ou sandbox aceitável. P35 segue sem aceite; ver P343.
+
 ## Auditoria WFP do host — P342, 14/12/2026
 
 `auditpol /get` não foi autorizado pela sessão (`0x00000522`); a consulta dos eventos Security 5156/5157 dos três dias anteriores não encontrou registros. Isso não determina o estado da auditoria nem associa o push a um fluxo. P35 segue não aceito; ver P342.

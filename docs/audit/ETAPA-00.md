@@ -996,3 +996,7 @@ P341 encontra regra de saída Windows `Block` ampla para qualquer programa/ender
 ## Consulta read-only da auditoria WFP — 14/12/2026 (P342)
 
 P342 não pôde ler a política das subcategorias WFP porque `auditpol /get` retornou falta de privilégio (`0x00000522`); a consulta de eventos Security 5156/5157 dos três dias anteriores não encontrou registros. Isso não demonstra que auditoria esteja desabilitada, nem permite correlacionar o push. P35 permanece sem aceite. Sem elevação de privilégio, alteração de logging/política, sonda, contêiner, build ou teste. [P342](../analysis/A00-P342-P35-WFP-AUDIT-READABILITY-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p342-p35-wfp-audit-readability-recheck-2026-12-14.md).
+
+## Inventário de isolamento local — 14/12/2026 (P343)
+
+P343 encontra hypervisor presente, mas apenas `docker-desktop` no WSL. O módulo Hyper-V não está disponível; a consulta dos recursos Windows requer elevação, então o estado de VMs e Windows Sandbox não foi determinado. Nenhum host alternativo foi aceito para P35. Sem instalação, elevação, VM, alteração de rede, sonda, contêiner, build ou teste. [P343](../analysis/A00-P343-P35-LOCAL-ISOLATION-INVENTORY-2026-12-14.md) · [Registro](../changes/a00-p343-p35-local-isolation-inventory-2026-12-14.md).
