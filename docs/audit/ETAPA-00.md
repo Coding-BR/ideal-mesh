@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## GET multi-peer e churn no Freenet v0.2.177 — 14/12/2026 (P302)
+
+P302 mapeia retries entre peers, recuperação de rota/stream, partição/heal e churn na suíte de simulação do pin. A CI `Simulation` ligada ao SHA passou: 332 testes executados/aprovados, 11.675 ignorados pelo filtro. O GET sob churn severo (100 nós, perda/latência/crash) está em `nightly_tests`, fora da CI de release, e apenas registra a taxa sem limite mínimo; crash/recover de simulação bloqueia mensagens, sem reiniciar processo. Refinar P292-FRE-03 com cenário de app, readback pós-rejoin e SLO pré-aprovado. Nenhum teste foi executado localmente; matriz N/D e Gate A00 PENDENTE. [P302](../analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md).
+
 ## Acesso ao estado de contratos Freenet v0.2.177 — 14/12/2026 (P301)
 
 P301 revalida P50 no commit `725d894a`: a resposta GET ainda carrega estado/valor, o despacho só aplica a ban-list de contrato e a leitura local por delegate não verifica ACL por contrato. O modelo upstream continua público por projeto; dados privados exigem cifra na aplicação. P292-FRE-03 passa a pedir marcador sintético ausente em claro no armazenamento, replicação, logs e telemetria, com recuperação para destinatário autorizado e falha de decifração sem a chave. Revisão estática, sem teste/build/runtime; matriz N/D e Gate A00 PENDENTE. [P301](../analysis/A00-P301-FREENET-V02177-CONTRACT-STATE-READ-ACCESS-RECHECK-2026-12-14.md).

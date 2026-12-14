@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P302-FREENET-GET-MULTIPEER-CHURN-COVERAGE-2026-12-14.md: mapeia testes simulados GET/churn no pin v0.2.177 e confirma 332 testes na seleção Simulation da CI; o GET de alta churn é nightly diagnóstico, sem limiar mínimo.
 - docs/analysis/A00-P301-FREENET-V02177-CONTRACT-STATE-READ-ACCESS-RECHECK-2026-12-14.md: revalida no pin Freenet v0.2.177 que estado compartilhado é público e refina P292-FRE-03 para exigir cifra de aplicação e marcador sintético sem exposição em claro.
 - docs/analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md: separa CI, perfil P25 e interop; consulta os runs públicos do SHA, em que a suíte do pacote libp2p passou, mas os testes de transporte foram impedidos por falha no build das imagens.
 - docs/analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md: no pin rust-libp2p v0.57.1, cota global cheia rejeita renovação; com vaga, renovação ainda passa pelos limitadores de taxa. Leitura estática, sem execução.
