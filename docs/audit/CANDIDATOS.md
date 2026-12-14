@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P287): o endpoint PowerShell servido coincide por Git blob com `freenet-core/main` e o mirror atual. Confirma que o código de Authenticode de P285 é o publicado, embora `.sigset` não seja verificado. Nenhuma nota ou seleção muda. [P287](../analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P286): a branch `core/main` configura geração e gates para `.sshsig`, mas a release e o endpoint Unix servem script antigo sem usá-la. A branch também permite seguir sem assinatura quando falta qualquer verificador. Nenhuma nota ou seleção muda. [P286](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P285): no bootstrap PowerShell, Authenticode protege os executáveis extraídos mesmo sem OpenSSL 3+, mas o instalador não verifica `.sigset`; o job Windows da v0.2.177 passou assinatura e validação. P149 continua aberto; nenhuma nota ou seleção muda. [P285](../analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).

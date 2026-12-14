@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P287 confirma que o PowerShell servido tem, após normalização, o mesmo Git blob do source e mirror atuais; Authenticode está no caminho de instalação, mas o `.sigset` não é consumido. P149 segue aberto; nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).
+
 P286 confirma que `core/main` configura a geração de `.sshsig`, mas `v0.2.177` e o endpoint vivo ainda não a servem/consomem. O script servido prossegue sem verificação quando OpenSSL 3 falta; o source atual continua permissivo se não existe verificador SSH. P149 permanece aberto. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
 
 P285 confirma no source e no job v0.2.177 que os binários Windows são protegidos por Authenticode fail-closed, incluindo quando OpenSSL está ausente no instalador; a assinatura híbrida `.sigset` ainda não é consumida por `install.ps1`. P149 segue aberto para bootstrap. Nenhuma nota muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md).

@@ -3,6 +3,7 @@
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+- docs/analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md: o install.ps1 servido coincide com o source e mirror atuais; Authenticode está presente, mas .sigset híbrido segue fora do bootstrap. P149 aberto.
 - docs/analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md: o core/main já exige .sshsig na publicação, mas a release e o endpoint servem o instalador antigo sem fallback OpenSSH; P149 segue aberto.
 - docs/analysis/A00-P285-FREENET-WINDOWS-BOOTSTRAP-AUTHENTICODE-RECHECK-2026-12-14.md: reexamina install.ps1; Authenticode protege os executáveis mesmo quando OpenSSL não está disponível, mas o instalador não verifica o .sigset híbrido. P149 segue aberto.
 - docs/analysis/A00-P284-FREENET-MANUAL-RECOVERY-SIGNING-ROTATION-AUDIT-2026-12-14.md: avalia recuperação e rotação; o runbook não fixa como obter/autenticar o signer offline, e o run v0.2.177 pulou o artefato recovery. Custódia, gates manuais e limiar de adoção de R seguem sem evidência operacional.

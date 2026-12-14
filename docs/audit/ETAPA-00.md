@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P287)
+
+P287 confirma que `freenet.org/install.ps1` responde HTTP 200 e o script servido tem o mesmo Git blob do `core/main` e do mirror `freenet/web/main`. O endpoint atual executa Authenticode nos binários, mas não consome `.sigset`; P149 e Gate A00 seguem PENDENTES. [Relatório](../analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P286)
 
 P286 confirma que `core/main` assina/exige `.sshsig`, mas a release `v0.2.177`, o mirror `freenet/web/main` e o endpoint ainda servem um `install.sh` idêntico ao do release, sem fallback SSHSIG. O novo source também continua para checksum não autenticado quando não há verificador. P149 e Gate A00 permanecem PENDENTES. [Relatório](../analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md).
