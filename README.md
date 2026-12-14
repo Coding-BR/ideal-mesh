@@ -3,6 +3,7 @@
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+- docs/analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md: o release v0.5.3 testa retries e recuperação de rekey entre um par; não foi localizada integração multi-peer que esgote o bucket EstablishedLink, recuse msg1 e verifique retomada.
 - docs/analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md: confirma que a pressão de bucket P278 também vale para o FIPS v0.5.3 na janela inicial de 15 s; no release, a escada FMP pode incluir o rung adicional de 31 s, diferente do master.
 - docs/analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md: o limiter EstablishedLink deriva a taxa de after_secs, mas o contador de 65.536 mensagens pode disparar sem jitter; uma onda alinhada de 128 peers com respostas perdidas pode exceder o bucket em 15 s, sob as hipóteses do relatório.
 - docs/analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md: testes unitários exercitam o bucket e uma fixture separada exercita retries de um rekey sem resposta; a revisão não encontrou integração multi-peer com recusas do bucket estabelecido e retomada por backoff.

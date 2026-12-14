@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P280)
+
+P280 confirma integração de rekey em um par no release FIPS, inclusive perda de msg2 e recuperação por resend. Nas fixtures dirigidas, não foi localizado o caso multi-peer com bucket EstablishedLink compartilhado esgotado, recusa `RateLimit` e progresso após refill/backoff. Gate A00 PENDENTE. [Relatório](../analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P279)
 
 P279 verifica o release FIPS `v0.5.3`: o bucket também deriva de `after_secs` sem o contador; a janela inicial de 15 s calculada em P278 aplica-se. O release pode enviar o rung FMP de 31 s, pois seu abandono é dirigido pela contagem de retries, não pelo limite de tentativa do `master`. Gate A00 PENDENTE. [Relatório](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md).

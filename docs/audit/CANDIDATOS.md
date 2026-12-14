@@ -2,6 +2,8 @@
 
 Data: 10/12/2026. P0 = primeira rodada; P1 = especialidades; P2 = triagem exploratória. Nenhum candidato teve auditoria A00 concluída, foi compilado ou integrado. Links P2 são pistas da pesquisa anterior, não certificação de existência ou qualidade. As linguagens são indicações iniciais, a confirmar no commit auditado.
 
+Atualização de 14/12/2026 (P280): FIPS v0.5.3 tem cobertura de rekey com um par e perda de msg2, mas a revisão dirigida não encontrou integração multi-peer com recusa do bucket EstablishedLink e recuperação após refill/backoff. Sem mudança de nota ou seleção. [P280](../analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P279): o risco de desalinhamento entre gatilho por contador e bucket de rekey também existe no release candidato FIPS `v0.5.3`. A janela inicial de 15 s permanece; o ciclo de release pode incluir um sexto `msg1` no rung de 31 s. Sem mudança de nota ou seleção. [P279](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md).
 
 Atualização de 14/12/2026 (P278): derivação do bucket usa after_secs; o gatilho por 65.536 mensagens pode ocorrer antes do timer e sem jitter. A oferta calculada de 640 msg1 em 15 s excede os 224 tokens disponíveis no cenário alinhado com perda de todas as respostas. Risco condicional, sem medição ou mudança de nota. [P278](../analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md).
