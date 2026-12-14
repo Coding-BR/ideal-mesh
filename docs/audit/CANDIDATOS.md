@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P349): no perfil rust-libp2p v0.57.1 Linux Noise+QUIC, 28/28 scripts de build correspondem aos pins (25 byte a byte, três após normalização), e os 195 archives registry conferem com P219. Isso não fecha os crates completos: ring mantém 106 membros pregenerated/ sem recibo de proveniência integral. O recibo P35 ainda deve controlar a rota AWS-LC e wrappers; laboratório/egress, teste comparativo, nota e seleção permanecem pendentes. [P349](../analysis/A00-P349-RUST-LIBP2P-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P310): para FIPS v0.5.3 em Linux GNU, `default=[]` ainda seleciona BlueZ/DBus; o entrypoint consulta `.git`, e `ci-local.sh --build-only` não satisfaz sozinho P35 offline/não-root. Prerequisitos e comando proposto, sem execução, estão em [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).
 
 Atualização de 14/12/2026 (P311): o build transitivo FIPS Linux também precisa de libclang compartilhada e headers UAPI Linux por rustables/bindgen, além de toolchain C. O caminho Cargo registry do ring Linux usa assembly pré-gerados; P35 continua sem execução. [P311](../analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md).
