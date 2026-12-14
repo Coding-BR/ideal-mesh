@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P251)
+
+P251 segue o envio de produção do FIPS `master` SHA `10c95bf`: `send_frame` chama `ActivePeer::seal` tanto no caminho com encrypt worker quanto no caminho inline, sem bloquear `Init`/`PendI`/`PendR`; forwarding usa o mesmo envio. Os testes-fonte atuais não contêm vetor `diff = 2^32 + 1` nem teste 32-bit localizado nesta revisão. Sem execução, mudança de dependência ou arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P251-FIPS-FMP-PRODUCTION-SEND-REKEY-TEST-COVERAGE-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P250)
 
 P250 revalida no FIPS `master` SHA `10c95bf`: `messages = 65.536` inicia tentativa de rekey, mas `seal` permite reservar counters da sessão atual em ciclos pendentes e só recusa no limite `hard`. Portanto, se não houver cutover, o código não impede alcançar a diferença ARM32 acima de `2^32`; viabilidade operacional não foi medida. O downstream condicional de P249 permanece no SHA atual. Sem execução, dependência ou mudança de arquitetura; Gate A00 PENDENTE. [Relatório e fontes](../analysis/A00-P250-FIPS-MASTER-REPLAY-REKEY-COUNTER-REACHABILITY-2026-12-13.md).
