@@ -93,3 +93,7 @@ P331 demonstra pedidos metadata de `base64ct/alloc` por `phc/alloc`, `portable-a
 ## Rechecagem da feature de time — P332
 
 O nó metadata de `serde_with` tem `alloc,default,macros,std`, sem `time_0_3`; nenhum package pede `serde_with/time_0_3` e não há declaração direta para `time/serde-well-known`. A única referência de dependente é `time_0_3?/serde-well-known` em `serde_with/std`; segundo a semântica Cargo, `?/` só propaga a feature quando outra coisa já ativou a dependência opcional. Mesmo assim, metadata lista `time/serde-well-known`; a proveniência e o alcance exato da seleção metadata seguem pendentes. [P332](A00-P332-CARGO-TIME-WEAK-FEATURE-SOURCE-RECHECK-2026-12-14.md).
+
+## Rechecagem da feature de rustc-demangle — P333
+
+O nó metadata `wasmtime-environ` tem `std`, sem `demangle`; a feature `demangle` é que habilita a dependência opcional `rustc-demangle`. A árvore inversa mostra `rustc-demangle` somente via `backtrace` e sem features. Assim, a referência fraca `rustc-demangle?/std` não demonstra a origem do extra metadata. P332 e P333 deixam dois deltas sem proveniência, reforçando que a lista metadata não deve ser tratada como grafo de unidades compiladas sem reconciliar sua seleção. [P333](A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md).

@@ -960,3 +960,7 @@ P331 atribui pedidos metadata de `base64ct/alloc` a `phc/alloc`, `portable-atomi
 ## Rechecagem da feature de time — 14/12/2026 (P332)
 
 P332 confirma que `serde_with@3.25.0` resolve sem `time_0_3`, nenhum package pede esse feature e nenhum manifest solicita diretamente `time/serde-well-known`. A única referência de dependente encontrada é a referência fraca em `serde_with/std`; pela semântica Cargo de `?/`, ela não ativa por si só a dependência opcional. Como metadata ainda lista `time/serde-well-known`, a proveniência segue aberta e não deve ser inferida da aresta opcional listada. Sem alteração de código, build, teste, snapshot, ADR ou arquitetura. P35 e Gate A00 permanecem pendentes. [Relatório](../analysis/A00-P332-CARGO-TIME-WEAK-FEATURE-SOURCE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p332-cargo-time-weak-feature-source-recheck-2026-12-14.md).
+
+## Rechecagem de rustc-demangle — 14/12/2026 (P333)
+
+P333 confirma que o caminho opcional de `wasmtime-environ` não está selecionado: o nó metadata não tem `demangle`, a árvore inversa de `rustc-demangle@0.1.27` só mostra `backtrace` e o crate não tem features no tree. `wasmtime-environ/std` contém apenas a referência fraca `rustc-demangle?/std`; o extra de `std` em metadata permanece sem origem demonstrada. Sem alteração de código, build, teste, snapshot, ADR ou arquitetura. P35 e Gate A00 permanecem pendentes. [Relatório](../analysis/A00-P333-CARGO-RUSTC-DEMANGLE-WEAK-FEATURE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p333-cargo-rustc-demangle-weak-feature-recheck-2026-12-14.md).
