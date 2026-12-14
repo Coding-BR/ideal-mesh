@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Replay ARM32 nos caminhos de produção FIPS v0.5.3 — 14/12/2026 (P296)
+
+P296 acompanha estaticamente a conversão da distância da ReplayWindow até Noise e worker FMP. Em 32 bits, após um counter acima de 2^32 ser autenticado, um frame antigo pode aliasar para uma posição livre do bitmap; isso não demonstra falsificação de AEAD nem alcance por peer honesto. Os testes consultados não cobrem a sequência, e o job armv7 do pin executa Clippy, não teste de replay em runtime. Refinar P292-FIP-01 com teste ARM32 real e fixture dos dois caminhos. Sem build, teste ou alteração upstream; Gate A00 PENDENTE. [P296](../analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
+
 ## Cobertura de testes da CLI de análise — 14/12/2026 (P295)
 
 P295 encontra seis testes do crate focados em snapshots/diff e nenhum caso de regressão para SBOM, pins e sourcecompare; workflow CI também não chama esses subcomandos. P233/P234 são execuções históricas do corpus, não cobertura de falhas. Nenhum teste foi criado/executado. Gate A00 PENDENTE. [P295](../analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md).

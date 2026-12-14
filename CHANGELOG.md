@@ -2,6 +2,8 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P296 rastreia no FIPS v0.5.3 o narrowing ARM32 da ReplayWindow até os caminhos Noise e worker FMP; descreve a reaceitação potencial de frame antigo autenticado e confirma que os jobs consultados não executam a regressão em runtime ARM32. P292-FIP-01 ganha o caminho de produção como evidência necessária; sem execução, correção ou seleção. [Análise](docs/analysis/A00-P296-FIPS-V053-ARM32-REPLAY-PRODUCTION-PATH-2026-12-14.md).
+
 - P295 encontra seis testes no crate, todos sobre snapshots/diff; CI não exercita SBOM, source pins ou sourcecompare. P233/P234 são execuções de corpus, não cobertura de regressão para falhas/archives hostis. Sem testes criados/executados nesta rodada. [Análise](docs/analysis/A00-P295-CLI-ANALYSIS-TEST-COVERAGE-2026-12-14.md).
 - P294 mapeia subprocessos e efeitos da CLI de governança; `cargo-sourcecompare` acessa HTTPS e força Cargo online, incompatível com a bancada P35 offline até existir modo local-mirror ou política de rede revisada. Nenhum comando executado. [Análise](docs/analysis/A00-P294-G0-CLI-SIDE-EFFECTS-AND-RUN-PREREQUISITES-2026-12-14.md).
 - P293 rastreia requisitos para G1, propõe critérios testáveis e explicita oito decisões de escopo ainda sem aprovação; não altera a SPEC nem escolhe candidato. [Análise](docs/analysis/A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md).
