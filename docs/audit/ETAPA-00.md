@@ -20,6 +20,10 @@ Os SBOMs P217/P218 incluem normal/build e excluem dev. Cargo usa dev-dependencie
 
 P314 identifica os comandos e dependências `dev` consultados para FIPS, Freenet e rust-libp2p. O gerador local ainda fixa `normal,build`, uma raiz e perfil de pacote; não produz SBOM dev nem o workspace Freenet. P35 precisa distinguir perfil de produto, suites e CI antes de congelar cache. Nenhum grafo de teste foi emitido ou executado. [P314](../analysis/A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md) · [Registro](../changes/a00-p314-p35-dev-sbom-generator-coverage-2026-12-14.md).
 
+## Desenho de coleta por Package ID — 14/12/2026 (P315)
+
+Cargo metadata contém Package IDs, `dep_kinds` e features; `cargo tree` controla workspace, exclusões e seleção. P315 recomenda combinar essas fontes, rejeitar colisões `name@version`, guardar kind por aresta num sidecar e entregar um BOM por root real. Como atlas atual aceita três perfis, o corpus workspace exige entrada separada; a coleta ainda não está implementada nem validada. [P315](../analysis/A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p315-cargo-metadata-workspace-dev-graph-design-2026-12-14.md).
+
 ## Evidência de egress do host — 14/12/2026 (P309)
 
 Os perfis Firewall `Domain`/`Private`/`Public` têm saída padrão `Allow`; três regras de bloqueio incluem uma regra externa ampla, mas o push GitHub desta sessão também teve sucesso e o caminho não foi explicado. Não há evidência coerente do egress efetivo; host não aceito. Nenhuma regra foi alterada nem sonda de rede/candidato/teste/build foi executado. Matriz N/D e Gate A00 PENDENTE. [P309](../analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p309-p35-windows-firewall-egress-review-2026-12-14.md).

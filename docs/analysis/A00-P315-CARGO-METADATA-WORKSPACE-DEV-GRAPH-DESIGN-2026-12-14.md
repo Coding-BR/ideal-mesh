@@ -1,0 +1,42 @@
+# A00 P315 — desenho de coleta dos grafos dev/workspace para P35
+
+Data: 14/12/2026. **Análise de documentação oficial do Cargo e da ferramenta local; nenhum comando Cargo foi executado contra os pins candidatos.**
+
+## Objetivo, escopo, riscos e aceite
+
+- **Objetivo:** converter a limitação P314 em um método de coleta que preserve edge kinds, Package IDs, seleção de workspace, features e exclusões dos comandos P292.
+- **Escopo:** documentação oficial atual do Cargo Book, código `tools/mesh-architecture/src/sbom.rs` e perfis P292/P314.
+- **Risco:** um grafo abrangente demais pode parecer fiel e ainda representar features ou membros diferentes do comando de teste real.
+- **Aceite:** escolher as fontes de dados para identidade, edges e seleção sem afirmar que qualquer catálogo foi gerado.
+
+## O que cada interface Cargo expõe
+
+`cargo metadata --format-version 1` oferece uma representação estruturada: `workspace_members`; nós em `resolve.nodes` identificados por Package ID; dependências `deps` com `pkg` e `dep_kinds` (`kind` normal/build/dev e `target`); e features ativas por nó. A documentação diz que o `resolve` cobre o workspace e que features dependem do pacote corrente/selecionado. `--filter-platform` restringe esse resolve ao alvo. Um workspace virtual declara `resolve.root` como `null`. A interface de metadata documentada não expõe a exclusão de membros que o job P292 usa. [Cargo metadata — formato e opções](https://doc.rust-lang.org/cargo/commands/cargo-metadata.html).
+
+`cargo tree` oferece o controle da seleção de pacotes: `--workspace`, `--exclude`, `--package`, `--target`, `--features`, `--no-default-features` e `--edges` por kind. Também permite saída por profundidade e apresentação customizada. Isso é relevante para reproduzir a exclusão do `freenet-ping-types` na suite P292. A documentação atual lista `normal`, `build` e `dev` como edge kinds selecionáveis. [Cargo tree — edges, seleção e features](https://doc.rust-lang.org/cargo/commands/cargo-tree.html).
+
+CycloneDX 1.6 serializa relações como `dependsOn`/`provides`; a relação `dependsOn` não carrega um `kind` Cargo por aresta. Portanto, os edge kinds precisam permanecer num sidecar de proveniência se a análise precisar distinguir cada aresta. O SBOM padrão deve declarar no componente-raiz quais kinds foram incluídos e conter a união `dependsOn`, sem inventar campos fora do schema. [CycloneDX 1.6 — modelo de dependências](https://www.cyclonedx.org/guides/sbom/external-references#page=48) · [JSON Schema oficial](https://github.com/CycloneDX/specification/blob/master/schema/bom-1.6.schema.json).
+
+O `cargo metadata` usado hoje pelo gerador não recebe os flags de feature/target; depois ele invoca `cargo tree` apenas com `--edges normal,build --package`. Assim, seu JSON de metadata não pode ser tratado como registro da mesma seleção da suite; e o tree não fornece hoje ao `Graph` a classe de cada aresta nem aceita uma floresta workspace no parser.
+
+## Método recomendado para a extensão
+
+1. **Manter o caminho P217/P218 inalterado:** o modo legado continua package-scoped, normal/build e uma raiz; nenhuma saída histórica deve mudar.
+2. **Usar Package IDs como identidade interna:** metadata fornece IDs para distinguir fontes e versões. Ao mapear os nós do tree, se nome/versão corresponder a mais de um ID no catálogo, abortar em vez de escolher uma origem.
+3. **Preservar a seleção de Cargo tree:** aceitar workspace, exclusions, target e flags de features. Para o perfil Freenet, copiar exatamente `--workspace`, `--exclude freenet-ping-types`, `--no-default-features` e a lista de features P292, além do alvo escolhido para P35. Metadata sozinho não substitui essa seleção.
+4. **Manter os tipos de aresta:** coletar `normal`, `build` e `dev` como classes distintas. Preferir invocações Cargo tree por kind, com os mesmos flags de seleção, e unir arestas tipadas; usar `dep_kinds` do metadata como cruzamento somente após reconciliar a seleção. Escrever a classe em sidecar por aresta; no CycloneDX, serializar a união como `dependsOn` e registrar os kinds incluídos no componente-raiz.
+5. **Representar múltiplos roots sem aresta inventada:** para workspace, emitir um CycloneDX por pacote raiz selecionado, cada um com sua closure e a seleção comum do workspace no `audit:dependency-profile`; compartilhar lock/hash, host/alvo e commit. O conjunto de BOMs demonstra a união das closures sem criar uma dependência artificial entre membros.
+6. **Manter atlas legado compatível:** `atlas cargo`, `cargo-svg` e `cargo-evidence` hoje exigem exatamente três SBOMs, um por perfil candidato. Um conjunto com N roots Freenet não cabe nesses comandos. Antes de ingerir o novo corpus, adicionar uma entrada/fluxo próprio com quantidade variável e manter os três comandos P217/P218 sem alteração; não fazer o atlas de produção absorver raízes de teste como se fossem candidatos adicionais.
+7. **Validar cobertura por conjuntos:** antes de congelar o cache, comparar a união dos purls/IDs alcançados pelos roots selecionados com a saída da floresta tree do mesmo perfil, conferir sidecar de edge kinds e features e registrar membros excluídos, filtros e hashes de cada arquivo. Não exigir igualdade cega com metadata quando ele inclui membros que o comando de teste exclui.
+
+O sidecar recomendado é JSON determinístico, com versão de schema, commit upstream, hash de lock, perfil/alvo, hash do SBOM e arestas `{from, to, kind, target}` referenciadas por BOM-ref. Ordenar raízes/arestas, registrar a soma SHA-256 do sidecar no recibo e fazer o fluxo de atlas conferir que `from`/`to` existem no BOM e que a união tipada coincide com o `dependsOn` CycloneDX. Como o PURL local atual é `name@version`, qualquer colisão de identidade deve falhar antes de produzir BOM/sidecar, não ser resolvida por ordem de leitura.
+
+### Perfil Freenet usado como referência
+
+O comando CI P292 executa Nextest no workspace, exclui `freenet-ping-types`, desativa defaults e seleciona `trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network`, com filtros de testes/binários. Depois executa parte da suite test-network em série com a mesma seleção de workspace/features. Portanto, o primeiro catálogo deve ter uma identidade explícita para essa seleção; o build default anterior é outro perfil. [P292 e CI pinada](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md) · [P314 — cobertura atual](A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md).
+
+Os filtros Nextest determinam quais testes rodam; não são por si só um filtro de dependências Cargo. O relatório deve registrar os filtros mesmo quando duas execuções compartilham o mesmo grafo Cargo. A resolução da versão/toolchain Cargo também precisa acompanhar os pins em cada coleta, pois a documentação consultada reflete o Cargo atual e os candidatos fixam toolchains diferentes.
+
+## Limites e próximo passo
+
+Esta análise não prova que cada saída CycloneDX proposta valida na versão de schema usada, não modifica o gerador e não produz grafo de candidato. Antes da implementação, a extensão deve definir CLI, identidade do componente raiz por arquivo, esquema/hash do sidecar de edges e entrada dedicada no atlas; depois precisa de cobertura positiva/negativa para florestas, duplicidade de Package ID, edge kinds, feature/target, lock hash e compatibilidade dos comandos atuais. Nenhum teste, build, script, benchmark ou runtime foi executado nesta rodada. Sem mudança de dependência, snapshot, ADR, seleção ou arquitetura; P35 e Gate A00 permanecem PENDENTES.

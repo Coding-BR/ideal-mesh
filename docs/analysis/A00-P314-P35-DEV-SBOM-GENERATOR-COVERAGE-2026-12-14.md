@@ -25,6 +25,10 @@ Leitura estática de `tools/mesh-architecture/src/sbom.rs` confirma que a CLI ac
 
 P35 ainda não tem SBOM dev completo para nenhum dos três pins. A extensão necessária deve decidir como representar tipos de aresta e múltiplas raízes sem perder o perfil de features/unificação da invocação real. Para Freenet, gerar BOM de `crates/core` isoladamente não basta para alegar cobertura de `nextest --workspace`; o comando, os membros selecionados, as features e o resultado da resolução precisam permanecer vinculados no recibo. Manter o artefato normal/build P217/P218 inalterado como evidência de produção.
 
+P315 refina a coleta para combinar Package IDs de metadata com seleção/exclusões de `cargo tree`, rejeitar colisões, preservar edge kinds num sidecar e produzir BOM por root real. O atlas existente aceita exatamente três perfis, portanto o corpus workspace precisa de fluxo de ingestão próprio. Isso permanece proposta, sem implementação ou comparação com árvores reais. [P315](A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
+
+P315 refina a coleta: usa Package IDs de metadata para identidade e preserva seleção/exclusões através de `cargo tree`, com um BOM por pacote raiz. Como metadata não representa a exclusão do job por si só, a seleção e as closures precisam ser reconciliadas antes de considerar o catálogo completo. [P315](A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
+
 ## Próxima coleta e limites
 
 1. Preparar extensão documentada do gerador para indicar `dev` e distinguir um perfil de pacote de um perfil workspace/múltiplas raízes; não substituir os BOMs existentes.

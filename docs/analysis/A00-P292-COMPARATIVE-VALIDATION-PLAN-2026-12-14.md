@@ -6,6 +6,10 @@ Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi execu
 
 P314 confirma que P217/P218 não bastam para cache de testes: FIPS tem perfis Nextest, `profiling` e exemplos; Freenet testa um workspace com seleção própria de features e uma fase test-network serial; rust-libp2p separa o perfil P25, Relay e CI `all-features`. O gerador SBOM atual fixa `normal,build`, aceita uma raiz e não consegue representar diretamente o workspace Freenet. Inventários diretos de manifest não equivalem aos grafos transitivos. Nenhum BOM de teste foi gerado. [P314](A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md).
 
+## Adendo P315 — fonte para coleta workspace/dev
+
+Cargo metadata expõe Package IDs, `dep_kinds` e features; `cargo tree` expõe a seleção `--workspace`/`--exclude` e features por invocação. A extensão proposta usa IDs para mapear componentes, preserva a seleção da suite, mantém edge kinds num sidecar e não inventa edge entre roots. O atlas atual aceita exatamente três perfis; o conjunto de roots Freenet exige fluxo próprio. Ainda não há saída produzida nem compatibilidade de schema verificada. [P315](A00-P315-CARGO-METADATA-WORKSPACE-DEV-GRAPH-DESIGN-2026-12-14.md).
+
 ## Adendo P310 — pré-requisitos de build FIPS
 
 A leitura do pin confirma que Linux GNU ativa BlueZ/DBus mesmo com default=[]; o runner CI instala libdbus-1-dev. O build.rs chama Git para versão/dirty. ci-local.sh --build-only inclui sudo nft -c e não impõe offline/locked. O comando candidato a P35 é CARGO_NET_OFFLINE=true cargo build --release --bins --examples --frozen, após preposicionar toolchain 1.94.1, DBus/pkg-config, cache de dependências normais e dev exigidas pelos exemplos, e metadados Git. Nada foi executado. [P310](A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).
