@@ -5,6 +5,7 @@
 - P338 confirma por blob SHA-1 que architecture.yml está publicado e idêntico em origin/main; a ausência descrita pelo baseline ocorreu somente no envio inicial. Nenhuma execução atual do Actions foi consultada. [Relatório](docs/analysis/G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md).
 
 ## Continuidade A00 — 14/12/2026 (sem release)
+- P339 confirma estaticamente na tag Nextest 0.9.152 que filtros de testes não alteram a seleção Cargo de packages/alvos/features; o caminho `--unit-graph` não tem compatibilidade demonstrada com o parser de mensagens de build. Sem execução Nextest, build ou testes. [Análise](docs/analysis/A00-P339-NEXTEST-FILTER-UNIT-GRAPH-SCOPE-2026-12-14.md).
 - P337 emite duas vezes o unit graph P292 sem build: 796 unidades, 534 packages e features agregadas iguais ao cargo tree; 16 packages mantêm variantes por unidade. O grafo descreve o plano Cargo e não reproduz filtros/execução do Nextest. Sem código ou testes. [Análise](docs/analysis/A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md).
 
 - P336 reproduz 571 nós no metadata e 534 no tree, com 25 pacotes e 45 nomes de feature divergentes. O RFC do Cargo confirma que metadata não é uma lista de features do resolver v2 para a seleção; o sidecar deve separar observações por ferramenta. Sem build/teste ou código. [Análise](docs/analysis/A00-P336-CARGO-METADATA-FEATURE-OBSERVATION-SCOPE-2026-12-14.md).

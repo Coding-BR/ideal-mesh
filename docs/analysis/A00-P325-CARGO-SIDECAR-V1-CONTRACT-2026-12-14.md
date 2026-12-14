@@ -121,3 +121,7 @@ P336 substitui a sugestão de `resolved_features` do exemplo P325 por `feature_o
 ## Adendo P337 — observação por unidade
 
 P337 emite o unit graph sob a seleção Cargo de teste P292 sem compilar. A união das features por Package ID coincide com cargo tree, mas 16 packages têm mais de um vetor entre unidades. Se essa fonte entrar no sidecar, preservar registros por unidade e nomeá-la cargo_unit_graph, com versão/hash da ferramenta, invocação, alvo, schema e hash do arquivo. É um plano Cargo, não prova de compilação ou execução Nextest. O workflow Nextest também aplica filtros que o comando de coleta não reproduziu. [P337](A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md).
+
+## Adendo P339 — filtros e coleta Nextest
+
+P339 confirma pela fonte Nextest 0.9.152 que filtros escolhem testes listados/executados depois da seleção de build Cargo; eles não reduzem o unit graph definido por packages, alvos e features. Embora Nextest encaminhe `--unit-graph`, sua etapa de build interpreta stdout como mensagens Cargo para compor a lista de binários; a compatibilidade com o JSON standalone do unit graph não está demonstrada. Não usar esse caminho como coletor. [P339](A00-P339-NEXTEST-FILTER-UNIT-GRAPH-SCOPE-2026-12-14.md).
