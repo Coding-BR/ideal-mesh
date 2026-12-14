@@ -47,6 +47,8 @@ Para um recibo futuro, fixar o commit do test plan, registrar a versão efetiva 
 
 Nenhum teste, imagem ou script de candidato foi executado localmente. Não houve escolha de transporte, nota, alteração de arquitetura, código ou dependência. P35 e Gate A00 permanecem pendentes.
 
+O diagnóstico específico dos dois erros de imagem (parser do `cargo-chef` Chromium e Cargo 1.84.0 native) foi detalhado no [P351](A00-P351-RUST-LIBP2P-INTEROP-EDITION-2024-IMAGE-FAILURE-ROOT-CAUSE-2026-12-14.md).
+
 ## Fontes
 
 - [Workflow do candidato no pin](https://github.com/libp2p/rust-libp2p/blob/2fed78f074af91e0c7440eedd08b8f898ad4a3fe/.github/workflows/interop-test.yml)

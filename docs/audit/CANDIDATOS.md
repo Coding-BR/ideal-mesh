@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P351): a falha Chromium P350 vem do parser do `cargo-chef` v0.1.62, apesar do estágio Rust 1.88; a falha native vem de Cargo 1.84.0 frente ao requisito 1.88.0 do workspace. Ambos param em `cargo chef prepare`; os testes continuam sem execução. A correção precisa atualizar e fixar os dois caminhos de imagem e repetir os jobs. [P351](../analysis/A00-P351-RUST-LIBP2P-INTEROP-EDITION-2024-IMAGE-FAILURE-ROOT-CAUSE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P350): os logs do run rust-libp2p resolvem test-plans@master para SHA f5a4177001670e956befacc63c3fc97ab8d0a44e. Os jobs Chromium/native falharam antes do teste por incompatibilidade com edition 2024 e pularam a suíte de transporte. A matriz de 216 casos native é reconstrução estática, não cobertura executada; interop, P35, nota e seleção permanecem pendentes. [P350](../analysis/A00-P350-RUST-LIBP2P-INTEROP-ACTION-PIN-RECONCILIATION-2026-12-14.md).
 
 Atualização de 14/12/2026 (P349): no perfil rust-libp2p v0.57.1 Linux Noise+QUIC, 28/28 scripts de build correspondem aos pins (25 byte a byte, três após normalização), e os 195 archives registry conferem com P219. Isso não fecha os crates completos: ring mantém 106 membros pregenerated/ sem recibo de proveniência integral. O recibo P35 ainda deve controlar a rota AWS-LC e wrappers; laboratório/egress, teste comparativo, nota e seleção permanecem pendentes. [P349](../analysis/A00-P349-RUST-LIBP2P-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md).

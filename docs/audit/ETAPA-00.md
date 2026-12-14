@@ -1028,3 +1028,7 @@ P349 confirma 28/28 entrypoints de dependências contra os pins de source: 25 by
 ## Pin do plano de interoperabilidade rust-libp2p — 14/12/2026 (P350)
 
 P350 identifica nos logs do run P300 o commit f5a4177001670e956befacc63c3fc97ab8d0a44e de libp2p/test-plans. A fonte e os inputs implicam 216 specs native potenciais, inclusive QUIC v1 tratado como standalone; a contagem é reconstrução estática. Os dois jobs falharam na preparação de imagem por incompatibilidade com edition 2024 e pularam os testes. Logo, não há resultado de interop Noise+QUIC; P292-LIB-03, P35 e Gate A00 continuam pendentes. [P350](../analysis/A00-P350-RUST-LIBP2P-INTEROP-ACTION-PIN-RECONCILIATION-2026-12-14.md) · [Registro](../changes/a00-p350-rust-libp2p-interop-action-pin-reconciliation-2026-12-14.md).
+
+## Causa das falhas de imagem de interop — 14/12/2026 (P351)
+
+P351 separa os erros do P350: o estágio Chromium usa Rust 1.88, mas baixa `cargo-chef` v0.1.62, cujo parser rejeita `edition = "2024"`; a imagem native usa Cargo 1.84.0, que não aceita a edição exigida pelo workspace (Rust mínimo 1.88). Ambos param em `cargo chef prepare`, e os testes de transporte são pulados. A tentativa futura precisa atualizar/fixar tanto o parser quanto o toolchain e repetir os jobs. P292-LIB-03, P35 e Gate A00 seguem pendentes. [P351](../analysis/A00-P351-RUST-LIBP2P-INTEROP-EDITION-2024-IMAGE-FAILURE-ROOT-CAUSE-2026-12-14.md) · [Registro](../changes/a00-p351-rust-libp2p-interop-edition-2024-image-failure-root-cause-2026-12-14.md).
