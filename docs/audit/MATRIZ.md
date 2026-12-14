@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P268 confirma no FIPS `master` SHA `10c95bf` que falha de uma tentativa FMP retorna a `Idle` sem encerrar um link estabelecido; o backoff é limitado, não há teto total de retries, e o epoch atual continua enviando até `hard`. O source não limita o counter antes de `2^32`, mas não prova viabilidade em deployment ou replay explorável. Teste combinado 32-bit permanece pendente; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P268-FIPS-REKEY-RETRY-COUNTER-REACHABILITY-2026-12-14.md).
+
 P267 delimita que #6849 mantém rate limiting de renovações; o teste usa buckets default e não cobre bucket customizado esgotado. Sem defeito ou mudança de nota demonstrados; a política desejada fica sem decisão, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P267-RUST-LIBP2P-RELAY-RENEWAL-RATE-LIMITER-SCOPE-2026-12-14.md).
 
 P266 revalida Circuit Relay: `master` ainda permite N+1 no teto por peer; PR #6365 propõe correção e teste, sem merge/CI de teste visível. PR #6849 corrige um caso distinto de renovação quando a cota global está cheia, também sem integração e com workflows públicos não concluídos. Sem pontuação ou seleção; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P266-RUST-LIBP2P-RELAY-RESERVATION-PR-RECHECK-2026-12-14.md).
