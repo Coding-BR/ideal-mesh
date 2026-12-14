@@ -11,6 +11,7 @@
 - docs/analysis/A00-P312-RUSTABLES-BINDGEN-INPUT-PINNING-2026-12-14.md: lista headers do host, libclang e sys.rs gerado que Cargo.lock não fixa; leitura estática.
 
 - docs/analysis/A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md: delimita SBOMs normal/build e registra grafos dev e alvo FIPS 32-bit pendentes para P35.
+- docs/analysis/A00-P314-P35-DEV-SBOM-GENERATOR-COVERAGE-2026-12-14.md: identifica perfis dev de FIPS, Freenet e libp2p e confirma que o gerador SBOM ainda não cobre dev nem o workspace Freenet.
 - docs/analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md: a política do Firewall do Windows e o push GitHub observado não comprovam isolamento de saída; P35 permanece sem host aceito.
 - docs/analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md: completa o delta P35 dos workflows Freenet .177; separa self-test sintético, interoperabilidade Docker com rede e timeout do canário, sem declarar CI aprovada.
 - docs/analysis/A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md: preserva P25 como histórico e fixa os pins P292 para a futura primeira rodada da bancada.
