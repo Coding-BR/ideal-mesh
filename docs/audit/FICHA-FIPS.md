@@ -20,6 +20,7 @@
 - P227 confirma quatro alvos divergentes diretos no manifest raiz (`clap`, `sha2`, `tokio`, `zeroize`) e um caminho mínimo de cinco arestas até `rustls@0.23.46` via Nostr, `async-wsocket` e `tokio-rustls`. É uma rota do grafo normal/build, não demonstra inclusão no binário ou uso runtime. [P227 — caminhos](../analysis/A00-P227-VERSION-DIVERGENCE-PATH-ATTRIBUTION-2026-12-13.md).
 - P255 compara `rand_chacha@0.3.1`, perfil deste candidato, no subdiretório fixado `rand_chacha/`: os nove membros source do `.crate`, incluindo `Cargo.toml.orig`, têm OIDs iguais aos blobs no commit `98a0339...`; a lista Cargo do membro corresponde ao archive exceto `Cargo.lock` da workspace. O erro histórico P233 veio da seleção do manifest raiz `rand`. [P255 e CSV](../analysis/A00-P255-WORKSPACE-CRATE-SOURCE-COMPARISON-2026-12-13.md).
 - P257 compara http@1.5.0, perfil FIPS: 30/32 membros source coincidem com o commit VCS; Cargo.toml.orig só muda a versão e CHANGELOG.md contém as notas da release 1.5.0. Cargo.lock do archive não existe no pin. Sem equivalência integral. [P257](../analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md).
+- P259 compara hex-conservative@0.2.2, serde@1.0.229 e serde_core@1.0.229, dependências do perfil FIPS: 19/19, 30/30 e 24/24 source blobs coincidem com os pins; locks dos archives preservam core2/serde_derive yanked. Sem archive reproduzido. [P259](../analysis/A00-P259-LOCK-YANKED-ARCHIVE-SOURCE-COMPARISON-2026-12-13.md).
 
 ## Arquitetura, interfaces e confiança
 

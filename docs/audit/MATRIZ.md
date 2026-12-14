@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P259 compara os cinco archives de lock/yanked de P245: 91/91 blobs source coincidem, com Cargo.lock e quatro paths listados a mais por Cargo em hex-conservative registrados separadamente. Nenhuma nota muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P259-LOCK-YANKED-ARCHIVE-SOURCE-COMPARISON-2026-12-13.md).
+
 P258 compara redb, gimli e object com seleção explícita de package; listas e archives coincidem e 245/245 source blobs são iguais aos pins. Cargo.lock de object difere do lockfile upstream. Nenhuma nota muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md).
 
 P257 conclui as comparações estáticas das duas linhas P243 restantes. 30/32 source blobs de http e 43/44 de reqwest coincidem com os commits; diferenças ficam nos manifests de versão e no changelog de http. Nenhuma nota ou seleção muda; Gate A00 PENDENTE. [Relatório](../analysis/A00-P257-HTTP-REQWEST-UPSTREAM-SOURCE-COMPARISON-2026-12-13.md).

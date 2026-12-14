@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 13/12/2026 (P259)
+
+P259 compara os cinco archives P245 com os commits/subpaths fixados: 91/91 source blobs coincidem. Cargo.lock e listagens foram separados: os pins de base256emoji/base45 têm locks incompatíveis com os manifests, e os locks yanked aparecem nos archives; a listagem atual de hex-conservative tem quatro paths adicionais. Com P257/P258, os 13 diagnósticos de processo/membership P233 têm análises estáticas, mas nenhum archive foi declarado integralmente reproduzido. Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P259-LOCK-YANKED-ARCHIVE-SOURCE-COMPARISON-2026-12-13.md).
+
 ## Atualização do estado — 13/12/2026 (P258)
 
 P258 seleciona redb, gimli e object explicitamente: as listas de package coincidem com os archives (88/88, 56/56, 110/110) e 245/245 source blobs coincidem com os commits pinados. Os três erros de membro auxiliar default P244 ficam esclarecidos no nível de listagem; Cargo.lock do archive object difere do pin. Nenhum archive foi recriado; Gate A00 PENDENTE. [Relatório e CSV](../analysis/A00-P258-WORKSPACE-DEFAULT-PACKAGE-SOURCE-COMPARISON-2026-12-13.md).
