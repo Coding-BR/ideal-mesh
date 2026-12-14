@@ -3,6 +3,7 @@
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
 ## Arquivos principais
+- docs/analysis/A00-P289-PUBLIC-REPO-LICENSING-DECISION-2026-12-14.md: verifica que o repositório público segue sem licença detectada e compara opções sem selecionar termos em nome do titular.
 - docs/analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md: oito critérios observáveis para fechar P149; Unix, Windows, release, compatibilidade e deploy seguem com pendências explícitas.
 - docs/analysis/A00-P287-FREENET-WINDOWS-INSTALLER-LIVE-MIRROR-RECHECK-2026-12-14.md: o install.ps1 servido coincide com o source e mirror atuais; Authenticode está presente, mas .sigset híbrido segue fora do bootstrap. P149 aberto.
 - docs/analysis/A00-P286-FREENET-UNIX-INSTALLER-SSHSIG-ROLLOUT-RECHECK-2026-12-14.md: o core/main já exige .sshsig na publicação, mas a release e o endpoint servem o instalador antigo sem fallback OpenSSH; P149 segue aberto.

@@ -4,6 +4,10 @@ Data: 11/12/2026
 Esta linha de base descreve o bootstrap; veja a rodada G0/A00 para os resultados posteriores.
 Estado: preparação documental concluída; runtime de rede inexistente; gate A00 pendente.
 
+## Rechecagem P289 — licença do repositório público (14/12/2026)
+
+A árvore local e a API pública `Coding-BR/ideal-mesh` não mostram `LICENSE`, `LICENCE`, `COPYING`, `NOTICE` ou licença detectada. A raiz tem processo de contribuição, mas não declara termos de licença para PRs. Publicidade no GitHub não equivale a autorização geral de reutilização. P289 compara opções e delimita as decisões sobre titular, escopo e reciprocidade; nenhuma licença foi escolhida/adicionada. [Relatório](A00-P289-PUBLIC-REPO-LICENSING-DECISION-2026-12-14.md). A revisão jurídica e a decisão do titular continuam pendentes.
+
 ## Objetivo, escopo e aceite
 
 **Objetivo:** registrar uma leitura de entrada do pacote v0.9 e estabelecer o fluxo de contribuição antes de iniciar implementação.

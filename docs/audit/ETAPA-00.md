@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Licença do repositório público — 14/12/2026 (P289)
+
+A API do GitHub e a árvore local confirmam que `Coding-BR/ideal-mesh` segue público sem licença detectada. P289 prepara opções e perguntas de titularidade/escopo, sem decidir ou adicionar termos. Antes de aceitar contribuições externas ou anunciar reutilização, o titular precisa definir licença do código, documentos/artefatos e contribuições. Isso não altera a seleção técnica: matriz N/D e Gate A00 PENDENTE. [P289](../analysis/A00-P289-PUBLIC-REPO-LICENSING-DECISION-2026-12-14.md).
+
 ## Critérios de fechamento do bootstrap — 14/12/2026 (P288)
 
 P288 converte P149 e P283–P287 em oito critérios verificáveis para política, autenticação Unix/Windows, testes do fluxo de instalação, release, downgrade/recovery, paridade do deploy e revisão independente. O estado permanece aberto: o Unix ainda tem caminho permissivo e endpoint antigo; Windows verifica Authenticode nos binários, mas não `.sigset`; a execução de instalação não foi demonstrada. Não há mudança de nota, ADR ou snapshot. [Matriz P288](../analysis/A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md). Gate A00 PENDENTE.
