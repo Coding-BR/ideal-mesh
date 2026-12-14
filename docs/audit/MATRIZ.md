@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P368
+# Matriz de avaliação — notas N/D; revisão documental até P369
+
+P369 corrige em P296 o tamanho da janela do pin FIPS v0.5.3 para 2048 e qualifica fixtures Noise/FMP autenticadas possíveis no source. A sequência precisa do counter intermediário 2048 porque `accept` também estreita o salto alto. Alias permanece deduzido estaticamente; nenhuma execução ARM32 ocorreu. Notas N/D, sem seleção e Gate A00 pendente. [P369](../analysis/A00-P369-FIPS-V053-ARM32-REPLAY-FIXTURE-QUALIFICATION-2026-12-14.md).
 
 P368 qualifica P366: os passos do master são offsets de teste por thread; não mudam `SystemTime` do host nem alcançam workers multi-thread. A chamada direta valida a independência da seam monotônica, sem reproduzir o SO ou tick loop. Nenhum teste executado; notas N/D e sem seleção. [P368](../analysis/A00-P368-FIPS-MASTER-IDLE-CLOCK-TEST-SEAM-QUALIFICATION-2026-12-14.md).
 

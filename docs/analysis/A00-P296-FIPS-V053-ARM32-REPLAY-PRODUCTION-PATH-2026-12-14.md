@@ -10,12 +10,12 @@ P292-FIP-01 já exige uma regressão da replay window em ARM32. Esta análise co
 
 Em ReplayWindow, check calcula a distância em u64 e, para consultar o bitmap, converte essa distância para usize. Em um alvo de 32 bits, essa conversão descarta os bits superiores. accept limpa a janela quando o salto é pelo menos o tamanho da janela e move o maior contador. [Implementação fixada: replay.rs](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/noise/replay.rs#L33-L86).
 
-Sequência deduzida estaticamente para uma window de 8192 posições e usize de 32 bits:
+Correção P369: o pin define `REPLAY_WINDOW_SIZE = 2048` em `src/noise/mod.rs`; a referência anterior a 8192 posições estava incorreta. A sequência abaixo continua válida com o tamanho efetivo:
 
 1. Aceitar counter 0.
-2. Aceitar counter 8192; o salto limpa o bitmap anterior.
-3. Receber um frame autenticado com counter 4294967297 (2^32 + 1). check o considera maior; após a autenticação, accept move o maior contador e limpa o bitmap.
-4. Reapresentar o frame autenticado antigo de counter 0. A distância matemática é 4294967297, mas sua conversão para usize de 32 bits resulta em 1. A checagem consulta a posição 1 do bitmap recém-limpo, em vez de reconhecer que o counter está muito atrás; portanto, esse replay pode passar pela janela.
+2. Aceitar um frame autenticado com counter 2048, que desloca/limpa a bitmap no limite da janela real.
+3. Receber um frame autenticado com counter 4294967297 (2^32 + 1). `check` o considera maior. Como `shift = 2^32 - 2047` ainda cabe no `usize` de 32 bits e supera 2048, `accept` limpa o bitmap.
+4. Reapresentar o frame autenticado antigo de counter 0. A distância matemática é 4294967297, mas sua conversão para `usize` de 32 bits resulta em 1. A checagem consulta a posição 1 do bitmap recém-limpo, em vez de reconhecer que o counter está muito atrás; portanto, esse replay pode passar pela janela.
 
 Isso depende de frames autenticados e de estado de sessão. O caminho não demonstra falsificação de AEAD nem bypass de autenticação: Noise e FMP só atualizam o estado anti-replay depois da descriptografia autenticada. O efeito analisado é a possível aceitação repetida de um frame antigo quando um counter alto já foi aceito. P297 confirma estaticamente que o gatilho de rekey FMP não é um hard stop do counter, mas não prova retries contínuos em deployment nem alcance por um peer honesto. [Análise de alcance do counter no release](A00-P297-FIPS-V053-FMP-COUNTER-REKEY-REACHABILITY-2026-12-14.md).
 

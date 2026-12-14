@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Fixtures para replay FIPS ARM32 — 14/12/2026 (P369)
+
+P369 confirma no pin v0.5.3 que a janela tem 2048 posições (corrige o número 8192 em P296), identifica fixtures Noise/FMP e exige um counter intermediário 2048 porque `accept` também estreita `shift`. É plano estático; falta executar em runtime com `usize` de 32 bits e validar controles de falha AEAD. Gate A00, P35, notas e seleção continuam pendentes. [P369](../analysis/A00-P369-FIPS-V053-ARM32-REPLAY-FIXTURE-QUALIFICATION-2026-12-14.md) · [Registro](../changes/a00-p369-fips-v053-arm32-replay-fixture-qualification-2026-12-14.md).
+
 ## Seam virtual dos testes de relógio idle no FIPS master — 14/12/2026 (P368)
 
 Os testes `step_wall`/`advance` do master alteram offsets `cfg(test)` por thread, sem ajustar `SystemTime` do host; `step_wall` muda `wall_ms` e `advance` move o relógio monotônico injetado. Os casos chamam diretamente o purge e não exercitam tick loop/worker multi-thread. P366 foi qualificado; nenhum teste foi executado nesta análise. Sem mudança de nota/seleção. [P368](../analysis/A00-P368-FIPS-MASTER-IDLE-CLOCK-TEST-SEAM-QUALIFICATION-2026-12-14.md) · [Registro](../changes/a00-p368-fips-master-idle-clock-test-seam-qualification-2026-12-14.md).

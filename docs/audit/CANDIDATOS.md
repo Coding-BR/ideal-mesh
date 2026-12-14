@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P369): a replay window do FIPS v0.5.3 é 2048, corrigindo o número de P296. O counter intermediário 2048 é necessário para que o salto posterior limpe a bitmap apesar do narrowing também em `accept`. Os testes existentes permitem montar fixtures autenticadas Noise pós-handshake e FMP no worker, mas runtime ARM32 segue sem execução. Sem nota ou seleção. [P369](../analysis/A00-P369-FIPS-V053-ARM32-REPLAY-FIXTURE-QUALIFICATION-2026-12-14.md).
+
 Atualização de 14/12/2026 (P368): a cobertura de relógio do master usa offsets simulados thread-local sob `cfg(test)`. `step_wall` não altera `SystemTime` e os testes não exercitam o tick loop/worker multi-thread. Qualifica a evidência de P366; sem execução ou mudança de nota/seleção. [P368](../analysis/A00-P368-FIPS-MASTER-IDLE-CLOCK-TEST-SEAM-QUALIFICATION-2026-12-14.md).
 
 Atualização de 14/12/2026 (P367): a busca da árvore Rust completa do FIPS v0.5.3 localiza as chamadas de purge idle em `session.rs` com timestamps explícitos; o caso pós-silêncio cobre rekey pending, não o sweep. Nenhum hook de salto civil foi encontrado nos testes Rust segundo os padrões pesquisados. Resultado estático, sem execução e limitado ao source/padrões. Sem falha, nota ou seleção demonstrada. [P367](../analysis/A00-P367-FIPS-V053-WHOLE-TREE-IDLE-CLOCK-TEST-SEARCH-2026-12-14.md).
