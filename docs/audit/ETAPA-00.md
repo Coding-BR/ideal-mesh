@@ -2,7 +2,11 @@
 
 ## Entrada de build FIPS v0.5.3 — 14/12/2026 (P310)
 
-No alvo Linux GNU, `bluer`/DBus permanece dependência apesar de `default=[]`; CI instala `libdbus-1-dev`. `build.rs` lê `.git` para embutir hash/estado. `ci-local.sh --build-only` inclui `sudo nft -c` e não impõe `--locked`/`--offline`; o runner completo inclui Docker/NAT. P35 exige cache e toolchain preposicionados; nenhuma execução local. Host não aceito, matriz N/D, Gate A00 PENDENTE. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p310-fips-native-build-entrypoint-p35-review-2026-12-14.md).
+No alvo Linux GNU, bluer/DBus permanece dependência apesar de default=[]; CI instala libdbus-1-dev. build.rs lê .git para embutir hash/estado. ci-local.sh --build-only inclui sudo nft -c e não impõe --locked/--offline; o runner completo inclui Docker/NAT. P35 exige cache e toolchain preposicionados; nenhuma execução local. Host não aceito, matriz N/D, Gate A00 PENDENTE. [P310](../analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p310-fips-native-build-entrypoint-p35-review-2026-12-14.md).
+
+## Scripts nativos transitivos FIPS — 14/12/2026 (P311)
+
+P218 alcança rustables → bindgen → clang-sys; o build script gera bindings a partir de headers UAPI Linux e precisa de libclang compartilhada. ring e secp256k1-sys compilam C; ring no archive registry usa assembly pregenerado em Linux x86_64, sem Perl/NASM nesse caminho. P35 deve preposicionar compilador/linker, libclang e headers junto a pkg-config/DBus; nenhum build/script foi executado e os demais scripts transitivos não foram todos revistos. [P311](../analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md) · [Registro](../changes/a00-p311-fips-native-build-dependency-scripts-2026-12-14.md).
 
 ## Evidência de egress do host — 14/12/2026 (P309)
 

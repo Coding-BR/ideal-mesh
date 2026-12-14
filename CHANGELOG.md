@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P311 fecha parte dos pré-requisitos transitivos FIPS: rustables executa bindgen e requer libclang/headers UAPI Linux; ring e secp256k1-sys compilam C. P35 segue sem host ou build aceito. [Análise](docs/analysis/A00-P311-FIPS-NATIVE-BUILD-DEPENDENCY-SCRIPTS-2026-12-14.md).
 - P310 revisa o entrypoint FIPS: Linux GNU ativa BlueZ/DBus apesar de `default=[]`; CI instala `libdbus-1-dev`, `build.rs` consulta Git, e `ci-local.sh --build-only` não satisfaz sozinho as flags P35. Comando offline apenas proposto; sem execução. [Análise](docs/analysis/A00-P310-FIPS-NATIVE-BUILD-ENTRYPOINT-P35-REVIEW-2026-12-14.md).
 - P309 verificou perfis e regras do Windows Firewall para P35: saída padrão `Allow`, três regras de bloqueio e uma rota GitHub usada com sucesso nesta sessão deixam o egress efetivo sem comprovação coerente. Host continua não aceito; nenhuma regra foi alterada. [Análise](docs/analysis/A00-P309-P35-WINDOWS-FIREWALL-EGRESS-REVIEW-2026-12-14.md).
 - P308 completa a revisão do Freenet `.177`: CI inclui self-test sintético do piso de versões, `mixed-version.yml` adiciona logs diagnósticos e o canário passa de 35 para 45 minutos. O workflow mixed-version baixa artefatos e usa Docker NAT; não é evidência da bancada offline. Nenhum teste/build local, nota ou seleção. [Análise](docs/analysis/A00-P308-FREENET-GATEWAY-FLOOR-CI-DELTA-2026-12-14.md).
