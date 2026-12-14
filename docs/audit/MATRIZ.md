@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P373
+# Matriz de avaliação — notas N/D; revisão documental até P374
+
+P374 atualiza o FIPS `master`: janela 8192, narrowing persistente e sem execução ARM32 na CI consultada. O plano conserva 2048 nos pins release/`maint` e usa a constante do branch para a referência móvel. Notas N/D e sem seleção. [Análise](../analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md).
 
 P373 recomenda comparar em `u64` antes dos três casts de `ReplayWindow` e acrescenta testes dirigidos por caminho ao plano; a proposta não foi implementada nem executada. Notas continuam N/D; nenhum candidato selecionado. [Análise](../analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md).
 

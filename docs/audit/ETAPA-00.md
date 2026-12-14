@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rebaseline da replay window FIPS `master` — 14/12/2026 (P374)
+
+O `master` observado em `b3f8910` usa janela 8192 na nova árvore `fips-core`; release `v0.5.3` e `maint` usam 2048. Os três casts antes do limite permanecem no `master`. Os testes atuais cobrem limites usuais, não o alias `2^32`; a etapa CI armv7 executa somente Clippy. O plano P292 passa a exigir `W` específico por branch e runtime com `usize::BITS == 32`. [P374](../analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md) · [Registro](../changes/a00-p374-fips-master-arm32-replay-rebaseline-2026-12-14.md).
+
 ## Recomendação de correção ARM32 da replay window — 14/12/2026 (P373)
 
 P373 propõe comparar em `u64` antes do cast nos três caminhos (`check.diff`, `accept.shift` e `accept.diff`) e amplia P292 com casos que isolam cada um. É somente revisão estática da branch `maint`; nenhum patch do candidato ou teste foi executado. `usize::BITS == 32`, controle 64-bit, Noise/FMP e AEAD inválida seguem pendentes. [P373](../analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md) · [Registro](../changes/a00-p373-fips-maint-arm32-replay-narrowing-remediation-2026-12-14.md).

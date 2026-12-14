@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md: revalida `master` em janela 8192; os três casts persistem, e a CI armv7 só faz Clippy. O plano usa a constante de cada branch.
 - docs/analysis/A00-P373-FIPS-MAINT-ARM32-REPLAY-NARROWING-REMEDIATION-2026-12-14.md: recomenda comparar os três `diff`/`shift` em `u64` antes do cast e adiciona regressões separadas; análise estática, sem patch upstream ou execução ARM32.
 - docs/analysis/A00-P372-P292-FIP01-ARM32-CRITERION-CORRECTION-2026-12-14.md: corrige o plano P292-FIP-01 para a janela real de 2048 e inclui o salto intermediário exigido pelo narrowing em `accept`.
 - docs/analysis/A00-P371-FIPS-MAINT-ARM32-CI-SCOPE-2026-12-14.md: confirma que a CI pública do `maint` passou, mas o job armv7 só rodou Clippy; não houve replay em runtime ARM32.
