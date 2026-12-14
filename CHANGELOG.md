@@ -5,6 +5,7 @@
 - P338 confirma por blob SHA-1 que architecture.yml está publicado e idêntico em origin/main; a ausência descrita pelo baseline ocorreu somente no envio inicial. Nenhuma execução atual do Actions foi consultada. [Relatório](docs/analysis/G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md).
 
 ## Continuidade A00 — 14/12/2026 (sem release)
+- P340 confirma no `ActiveStore` que Hyper-V Firewall do WSL está ativo, mas permite saída padrão em todos os perfis e não tem regra de bloqueio de saída; o backend Docker segue sem evidência de egress negado. Sem sonda, contêiner, build ou teste. [Análise](docs/analysis/A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md).
 - P339 confirma estaticamente na tag Nextest 0.9.152 que filtros de testes não alteram a seleção Cargo de packages/alvos/features; o caminho `--unit-graph` não tem compatibilidade demonstrada com o parser de mensagens de build. Sem execução Nextest, build ou testes. [Análise](docs/analysis/A00-P339-NEXTEST-FILTER-UNIT-GRAPH-SCOPE-2026-12-14.md).
 - P337 emite duas vezes o unit graph P292 sem build: 796 unidades, 534 packages e features agregadas iguais ao cargo tree; 16 packages mantêm variantes por unidade. O grafo descreve o plano Cargo e não reproduz filtros/execução do Nextest. Sem código ou testes. [Análise](docs/analysis/A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md).
 

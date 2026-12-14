@@ -23,3 +23,7 @@ Data: 14/12/2026. **Inventário read-only de política local; sem alteração de
 Os perfis de firewall, regras amplas de bloqueio e conectividade GitHub observada não formam evidência coerente de que o host/backend esteja sem egress. Pode haver diferenças de escopo, encaminhamento ou integração de rede, mas esta leitura não as resolve. Portanto, o host continua **não aceito** como bancada P35. Não alterar as regras existentes como parte deste registro.
 
 A próxima preparação deve usar ambiente descartável cujo bloqueio efetivo de saída — incluindo backend Docker/VM e processos filhos — possa ser comprovado sem depender apenas de `CARGO_NET_OFFLINE` ou de nomes de regras. Nenhum candidato foi iniciado; nenhum teste, build ou medição de rede foi executado. Matriz segue N/D e Gate A00 PENDENTE.
+
+## Rechecagem do Hyper-V Firewall WSL — P340, 14/12/2026
+
+P340 identifica o creator ID WSL no `ActiveStore`: o firewall Hyper-V está habilitado, mas `DefaultOutboundAction` é `Allow` nos perfis Domain, Private e Public. As regras default de saída também permitem qualquer protocolo/endereço/porta; nenhuma regra explícita de saída `Block` apareceu para WSL. Isso confirma que essa camada não comprova egress negado para o backend Docker ativo. Não prova conectividade efetiva de um processo e não substitui a inspeção da política Windows/processo; o host continua não aceito. [Relatório P340](A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md).

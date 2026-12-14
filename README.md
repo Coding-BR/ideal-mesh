@@ -27,6 +27,7 @@
 - docs/analysis/A00-P337-CARGO-TEST-UNIT-GRAPH-FEATURE-OBSERVATION-2026-12-14.md: compara o unit graph Cargo a cargo tree; mostra 16 packages com múltiplos vetores de features, sem afirmar build ou execução Nextest.
 - docs/analysis/G0-P338-GITHUB-ARCHITECTURE-WORKFLOW-PUBLICATION-RECHECK-2026-12-14.md: confirma que o workflow de arquitetura está no main público e tem o mesmo blob local/remoto; recheck não consultou Actions.
 - docs/analysis/A00-P339-NEXTEST-FILTER-UNIT-GRAPH-SCOPE-2026-12-14.md: delimita filtros do Nextest frente ao escopo Cargo e registra que `--unit-graph` não tem coleta compatível demonstrada no fluxo de mensagens do Nextest.
+- docs/analysis/A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md: confirma que a política efetiva Hyper-V para WSL permite saída padrão; host Docker não é aceito como laboratório P35.
 - docs/analysis/A00-P327-CARGO-METADATA-OPTIONAL-EDGE-FEATURE-DELTA-2026-12-14.md: rastreia `syn/fold` a um ramo `borsh` opcional listado no metadata e ausente da árvore P292; atribui um dos deltas sem fechar os demais.
 - docs/analysis/A00-P326-CARGO-TREE-RESOLVED-FEATURE-RECONCILIATION-2026-12-14.md: compara features de `cargo tree` e metadata reais no Freenet P292; encontra 25 diferenças no alvo Linux e mantém a origem de `resolved_features` em aberto.
 - docs/analysis/A00-P325-CARGO-SIDECAR-V1-CONTRACT-2026-12-14.md: propõe os campos, hashes e invariantes do sidecar Cargo workspace; deixa a coleta exata de features e o parser de versão em aberto.

@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Hyper-V Firewall WSL — P340, 14/12/2026
+
+O creator ID WSL ativo foi identificado no `ActiveStore`; Hyper-V Firewall está habilitado, mas a saída padrão é `Allow` nos perfis Domain, Private e Public. As regras default de saída também permitem qualquer protocolo/endereço/porta; nenhuma regra de saída `Block` apareceu para WSL. Assim, esta camada não aceita o Docker Desktop como ambiente sem egress. A política efetiva de processo/backend continua sem comprovação e nenhuma regra foi alterada. [P340](A00-P340-P35-WSL-HYPERV-EGRESS-CHECK-2026-12-14.md).
+
 ## Rebaseline de pins — P307, 14/12/2026
 
 A tabela abaixo preserva P25 como fotografia histórica: o SBOM Freenet foi coletado em `v0.2.176` e no host Windows→Linux. Para a primeira execução futura, usar os pins P292: FIPS `v0.5.3`, Freenet `v0.2.177` (`725d894a545d5c80abed12f53253413d800f336f`) e rust-libp2p `v0.57.1`. P217 fornece o perfil Freenet nativo Linux. Entre `.176` e `.177`, os triples dos workflows/toolchain consultados coincidem, mas os arquivos mudaram; revisar comandos e scripts no pin `.177`. [P307](A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md) · [Plano P292](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
