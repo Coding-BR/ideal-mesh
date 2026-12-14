@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P376
+# Matriz de avaliação — notas N/D; revisão documental até P377
+
+P377 confirma que o shell Unix atual continua se não há verificador de assinatura; o teste-fonte espera sucesso sem OpenSSL/SSH. A release `.177` não publica `.sshsig`. P149-C2/C4 não atendidos, C5 parcial; notas N/D e sem seleção. [Análise](../analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md).
 
 P376 confirma que o script Unix servido continua atrasado em relação ao `core/main`; Windows está em paridade de conteúdo, ainda sem `.sigset`. A evidência não fecha P149 e não altera notas. [Análise](../analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md).
 

@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P377): no `core/main` `8b10914`, o instalador Unix ainda avisa e continua quando não encontra verificador; o teste-fonte confirma esse comportamento esperado. A release `v0.2.177` não lista `.sshsig`. P149-C2/C4 não atendidos e C5 parcial; nenhuma execução ou seleção. [P377](../analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P376): Freenet `core/main` `8b10914` tem instalador Unix com SSHSIG, mas `web/main` e endpoint ainda servem o blob `bdc988e` sem o fallback. Windows segue com paridade de blob `c5f5448`, porém sem `.sigset`. P149 continua aberto; sem execução ou seleção. [P376](../analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P375): no FIPS `master`, a máquina marca um counter recebido só após AEAD, mas os limites counter-based de rekey (`messages`/`soft`/`hard`) são sobre o TX local. Counter RX alto pode avançar janela sem teto de gap; possível efeito requer peer autenticado e não foi demonstrado. Não muda nota/seleção. [P375](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md).

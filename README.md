@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md: confirma que o shell atual continua sem autenticar o manifesto quando falta verificador; os testes-fonte esperam sucesso nesse cenário e a release não publica `.sshsig`.
 - docs/analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md: revalida os endpoints Freenet; Unix ainda serve o script antigo sem SSHSIG, Windows permanece alinhado ao source/mirror mas sem `.sigset`.
 - docs/analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md: revalida que os limites de rekey no `master` contam TX local; RX autenticado pode avançar a janela sem teto de gap. Impacto condicionado, análise estática.
 - docs/analysis/A00-P374-FIPS-MASTER-ARM32-REPLAY-REBASELINE-2026-12-14.md: revalida `master` em janela 8192; os três casts persistem, e a CI armv7 só faz Clippy. O plano usa a constante de cada branch.

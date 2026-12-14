@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Fallback do verificador no bootstrap Unix Freenet — 14/12/2026 (P377)
+
+No `core/main` `8b10914`, o shell continua após aviso se não houver OpenSSL 3+ nem `ssh-keygen -Y verify`; os testes-fonte esperam retorno 0 nesse caso. A release `v0.2.177` contém `.sig` e `.sigset`, mas não `.sshsig`. P149-C2/C4 seguem não atendidos e C5 parcial. Leitura estática, sem execução. [P377](../analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p377-freenet-release-verifier-fallback-recheck-2026-12-14.md).
+
 ## Rechecagem dos instaladores Freenet servidos — 14/12/2026 (P376)
 
 Os endpoints atuais respondem 200. `install.sh` segue no blob antigo `bdc988e` (mirror/web), enquanto `core/main` em `8b10914` tem o blob `d550fde` com SSHSIG; o `Last-Modified` avançou sem mudar o conteúdo Unix. `install.ps1` coincide em source/mirror/endpoint (`c5f5448`), mas ainda não consome `.sigset`. P149-C7 Unix continua não atendido; Windows continua parcial. [P376](../analysis/A00-P376-FREENET-LIVE-INSTALLER-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p376-freenet-live-installer-recheck-2026-12-14.md).
