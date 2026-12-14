@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 14/12/2026 (sem release)
 
+- P301 revalida no Freenet v0.2.177 que o estado compartilhado continua público e sem ACL por contrato nos caminhos consultados; P292-FRE-03 passa a exigir marcador sintético ausente em claro no armazenamento, replicação, logs e telemetria para payload privado. Sem teste, build ou adoção. [Análise](docs/analysis/A00-P301-FREENET-V02177-CONTRACT-STATE-READ-ACCESS-RECHECK-2026-12-14.md).
 - P300 consulta os runs do SHA v0.57.1: `Test libp2p` passou com `--all-features` e build sem features, mas o perfil Noise+QUIC exato não foi declarado; os builds das imagens de interop falharam antes dos testes. O harness mais amplo usa test plan externo `@master` e monta QUIC/Noise em combinações distintas. Sem execução local ou seleção de transporte. [Análise](docs/analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
 - P299 confirma no pin rust-libp2p v0.57.1 que renovação é recusada com a cota global cheia e ainda passa pelos limitadores de taxa quando há vaga; os testes encontrados cobrem apenas renovação default e recusa global em zero. Sem execução nem decisão de política. [Análise](docs/analysis/A00-P299-RUST-LIBP2P-V0571-RELAY-RENEWAL-PIN-REVIEW-2026-12-14.md).
 - P298 corrige P292-FIP-03 para a semântica do pin FIPS v0.5.3 e separa teste da janela, recepção FMP autenticada, envio/retries e overflow terminal. Plano apenas; nenhum teste foi criado ou executado. [Critérios](docs/analysis/A00-P298-P292-FIP03-RELEASE-TEST-CRITERIA-REFINEMENT-2026-12-14.md).

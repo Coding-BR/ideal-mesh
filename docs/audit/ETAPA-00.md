@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Acesso ao estado de contratos Freenet v0.2.177 — 14/12/2026 (P301)
+
+P301 revalida P50 no commit `725d894a`: a resposta GET ainda carrega estado/valor, o despacho só aplica a ban-list de contrato e a leitura local por delegate não verifica ACL por contrato. O modelo upstream continua público por projeto; dados privados exigem cifra na aplicação. P292-FRE-03 passa a pedir marcador sintético ausente em claro no armazenamento, replicação, logs e telemetria, com recuperação para destinatário autorizado e falha de decifração sem a chave. Revisão estática, sem teste/build/runtime; matriz N/D e Gate A00 PENDENTE. [P301](../analysis/A00-P301-FREENET-V02177-CONTRACT-STATE-READ-ACCESS-RECHECK-2026-12-14.md).
+
 ## Cobertura Noise+QUIC do rust-libp2p v0.57.1 — 14/12/2026 (P300)
 
 O run do pin passou no job `Test libp2p` com all-features e build sem features, mas não declara o perfil P25 exato. As imagens do teste de transporte interop falharam ao interpretar `edition = 2024`, e os testes foram pulados; não há resultado de interop nesse run. As combinações Noise/QUIC do harness são distintas. Sem execução local ou escolha de transporte; Gate A00 PENDENTE. [P300](../analysis/A00-P300-RUST-LIBP2P-NOISE-QUIC-INTEROP-COVERAGE-2026-12-14.md).
