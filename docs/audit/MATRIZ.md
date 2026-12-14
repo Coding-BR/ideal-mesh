@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P279 confirma no release candidato FIPS v0.5.3 que o gatilho por mensagens não entra na derivação do bucket. A janela P278 de 640 ofertas/até 224 admissões em 15 s mantém-se sob as hipóteses; o release pode acrescentar o rung de 31 s. Nenhuma nota muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md).
+
 P278 verifica que o bucket EstablishedLink é derivado de after_secs, embora o FMP também tenha gatilho por contador de mensagens. No cenário sincronizado e sem respostas, a estimativa de 640 msg1 em 15 s excede a capacidade de 224 tokens; condicional, sem falha demonstrada. Nenhuma nota muda; matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md).
 
 P277 encontra, na revisão dirigida, testes unitários do limiter e teste de retries sem resposta em fixtures distintas, mas não a integração multi-peer com recusas do bucket estabelecido e progresso após backoff. A cobertura permanece parcial sem demonstrar defeito; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md).

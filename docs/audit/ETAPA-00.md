@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P279)
+
+P279 verifica o release FIPS `v0.5.3`: o bucket também deriva de `after_secs` sem o contador; a janela inicial de 15 s calculada em P278 aplica-se. O release pode enviar o rung FMP de 31 s, pois seu abandono é dirigido pela contagem de retries, não pelo limite de tentativa do `master`. Gate A00 PENDENTE. [Relatório](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P278)
 
 P278 constata que a derivação do bucket EstablishedLink não considera after_messages, embora o rekey comece por tempo ou contador. Um cenário alinhado (128 peers, 1.000 quadros/s, sem respostas) oferece até 640 msg1 em 15 s frente a 224 tokens; cálculo condicional, sem teste ou falha observada. Gate A00 PENDENTE. [Relatório](../analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md).

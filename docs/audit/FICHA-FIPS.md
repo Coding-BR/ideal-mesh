@@ -135,6 +135,7 @@
 - [P276 — rajada de retries e concorrência do limiter](../analysis/A00-P276-FIPS-ESTABLISHED-MSG1-RETRY-BURST-RECHECK-2026-12-14.md): 6,4 msg1/s default é taxa média; com 128 peers, retries sem resposta podem exceder o bucket em uma janela curta apesar do jitter temporal. O trigger por mensagens não espera jitter. `PendingLimit` não dispara no RX serial de produção atual.
 - [P277 — cobertura da rajada nos testes](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md): testes do bucket EstablishedLink e de retries existem em fixtures separadas; não foi encontrado, nas fontes dirigidas, cenário integrado multi-peer de recusa por taxa e retomada após backoff. Sem execução e sem conclusão de defeito.
 - [P278 — gatilho por mensagens e bucket](../analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md): a taxa derivada usa o intervalo temporal, enquanto o contador de mensagens também dispara rekey; modelo condicional de 640 msg1 em 15 s para 224 tokens no cenário alinhado, sem falha observada.
+- [P279 — aplicabilidade ao release v0.5.3](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md): confirma o mesmo desalinhamento e a pressão de P278 na janela inicial do candidato pinado; o release mantém um rung FMP adicional em 31 s, diferente do prazo de tentativa analisado no `master`.
 
 | Critério | Evidência parcial | Lacuna |
 |---|---|---|
