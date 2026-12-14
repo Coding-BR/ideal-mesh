@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Atualização do estado — 14/12/2026 (P273)
+
+P273 encontra sinal por motivo (`rate_limit`/`pending_limit`) no log DEBUG, mas o ramo não incrementa `HandshakeStats` nem `show_metrics` apresenta contador do limiter. Em paralelo, heartbeat pode renovar liveness; monitoramento por snapshot pode não apontar a recusa local. Filtros, retenção e sinais indiretos não foram auditados. Gate A00 PENDENTE. [Relatório](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md).
+
 ## Atualização do estado — 14/12/2026 (P272)
 
 P272 refina P271: buckets de taxa são separados, mas `max_pending_inbound` é compartilhado. O check precede consumo de token; o handler mantém a vaga até retornar. Um teto cheio pode recusar rekey estabelecido enquanto heartbeats seguem, mas o default é 1.000 e a ocupação real não foi medida. Gate A00 PENDENTE. [Relatório](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md).

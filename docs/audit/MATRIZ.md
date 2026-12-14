@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; triagem parcial registrada
 
+P273 encontra uma lacuna condicional de observabilidade: DEBUG distingue `rate_limit` de `pending_limit`, mas a recusa não incrementa `HandshakeStats` e `show_metrics` não expõe um contador do limiter. Heartbeat pode manter o peer vivo sem esse sinal local. Filtros não verificados; nenhuma nota/seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P273-FIPS-MSG1-LIMITER-OBSERVABILITY-2026-12-14.md).
+
 P272 refina P271: o teto comum de handshakes pendentes pode rejeitar `msg1` estabelecido mesmo que o bucket de taxa esteja disponível. O guard libera a vaga ao fim do handler; default 1.000 e alcance em deployment não medido. Possível intervalo de rekey com liveness mantida por heartbeat; nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P272-FIPS-SHARED-PENDING-HANDSHAKE-LIMIT-2026-12-14.md).
 
 P271 rastreia recusas de `msg1` pelo bucket estabelecido comum ao nó: heartbeats usam outro caminho e podem manter liveness, enquanto a mensagem não chega à máquina de rekey. O bucket de estranhos é separado; overrides restritivos são válidos, sem falha permanente ou exploração demonstrada. Risco operacional condicional; sem execução, nenhuma nota ou seleção muda, matriz N/D e Gate A00 PENDENTE. [Relatório](../analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md).
