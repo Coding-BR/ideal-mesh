@@ -2,6 +2,10 @@
 #![forbid(unsafe_code)]
 
 use serde_json::Value;
+
+#[allow(dead_code)]
+#[path = "fixtures/p35-offline/udp_control.rs"]
+mod udp_control;
 use std::{
     fs,
     net::{IpAddr, Ipv4Addr, SocketAddr, TcpListener, TcpStream, ToSocketAddrs},
@@ -314,6 +318,7 @@ fn synthetic_container_isolation() {
     let (_host, host) = control_listener(host_ip);
     let (_external, external) = control_listener(Ipv4Addr::new(198, 51, 100, 1));
     let public = public_control();
+    udp_control::confirm_public_udp();
     let ids = lab.containers.clone();
     for (id, peer_ip) in [(&ids[0], "10.77.0.2"), (&ids[1], "10.77.0.1")] {
         let peer = SocketAddr::new(IpAddr::V4(peer_ip.parse().unwrap()), 4000);
@@ -329,8 +334,10 @@ fn synthetic_container_isolation() {
                 "acesso inesperado ao controle sintético"
             );
         }
+        checked("docker", &["exec", id, "/peer", "--udp-control"]);
     }
     confirm_public_control(public);
+    udp_control::confirm_public_udp();
     lab.close();
     println!("P35_SYNTHETIC_CONTAINER_CHECKS_PASSED");
 }
@@ -372,7 +379,13 @@ fn synthetic_offline_build() {
         host_links: Vec::new(),
     };
     let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/p35-offline");
-    for relative in ["Cargo.toml", "Cargo.lock", "build.rs", "src/lib.rs"] {
+    for relative in [
+        "Cargo.toml",
+        "Cargo.lock",
+        "build.rs",
+        "udp_control.rs",
+        "src/lib.rs",
+    ] {
         let destination = lab.dir.join("src").join(relative);
         fs::create_dir_all(destination.parent().unwrap()).unwrap();
         fs::copy(fixture.join(relative), destination).unwrap();
@@ -437,6 +450,7 @@ fn synthetic_offline_build() {
     );
     let (_listener, address) = control_listener(host_private_address());
     let public = public_control();
+    udp_control::confirm_public_udp();
     let id = text(checked(
         "docker",
         &[
@@ -511,6 +525,7 @@ fn synthetic_offline_build() {
     );
     assert!(String::from_utf8_lossy(&result.stdout).contains("P35_OFFLINE_SYNTHETIC_BUILD_PASSED"));
     confirm_public_control(public);
+    udp_control::confirm_public_udp();
     lab.close();
     println!("P35_OFFLINE_SYNTHETIC_BUILD_PASSED");
 }

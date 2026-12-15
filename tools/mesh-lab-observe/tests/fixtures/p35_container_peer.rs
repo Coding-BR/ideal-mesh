@@ -2,7 +2,15 @@
 
 use std::{fs, io, net::TcpListener};
 
+#[allow(dead_code)]
+#[path = "p35-offline/udp_control.rs"]
+mod udp_control;
+
 fn main() -> io::Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("--udp-control") {
+        udp_control::assert_udp_unreachable();
+        return Ok(());
+    }
     let status = fs::read_to_string("/proc/self/status")?;
     let field = |name: &str| {
         status

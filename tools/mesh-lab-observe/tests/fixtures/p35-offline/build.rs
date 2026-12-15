@@ -2,6 +2,9 @@
 
 use std::{io::ErrorKind, net::TcpStream, path::Path, time::Duration};
 
+#[allow(dead_code)]
+mod udp_control;
+
 fn main() {
     println!("cargo:rerun-if-env-changed=P35_CONTROL_ADDR");
     println!("cargo:rerun-if-env-changed=P35_PUBLIC_CONTROL_ADDR");
@@ -16,4 +19,5 @@ fn main() {
         ));
     }
     assert!(std::fs::write(Path::new("/src/p35-write-probe"), b"probe").is_err());
+    udp_control::assert_udp_unreachable();
 }

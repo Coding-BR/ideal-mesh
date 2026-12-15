@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Controle público UDP P35 — 15/12/2026 (sem release)
+
+- P459 acrescenta uma sonda UDP com controle positivo no runner. [Registro](docs/changes/a00-p459-hosted-public-udp-control-2026-12-15.md).
+
 ## Controle público P35 — 15/12/2026 (sem release)
 
 - P458 acrescenta um controle TCP público aos ensaios hospedados. [Registro](docs/changes/a00-p458-hosted-public-egress-control-2026-12-15.md).

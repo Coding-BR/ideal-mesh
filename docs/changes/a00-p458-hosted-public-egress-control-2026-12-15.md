@@ -6,3 +6,7 @@
 - **Interfaces:** testes Linux hospedados de isolamento e compilação sintética. Nenhum candidato é executado.
 - **Aceite:** conexão positiva no host, negação por rota ou timeout nos contêineres, e nova conexão positiva no host. Evidências serão registradas após a CI.
 - **Arquitetura:** sem mudança de arquitetura. P35 e A00 permanecem pendentes de revisão independente.
+
+## Resultado
+
+O [run 49609575333](https://github.com/Coding-BR/ideal-mesh/actions/runs/49609575333) passou nos dois ensaios. O controle TCP público respondeu ao runner antes e depois de cada ensaio e foi negado aos contêineres. A evidência cobre o destino IPv4 testado. O controle UDP é tratado em P459.
