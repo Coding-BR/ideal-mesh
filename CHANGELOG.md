@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Índices P35 — 15/12/2026 (sem release)
+
+- P441 prepara os índices Cargo locais correspondentes aos locks P440 e verifica os inventários da mídia. [Evidência](docs/analysis/A00-P441-CARGO-INDEX-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p441-cargo-index-staging-2026-12-15.md).
+
 ## Cache P35 — 15/12/2026 (sem release)
 
 - P440 prepara os archives de registry dos locks P292 com SHA-256 conferido. [Evidência](docs/analysis/A00-P440-LOCAL-CARGO-CACHE-2026-12-15.md) · [Registro](docs/changes/a00-p440-local-cargo-cache-2026-12-15.md).
