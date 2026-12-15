@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P391
+# Matriz de avaliação — notas N/D; revisão documental até P392
+
+P392 confirma cobertura wire-level da separação Stranger/EstablishedLink, mas não de competição entre peers ativos, refill ou recuperação após RateLimit. P292-FIP-02 segue pendente; sem execução, nota ou seleção. [Análise](../analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md).
 
 P391 confirma que a fixture pode reapresentar L após o drain e alerta que o índice liberado pode ser reutilizado pela pending recém-alocada. O teste deve distinguir esse alias de sessão anterior ainda registrada. Análise estática, sem execução, nota ou seleção. [Análise](../analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md).
 

@@ -1,0 +1,25 @@
+# A00 P392 — cobertura integrada do bucket EstablishedLink FMP v0.5.3
+
+Data: 14/12/2026. Rechecagem estática de P292-FIP-02 no source FIPS v0.5.3 fixado em `f4a5b4a8e61e340e6be7551608109a5c399f8353`. Nenhum teste, build ou tráfego foi executado.
+
+## Testes de Node/UDP existentes
+
+A busca pelo uso do `msg1_rate_limiter` e pelas recusas `RateLimit`/`PendingLimit` nos testes do Node encontrou testes de accounting dos slots e dois controles wire-level de classe:
+
+- `node_established_bucket_is_derived_then_overridable` verifica que a capacidade do bucket EstablishedLink deriva de `max_peers` e aceita override de configuração.
+- `established_link_msg1_admitted_when_stranger_bucket_drained` zera o bucket Stranger e envia três msg1 por UDP. Antes de cada envio, o teste insere o endereço de origem em `addr_to_link`, classificando o pacote como EstablishedLink; o `link_id` não existe em `node.links`, então o pacote segue pelo caminho de nova conexão e recebe msg2. O bucket EstablishedLink fica no burst padrão (128), logo o teste verifica separação de classes, não sua saturação.
+- `stranger_msg1_still_refused_when_bucket_drained` usa uma msg1 Stranger admitida como controle e confirma silêncio wire-level para a seguinte quando o bucket Stranger está vazio.
+
+Esses testes são evidência real do handler e do envio UDP para a separação Stranger/EstablishedLink. As origens do teste EstablishedLink são tuplas artificiais em `addr_to_link`, não vários peers ativos que iniciam rekey. Não há refill, recusa do próprio bucket EstablishedLink, retries concorrentes nem cutover nessa fixture. [Configuração do bucket](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/unit.rs#L3072-L3097) · [Controle de classe EstablishedLink](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/unit.rs#L3148-L3199) · [Controle Stranger](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/unit.rs#L3200-L3252).
+
+O handler escolhe a classe por `addr_to_link` ou endereço atual de um peer ativo e usa a única instância `msg1_rate_limiter` do Node. Se `start_handshake` recusa, ele registra debug e retorna antes de processar a msg1; o resultado RateLimit não é contado por métrica agregada. Os testes test-only de `pending_count` provam posse/liberação do slot, mas não identificam uma recusa do bucket nem distinguem-na de perda de transporte. [Classificação do link](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/handlers/handshake.rs#L371-L386) · [Instância compartilhada e recusa](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/handlers/handshake.rs#L588-L615) · [Ordem das recusas](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L373-L395).
+
+## Caminho ainda necessário para P292-FIP-02
+
+O harness aceita um `Config` por Node e permite topologia hub-spoke, mas `process_available_packets` drena todas as filas e despacha automaticamente cada msg1/msg2. Para perda seletiva, a fixture futura deverá reter `ReceivedPacket` da fila e decidir quais são entregues, quais são descartados e quais são passados diretamente a `handle_msg1`. A classificação precisa observar endereços ligados a peers ativos, não só tuplas sintéticas. [Config por Node e convergência](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/spanning_tree.rs#L836-L875) · [Despacho automático de mensagens](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/spanning_tree.rs#L336-L380) · [Classificação e admissão](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/handlers/handshake.rs#L371-L395).
+
+A fixture proposta em P383 continua necessária: controlar o refill nos dois buckets do mesmo `HandshakeRateLimiter` sem misturar o relógio fake com `Instant` existente; impedir `PendingLimit` de mascarar `RateLimit`; observar admitidos/recusados no handler; e coordenar retries por `now_ms` separado. Em uma estrela de peers reais, esgotar deliberadamente o bucket EstablishedLink compartilhado, fazer peers distintos disputar tokens, perder msg1 e msg2 em casos separados, avançar o clock do limiter e confirmar que cada peer completa rekey/cutover com tráfego autenticado e heartbeat. Os testes atuais reduzem a incerteza da classificação/wire path, mas não fecham o requisito de multi-peer, refill e recuperação. [P383 — seam e sequência](A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md) · [Critério P292-FIP-02](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md#L135).
+
+## Limites
+
+P392 amplia a revisão das fixtures do Node e qualifica a separação já coberta entre classes. Não demonstra defeito ou liveness no release. Nenhum candidato, nota, seleção, código ou snapshot muda; P292-FIP-02, Gate A00 e aceite P35 continuam pendentes.

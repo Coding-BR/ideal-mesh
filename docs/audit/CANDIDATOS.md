@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P392): testes Node/UDP confirmam a separação dos buckets Stranger e EstablishedLink, mas usam fontes sintéticas, não saturam EstablishedLink e não fazem refill/rekey multi-peer. Sem execução ou mudança de seleção. [P392](../analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P391): o pacote L pode ser replayado diretamente no handler após expiração; a pending do novo rekey pode reutilizar numericamente o índice liberado. A análise recomenda distinguir pending nova da sessão antiga na asserção. Sem reprodução ou mudança de seleção. [P391](../analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P390): a fixture `stored_msg2` cobre drain expirado após 12 s, próxima msg1, adoção e liberação do índice; falta combinar essa sequência com H autenticado. Sem execução ou mudança de seleção. [P390](../analysis/A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md).

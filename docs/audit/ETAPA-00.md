@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Bucket EstablishedLink e testes UDP FMP — 14/12/2026 (P392)
+
+P392 encontra controles wire-level que provam separação Stranger/EstablishedLink, usando origens sintéticas e burst EstablishedLink não saturado. Eles não cobrem rekeys de peers ativos, refill, recusa do bucket compartilhado ou recuperação multi-peer. P383 segue como fixture necessária; revisão estática, sem execução. Gate A00/P35 pendentes. [Relatório](../analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p392-fips-v053-established-limiter-integration-recheck-2026-12-14.md).
+
 ## Reentrada de replay e índice reusado após drain FIPS — 14/12/2026 (P391)
 
 O harness pode reapresentar um `ReceivedPacket` capturado ao handler. P391 identifica que o índice do drain é liberado antes de uma nova alocação aleatória; pending pode, raramente, reutilizar o mesmo número. A asserção deve distinguir sessão anterior removida de pending nova nesse índice. Análise estática, sem reprodução; Gate A00/P35 pendentes. [Relatório](../analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p391-fips-v053-drain-index-reuse-replay-probe-recheck-2026-12-14.md).
