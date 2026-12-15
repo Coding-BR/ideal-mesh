@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P423 — notas provisórias v0.5.4 não substituem critérios do pin
+
+Em 15/12/2026, as notas FIPS v0.5.4 em `master` (`5bdff67513cf88362f11242eae9196562b9999ca`) seguem provisórias; não há tag v0.5.4 e a página de releases ainda indica v0.5.3 como Latest. O relato de replay de `msg1` trata de peering, não da ReplayWindow Noise ARM32 de FIP-01; a redução do custo de `msg2` forjado não mede o bucket/retries/refill multi-peer de rekey de FIP-02; e as notas não descrevem counters/nonce/cutover de FIP-03. Nenhum critério ou pin é alterado por este cruzamento documental. Ver [P423](A00-P423-FIPS-V054-PROVISIONAL-NOTES-P292-CROSSWALK-2026-12-15.md).
+
 ## Adendo P372 — sequência ARM32 do caso FIP-01
 
 P369 confirmou que `REPLAY_WINDOW_SIZE` no pin `v0.5.3` é 2048, não 8192. O caso de estado da janela foi corrigido para aceitar counters `0` e `2048`, depois `2^32 + 1`, e verificar que `0` continua rejeitado. Em seguida, as fixtures autenticadas confirmam a mesma decisão nos caminhos Noise/FMP. O counter intermediário permite que o `shift` da aceitação alta ultrapasse 2048 mesmo após a conversão ARM32; sem ele, esse próprio `shift` vira 1 e a bitmap não é limpa. P372 substitui a sequência anterior para o plano atual; P292 continua sendo evidência histórica do planejamento original.

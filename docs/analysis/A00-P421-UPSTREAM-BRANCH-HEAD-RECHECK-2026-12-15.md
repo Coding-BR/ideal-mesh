@@ -22,6 +22,10 @@ O head 5bdff675 incorpora o catch-up das notas e do changelog v0.5.4, ajusta o p
 
 O commit c34225a altera o caminho de eventos do cliente e a gestão da inscrição/hosting para permitir unsubscribe de um contrato sem desconectar o cliente. A comparação inclui testes de limite de assinantes. Isso informa o papel de serviço/contrato e o ciclo de vida da API de aplicação; o pin release v0.2.177 e a análise de bootstrap P149 permanecem evidências separadas.
 
+## Addendum P423 — notas provisórias FIPS v0.5.4
+
+Na rechecagem de 15/12, `master` continua em `5bdff67513cf88362f11242eae9196562b9999ca`; `git ls-remote` não encontrou tag v0.5.4, e a página oficial ainda mostra v0.5.3 como Latest. As notas v0.5.4 permanecem explicitamente provisórias. Seu replay de `msg1` é sobre continuidade do peering e não substitui P292-FIP-01; o custo de `msg2` forjado tampouco demonstra limiter multi-peer de rekey FMP de FIP-02. O texto não cobre FIP-03. P292 continua no pin v0.5.3; ver [P423](A00-P423-FIPS-V054-PROVISIONAL-NOTES-P292-CROSSWALK-2026-12-15.md).
+
 ## Efeito no Gate A00
 
 Os ponteiros móveis ficam atualizados em relação a P360. O delta FIPS observado não traz arquivo de implementação na diferença entre os heads consultados; o delta Freenet acrescenta comportamento de cliente/contrato que pode ser relevante a esse papel, mas não altera o perfil de transporte G1 nem a seleção de candidato. O branch rust-libp2p não mudou.

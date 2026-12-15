@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Notas provisórias FIPS v0.5.4 versus P292 — 15/12/2026 (P423)
+
+As notas v0.5.4 na branch `master` seguem marcadas como provisórias; a página oficial ainda mostra v0.5.3 como Latest e não foi encontrada tag v0.5.4. O relato de replay de `msg1` descreve peering, não demonstra a ReplayWindow Noise ARM32 de FIP-01. A nota sobre custo de `msg2` forjado não mede o limiter FMP multi-peer de FIP-02; counters/cutover FIP-03 também não são cobertos no texto consultado. Pin P292, notas, seleção e arquitetura não mudam. Revisão documental; sem diff de implementação, teste, build ou execução. [Relatório](../analysis/A00-P423-FIPS-V054-PROVISIONAL-NOTES-P292-CROSSWALK-2026-12-15.md) · [Registro](../changes/a00-p423-fips-v054-provisional-notes-p292-crosswalk-2026-12-15.md).
+
 ## Freenet Unsubscribe na branch móvel — 15/12/2026 (P422)
 
 P422 detalha o commit #6835: unsubscribe seletivo remove o listener e a demanda do cliente, libera o interesse compartilhado apenas quando cabe e responde se havia assinatura. O lock evita interleaving de estado, mas não ordena requests; o cliente deve aguardar a resposta Subscribe. O código também registra caminho preexistente de auto-subscribe Delegate sem hold correspondente. Revisão estática da main; pin .177, P149/P292, notas e seleção não mudam. [Relatório](../analysis/A00-P422-FREENET-UNSUBSCRIBE-BRANCH-STATIC-REVIEW-2026-12-15.md) · [Registro](../changes/a00-p422-freenet-unsubscribe-branch-static-review-2026-12-15.md).
