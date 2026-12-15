@@ -1,5 +1,7 @@
 # A00 P463 — revisão de recibos de rodada offline
 
+O [adendo P471](A00-P471-P35-CASE-COVERAGE-2026-12-15.md) descreve o schema 2 com associação de casos P292 às etapas. O schema 1 mantém cobertura de casos `not_assessed`.
+
 O comando abaixo lê uma pasta privada de evidências. Ele não executa comandos do plano nem verifica por si só a identidade do operador. Obtenha o SHA-256 de `plan.json` por um canal independente e confiável.
 
 ```text

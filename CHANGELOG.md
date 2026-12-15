@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Cobertura de casos P35 — 15/12/2026 (sem release)
+
+- A00 P471 vincula os casos P292 às etapas de planos e recibos schema 2. [Registro](docs/changes/a00-p471-p35-case-coverage-2026-12-15.md).
+
 ## Descompressão Freenet — 15/12/2026 (sem release)
 
 - A00 P470 qualifica os 12 avisos de `zstd-safe` e registra os testes de execução pendentes. [Registro](docs/changes/a00-p470-zstd-safe-freenet-2026-12-15.md).

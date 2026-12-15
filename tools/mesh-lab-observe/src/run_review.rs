@@ -3,6 +3,8 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeSet, fs, io::Read, path::Path};
 
+mod case_coverage;
+
 const FIXED: [&str; 6] = [
     "plan.json",
     "receipt.json",
@@ -172,7 +174,7 @@ fn valid_command(value: &Value) -> bool {
 }
 
 fn check_plan(plan: &Value) -> R<()> {
-    if plan["schema"] != 1 || plan["kind"] != "p35-run-plan" {
+    if !matches!(plan["schema"].as_u64(), Some(1 | 2)) || plan["kind"] != "p35-run-plan" {
         return Err("plano inválido".into());
     }
     let p = &plan["profile"];
@@ -236,6 +238,7 @@ fn check_plan(plan: &Value) -> R<()> {
             return Err("etapa inválida ou duplicada".into());
         }
     }
+    case_coverage::validate(plan)?;
     let mut names: BTreeSet<String> = FIXED.iter().map(|s| s.to_string()).collect();
     let artifacts = plan["artifacts"].as_array().ok_or("artefatos inválidos")?;
     for value in artifacts {
@@ -325,8 +328,11 @@ pub(super) fn run(root: &Path, pin: &str) -> R<Value> {
     }
     let receipt: Value =
         serde_json::from_slice(&review::read_regular(&root.join("receipt.json"))?)?;
-    if receipt["schema"] != 1 || receipt["kind"] != "p35-run-receipt" {
+    if receipt["schema"] != plan["schema"] || receipt["kind"] != "p35-run-receipt" {
         return Err("recibo inválido".into());
+    }
+    if receipt.get("case_steps") != plan.get("case_steps") {
+        issue(&mut issues, "case_steps", "plan_mismatch");
     }
     for (key, expected) in [
         ("plan_sha256", json!(pin)),
@@ -436,7 +442,8 @@ pub(super) fn run(root: &Path, pin: &str) -> R<Value> {
     Ok(
         json!({"schema": 1, "kind": "p35-run-review", "stage": "complete", "plan_sha256": pin,
         "profile": plan["profile"], "evidence_consistent": issues.is_empty(), "issues": issues,
-        "reported_execution_status": status, "lab_acceptance": "not_assessed", "independent_review_required": true}),
+        "reported_execution_status": status, "case_coverage": case_coverage::report(&plan, steps, issues.is_empty()),
+        "lab_acceptance": "not_assessed", "independent_review_required": true}),
     )
 }
 
@@ -521,6 +528,28 @@ mod tests {
         fn run(&self) -> Value {
             run(&self.0, &self.pin()).unwrap()
         }
+        fn with_case_coverage(&self) {
+            let cases = json!({"P292-COM-01": ["build"], "P292-COM-02": ["test"],
+                "P292-FIP-01": ["test"], "P292-FIP-02": ["test"], "P292-FIP-03": ["build", "test"]});
+            let mut plan = self.read("plan.json");
+            plan["schema"] = json!(2);
+            plan["case_steps"] = cases.clone();
+            plan["steps"]
+                .as_array_mut()
+                .unwrap()
+                .push(json!({"id": "test", "argv": ["cargo", "test", "--frozen"]}));
+            let pin = self.write("plan.json", &plan);
+            let mut receipt = self.read("receipt.json");
+            receipt["schema"] = json!(2);
+            receipt["case_steps"] = cases;
+            receipt["plan_sha256"] = json!(pin);
+            receipt["steps"]
+                .as_array_mut()
+                .unwrap()
+                .push(json!({"id": "test", "argv": ["cargo", "test", "--frozen"],
+                "exit_code": 0, "log": self.record("test.log", b"synthetic test log")}));
+            self.write("receipt.json", &receipt);
+        }
     }
     impl Drop for Fixture {
         fn drop(&mut self) {
@@ -534,8 +563,79 @@ mod tests {
         let result = f.run();
         assert_eq!(result["evidence_consistent"], true);
         assert_eq!(result["reported_execution_status"], "passed");
+        assert_eq!(result["case_coverage"]["status"], "not_assessed");
         assert_eq!(result["lab_acceptance"], "not_assessed");
         assert_eq!(result["independent_review_required"], true);
+    }
+
+    #[test]
+    fn reviews_case_steps_and_reports_partial_or_failed_runs() {
+        let f = Fixture::new();
+        f.with_case_coverage();
+        let result = f.run();
+        assert_eq!(result["reported_execution_status"], "passed");
+        assert_eq!(result["case_coverage"]["status"], "reported_passed");
+        assert_eq!(
+            result["case_coverage"]["cases"]["P292-FIP-03"]["status"],
+            "reported_passed"
+        );
+
+        let original = f.read("receipt.json");
+        let mut receipt = original.clone();
+        receipt["steps"].as_array_mut().unwrap().pop();
+        f.write("receipt.json", &receipt);
+        let result = f.run();
+        assert_eq!(result["reported_execution_status"], "incomplete");
+        assert_eq!(
+            result["case_coverage"]["cases"]["P292-COM-01"]["status"],
+            "reported_passed"
+        );
+        assert_eq!(
+            result["case_coverage"]["cases"]["P292-FIP-03"]["status"],
+            "incomplete"
+        );
+
+        receipt = original.clone();
+        receipt["steps"][1]["exit_code"] = json!(1);
+        f.write("receipt.json", &receipt);
+        let result = f.run();
+        assert_eq!(result["reported_execution_status"], "failed");
+        assert_eq!(result["case_coverage"]["status"], "failed");
+
+        receipt = original;
+        receipt["case_steps"]["P292-FIP-03"] = json!(["build"]);
+        f.write("receipt.json", &receipt);
+        let result = f.run();
+        assert_eq!(result["evidence_consistent"], false);
+        assert_eq!(result["case_coverage"]["status"], "inconsistent");
+    }
+
+    #[test]
+    fn rejects_missing_unknown_and_invalid_case_mappings() {
+        let f = Fixture::new();
+        f.with_case_coverage();
+        let plan = f.read("plan.json");
+        for replacement in [
+            json!([]),
+            json!(["absent"]),
+            json!(["test", "test"]),
+            json!("test"),
+        ] {
+            let mut invalid = plan.clone();
+            invalid["case_steps"]["P292-FIP-01"] = replacement;
+            assert!(check_plan(&invalid).is_err());
+        }
+        let mut invalid = plan.clone();
+        invalid["case_steps"]
+            .as_object_mut()
+            .unwrap()
+            .remove("P292-FIP-01");
+        assert!(check_plan(&invalid).is_err());
+        invalid["case_steps"]["P292-FRE-01"] = json!(["test"]);
+        assert!(check_plan(&invalid).is_err());
+        let mut old = plan;
+        old["schema"] = json!(1);
+        assert!(check_plan(&old).is_err());
     }
     #[test]
     fn detects_tampering_commands_and_checkout_changes() {
