@@ -1,5 +1,7 @@
 # A00 P473 — ensaio de conformidade de replay
 
+O [P474](../changes/a00-p474-arm32-synthetic-replay-2026-12-15.md) executa os modelos sintéticos em ARM32 emulado.
+
 O [ensaio Rust](../../tools/mesh-lab-observe/tests/fixtures/replay_conformance.rs) recebe os vetores P472 e uma função que cria um estado novo por caso. O adaptador implementa `ReplayState` com as operações `check` e `accept`. O resultado lista cada divergência com caso, índice da etapa a partir de zero, contador, valor esperado e valor observado.
 
 O ensaio valida a estrutura completa antes de criar adaptadores. Recusa cabeçalhos, contadores, operações e casos inválidos. Use o [JSON fixado](../../tools/mesh-lab-observe/tests/fixtures/p292-fips-replay-v1.json) para preservar a cobertura revisada.

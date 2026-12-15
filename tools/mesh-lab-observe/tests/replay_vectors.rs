@@ -83,3 +83,15 @@ fn rejects_invalid_vectors_before_creating_adapters() {
         assert!(!created);
     }
 }
+
+#[test]
+#[ignore = "requer execução explícita em ARM32"]
+fn arm32_runtime() {
+    assert_eq!(std::env::consts::ARCH, "arm");
+    assert_eq!(usize::BITS, 32);
+    println!(
+        "P474_RUNTIME arch={} usize_bits={}",
+        std::env::consts::ARCH,
+        usize::BITS
+    );
+}

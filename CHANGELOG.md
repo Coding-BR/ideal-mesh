@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Replay sintético ARM32 — 15/12/2026 (sem release)
+
+- A00 P474 executa o ensaio de replay em ARMv7 emulado na CI. [Registro](docs/changes/a00-p474-arm32-synthetic-replay-2026-12-15.md).
+
 ## Ensaio de replay — 15/12/2026 (sem release)
 
 - A00 P473 executa os vetores com adaptadores e verifica a detecção de três mutações sintéticas. [Registro](docs/changes/a00-p473-replay-conformance-runner-2026-12-15.md).

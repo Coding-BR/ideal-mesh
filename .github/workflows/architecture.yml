@@ -3,6 +3,34 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  synthetic-arm32-replay:
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: arm-linux-gnueabihf-gcc
+      CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_RUNNER: "qemu-arm -L /usr/arm-linux-gnueabihf"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepare ARMv7 user-mode test tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-linux-gnueabihf libc6-dev-armhf-cross qemu-user
+          rustup toolchain install 1.100.1 --profile minimal --target armv7-unknown-linux-gnueabihf
+          rustc -vV
+          qemu-arm --version
+          arm-linux-gnueabihf-gcc --version
+          dpkg-query -W gcc-arm-linux-gnueabihf libc6-dev-armhf-cross qemu-user
+      - name: Run synthetic replay vectors under ARM32 emulation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo fetch --locked --target armv7-unknown-linux-gnueabihf
+          CARGO_NET_OFFLINE=true cargo test --locked -p mesh-lab-observe \
+            --target armv7-unknown-linux-gnueabihf --test replay_vectors \
+            -- --include-ignored --nocapture 2>&1 | tee "$RUNNER_TEMP/p474-arm32-replay.log"
+          grep -F 'P474_RUNTIME arch=arm usize_bits=32' "$RUNNER_TEMP/p474-arm32-replay.log"
   validate:
     runs-on: ubuntu-latest
     steps:
