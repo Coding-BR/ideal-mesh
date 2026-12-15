@@ -131,6 +131,14 @@ jobs:
             --target armv7-unknown-linux-gnueabihf --test replay_vectors \
             -- --include-ignored --nocapture 2>&1 | tee "$RUNNER_TEMP/p474-arm32-replay.log"
           grep -F 'P474_RUNTIME arch=arm usize_bits=32' "$RUNNER_TEMP/p474-arm32-replay.log"
+      - name: Run FIPS replay adapter against synthetic state on ARM32
+        shell: bash
+        run: |
+          set -euo pipefail
+          P35_EXPECT_TARGET_ARCH=arm P35_EXPECT_POINTER_WIDTH=32 CARGO_NET_OFFLINE=true cargo test --locked -p mesh-lab-observe \
+            --target armv7-unknown-linux-gnueabihf --test fips_replay_adapter \
+            -- --nocapture 2>&1 | tee "$RUNNER_TEMP/p491-arm32-adapter.log"
+          grep -F 'P35 replay arch=arm usize::BITS=32' "$RUNNER_TEMP/p491-arm32-adapter.log"
   validate:
     runs-on: ubuntu-latest
     steps:

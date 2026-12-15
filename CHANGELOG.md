@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Regressão de estado FIPS — 15/12/2026 (sem release)
+
+- A00 P491 prepara o teste de integração FIP-01 e valida sua sensibilidade com estado sintético. [Registro](docs/changes/a00-p491-fips-replay-integration-2026-12-15.md).
+
 ## Cobertura FIP-04 — 15/12/2026 (sem release)
 
 - A00 P490 exige FIP-04 no schema 3 e identifica a lacuna nos recibos FIPS schema 2. [Registro](docs/changes/a00-p490-fip04-receipt-coverage-2026-12-15.md).

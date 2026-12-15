@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P491 — teste da janela FIPS
+
+A [fonte de integração](../../tools/mesh-lab-observe/experiments/p491/README.md) prepara os testes de estado FIP-01. A CI executa um substituto sintético em ARM32. A execução com o candidato e as verificações autenticadas Noise/FMP continuam pendentes.
+
 ## Adendo P490 — cobertura declarada de FIP-04
 
 O [revisor de recibos](A00-P490-FIPS-RECEIPT-CASE-COVERAGE-2026-12-15.md) exige FIP-04 no schema 3 para FIPS. O schema 2 permanece legível com FIP-04 não avaliado. A execução do caso e a revisão independente continuam pendentes.
