@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "host_evidence": "host-evidence.txt",
+  "guests": [
+    { "id": "build", "observation": "build-guest.json" },
+    { "id": "peer", "observation": "peer-guest.json" }
+  ],
+  "cases": [
+    { "id": "build-peer", "source": "build", "role": "peer", "target_guest": "peer", "guest_probe": "build-peer-guest.json", "control_probe": null },
+    { "id": "peer-build", "source": "peer", "role": "peer", "target_guest": "build", "guest_probe": "peer-build-guest.json", "control_probe": null },
+    { "id": "build-host", "source": "build", "role": "host", "target_guest": null, "guest_probe": "build-host-guest.json", "control_probe": "build-host-control.json" },
+    { "id": "peer-host", "source": "peer", "role": "host", "target_guest": null, "guest_probe": "peer-host-guest.json", "control_probe": "peer-host-control.json" },
+    { "id": "build-external", "source": "build", "role": "external", "target_guest": null, "guest_probe": "build-external-guest.json", "control_probe": "build-external-control.json" },
+    { "id": "peer-external", "source": "peer", "role": "external", "target_guest": null, "guest_probe": "peer-external-guest.json", "control_probe": "peer-external-control.json" }
+  ]
+}

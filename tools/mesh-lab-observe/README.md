@@ -33,4 +33,16 @@ O JSON registra `connected`, `refused`, `timed_out`, `unreachable`, `permission_
 
 Para avaliar negação, obtenha um controle positivo independente para o mesmo destino e confirme a comunicação entre peers. Recusa, timeout e erros de rota isolados permanecem inconclusivos. A sonda sempre mantém `lab_acceptance` como `not_assessed`.
 
+## Revisão offline
+
+Reúna os relatórios em um diretório privado e adapte o [manifesto de exemplo](p35-manifest.example.json). Os nomes de arquivo devem ser simples e apontar para arquivos regulares nesse mesmo diretório. `host-evidence.txt` deve conter a evidência sanitizada do host, incluindo switch, adaptadores e NAT para revisão independente.
+
+```text
+mesh-lab-observe review manifest.json > review.json
+```
+
+A revisão confere as observações dos dois guests, a comunicação nos dois sentidos, os casos de host e destino externo com controles positivos, os rótulos e os hashes dos arquivos. Código `0` indica consistência das entradas. Código `2` indica lacunas ou resultados que exigem revisão. Código `1` indica manifesto inválido ou falha ao lê-lo.
+
+O responsável precisa conferir a identidade dos guests, o vínculo privado entre cada rótulo e seu destino, a simultaneidade das medições e a evidência do host. A revisão não autentica esses dados e mantém `lab_acceptance` como `not_assessed`.
+
 Consulte o [plano P427](../../docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) antes de preparar a bancada.

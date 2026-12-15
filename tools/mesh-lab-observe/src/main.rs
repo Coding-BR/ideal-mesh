@@ -3,6 +3,7 @@
 #[cfg(any(target_os = "linux", test))]
 mod guest;
 mod probe;
+mod review;
 
 use serde_json::json;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -22,9 +23,10 @@ fn run() -> R<bool> {
     let mut result = match args.first().map(String::as_str) {
         Some("observe") if args.len() == 1 => observe()?,
         Some("probe") => probe::run(&args[1..])?,
+        Some("review") if args.len() == 2 => review::run(std::path::Path::new(&args[1]))?,
         _ => {
             return Err(
-                "uso: mesh-lab-observe observe | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS".into(),
+                "uso: mesh-lab-observe observe | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS | review MANIFEST".into(),
             );
         }
     };
@@ -32,7 +34,11 @@ fn run() -> R<bool> {
         json!(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs());
     result["tool"] = json!(concat!("mesh-lab-observe/", env!("CARGO_PKG_VERSION")));
     println!("{}", serde_json::to_string_pretty(&result)?);
-    Ok(args[0] == "probe" || result["guest_configuration_checks_passed"] == true)
+    Ok(match args[0].as_str() {
+        "probe" => true,
+        "review" => result["evidence_consistent"] == true,
+        _ => result["guest_configuration_checks_passed"] == true,
+    })
 }
 
 fn main() {
