@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Integração sintética do recibo — 15/12/2026 (sem release)
+
+- A00 P480 verifica a passagem de relatórios reais de pré-verificação e revisão dedicada ao revisor de recibos. [Registro](docs/changes/a00-p480-producer-consumer-integration-2026-12-15.md).
+
 ## Revisão dedicada em guests — 15/12/2026 (sem release)
 
 - A00 P479 integra observações, capacidades e sondas de três pares emulados ao revisor P462. [Registro](docs/changes/a00-p479-dedicated-review-integration-2026-12-15.md).
