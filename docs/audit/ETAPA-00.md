@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Heads móveis dos candidatos — 15/12/2026 (P421)
+
+P421 revalida as branches desde P360: FIPS master avançou com notas v0.5.4 e documentação sem arquivos Rust no diff; Freenet main adicionou unsubscribe seletivo de contrato na camada client/hosting; rust-libp2p master permaneceu igual. Os pins P292 continuam nos releases registrados em P420. Nenhuma nota, seleção ou execução. [Relatório](../analysis/A00-P421-UPSTREAM-BRANCH-HEAD-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p421-upstream-branch-head-recheck-2026-12-15.md).
+
 ## Rechecagem dos pins de release — 15/12/2026 (P420)
 
 P420 confirma nas páginas oficiais e nas refs das tags que os pins P292 de FIPS v0.5.3, Freenet v0.2.177 e rust-libp2p v0.57.1 continuam sendo os releases mais recentes, com os SHAs esperados. A confirmação cobre releases, não branches móveis ou comportamento executado; nenhum gate de execução, P35, nota ou seleção foi fechado. [Relatório](../analysis/A00-P420-UPSTREAM-LATEST-RELEASE-PIN-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p420-upstream-latest-release-pin-recheck-2026-12-15.md).

@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 15/12/2026 (sem release)
 
+- P421 atualiza os heads móveis: FIPS master avançou cinco commits sem source Rust no diff; Freenet main ganhou unsubscribe seletivo em contratos; rust-libp2p master não mudou. Pins de release P292 permanecem separados. [Análise](docs/analysis/A00-P421-UPSTREAM-BRANCH-HEAD-RECHECK-2026-12-15.md) · [Registro](docs/changes/a00-p421-upstream-branch-head-recheck-2026-12-15.md).
 - P420 revalida nas páginas oficiais que os pins P292 dos três candidatos continuam nos releases mais recentes e confere os SHAs das tags; branches móveis e validação runtime não foram incluídos. [Análise](docs/analysis/A00-P420-UPSTREAM-LATEST-RELEASE-PIN-RECHECK-2026-12-15.md) · [Registro](docs/changes/a00-p420-upstream-latest-release-pin-recheck-2026-12-15.md).
 - P419 reúne D1–D8 numa folha de revisão do titular, incorporando P416/P418 sem aprovar escopo, alterar SPEC ou liberar execução. [Análise](docs/analysis/A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md) · [Registro](docs/changes/a00-p419-g1-d1-d8-owner-review-packet-2026-12-15.md).
 - P418 detalha uma fixture de autorização sintética para D3 e lista vetores D6 sem resultado esperado até a política anti-replay/downgrade P207 ser decidida. [Análise](docs/analysis/A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md) · [Registro](docs/changes/a00-p418-g1-fixture-trust-and-replay-vectors-draft-2026-12-15.md).

@@ -29,3 +29,7 @@ P360 substitui somente os ponteiros móveis de branch registrados em P265/P282. 
 ## Referências locais
 
 - [P265 — baseline anterior](A00-P265-GATE-READINESS-REBASELINE-2026-12-14.md) · [P282 — rust-libp2p](A00-P282-RUST-LIBP2P-RELAY-PR-CHECK-RECHECK-2026-12-14.md) · [P307 — pins de release](A00-P307-P35-CURRENT-PIN-REBASELINE-2026-12-14.md).
+
+## Addendum P421 — heads móveis em 15/12/2026
+
+FIPS master avançou de b3f89101f18eb8beeb3b25706df83231d5b9df72 para 5bdff67513cf88362f11242eae9196562b9999ca em cinco commits; o compare mostra somente workflow, changelog, notas v0.5.4 e documentação, sem arquivo Rust alterado nesse intervalo. Freenet main avançou de 8b109141a58928089ae87b7d12d454b48278865b para c34225a5f5d4c6cba03707f228b5000e6ae449fe com unsubscribe seletivo de contrato no client API/hosting. rust-libp2p master continua em 7105dc9163976f9e748880f6b31a1c8e0bd3fa95. P292 segue nos pins de release P420; nenhuma nota ou seleção muda. [P421](A00-P421-UPSTREAM-BRANCH-HEAD-RECHECK-2026-12-15.md).
