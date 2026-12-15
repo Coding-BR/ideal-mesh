@@ -19,7 +19,7 @@ const MAX_DEPTH: usize = 48;
 const MAX_MANIFEST_BYTES: u64 = 32 * 1024 * 1024;
 type Records = BTreeMap<String, (String, u64)>;
 
-fn plain(meta: &Metadata) -> bool {
+pub(super) fn plain(meta: &Metadata) -> bool {
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;
@@ -54,7 +54,7 @@ fn component(name: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-' | b'+' | b'@'))
 }
 
-fn relative_path(path: &str) -> bool {
+pub(super) fn relative_path(path: &str) -> bool {
     !path.is_empty() && path.split('/').all(component)
 }
 
@@ -66,14 +66,14 @@ fn token(value: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
 }
 
-fn hex(value: &str, length: usize) -> bool {
+pub(super) fn hex(value: &str, length: usize) -> bool {
     value.len() == length
         && value
             .bytes()
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-fn profile(candidate: &str, commit: &str, target: &str, toolchain: &str) -> R<Value> {
+pub(super) fn profile(candidate: &str, commit: &str, target: &str, toolchain: &str) -> R<Value> {
     if !token(candidate) || !hex(commit, 40) || !token(target) || !token(toolchain) {
         return Err("perfil inválido, informe candidato, commit completo, alvo e toolchain".into());
     }

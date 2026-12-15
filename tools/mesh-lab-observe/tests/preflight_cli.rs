@@ -109,6 +109,63 @@ fn preflight_checks_all_stages_and_stops_at_untrusted_inventory() {
     let report: Value = serde_json::from_slice(&clean.stdout).unwrap();
     assert_eq!(report["stage"], "complete");
     assert_eq!(report["lab_acceptance"], "not_assessed");
+    let round = dir.join("round");
+    fs::create_dir(&round).unwrap();
+    let write = |name: &str, bytes: &[u8]| {
+        fs::write(round.join(name), bytes).unwrap();
+        hash(bytes)
+    };
+    let write_json = |name: &str, value: &Value| write(name, &serde_json::to_vec(value).unwrap());
+    let preflight_hash = write("preflight.json", &clean.stdout);
+    let h = "a".repeat(64);
+    let lab_hash = write_json(
+        "lab-review.json",
+        &json!({"schema": 1, "kind": "p35-dedicated-lab-review",
+        "evidence_consistent": true, "lab_acceptance": "not_assessed", "independent_review_required": true,
+        "physical_evidence_sha256": h, "issues": [],
+        "capacities": {"build": {"sha256": h}, "peer-a": {"sha256": h}, "peer-b": {"sha256": h}},
+        "pairs": {"build-peer-a": {"review_sha256": h, "manifest_sha256": h, "evidence_consistent": true},
+            "build-peer-b": {"review_sha256": h, "manifest_sha256": h, "evidence_consistent": true},
+            "peer-a-peer-b": {"review_sha256": h, "manifest_sha256": h, "evidence_consistent": true}}}),
+    );
+    let authorization = write("authorization.txt", b"synthetic approval record");
+    let tools = json!({"rustc": {"version": "test", "sha256": h}, "cargo": {"version": "test", "sha256": h}});
+    let environment = json!({"CARGO_NET_OFFLINE": "true"});
+    let argv = json!(["cargo", "build", "--frozen"]);
+    let plan_hash = write_json(
+        "plan.json",
+        &json!({"schema": 1, "kind": "p35-run-plan", "profile": report["profile"],
+        "preflight_sha256": preflight_hash, "lab_review_sha256": lab_hash, "authorization_sha256": authorization,
+        "tools": tools, "environment": environment, "steps": [{"id": "build", "argv": argv}],
+        "artifacts": ["output.bin"], "allowed_checkout_changes": []}),
+    );
+    let diff_hash = write_json(
+        "checkout-diff.json",
+        &json!({"schema": 1, "kind": "p35-checkout-diff", "changes": []}),
+    );
+    let log_hash = write("build.log", b"synthetic log");
+    let output_hash = write("output.bin", b"synthetic output");
+    write_json(
+        "receipt.json",
+        &json!({"schema": 1, "kind": "p35-run-receipt", "plan_sha256": plan_hash,
+        "profile": report["profile"], "tools": tools, "environment": environment,
+        "started_at_unix_seconds": 100, "finished_at_unix_seconds": 101, "checkout_diff_sha256": diff_hash,
+        "steps": [{"id": "build", "argv": argv, "exit_code": 0, "log": {"file": "build.log", "size": 13, "sha256": log_hash}}],
+        "artifacts": [{"file": "output.bin", "size": 16, "sha256": output_hash}]}),
+    );
+    let reviewed = Command::new(exe)
+        .args(["run-review"])
+        .arg(&round)
+        .arg(&plan_hash)
+        .output()
+        .unwrap();
+    assert!(
+        reviewed.status.success(),
+        "{}",
+        String::from_utf8_lossy(&reviewed.stderr)
+    );
+    let reviewed: Value = serde_json::from_slice(&reviewed.stdout).unwrap();
+    assert_eq!(reviewed["reported_execution_status"], "passed");
     let wrong = run(&dir.join("absent"), &"0".repeat(64), &source_pin);
     assert_eq!(wrong.status.code(), Some(2));
     let report: Value = serde_json::from_slice(&wrong.stdout).unwrap();

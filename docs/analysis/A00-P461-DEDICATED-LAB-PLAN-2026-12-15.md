@@ -31,6 +31,8 @@ O comando lê `/proc/meminfo`, a paralelização disponível ao processo e o esp
 
 O [verificador P462](../../tools/mesh-lab-observe/README.md) reúne as observações de capacidade e os relatórios P433 para cada par. A correspondência física e a simultaneidade exigem revisão humana.
 
+O [formato P463](A00-P463-OFFLINE-RUN-RECEIPT-FORMAT-2026-12-15.md) vincula os recibos de uma rodada futura ao plano, à pré-verificação da mídia e à revisão da bancada. A consistência do recibo exige confirmação independente da execução.
+
 1. **Bancada P35.** Inspecionar fisicamente conexões e interfaces, registrar rotas IPv4/IPv6 e regras em cada nó, confirmar comunicação entre peers e negação aos controles de host e externo. Confirmar os controles positivos fora da LAN no mesmo intervalo. Recolher `observe`, `probe` e `review` conforme o [observador](../../tools/mesh-lab-observe/README.md). A revisão do relatório é independente da inspeção física. Verificar cada par relevante e guardar a evidência privada.
 2. **Entradas e build.** Conferir os pins P292, mídia P448/P449, assinaturas, toolchains e pacotes. Revisar scripts e subprocessos. Após aceite P35 e autorização de execução, usar cópia descartável, cache isolado, `CARGO_NET_OFFLINE=true` e `--frozen`. Registrar hash do lock, comandos, versões, resultados e diferenças da cópia. Interromper em divergência, saída de rede ou entrada ausente.
 3. **FIPS.** P292-FIP-01 verifica replay em alvo de 32 bits, incluindo limites e controles autenticados. P292-FIP-02 verifica rekey multi-peer, perdas e refill. P292-FIP-03 verifica contadores, nonce e troca de época. ARM32 exige bancada própria ou emulação revisada com execução de 32 bits.

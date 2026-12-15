@@ -16,6 +16,14 @@ mesh-lab-observe dedicated-review manifest.json
 
 O código 0 indica consistência dos arquivos, 2 indica lacunas ou divergências e 1 indica manifesto inválido ou falha de leitura. As metas de capacidade são relatadas separadamente. O relatório inclui hashes e intervalo de observação. O revisor precisa verificar identidade física, origem, destinos, horários e topologia. Arquivos iguais ou coerentes podem ter sido atribuídos incorretamente. O aceite P35 permanece `not_assessed`.
 
+### Revisão de recibo de rodada
+
+```text
+mesh-lab-observe run-review DIRETORIO PLAN_SHA256
+```
+
+O comando confere o plano fixado por hash, os registros de entrada, comandos, logs e artefatos. Código 0 indica consistência dos registros. Verifique `reported_execution_status` para o resultado relatado da rodada. Consulte o [formato P463](../../docs/analysis/A00-P463-OFFLINE-RUN-RECEIPT-FORMAT-2026-12-15.md) para arquivos, campos e limites. Nenhum comando do plano é executado.
+
 Ferramenta Rust de leitura para Linux com `iproute2`. Consulta interfaces, endereços, rotas IPv4/IPv6 e regras de roteamento do namespace atual. Os identificadores e endereços são processados em memória. A saída contém contagens, horário e resultado das verificações de configuração.
 
 As consultas usam a saída JSON de [ip(8)](https://man7.org/linux/man-pages/man8/ip.8.html), [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html) e [ip-rule(8)](https://man7.org/linux/man-pages/man8/ip-rule.8.html).

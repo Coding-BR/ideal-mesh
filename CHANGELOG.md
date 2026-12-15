@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Recibos de rodada P35 — 15/12/2026 (sem release)
+
+- P463 verifica a consistência de recibos offline com planos fixados por hash. [Registro](docs/changes/a00-p463-offline-run-receipt-review-2026-12-15.md).
+
 ## Revisão do laboratório dedicado — 15/12/2026 (sem release)
 
 - P462 integra as observações de capacidade e de rede dos três nós. [Registro](docs/changes/a00-p462-dedicated-lab-evidence-review-2026-12-15.md).
