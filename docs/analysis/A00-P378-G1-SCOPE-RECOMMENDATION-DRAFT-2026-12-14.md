@@ -33,6 +33,10 @@ Linux x86_64 é somente o primeiro perfil de laboratório. Essa recomendação n
 | **D7 — desempenho** | Registrar latência, vazão, CPU, memória e reconexão como observações; sem limiar de aprovação ou pontuação de candidato nesta fase. | Limites só podem virar critérios após hardware, carga e repetições serem definidos antes da medição. Segurança funcional continua eliminatória. |
 | **D8 — exposição** | Manter G1 em laboratório descartável; nenhum release público, serviço público ou participante externo. | Só reconsiderar exposição após suites negativas, revisão humana independente e gates próprios do produto. |
 
+### Precisão P416 — socket de transporte versus serviço público
+
+A redação D5 precisa esclarecer que não haverá serviço público, daemon ou IPC geral. D4 prevê conexão direta entre peers e pode exigir um socket de transporte alcançável na rede interna P35 durante o ensaio; a fixture precisa especificar essa exceção, negar binds públicos e não permitir egress WAN. Ela não escolhe a biblioteca ou o protocolo. [Análise P416](A00-P416-G1-D5-FOREGROUND-AND-PEER-SOCKET-SCOPE-2026-12-15.md).
+
 ## Critérios que a proposta preserva
 
 O perfil precisa demonstrar identidade do peer antes de aceitar payload, recusa de identidade desconhecida, integridade/autenticação das mensagens, rejeição de replay e downgrade conforme uma semântica aprovada, e ausência de fallback para plaintext. A captura de rede de teste deve permitir confirmar que o payload sintético não está em claro. Nenhum desses critérios é resultado de teste: são requisitos para um plano posterior.

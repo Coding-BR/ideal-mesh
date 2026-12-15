@@ -7,6 +7,7 @@
 
 ## Arquivos principais
 
+- [P416 — fronteira G1/G2 e socket de peer em D5](docs/analysis/A00-P416-G1-D5-FOREGROUND-AND-PEER-SOCKET-SCOPE-2026-12-15.md): distingue o socket peer-a-peer restrito de laboratório de um serviço público/IPC e identifica lacunas D3/D6.
 - [P415 — ponto de entrada e próximos gates](docs/analysis/A00-P415-REPOSITORY-ENTRYPOINT-AND-NEXT-GATES-2026-12-15.md): registra o contexto atual de início sem alterar a ordem normativa de seleção.
 - [P414 — fases externas FMP e internas FSP](docs/analysis/A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md): esclarece que o handshake FSP é transportado dentro de frames FMP estabelecidos e não aciona o limiter de `PHASE_MSG1` externo.
 - [P413 — ordem do setup FSP na fixture FMP](docs/analysis/A00-P413-FIPS-V053-FMP-FSP-SESSION-SETUP-ORDER-2026-12-15.md): estabelece uma sessão FSP por spoke e valida dados baseline antes do backdate.
