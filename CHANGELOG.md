@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Resolução APT P35 — 15/12/2026 (sem release)
+
+- P446/P447 registram a simulação APT e a preparação de 140 pacotes Ubuntu verificados. A instalação na bancada continua pendente. [Evidência](docs/analysis/A00-P447-APT-RESOLUTION-AND-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p447-apt-closure-staging-2026-12-15.md).
+
 ## Complemento nativo P35 — 15/12/2026 (sem release)
 
 - P445 prepara CMake e liblzma com hashes conferidos para os caminhos condicionais dos perfis rust-libp2p e Freenet. [Evidência](docs/analysis/A00-P445-NATIVE-PROFILE-SUPPLEMENT-2026-12-15.md) · [Registro](docs/changes/a00-p445-native-profile-supplement-2026-12-15.md).

@@ -1,0 +1,1324 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "scope": "APT simulation from empty dpkg status, no recommends; not an installed ISO baseline",
+  "archive": "https://archive.ubuntu.com/ubuntu",
+  "signingKeyFingerprint": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+  "solver": "apt 2.8.4 (amd64)",
+  "workflowRun": 49576391885,
+  "workflowCommit": "7dc7f18d93bc749657e2260bac2d5c2cdbfe9070",
+  "simulationSha256": "5f5b3403733fb0a8f98bd254e6029acdb40d569709212585ea87d15ec5ad9280",
+  "urisSha256": "88e0d3a19c3b63f1e2c6be0f0ed89d08a97eb544f7410a7738eed12ddc597b6c",
+  "indices": [
+    {
+      "id": "noble-main-Packages",
+      "pocket": "noble",
+      "path": "main/binary-amd64/Packages.xz",
+      "inReleaseSha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+      "indexSha256": "2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451",
+      "indexBytes": 1401160
+    },
+    {
+      "id": "noble-security-main-Packages",
+      "pocket": "noble-security",
+      "path": "main/binary-amd64/Packages.xz",
+      "inReleaseSha256": "9acbdde0e314fdd62ab623aa7a49f9d718cf6e57c3f1640d5b49e8aeab93383b",
+      "indexSha256": "721a2aeb4bf5ded1b13e46c3ac39e31673daa8c1edbe2beac44bba0cdd4781b5",
+      "indexBytes": 1311568
+    },
+    {
+      "id": "noble-security-universe-Packages",
+      "pocket": "noble-security",
+      "path": "universe/binary-amd64/Packages.xz",
+      "inReleaseSha256": "9acbdde0e314fdd62ab623aa7a49f9d718cf6e57c3f1640d5b49e8aeab93383b",
+      "indexSha256": "e7e1de08dfd72077157f38e2a2fec5d1f8585bc0df9efb8a2f6e1caa567b0073",
+      "indexBytes": 1289196
+    },
+    {
+      "id": "noble-universe-Packages",
+      "pocket": "noble",
+      "path": "universe/binary-amd64/Packages.xz",
+      "inReleaseSha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+      "indexSha256": "ba9057fa1b91438cc8a1d26808d00c85389fe101d0c1496254df97236405599a",
+      "indexBytes": 15037908
+    },
+    {
+      "id": "noble-updates-main-Packages",
+      "pocket": "noble-updates",
+      "path": "main/binary-amd64/Packages.xz",
+      "inReleaseSha256": "6348253fc5b21800501194196f424f720b76ab1971df18a8a7e5f3a12f6d1d39",
+      "indexSha256": "c1463b786ad391dd430b66eed627aa0cb96ade7561ecaa9d7ffc86a300260386",
+      "indexBytes": 1549324
+    },
+    {
+      "id": "noble-updates-universe-Packages",
+      "pocket": "noble-updates",
+      "path": "universe/binary-amd64/Packages.xz",
+      "inReleaseSha256": "6348253fc5b21800501194196f424f720b76ab1971df18a8a7e5f3a12f6d1d39",
+      "indexSha256": "fb445c0ffe4527b946945c61ed5972874ebddc86d5b74514746dbc1c316344ca",
+      "indexBytes": 1756772
+    }
+  ],
+  "packages": [
+    {
+      "name": "binutils",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/binutils_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "ddae2b7db560b9e182021e83216aab2dbc979d9a289414b9e7dc94d2bbe531d5",
+      "bytes": 18132,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "binutils-common",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/binutils-common_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "5e22790745db665919faabcfd4afd8fbe72553f58c7d7e479019669220788cbc",
+      "bytes": 241106,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "binutils-x86-64-linux-gnu",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/binutils-x86-64-linux-gnu_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "bd898cf6c8a202568504ad00b8553c3ccc28fef3a3a3f6bad49c2c616566c79c",
+      "bytes": 2462772,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "build-essential",
+      "version": "12.10ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/b/build-essential/build-essential_12.10ubuntu1_amd64.deb",
+      "sha256": "9b2159b95a4c01937309783c7c8a6ec8dfbcb7ffd604951c9713ac52ee9c7268",
+      "bytes": 4928,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8-5.1ubuntu0.1",
+      "architecture": "amd64",
+      "filename": "pool/main/b/bzip2/bzip2_1.0.8-5.1ubuntu0.1_amd64.deb",
+      "sha256": "60fb79214dd8366fa39d7e69911294e72b9f1a4425a3d22f211359c8626e4b9e",
+      "bytes": 34560,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "cmake",
+      "version": "3.28.3-1build7",
+      "architecture": "amd64",
+      "filename": "pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+      "sha256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295",
+      "bytes": 11190006,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "cmake-data",
+      "version": "3.28.3-1build7",
+      "architecture": "all",
+      "filename": "pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb",
+      "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f",
+      "bytes": 2154936,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "cpp",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-defaults/cpp_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "b51f8094760f7b41afdcb1fe1b5a57fc64b75a090859918af17450a10f8c7d31",
+      "bytes": 22442,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "cpp-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/cpp-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "5bf207be113f6a6771e5b0aafcb596b31f1ebadecf0ccea6031aff410265e2d5",
+      "bytes": 1042,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "cpp-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "49ed57cca1eec0b6225f97102a2f2de11f2c634357918d8a1c10e8a999fb2cd0",
+      "bytes": 10717460,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "cpp-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-defaults/cpp-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "85059b30960de3582e8612740614da3dfe47241d0368a28dea686188cf7648dd",
+      "bytes": 5326,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "dpkg",
+      "version": "1.22.6ubuntu6.6",
+      "architecture": "amd64",
+      "filename": "pool/main/d/dpkg/dpkg_1.22.6ubuntu6.6_amd64.deb",
+      "sha256": "ceb6aa4da59fbcb8a3b0549b4280c60b7d849b519859797c8668bdfbe378fb3b",
+      "bytes": 1282284,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "dpkg-dev",
+      "version": "1.22.6ubuntu6.6",
+      "architecture": "all",
+      "filename": "pool/main/d/dpkg/dpkg-dev_1.22.6ubuntu6.6_all.deb",
+      "sha256": "70da073557dbed76dc14eb1e682e7ec30fcb736f3d98812490a4c785b4c481cb",
+      "bytes": 1074218,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "g++",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-defaults/g++_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "800a84b369c64b18d65f0fb5c1533de0446c880ee4f1cadad64e3363327f63f0",
+      "bytes": 1100,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "g++-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/g++-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "4d6849b49049b564502e6b40bdc488d4066a0e10624e1b2fed4e379bb58d0322",
+      "bytes": 16052,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "g++-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "cd4b9acb2e97fa3a1e060ad9a0c22163b0872ee8caacc710d3b8fa68eda3df0b",
+      "bytes": 12158808,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "g++-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-defaults/g++-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "145b027a542db5b21f85d4f9e242f51c62c69914fc484adb3a4881ca8e2f3913",
+      "bytes": 964,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "gcc",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-defaults/gcc_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "0e0bb8b25153ed1c44ab92bc219eed469fcb5820c5c0bc6454b2fd366a33d3ee",
+      "bytes": 5018,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "gcc-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/gcc-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "07f6b710dcaecc2e68e30252b8a568b4c717eda4144ba011f0a7e2447aeab36f",
+      "bytes": 494246,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "gcc-13-base",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/gcc-13-base_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "caa8801348b2db39a319bc4dcbe979aa1974b61de5a4cd7adc806501168917b6",
+      "bytes": 51796,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "gcc-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "473138991ceb188c8e2c8f474221d8c60401ea2875a8765847163958b64da60e",
+      "bytes": 21092894,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "gcc-14-base",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "321fb3847214e0995bd59b833993bc6295cf9c9019eaeb09d31b540e12c7c69a",
+      "bytes": 51148,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "gcc-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-defaults/gcc-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "72e79089a10e381360bfc6f03c5e5d8c2ff177d6dbac2cd7ffb3cc1383f57591",
+      "bytes": 1212,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "git",
+      "version": "1:2.43.0-1ubuntu7.5",
+      "architecture": "amd64",
+      "filename": "pool/main/g/git/git_2.43.0-1ubuntu7.5_amd64.deb",
+      "sha256": "ed3a35ddf6bc131de8153dcbb66ffacb62285504d4fbb9ee8f6ef0507b71b77e",
+      "bytes": 3686538,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "git-man",
+      "version": "1:2.43.0-1ubuntu7.5",
+      "architecture": "all",
+      "filename": "pool/main/g/git/git-man_2.43.0-1ubuntu7.5_all.deb",
+      "sha256": "d647180da36836a43e2dbac4a589a6e882dd3b18f96885853aa35f48bfb458bf",
+      "bytes": 1101244,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "init-system-helpers",
+      "version": "1.66ubuntu1",
+      "architecture": "all",
+      "filename": "pool/main/i/init-system-helpers/init-system-helpers_1.66ubuntu1_all.deb",
+      "sha256": "8eb801f9ce084dab9bf4cbc3ec0ee5ac75516a4cc1f25e3f92298c632e75b700",
+      "bytes": 39402,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libacl1",
+      "version": "2.3.2-1build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/a/acl/libacl1_2.3.2-1build1.1_amd64.deb",
+      "sha256": "f2bfd3f8f00413d5f1f04fc723063803c56ac0f1e0efae3bc41f2d7276972ec3",
+      "bytes": 16792,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libarchive13t64",
+      "version": "3.7.2-2ubuntu0.10",
+      "architecture": "amd64",
+      "filename": "pool/main/liba/libarchive/libarchive13t64_3.7.2-2ubuntu0.10_amd64.deb",
+      "sha256": "a72ed17980ef67644446b9766052afaaec6b4972d29dd50032ed0263574cad5a",
+      "bytes": 383524,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libasan8",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libasan8_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "85a547d2792e3d3507a27432c8f804fdac021f08cf51a61126eb76a51d553695",
+      "bytes": 3026532,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libatomic1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libatomic1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "a03c174318368723a3fe1d0425af58f823e87faf8a34570f098c18314317adf3",
+      "bytes": 10466,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libbinutils",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/libbinutils_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "9681352d1e2e9ae04910f27179fcb0a9977dc6aca8100d819edbdfd0c8e51854",
+      "bytes": 578020,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libbrotli1",
+      "version": "1.1.0-2ubuntu0.1",
+      "architecture": "amd64",
+      "filename": "pool/main/b/brotli/libbrotli1_1.1.0-2ubuntu0.1_amd64.deb",
+      "sha256": "70b188a86d81f30d7510aab30e25d638ed5037dded6691af1533952b71ac61de",
+      "bytes": 330968,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libbsd0",
+      "version": "0.12.1-1build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/libb/libbsd/libbsd0_0.12.1-1build1.1_amd64.deb",
+      "sha256": "f3857b0863ac5cfd4263e9bf6cfb1d4be88d5321e4070d5bc2b62b0949e6c86f",
+      "bytes": 41238,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libbz2-1.0",
+      "version": "1.0.8-5.1ubuntu0.1",
+      "architecture": "amd64",
+      "filename": "pool/main/b/bzip2/libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64.deb",
+      "sha256": "36ee08b00b1ee5018b2fce02881b7d2d73c9b4e32990bde3388400d86c48126a",
+      "bytes": 34562,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libc-dev-bin",
+      "version": "2.39-0ubuntu8.13",
+      "architecture": "amd64",
+      "filename": "pool/main/g/glibc/libc-dev-bin_2.39-0ubuntu8.13_amd64.deb",
+      "sha256": "f7b3bfd606da7458d889cb98b87741bf24e436b379c666c221ea01ddb7abdc76",
+      "bytes": 20426,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libc6",
+      "version": "2.39-0ubuntu8.13",
+      "architecture": "amd64",
+      "filename": "pool/main/g/glibc/libc6_2.39-0ubuntu8.13_amd64.deb",
+      "sha256": "e6fe66bfd5bbb40043020611458689937464965f928832128bb952deb6c4e37f",
+      "bytes": 3265412,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libc6-dev",
+      "version": "2.39-0ubuntu8.13",
+      "architecture": "amd64",
+      "filename": "pool/main/g/glibc/libc6-dev_2.39-0ubuntu8.13_amd64.deb",
+      "sha256": "130349d4f3ac508d349fcd822aa7b27516c27d21996e6fd1c448bc36741c2a49",
+      "bytes": 2123998,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libcap2",
+      "version": "1:2.66-5ubuntu2.4",
+      "architecture": "amd64",
+      "filename": "pool/main/libc/libcap2/libcap2_2.66-5ubuntu2.4_amd64.deb",
+      "sha256": "23c627c77c66552a658e62852f244f4946dc543898e0ec5428d5dc6bffde2d6a",
+      "bytes": 30500,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libcc1-0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libcc1-0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "b555fca8f30ef905cd855541abccfe8275245c23258e3d06158dcbf3e9c7dce7",
+      "bytes": 48056,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libclang-18-dev",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/universe/l/llvm-toolchain-18/libclang-18-dev_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "c7575822ec648defe1b04d83a1d6b7779fc26da548c2453acfa120e26d47ed53",
+      "bytes": 28788538,
+      "index": "noble-updates-universe-Packages"
+    },
+    {
+      "name": "libclang-common-18-dev",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/universe/l/llvm-toolchain-18/libclang-common-18-dev_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "d41631bb752815a8196261d1030c096591c59678c8adfbf2e6a740a691b49e80",
+      "bytes": 735998,
+      "index": "noble-updates-universe-Packages"
+    },
+    {
+      "name": "libclang-dev",
+      "version": "1:18.0-59~exp2",
+      "architecture": "amd64",
+      "filename": "pool/universe/l/llvm-defaults/libclang-dev_18.0-59~exp2_amd64.deb",
+      "sha256": "4089fd3e1ee1245b0d17a6da51fd9ea42910bff8e630b72ac3348e5f04b3ee7c",
+      "bytes": 5424,
+      "index": "noble-universe-Packages"
+    },
+    {
+      "name": "libclang1-18",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/l/llvm-toolchain-18/libclang1-18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "1ed67106d743ab4f12db2726c5fc11c436c5e1fba613e9f1006bf3fa05cc69bd",
+      "bytes": 7803214,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libcom-err2",
+      "version": "1.47.0-2.4~exp1ubuntu4.1",
+      "architecture": "amd64",
+      "filename": "pool/main/e/e2fsprogs/libcom-err2_1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+      "sha256": "7ab24d3057dabf86db8f771ad6e43f073ed86b6b950d6e8ba22cb9fe6707bbc9",
+      "bytes": 22982,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libcrypt-dev",
+      "version": "1:4.4.36-4build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libx/libxcrypt/libcrypt-dev_4.4.36-4build1_amd64.deb",
+      "sha256": "2edff420ef80b4a3f3751e65c33423ef30e563122a58b759e4854ea8d84ba1b1",
+      "bytes": 111780,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libcrypt1",
+      "version": "1:4.4.36-4build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libx/libxcrypt/libcrypt1_4.4.36-4build1_amd64.deb",
+      "sha256": "9474785cd6f398512bf8c305c3901dbb111569dccb6f5832002373c0a8ac5832",
+      "bytes": 82302,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libctf-nobfd0",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/libctf-nobfd0_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "d070d870cbcd601f39c1dda72b7ee38721ae03ae24815d1b656d723a176159e9",
+      "bytes": 98860,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libctf0",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/libctf0_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "87efe5c972579f2b8a973a4c42abc4b45a190b044b5ecb941d12be89a08b48ba",
+      "bytes": 94488,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libcurl3t64-gnutls",
+      "version": "8.5.0-2ubuntu10.16",
+      "architecture": "amd64",
+      "filename": "pool/main/c/curl/libcurl3t64-gnutls_8.5.0-2ubuntu10.16_amd64.deb",
+      "sha256": "f3993897876cd03ea10941c9b364965ff95d0226459f31f6c5f5b93562c80798",
+      "bytes": 336534,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libcurl4t64",
+      "version": "8.5.0-2ubuntu10.16",
+      "architecture": "amd64",
+      "filename": "pool/main/c/curl/libcurl4t64_8.5.0-2ubuntu10.16_amd64.deb",
+      "sha256": "8196381b41f0078083a2a52b43f7e7ca9b0b79e5325451bf3948e4af7693cd8d",
+      "bytes": 344412,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libdb5.3t64",
+      "version": "5.3.28+dfsg2-7",
+      "architecture": "amd64",
+      "filename": "pool/main/d/db5.3/libdb5.3t64_5.3.28+dfsg2-7_amd64.deb",
+      "sha256": "a78a25c8fad8fdd0b7bc6b297da5d5685579be1e57732aa47870830e4a13161e",
+      "bytes": 734100,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libdbus-1-3",
+      "version": "1.14.10-4ubuntu4.2",
+      "architecture": "amd64",
+      "filename": "pool/main/d/dbus/libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb",
+      "sha256": "5542bd2ade4f6442c1d35f5d8e24ca15874dc656e7b5c48b181d4c736d32e898",
+      "bytes": 210662,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libdbus-1-dev",
+      "version": "1.14.10-4ubuntu4.2",
+      "architecture": "amd64",
+      "filename": "pool/main/d/dbus/libdbus-1-dev_1.14.10-4ubuntu4.2_amd64.deb",
+      "sha256": "1141efd15fba027554cee90ccdd4799057fe790ef7163e3eaa13cc03a25384bb",
+      "bytes": 189842,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libdpkg-perl",
+      "version": "1.22.6ubuntu6.6",
+      "architecture": "all",
+      "filename": "pool/main/d/dpkg/libdpkg-perl_1.22.6ubuntu6.6_all.deb",
+      "sha256": "db57f9f0608f78001b5f468e03541fdb88b7e30a07b46d0bcdb57a916a6e8c11",
+      "bytes": 268420,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libedit2",
+      "version": "3.1-20230828-1build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libe/libedit/libedit2_3.1-20230828-1build1_amd64.deb",
+      "sha256": "3afbc8ddf835049dd4d88275b9d13680e4c4cdd59e191cbd63424152cc08e00e",
+      "bytes": 97586,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "liberror-perl",
+      "version": "0.17029-2",
+      "architecture": "all",
+      "filename": "pool/main/libe/liberror-perl/liberror-perl_0.17029-2_all.deb",
+      "sha256": "1907af6bf33dd8684447c09f216c675d2b8559fadd8ddace29fbf83c6fb2a636",
+      "bytes": 25632,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libexpat1",
+      "version": "2.6.1-2ubuntu0.9",
+      "architecture": "amd64",
+      "filename": "pool/main/e/expat/libexpat1_2.6.1-2ubuntu0.9_amd64.deb",
+      "sha256": "a0e034d5f62655f7176c888da29ce30578513d8fdfebccad7d0bc3decae224c2",
+      "bytes": 103734,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libffi8",
+      "version": "3.4.6-1build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libf/libffi/libffi8_3.4.6-1build1_amd64.deb",
+      "sha256": "637e6a7744de08cd331a41f4efd0d24e6ea9064843dea9d1c6ca87bdb5f038a2",
+      "bytes": 24718,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libgc1",
+      "version": "1:8.2.6-1build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libg/libgc/libgc1_8.2.6-1build1_amd64.deb",
+      "sha256": "67d4d83f1c7f3bc240d44f4d9133e08d0da3e5069e50e6dd15ea998af7bccd06",
+      "bytes": 90274,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libgcc-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "577669ab6c521d0b874575d0a680b716cbc8bbdcd03840551c61fe249a4b7b4c",
+      "bytes": 2680802,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libgcc-s1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libgcc-s1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "7f73898296df2842701361260233d9938c7d3b4a8bbdf358db315ad7f156f193",
+      "bytes": 78378,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libgcrypt20",
+      "version": "1.10.3-2ubuntu0.2",
+      "architecture": "amd64",
+      "filename": "pool/main/libg/libgcrypt20/libgcrypt20_1.10.3-2ubuntu0.2_amd64.deb",
+      "sha256": "957b9eeaa83cf6f2d5d5d76dbb8aa31d3297e6781d8a02fa08dcc897ae650a0b",
+      "bytes": 536494,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libgdbm-compat4t64",
+      "version": "1.23-5.1build1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gdbm/libgdbm-compat4t64_1.23-5.1build1_amd64.deb",
+      "sha256": "fb8564afd7b7d74d55207070ba50339478e22d29a39ec740dc482f069ac7ee65",
+      "bytes": 6710,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libgdbm6t64",
+      "version": "1.23-5.1build1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gdbm/libgdbm6t64_1.23-5.1build1_amd64.deb",
+      "sha256": "18d6d74a5c038b458d95ba0c0909e0f086cd50bb9a0fee32697902724fc5645e",
+      "bytes": 34440,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libgmp10",
+      "version": "2:6.3.0+dfsg-2ubuntu6.1",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gmp/libgmp10_6.3.0+dfsg-2ubuntu6.1_amd64.deb",
+      "sha256": "285f8a505dfa8e1b33f357a9d8d3477ad35bf18c0b34771a6df4c25923f3ae0d",
+      "bytes": 253460,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libgnutls30t64",
+      "version": "3.8.3-1.1ubuntu3.6",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gnutls28/libgnutls30t64_3.8.3-1.1ubuntu3.6_amd64.deb",
+      "sha256": "b8944756260c5ea6b7fac019745f931f905aa7a4df0763676b1b25c911b692e2",
+      "bytes": 1002902,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libgomp1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "cfbb598141bdb90dfb7a76bd15de5c8997d555a77bee979fb3c3081d945c27d4",
+      "bytes": 147836,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libgpg-error0",
+      "version": "1.47-3build2.1",
+      "architecture": "amd64",
+      "filename": "pool/main/libg/libgpg-error/libgpg-error0_1.47-3build2.1_amd64.deb",
+      "sha256": "93654ee8180a73a0363f25c51dc673d67cbabcbecd164187b8a2deb54d007aef",
+      "bytes": 70092,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libgprofng0",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/libgprofng0_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "c360fc8d206f1c8a056c9198c3eae4911b21adbb2fbb985423c7d67871426cdb",
+      "bytes": 848700,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libgssapi-krb5-2",
+      "version": "1.20.1-6ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "c55fd903e1906f38fc9ccf7ecc4f1f38c72a9a417ae2a4642cdcbfd53b3b7677",
+      "bytes": 142820,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libhogweed6t64",
+      "version": "3.9.1-2.2build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/n/nettle/libhogweed6t64_3.9.1-2.2build1.1_amd64.deb",
+      "sha256": "a9b5f7e9d49ba9060e1c933567046fbc6feab6096799cbf550b7214dc9b0f49b",
+      "bytes": 198548,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libhwasan0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libhwasan0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "a6acaad5943a576e2b4046bbe9b112d65e23b7cd162608af1be03b4fd56e25ee",
+      "bytes": 1640758,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libicu74",
+      "version": "74.2-1ubuntu3.3",
+      "architecture": "amd64",
+      "filename": "pool/main/i/icu/libicu74_74.2-1ubuntu3.3_amd64.deb",
+      "sha256": "8f7ffb2b03dbad52edd6244b80ea17a08c6ac72852a0755c799cfa0ad29548d0",
+      "bytes": 10860936,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libidn2-0",
+      "version": "2.3.7-2build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/libi/libidn2/libidn2-0_2.3.7-2build1.1_amd64.deb",
+      "sha256": "46bfd10df095a23b65f58115de47a547c9a2d14627749bd0423ae78c14be77d3",
+      "bytes": 66242,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libisl23",
+      "version": "0.26-3build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/i/isl/libisl23_0.26-3build1.1_amd64.deb",
+      "sha256": "4e040926e50fb961fae9bf95660189d468336a4a17bc321872c434fc8f777e7f",
+      "bytes": 679812,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libitm1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libitm1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "694c1f1df28ca9bad91ae032095dba94a16ae7f11d86e2aea3f25a9c064e1e97",
+      "bytes": 29694,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libjansson4",
+      "version": "2.14-2build2",
+      "architecture": "amd64",
+      "filename": "pool/main/j/jansson/libjansson4_2.14-2build2_amd64.deb",
+      "sha256": "0cf79113f5d193ce9af2be2ff4b2c3b30dd4e55a0b6c47f7d28f6c849ff3aa60",
+      "bytes": 32830,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libjsoncpp25",
+      "version": "1.9.5-6build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libj/libjsoncpp/libjsoncpp25_1.9.5-6build1_amd64.deb",
+      "sha256": "8efea5b75952f3ad1c40e6b5b31de687c297ea29f87f8b63efebb55e13467211",
+      "bytes": 82754,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libk5crypto3",
+      "version": "1.20.1-6ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "418e89e180a4869997c1e67c3a60c0288e47ff2c86da64a48acc6a2ae87a1622",
+      "bytes": 81932,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libkeyutils1",
+      "version": "1.6.3-3build1",
+      "architecture": "amd64",
+      "filename": "pool/main/k/keyutils/libkeyutils1_1.6.3-3build1_amd64.deb",
+      "sha256": "0679f198b0128179e46cdf956fb2022c23c758664c00bc8efa0382d509683a8a",
+      "bytes": 9490,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libkrb5-3",
+      "version": "1.20.1-6ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "54b88e9bb6a98d6f4792948d6d87a1fdcfbcfef2b98498b59d71208c3cdf2c66",
+      "bytes": 347734,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libkrb5support0",
+      "version": "1.20.1-6ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "f13093e6ef78a4af392ae67106a329783b2703fa51b5b32d25f7ec335fc15f76",
+      "bytes": 35984,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libldap2",
+      "version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+      "architecture": "amd64",
+      "filename": "pool/main/o/openldap/libldap2_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb",
+      "sha256": "7f3f8e565401256f21d5aa562c9f92dbb63537b73aaea6283e4db5264f1598f4",
+      "bytes": 197620,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libllvm18",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "filename": "pool/main/l/llvm-toolchain-18/libllvm18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "af6197096ce3b89aab86de59f01c1b5feb008b2ae1514a03906c0664edb8b0b1",
+      "bytes": 27518500,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "liblsan0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/liblsan0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "f06e2b332ff09c8df0daa6a5daba0011ebec0b6184c05c643f049a273236683e",
+      "bytes": 1321702,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "liblz4-1",
+      "version": "1.9.4-1build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/l/lz4/liblz4-1_1.9.4-1build1.1_amd64.deb",
+      "sha256": "319331270d5cc52d5ebffe51c941d7b01b432bc402c2924b557209a64d4ecbad",
+      "bytes": 63062,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "liblzma-dev",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "architecture": "amd64",
+      "filename": "pool/main/x/xz-utils/liblzma-dev_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+      "sha256": "a6af1ee2bd2d5c532465734f474d03d8e08977c881f10898eda0c88b70ff2e5d",
+      "bytes": 176184,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "liblzma5",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "architecture": "amd64",
+      "filename": "pool/main/x/xz-utils/liblzma5_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+      "sha256": "5bcf5da2339331e21d3f42a831e82c61c54c6b2f29804010e8d59abd0ae52167",
+      "bytes": 127704,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libmd0",
+      "version": "1.1.0-2build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/libm/libmd/libmd0_1.1.0-2build1.1_amd64.deb",
+      "sha256": "e5ba01d3c41f256aaf57ec59aa0554857162e3e7f97cdfbff1ed2c0e8d720ee7",
+      "bytes": 26976,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libmpc3",
+      "version": "1.3.1-1build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/m/mpclib3/libmpc3_1.3.1-1build1.1_amd64.deb",
+      "sha256": "cebe6098bb3d66fdacac9dc6fe406a651216d9c00f27c3f9c159d15d96cdf864",
+      "bytes": 54636,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libmpfr6",
+      "version": "4.2.1-1build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/m/mpfr4/libmpfr6_4.2.1-1build1.1_amd64.deb",
+      "sha256": "aebc1c8b69a1f98bb43dfc268daecd181116dbf40b13ee4e822eb4bdd52b493a",
+      "bytes": 353020,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libncursesw6",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "architecture": "amd64",
+      "filename": "pool/main/n/ncurses/libncursesw6_6.4+20240113-1ubuntu2.2_amd64.deb",
+      "sha256": "579c9488755d1ddd70f66480cafd2f68776f68314d15d9cf4b5449d0de0fc968",
+      "bytes": 147816,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libnettle8t64",
+      "version": "3.9.1-2.2build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/n/nettle/libnettle8t64_3.9.1-2.2build1.1_amd64.deb",
+      "sha256": "6d97fbc1972633083f08f51ccab433606c97bbceb897c631c66495117ca3406f",
+      "bytes": 181636,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libnghttp2-14",
+      "version": "1.59.0-1ubuntu0.5",
+      "architecture": "amd64",
+      "filename": "pool/main/n/nghttp2/libnghttp2-14_1.59.0-1ubuntu0.5_amd64.deb",
+      "sha256": "6df9ad33bf0962b5a1c290cf463920e5f1ca99a127e0084611faf8ddfa31d3c9",
+      "bytes": 74682,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libobjc-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/universe/g/gcc-13/libobjc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "43723dbce25aa092c9fc743d6ad9170719178846359f50436693e30e124828ee",
+      "bytes": 193714,
+      "index": "noble-security-universe-Packages"
+    },
+    {
+      "name": "libobjc4",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/universe/g/gcc-14/libobjc4_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "18ddc54eb321c298eb59c794007dd242026eaa48b1331302b359f3bfcb29d3e9",
+      "bytes": 47046,
+      "index": "noble-security-universe-Packages"
+    },
+    {
+      "name": "libp11-kit0",
+      "version": "0.25.3-4ubuntu2.2",
+      "architecture": "amd64",
+      "filename": "pool/main/p/p11-kit/libp11-kit0_0.25.3-4ubuntu2.2_amd64.deb",
+      "sha256": "e7c58aeac19d89f5f1492dfaa52b8623bcd56edc40983f5243ad56d94f477bf2",
+      "bytes": 297270,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libpcre2-8-0",
+      "version": "10.42-4ubuntu2.2",
+      "architecture": "amd64",
+      "filename": "pool/main/p/pcre2/libpcre2-8-0_10.42-4ubuntu2.2_amd64.deb",
+      "sha256": "f41da7cb7e979d6b037ea92650c72ec8ec532ec3c93aa8d5b997207de56695ea",
+      "bytes": 228546,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libperl5.38t64",
+      "version": "5.38.2-3.2ubuntu0.7",
+      "architecture": "amd64",
+      "filename": "pool/main/p/perl/libperl5.38t64_5.38.2-3.2ubuntu0.7_amd64.deb",
+      "sha256": "134f2d9341d97b8a3582df4d646f8da19d505aa75eb42e67cefb7570c42be7cc",
+      "bytes": 4863750,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libpkgconf3",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "filename": "pool/main/p/pkgconf/libpkgconf3_1.8.1-2build1_amd64.deb",
+      "sha256": "fc3a57e8f931ec06cb7c51acc56878f1fec247ff02a7adcab26905c2faeb2792",
+      "bytes": 30652,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libproc2-0",
+      "version": "2:4.0.4-4ubuntu3.3",
+      "architecture": "amd64",
+      "filename": "pool/main/p/procps/libproc2-0_4.0.4-4ubuntu3.3_amd64.deb",
+      "sha256": "8a73e2656ddcdb078e06e20abb5a92b182145e12376a9a9282db8374da34d228",
+      "bytes": 58876,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libpsl5t64",
+      "version": "0.21.2-1.1build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libp/libpsl/libpsl5t64_0.21.2-1.1build1_amd64.deb",
+      "sha256": "a6c85d1303ae90b6a3209d73c4f047f82c27cdc963c48adfd95dd7abca64f039",
+      "bytes": 57072,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libquadmath0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libquadmath0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "ef8be0428c8a6c95fd09c9db486d492b4ac6aced95d39f4614aa1dc00aee8814",
+      "bytes": 153348,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "librhash0",
+      "version": "1.4.3-3build1",
+      "architecture": "amd64",
+      "filename": "pool/main/r/rhash/librhash0_1.4.3-3build1_amd64.deb",
+      "sha256": "e9ee69963ff1a56378b9c5ffdd21ea0feaec9647c522349b7612b25103490528",
+      "bytes": 128748,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "librtmp1",
+      "version": "2.4+20151223.gitfa8646d.1-2build7",
+      "architecture": "amd64",
+      "filename": "pool/main/r/rtmpdump/librtmp1_2.4+20151223.gitfa8646d.1-2build7_amd64.deb",
+      "sha256": "967a39dbc14236d1580ede01d80fd78444668572e716734e1ac66c175052594e",
+      "bytes": 56342,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libsasl2-2",
+      "version": "2.1.28+dfsg1-5ubuntu3.2",
+      "architecture": "amd64",
+      "filename": "pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28+dfsg1-5ubuntu3.2_amd64.deb",
+      "sha256": "6e9e95a9ff7b71109f059d0521663b6057e588409d76953e964276a82e06c8cb",
+      "bytes": 53198,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libsasl2-modules-db",
+      "version": "2.1.28+dfsg1-5ubuntu3.2",
+      "architecture": "amd64",
+      "filename": "pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.2_amd64.deb",
+      "sha256": "1c45409d23646a2526f88ac894e415ea8a111e967a0f4904632b66262b3bb536",
+      "bytes": 20518,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libselinux1",
+      "version": "3.5-2ubuntu2.1",
+      "architecture": "amd64",
+      "filename": "pool/main/libs/libselinux/libselinux1_3.5-2ubuntu2.1_amd64.deb",
+      "sha256": "6abaa6c26f46ef17764c4a753e0e84de1cdadde5634fd2987621fdc617988d19",
+      "bytes": 79660,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libsframe1",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "filename": "pool/main/b/binutils/libsframe1_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "78361191154e26b78f83ebe2ca6c9eff1edd12ff1ce1a5ed048b6c6187d83c81",
+      "bytes": 16634,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libssh-4",
+      "version": "0.10.6-2ubuntu0.6",
+      "architecture": "amd64",
+      "filename": "pool/main/libs/libssh/libssh-4_0.10.6-2ubuntu0.6_amd64.deb",
+      "sha256": "f9b019abe7ccae2d618108305f2f14eec8e52377623cbee1bcb11494a93156e2",
+      "bytes": 191214,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libssl3t64",
+      "version": "3.0.13-0ubuntu3.18",
+      "architecture": "amd64",
+      "filename": "pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.18_amd64.deb",
+      "sha256": "c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9",
+      "bytes": 1944668,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libstdc++-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-13/libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "5e1ad07b7381a525c63f02bf0132ca4d57d496f1500812dbf0ef2d16ba584f59",
+      "bytes": 2419818,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libstdc++6",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libstdc++6_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "6bbdae98df0b6ecaa52f552a6c09669f9b36421fa7f1062b364b08eef4caf82d",
+      "bytes": 792116,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libsystemd0",
+      "version": "255.4-1ubuntu8.19",
+      "architecture": "amd64",
+      "filename": "pool/main/s/systemd/libsystemd0_255.4-1ubuntu8.19_amd64.deb",
+      "sha256": "341983d7034366a9c2f34c2288805404802f2011032ffcdbcadb3194edbf161e",
+      "bytes": 436534,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libtasn1-6",
+      "version": "4.19.0-3ubuntu0.24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/libt/libtasn1-6/libtasn1-6_4.19.0-3ubuntu0.24.04.2_amd64.deb",
+      "sha256": "f82c9ad142f952ea523bda5bfca7bb0802af3a50b8c0f0dd9ec18cdfa104bde7",
+      "bytes": 44468,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libtinfo6",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "architecture": "amd64",
+      "filename": "pool/main/n/ncurses/libtinfo6_6.4+20240113-1ubuntu2.2_amd64.deb",
+      "sha256": "b67a6df2bdab61d273eabebd208bb6a3fb12618a390a067e1ee305a409ff03d9",
+      "bytes": 108086,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libtsan2",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libtsan2_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "ff93cd529ba72f2ec382dba0c8a5cb9afeba9f2406c74ff65773f740d274a168",
+      "bytes": 2771854,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libubsan1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "filename": "pool/main/g/gcc-14/libubsan1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "856177a609220daf3ceae87bd31df6945fcc2d930ec4328d2ae00d2bd6a1196e",
+      "bytes": 1183856,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "libunistring5",
+      "version": "1.1-2build1.1",
+      "architecture": "amd64",
+      "filename": "pool/main/libu/libunistring/libunistring5_1.1-2build1.1_amd64.deb",
+      "sha256": "203d7657b5f54633fba1a9c9b784d556ef83c9f6787b3185ba55a88e07b865a3",
+      "bytes": 535554,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libuv1t64",
+      "version": "1.48.0-1.1build1",
+      "architecture": "amd64",
+      "filename": "pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb",
+      "sha256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359",
+      "bytes": 97288,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "libxml2",
+      "version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "architecture": "amd64",
+      "filename": "pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb",
+      "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1",
+      "bytes": 763592,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "libzstd1",
+      "version": "1.5.5+dfsg2-2ubuntu0.1",
+      "architecture": "amd64",
+      "filename": "pool/main/libz/libzstd/libzstd1_1.5.5+dfsg2-2ubuntu0.1_amd64.deb",
+      "sha256": "e1fde746dfc7e66f0606c2d4e2c55c8f1f430f37ac3a634680ba77e73c114bdb",
+      "bytes": 299934,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "linux-libc-dev",
+      "version": "6.8.0-155.155",
+      "architecture": "amd64",
+      "filename": "pool/main/l/linux/linux-libc-dev_6.8.0-155.155_amd64.deb",
+      "sha256": "e262d0bc15e79084d4d2b4f56bb208716f2cc4d4361309d9a6ea7d6a01f00a40",
+      "bytes": 1633618,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "lto-disabled-list",
+      "version": "47",
+      "architecture": "all",
+      "filename": "pool/main/l/lto-disabled-list/lto-disabled-list_47_all.deb",
+      "sha256": "cac0f63c88188f376bb4df10a2af2b49a607bbef97a57db50ed58f678c21eee9",
+      "bytes": 12400,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "make",
+      "version": "4.3-4.1build2",
+      "architecture": "amd64",
+      "filename": "pool/main/m/make-dfsg/make_4.3-4.1build2_amd64.deb",
+      "sha256": "1fe6a815b56c7b6e9ce4086a363f09444bbd0a0d30e230c453d0b78e44b57a99",
+      "bytes": 179752,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "patch",
+      "version": "2.7.6-7ubuntu0.24.04.1",
+      "architecture": "amd64",
+      "filename": "pool/main/p/patch/patch_2.7.6-7ubuntu0.24.04.1_amd64.deb",
+      "sha256": "ab7dc1b0e0497a078e016e41ca9187a105a3d22997abe676ef90eba502099096",
+      "bytes": 104218,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "perl",
+      "version": "5.38.2-3.2ubuntu0.7",
+      "architecture": "amd64",
+      "filename": "pool/main/p/perl/perl_5.38.2-3.2ubuntu0.7_amd64.deb",
+      "sha256": "5e95eaa0db06b3eb4c669c033a6a9347f47c2923c8fd1297c7d9c553c4f8d153",
+      "bytes": 231404,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "perl-base",
+      "version": "5.38.2-3.2ubuntu0.7",
+      "architecture": "amd64",
+      "filename": "pool/main/p/perl/perl-base_5.38.2-3.2ubuntu0.7_amd64.deb",
+      "sha256": "38045b6be63d521ab389b2fe619f0d22ad0582191605e6108a4c51b452090265",
+      "bytes": 1827882,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "perl-modules-5.38",
+      "version": "5.38.2-3.2ubuntu0.7",
+      "architecture": "all",
+      "filename": "pool/main/p/perl/perl-modules-5.38_5.38.2-3.2ubuntu0.7_all.deb",
+      "sha256": "8d2652aa897458aa2482be38d1d0fb26745e87450ab5b620b33180ab0078190c",
+      "bytes": 3109958,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "pkg-config",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "filename": "pool/main/p/pkgconf/pkg-config_1.8.1-2build1_amd64.deb",
+      "sha256": "16bda455d9216da31ad55d72df5a7380cb9d5ac32a2393941cab262a4e5b526f",
+      "bytes": 7264,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "pkgconf",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "filename": "pool/main/p/pkgconf/pkgconf_1.8.1-2build1_amd64.deb",
+      "sha256": "834a58031069d97d7cfb8b2f5bfd5effc69cecf7f30cc362071875f1f8dc1828",
+      "bytes": 16790,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "pkgconf-bin",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "filename": "pool/main/p/pkgconf/pkgconf-bin_1.8.1-2build1_amd64.deb",
+      "sha256": "7a812f05ee1610154b433e2ad54f6e4163fcbb306b9fb31afe959afb2e5e1545",
+      "bytes": 20730,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "procps",
+      "version": "2:4.0.4-4ubuntu3.3",
+      "architecture": "amd64",
+      "filename": "pool/main/p/procps/procps_4.0.4-4ubuntu3.3_amd64.deb",
+      "sha256": "08d7baeff0285804178a8ed99b49514f210d38881bd118157cd9e222646c17a5",
+      "bytes": 707170,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "rpcsvc-proto",
+      "version": "1.4.2-0ubuntu7",
+      "architecture": "amd64",
+      "filename": "pool/main/r/rpcsvc-proto/rpcsvc-proto_1.4.2-0ubuntu7_amd64.deb",
+      "sha256": "7eb710fe148d224c159ddec1ceb0ba53ead52a80a6793dcdae1474acf20d8f71",
+      "bytes": 67446,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "sed",
+      "version": "4.9-2ubuntu0.24.04.1",
+      "architecture": "amd64",
+      "filename": "pool/main/s/sed/sed_4.9-2ubuntu0.24.04.1_amd64.deb",
+      "sha256": "5406c0950df2653be3d4acaf9f169c51d30cf4a617b63423e64d2853b0d72b5c",
+      "bytes": 193590,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "sgml-base",
+      "version": "1.31",
+      "architecture": "all",
+      "filename": "pool/main/s/sgml-base/sgml-base_1.31_all.deb",
+      "sha256": "b112268e2feca483398805e92e29e31b07592ddbc4bb021bd5f8f64f8042ca86",
+      "bytes": 11446,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "tar",
+      "version": "1.35+dfsg-3ubuntu0.5",
+      "architecture": "amd64",
+      "filename": "pool/main/t/tar/tar_1.35+dfsg-3ubuntu0.5_amd64.deb",
+      "sha256": "179af9f65a1823b510bd298b4007b7948b339c939e5e2bd48c1d441051c4d8ef",
+      "bytes": 258902,
+      "index": "noble-security-main-Packages"
+    },
+    {
+      "name": "xml-core",
+      "version": "0.19",
+      "architecture": "all",
+      "filename": "pool/main/x/xml-core/xml-core_0.19_all.deb",
+      "sha256": "0775fdd720d5ed81250da73a1d825a863be7a997122ae11077c89db37d82cb6d",
+      "bytes": 20340,
+      "index": "noble-main-Packages"
+    },
+    {
+      "name": "xz-utils",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "architecture": "amd64",
+      "filename": "pool/main/x/xz-utils/xz-utils_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+      "sha256": "18ef3c30308990626cfbda8b6336ef6ef5a412d1991bdad0cdaa226fd2041ffe",
+      "bytes": 267426,
+      "index": "noble-updates-main-Packages"
+    },
+    {
+      "name": "zlib1g",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "architecture": "amd64",
+      "filename": "pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+      "sha256": "376249c8de139568221dbb242318cc8cb8f02299e3a62b7432948e1754fbddf9",
+      "bytes": 63158,
+      "index": "noble-updates-main-Packages"
+    }
+  ]
+}
