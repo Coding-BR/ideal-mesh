@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Alcance do counter RX alto por época no FIPS — 14/12/2026 (P379)
+
+No master b3f8910 e no release v0.5.3, cada NoiseSession formada por handshake recebe uma ReplayWindow nova. O cutover mantém a sessão anterior separada durante o drain, então o highest não é herdado pela época nova, mas ainda rege frames atrasados da antiga. Testes unitários de janela e cutover/restart existem separadamente; a sequência integrada counter alto autenticado → rekey/reconexão não foi localizada. Evidência estática, sem execução, impacto, duração de recovery, nota ou seleção. [P379](../analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p379-fips-high-counter-epoch-scope-recheck-2026-12-14.md).
+
 ## Recomendação revisável para o escopo G1 — 14/12/2026 (P378)
 
 P378 propõe G1 com dois peers, bancada Linux x86_64 isolada, identidades sintéticas pré-provisionadas, conexão direta e processo Rust foreground. Smartphone/M1 e daemon/SDK/G2 continuam fases distintas. É proposta não normativa que exige revisão do titular; não escolhe candidato, aceita P35 ou inicia runtime. [P378](../analysis/A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md) · [Registro](../changes/a00-p378-g1-scope-recommendation-draft-2026-12-14.md).

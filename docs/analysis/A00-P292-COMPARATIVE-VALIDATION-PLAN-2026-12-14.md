@@ -163,6 +163,12 @@ Sem mudança de notas, dependências, ADRs, snapshots ou arquitetura. Gate A00 p
 
 ## Fontes adicionais
 
+### Addendum P379 — P292-FIP-04, isolamento de replay window por época
+
+Acrescentar uma sequência integrada futura para cada pin FIPS avaliado: (1) na época A, tentar primeiro um frame de counter alto H com AEAD inválida e confirmar que a janela não avança; (2) autenticar H, confirmar seu avanço e recusar separadamente um frame atrasado que ficou fora da janela; (3) após rekey controlado, aceitar o primeiro frame legítimo de counter baixo na nova NoiseSession B e testar separadamente a janela A durante drain; (4) depois do drain e após um handshake novo, confirmar que a sessão nova não herda o highest. Registrar IDs de sessão/época, estado antes/depois e motivo de recusa sem material de chave.
+
+Executar release v0.5.3 e master separadamente, usando a janela própria de cada pin. Este addendum é critério de validação técnica do candidato, não decisão sobre máximo de avanço, tolerância a reordenação ou política de produto. A sequência ainda não foi executada; gates A00/P35 permanecem pré-condições.
+
 - [P25/P35 — perfil e bancada Linux](A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md).
 - [P288 — oito critérios de fechamento P149](A00-P288-P149-BOOTSTRAP-CLOSURE-CRITERIA-2026-12-14.md).
 - [P291 — estado consolidado do Gate](A00-P291-GATE-READINESS-REBASELINE-2026-12-14.md).

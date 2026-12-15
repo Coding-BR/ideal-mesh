@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P379): o estado do replay counter é por NoiseSession/época em ambos os pins; sessão nova de rekey/reconexão começa com janela própria, enquanto a época anterior pode permanecer no drain. A cobertura integrada desse cenário continua pendente; nenhuma nota ou seleção muda. [P379](../analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P378): proposta de escopo G1 em P378 separa dois peers Linux de bancada do smartphone/M1 e do daemon/SDK/G2. O perfil ainda depende de revisão do titular, Gate A00 e aceite P35; nenhum candidato foi aprovado ou selecionado. [P378](../analysis/A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md).
 
 Atualização de 14/12/2026 (P377): no `core/main` `8b10914`, o instalador Unix ainda avisa e continua quando não encontra verificador; o teste-fonte confirma esse comportamento esperado. A release `v0.2.177` não lista `.sshsig`. P149-C2/C4 não atendidos e C5 parcial; nenhuma execução ou seleção. [P377](../analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md).
