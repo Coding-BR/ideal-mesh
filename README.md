@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md: confirma os deadlines T0–T4, o envio único por chamada e a perda após sucesso de envio.
 - docs/analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md: fixa reancoragem única, avanço monotônico e os limites do relógio fake do bucket.
 - docs/analysis/A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md: localiza o observador test-only no resultado real do limiter e define snapshots/deltas por fase.
 - docs/analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md: confirma a validade dos thresholds u64::MAX e fixa os overrides de burst/taxa do hub.

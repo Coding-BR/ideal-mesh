@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Driver e deadlines de retry FMP — 15/12/2026 (P407)
+
+`resend_pending_rekeys(now_ms)` avalia retries no horário informado, retorna no máximo um retry por candidato/chamada e só incrementa contador/agendamento se o envio obtiver sucesso. Para perda pré-handler, a fixture deve retirar do hub o pacote loopback já enfileirado depois do retorno do helper. Chamadas por spoke respeitam T1/T3 para A, T2 para B e T4 para C. Revisão estática; P292-FIP-02, Gate A00 e P35 permanecem pendentes. [Relatório](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p407-fips-v053-fmp-retry-driver-timing-recheck-2026-12-15.md).
+
 ## Semântica do clock seam do limiter FMP — 15/12/2026 (P406)
 
 Após setup, reancorar uma vez os dois `last_refill` sem alterar tokens; avançar só o instante armazenado no wrapper e encaminhá-lo a `try_acquire_at`. Helpers que usam `Instant::now()` e `reset` ficam fora da fixture durante o domínio fake. `pending_since`, idades de peer e `now_ms` permanecem em relógios separados. Revisão estática; P292-FIP-02, Gate A00 e P35 continuam pendentes. [Relatório](../analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md) · [Registro](../changes/a00-p406-fips-v053-fmp-fake-clock-reanchor-and-advance-semantics-2026-12-15.md).
