@@ -421,7 +421,7 @@ fn synthetic_offline_build() {
             "--cpus",
             "2",
             "--tmpfs",
-            "/work:rw,nosuid,nodev,size=256m,uid=65534,gid=65534,mode=0700",
+            "/work:rw,exec,nosuid,nodev,size=256m,uid=65534,gid=65534,mode=0700",
             "--tmpfs",
             "/tmp:rw,nosuid,nodev,size=64m,mode=1777",
             "--env",

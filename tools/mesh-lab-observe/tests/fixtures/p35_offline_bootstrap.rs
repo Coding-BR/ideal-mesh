@@ -30,6 +30,13 @@ fn cargo(operation: &str) -> std::process::Output {
 
 fn main() {
     fs::create_dir_all("/work/home").unwrap();
+    fs::copy("/bin/true", "/work/exec-probe").unwrap();
+    assert!(
+        Command::new("/work/exec-probe")
+            .status()
+            .expect("diretório temporário precisa permitir execução")
+            .success()
+    );
     copy(&format!("{INDEX}/config.json"));
     copy(&format!("{INDEX}/.cache/it/oa/itoa"));
     let missing = cargo("build");
