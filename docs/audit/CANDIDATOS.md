@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P411): confirmou getters existentes para observar papel, sessão e índices pendentes do peer no harness da crate; não requer accessor novo. Ainda sem fixture executada ou seleção. [P411](../analysis/A00-P411-FIPS-V053-FMP-PENDING-OBSERVER-ACCESS-2026-12-15.md).
+
 Atualização de 15/12/2026 (P410): refina P292-FIP-02 para distinguir o slot de handler do limiter da pending de rekey em `ActivePeer`; `PendingLimit=0` no dispatcher serial não cobre concorrência. Sem execução, nota ou seleção. [P410](../analysis/A00-P410-FIPS-V053-FMP-LIMITER-VS-PROTOCOL-PENDING-2026-12-15.md).
 
 Atualização de 15/12/2026 (P409): consolida por papel os pins prioritários e as lacunas que impedem nota/seleção: FIPS ARM32/FMP, Freenet P149 e rust-libp2p interop/Relay. P35, critérios G1, licenças e revisão independente seguem pendentes. [P409](../analysis/A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md).

@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Getters existentes para a pending responder — 15/12/2026 (P411)
+
+A fixture interna pode observar A via `Node::get_peer` e getters existentes de `ActivePeer`: sessão pending, índices e papel responder (`pub(crate)`). Não é necessário adicionar accessor. Snapshot do estado em T0/T3 deve acompanhar resposta msg2 byte-idêntica e cutover autenticado; isso não mede o slot `pending_count()` do limiter. Revisão estática, sem fixture executada; P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P411-FIPS-V053-FMP-PENDING-OBSERVER-ACCESS-2026-12-15.md) · [Registro](../changes/a00-p411-fips-v053-fmp-pending-observer-access-2026-12-15.md).
+
 ## Slot do limiter e pending de protocolo no FMP — 15/12/2026 (P410)
 
 No pin v0.5.3, `pending_count()` acompanha o guard do handler Msg1 e volta ao baseline no retorno; a sessão responder e o msg2 retido persistem separadamente no `ActivePeer`. O dispatcher do harness aguarda handlers serialmente, então `PendingLimit=0` no P399 não valida concorrência. P292-FIP-02 deve observar decisão do limiter, liberação do guard e recuperação/cutover de A como três sinais distintos; eventual teste de saturação concorrente é separado. Evidência estática; P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P410-FIPS-V053-FMP-LIMITER-VS-PROTOCOL-PENDING-2026-12-15.md) · [Registro](../changes/a00-p410-fips-v053-fmp-limiter-vs-protocol-pending-2026-12-15.md).
