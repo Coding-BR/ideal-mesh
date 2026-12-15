@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Relógio controlado e limitador FMP no FIPS v0.5.3 — 14/12/2026 (P382)
+
+O teste de refill com relógio pausado cobre SessionSetupRateLimiter por link, não o HandshakeRateLimiter compartilhado que recebe msg1 FMP. Testes de retry/rekey dirigidos cobrem um par e perda de resposta, mas não o burst multi-peer, a recusa real por taxa e o progresso após refill no mesmo bucket. P292-FIP-02 permanece pendente; nenhuma execução ou nota. [Relatório](../analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p382-fips-v053-rekey-limiter-clock-coverage-recheck-2026-12-14.md).
+
 ## Rede Docker interna proposta para P35 — 14/12/2026 (P381)
 
 `network none` dá loopback isolado mas não conecta peers; bridge `--internal` permite tráfego entre containers sem rota externa, porém gateway/host ainda podem se comunicar. Docker Desktop Windows encaminha rede pelo processo `com.docker.backend.exe`; o host não tem bloqueio específico com eficácia demonstrada. Proposta P381 pré-carrega inputs, usa `RUN --network=none`, dois peers numa bridge interna e bloqueio de egress do backend; nada foi configurado ou testado e P35 permanece não aceito. [P381](../analysis/A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p381-docker-internal-network-p35-containment-review-2026-12-14.md).

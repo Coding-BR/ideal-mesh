@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P381
+# Matriz de avaliação — notas N/D; revisão documental até P382
+
+P382 esclarece que a integração com relógio pausado em FIPS cobre o limiter de SessionSetup por link, não o bucket FMP compartilhado. P292-FIP-02 continua pendente; notas N/D e seleção inalterada. [Análise](../analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md).
 
 P381 detalha uma opção de bridge Docker interna para dois peers P35 e identifica o gateway/backend como controle ainda necessário. A máquina continua não aceita e a opção não foi executada; notas, critérios de candidato e seleção não mudam. [Análise](../analysis/A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md).
 

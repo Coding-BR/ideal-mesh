@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P382): o teste de refill com relógio controlado cobre SessionSetup por link, não o bucket FMP compartilhado; a integração de rekey examinada continua em um par. P292-FIP-02 segue pendente, sem mudança de nota ou seleção. [P382](../analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P381): proposta de bancada P35 com peers em bridge Docker `--internal`, `RUN --network=none` e regra de egress direcionada ao backend. O gateway ainda pode alcançar host; regra e peer-to-peer não validados. Sem execução ou mudança de seleção. [P381](../analysis/A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md).
 
 Atualização de 14/12/2026 (P380): release FIPS já tem teste de frames com header counter alto e AEAD inválida, mais heartbeat genuíno; não combina alta autenticada com rekey/drain. A lacuna do P292 segue delimitada e nenhuma nota muda. [P380](../analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md).

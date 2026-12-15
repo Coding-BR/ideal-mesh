@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md: distingue o refill controlado de SessionSetup do bucket FMP compartilhado; P292-FIP-02 segue pendente.
 - docs/analysis/A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md: define um perfil proposto de dois peers em bridge interna Docker e bloqueio de egress pelo backend; host ainda não aceito e nada foi executado.
 - docs/analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md: identifica o teste release de headers altos com ciphertext inválido e delimita que ele não testa counter autenticado seguido de rekey.
 - docs/analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md: delimita estaticamente o counter RX alto à NoiseSession/época; novo handshake cria janela vazia, enquanto a sessão anterior pode conservar sua própria janela no drain. Integração counter alto + rekey ainda não localizada.
