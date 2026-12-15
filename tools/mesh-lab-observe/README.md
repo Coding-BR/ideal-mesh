@@ -101,3 +101,15 @@ mesh-lab-observe bundle cargo-verify MEDIA TRUSTED_CARGO_LOCK
 O comando compara o `Cargo.lock` embarcado byte a byte com a referência e calcula o SHA-256 dos arquivos em `cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f`. Confere todos os pacotes crates.io do lock, inclusive os condicionais e de desenvolvimento. Pacotes locais são contados separadamente. Fontes Git e registries alternativos são rejeitados.
 
 O código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura. O relatório mantém `lab_acceptance` como `not_assessed`. A referência precisa ter sua origem verificada. A conferência pressupõe uma árvore estável e não valida os índices Cargo nem demonstra um build offline.
+
+### Índice Cargo
+
+Para conferir os registros selecionados no índice sparse da mídia contra o mesmo lock confiável, execute
+
+```text
+mesh-lab-observe bundle index-verify MEDIA TRUSTED_CARGO_LOCK
+```
+
+O comando confere a configuração crates.io e os nomes, versões e checksums exigidos pelo lock. Reconhece o cache versão 3 com schema 2. O código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura.
+
+O lock não autentica os metadados de dependências do índice. Confira a proveniência e o inventário da mídia separadamente. A ferramenta não testa a compatibilidade com as toolchains Linux nem executa resolução offline.

@@ -24,7 +24,7 @@ fn crate_name(value: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
 }
 
-fn crate_version(value: &str) -> bool {
+pub(super) fn crate_version(value: &str) -> bool {
     value.len() <= 200
         && value.as_bytes().first().is_some_and(u8::is_ascii_digit)
         && value
@@ -32,7 +32,13 @@ fn crate_version(value: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b".+-".contains(&b))
 }
 
-fn lock_packages(bytes: &[u8]) -> R<(BTreeMap<String, String>, usize)> {
+pub(super) struct Package {
+    pub(super) name: String,
+    pub(super) version: String,
+    pub(super) checksum: String,
+}
+
+pub(super) fn lock_packages(bytes: &[u8]) -> R<(BTreeMap<String, Package>, usize)> {
     let text = std::str::from_utf8(bytes)?;
     let lock: toml::Value = toml::from_str(text)?;
     if !matches!(
@@ -79,7 +85,14 @@ fn lock_packages(bytes: &[u8]) -> R<(BTreeMap<String, String>, usize)> {
                 if !hex(hash, 64) || !seen.insert(file.to_ascii_lowercase()) {
                     return Err("checksum ou arquivo Cargo inválido ou duplicado".into());
                 }
-                files.insert(file, hash.to_owned());
+                files.insert(
+                    file,
+                    Package {
+                        name: name.to_owned(),
+                        version: version.to_owned(),
+                        checksum: hash.to_owned(),
+                    },
+                );
             }
             Some(_) => return Err("origem Cargo não suportada".into()),
         }
@@ -119,12 +132,12 @@ pub(super) fn verify(root: &Path, reference: &Path) -> R<(Value, bool)> {
         if !plain(&meta) || !meta.is_file() {
             return Err("archive Cargo deve ser arquivo regular sem links".into());
         }
-        let Some(hash) = files.get(&name) else {
+        let Some(package) = files.get(&name) else {
             unexpected += 1;
             continue;
         };
         let (actual_hash, size) = digest(File::open(entry.path())?)?;
-        if &actual_hash != hash || size != meta.len() {
+        if actual_hash != package.checksum || size != meta.len() {
             changed += 1;
         }
     }

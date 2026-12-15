@@ -9,6 +9,7 @@ use std::{
 };
 
 mod cargo;
+mod index;
 mod native;
 
 const MAX_ENTRIES: usize = 100_000;
@@ -298,7 +299,10 @@ pub(super) fn run(args: &[String]) -> R<(Value, bool)> {
         [mode, root, lock] if mode == "cargo-verify" => {
             cargo::verify(Path::new(root), Path::new(lock))
         }
-        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify-pinned ROOT MANIFEST SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST | bundle cargo-verify ROOT LOCK".into()),
+        [mode, root, lock] if mode == "index-verify" => {
+            index::verify(Path::new(root), Path::new(lock))
+        }
+        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify-pinned ROOT MANIFEST SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST | bundle cargo-verify ROOT LOCK | bundle index-verify ROOT LOCK".into()),
     }
 }
 
