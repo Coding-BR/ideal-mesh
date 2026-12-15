@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 15/12/2026 (sem release)
 
+- P418 detalha uma fixture de autorização sintética para D3 e lista vetores D6 sem resultado esperado até a política anti-replay/downgrade P207 ser decidida. [Análise](docs/analysis/A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md) · [Registro](docs/changes/a00-p418-g1-fixture-trust-and-replay-vectors-draft-2026-12-15.md).
 - P417 mapeia perguntas de evidência por papel para os sete critérios da matriz, sem alterar notas/pesos nem comparar overlay, contratos e transporte num ranking; também corrige um link P271 quebrado na Etapa 00. [Análise](docs/analysis/A00-P417-ROLE-ALIGNED-EVIDENCE-MAP-DRAFT-2026-12-15.md) · [Registro](docs/changes/a00-p417-role-aligned-evidence-map-draft-2026-12-15.md).
 - P416 identifica a ambiguidade D5 entre adiar daemon/IPC para G2 e viabilizar conexão direta LAN em G1; recomenda socket de peer restrito à bancada, sem listener público. D3/D6/P35 continuam abertos. [Análise](docs/analysis/A00-P416-G1-D5-FOREGROUND-AND-PEER-SOCKET-SCOPE-2026-12-15.md) · [Registro](docs/changes/a00-p416-g1-d5-foreground-and-peer-socket-scope-2026-12-15.md).
 - P415 atualiza o README como ponto de entrada, inclui P410–P414 e evidencia os próximos gates A00/P35 sem sugerir aprovação ou runtime pronto. [Análise](docs/analysis/A00-P415-REPOSITORY-ENTRYPOINT-AND-NEXT-GATES-2026-12-15.md) · [Registro](docs/changes/a00-p415-repository-entrypoint-and-next-gates-2026-12-15.md).

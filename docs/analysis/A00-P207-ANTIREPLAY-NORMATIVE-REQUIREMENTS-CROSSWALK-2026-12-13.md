@@ -47,3 +47,7 @@ Esta lista é proposta de gate técnico; não foi incorporada à SPEC e não afi
 ## Conclusão e limites
 
 O requisito de alto nível existe e está vigente por herança da v0.7, mas o critério de aprovação anti-replay para G1 ainda não é verificável. Recomenda-se fechar a semântica e os testes negativos depois da decisão A00 e antes de selecionar/adaptar o protocolo do protótipo. Nenhuma nota da matriz muda; gate A00 e decisão humana continuam pendentes. Não houve build, teste, tráfego, interoperabilidade ou alteração de código upstream.
+
+### Addendum P418 — manter vetores sem resultado até a política ser decidida
+
+P418 separa a convenção de confiança da fixture D3 dos resultados de replay/downgrade D6: um allowlist sintético de teste pode diferenciar peer autorizado de chave válida desconhecida sem definir onboarding do produto; os vetores replay, reordenação, salto/overflow, falha AEAD, concorrência, epoch/drain/restart e downgrade continuam sem resultado esperado até fechar as decisões enumeradas neste relatório. Esta convenção não seleciona janela, counter, algoritmo ou candidato e não altera a conclusão P207. [P418](A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md).

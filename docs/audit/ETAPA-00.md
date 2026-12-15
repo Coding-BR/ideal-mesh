@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Confiança de fixture e vetores anti-replay — 15/12/2026 (P418)
+
+P418 propõe um allowlist `peer_id → chave pública` com identidades sintéticas apenas para provar autorização positiva/negativa em D3. Isso não aprova onboarding nem usa segredo real. D6 separa entradas replay/downgrade de resultados esperados: janela, reordenação, saltos, autenticação, concorrência, epochs e downgrade seguem dependentes das decisões P207. Revisão documental; sem teste/build, nota ou seleção. [Relatório](../analysis/A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md) · [Registro](../changes/a00-p418-g1-fixture-trust-and-replay-vectors-draft-2026-12-15.md).
+
 ## Evidências da matriz alinhadas ao papel — 15/12/2026 (P417)
 
 P417 define perguntas específicas de evidência para os papéis de overlay IP (FIPS), rede de serviços/contratos (Freenet) e biblioteca de transporte/Swarm (rust-libp2p). O mapa não pontua nem ranqueia camadas diferentes; pesos e gates P408 seguem rascunho, valores continuam N/D. Execução comparativa depende de G1 aprovado, P35 aceito e revisão independente. [Relatório](../analysis/A00-P417-ROLE-ALIGNED-EVIDENCE-MAP-DRAFT-2026-12-15.md) · [Registro](../changes/a00-p417-role-aligned-evidence-map-draft-2026-12-15.md).
