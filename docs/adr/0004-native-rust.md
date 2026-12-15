@@ -8,3 +8,7 @@ A automação documental Python foi removida do kit ativo e substituída por fon
 ## Registro posterior de status — 14/12/2026
 
 A expressão “implementação de governança candidata, ainda não compilada” no status original descreve o estado daquela versão do ADR. A ferramenta `mesh-architecture` foi compilada e seus seis testes passaram no G0 CI Linux, confirmado no relatório [P358](../analysis/G0-P358-GITHUB-ACTIONS-G0-CI-RESULT-2026-12-14.md). Isso atualiza somente o status da ferramenta de governança: o runtime de rede continua não iniciado, e este registro não aprova candidatos ou dependências de produção nem altera a decisão normativa Rust.
+
+## Rechecagem posterior — 15/12/2026 (P425)
+
+O workflow `Architecture documentation` passou no commit P424 `bcbe2060a8814117fec898dd11999be819ed6e49`, incluindo formatação, `cargo test --locked --workspace`, validação do snapshot, diff e atlas determinístico. O workspace ainda contém somente `tools/mesh-architecture`; isso confirma G0 nesse SHA, não valida candidatos A00, P35 ou o runtime de rede. [P425](../analysis/G0-P425-GITHUB-ACTIONS-P424-CI-RECHECK-2026-12-15.md).

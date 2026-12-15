@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Rechecagem G0 — 15/12/2026 (sem release)
+
+- P425 consulta o Actions automático do P424: o SHA enviado por Coding-BR passou no workflow G0 de formatação, testes do workspace e atlas. O workspace valida somente `mesh-architecture`; A00, candidatos e P35 não são cobertos. [Análise](docs/analysis/G0-P425-GITHUB-ACTIONS-P424-CI-RECHECK-2026-12-15.md) · [Registro](docs/changes/g0-p425-github-actions-p424-ci-recheck-2026-12-15.md).
+
 ## Continuidade A00 — 15/12/2026 (sem release)
 
 - P424 revalida o host P35: apenas WSL `docker-desktop`, daemon Docker com contêineres de outros projetos, Firewall com saída padrão `Allow` e logging desativado. O egress não está provado; não houve alteração ou execução. P35 permanece não aceito. [Análise](docs/analysis/A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md) · [Registro](docs/changes/a00-p424-p35-docker-desktop-current-state-recheck-2026-12-15.md).
