@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo fetch --locked --target armv7-unknown-linux-gnueabihf
+          cargo fetch --locked
           CARGO_NET_OFFLINE=true cargo test --locked -p mesh-lab-observe \
             --target armv7-unknown-linux-gnueabihf --test replay_vectors \
             -- --include-ignored --nocapture 2>&1 | tee "$RUNNER_TEMP/p474-arm32-replay.log"

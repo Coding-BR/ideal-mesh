@@ -15,3 +15,5 @@ Em contêiner Linux descartável, Rust 1.100.1 compilou o alvo `armv7-unknown-li
 O job registra versões dos pacotes e exige a marca de execução ARM32 no log. A instalação dos pacotes e a coleta das dependências ocorrem antes do teste Cargo offline. Nenhum candidato foi executado. A bancada P35 segue pendente.
 
 [Documentação QEMU](https://www.qemu.org/docs/master/user/main.html) · [Ensaio P473](../analysis/A00-P473-REPLAY-CONFORMANCE-2026-12-15.md).
+
+A [primeira execução da CI](https://github.com/Coding-BR/ideal-mesh/actions/runs/49628931210) instalou as ferramentas, mas a coleta restrita ao alvo omitiu `cpufeatures` necessário ao build offline. A coleta agora inclui o lockfile completo antes da execução offline.
