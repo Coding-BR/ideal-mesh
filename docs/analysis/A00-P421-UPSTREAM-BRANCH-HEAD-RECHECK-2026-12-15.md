@@ -37,3 +37,7 @@ Usei git ls-remote para os ponteiros e o compare público de commits para contag
 - [Compare FIPS P360→head](https://github.com/jmcorgan/fips/compare/b3f89101f18eb8beeb3b25706df83231d5b9df72...5bdff67513cf88362f11242eae9196562b9999ca) · [commit FIPS head](https://github.com/jmcorgan/fips/commit/5bdff67513cf88362f11242eae9196562b9999ca).
 - [Compare Freenet P360→head](https://github.com/freenet/freenet-core/compare/8b109141a58928089ae87b7d12d454b48278865b...c34225a5f5d4c6cba03707f228b5000e6ae449fe) · [commit unsubscribe](https://github.com/freenet/freenet-core/commit/c34225a5f5d4c6cba03707f228b5000e6ae449fe).
 - [Head rust-libp2p](https://github.com/libp2p/rust-libp2p/commit/7105dc9163976f9e748880f6b31a1c8e0bd3fa95) · [P360 — rebaseline anterior](A00-P360-UPSTREAM-REFERENCE-REBASELINE-2026-12-14.md) · [P420 — posição atual dos releases](A00-P420-UPSTREAM-LATEST-RELEASE-PIN-RECHECK-2026-12-15.md).
+
+## Addendum P422 — detalhe do unsubscribe no Freenet main
+
+O commit c34225a implementa Unsubscribe seletivo por cliente/contrato, eleva freenet-stdlib de 0.12.1 para 0.12.4 e acrescenta testes-fonte de interesse e remoção. O handler aguarda PUT enfileirado, serializa registro/remoção por chave, libera o interesse WebSocket do último cliente e responde was_subscribed. Os comentários dizem que requests continuam concorrentes e o cliente precisa esperar Subscribe; também apontam auto-subscribe Delegate sem hold de refcount correspondente como preexistente. [P422](A00-P422-FREENET-UNSUBSCRIBE-BRANCH-STATIC-REVIEW-2026-12-15.md).

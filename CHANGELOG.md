@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 15/12/2026 (sem release)
 
+- P422 lê o unsubscribe seletivo do Freenet main: ordena atualização do client/executor, Ring e interest, mas o próprio código exige aguardar a resposta de Subscribe e registra um gap preexistente no owner Delegate. Fonte estática; pin v0.2.177 e P149/P292 não mudam. [Análise](docs/analysis/A00-P422-FREENET-UNSUBSCRIBE-BRANCH-STATIC-REVIEW-2026-12-15.md) · [Registro](docs/changes/a00-p422-freenet-unsubscribe-branch-static-review-2026-12-15.md).
 - P421 atualiza os heads móveis: FIPS master avançou cinco commits sem source Rust no diff; Freenet main ganhou unsubscribe seletivo em contratos; rust-libp2p master não mudou. Pins de release P292 permanecem separados. [Análise](docs/analysis/A00-P421-UPSTREAM-BRANCH-HEAD-RECHECK-2026-12-15.md) · [Registro](docs/changes/a00-p421-upstream-branch-head-recheck-2026-12-15.md).
 - P420 revalida nas páginas oficiais que os pins P292 dos três candidatos continuam nos releases mais recentes e confere os SHAs das tags; branches móveis e validação runtime não foram incluídos. [Análise](docs/analysis/A00-P420-UPSTREAM-LATEST-RELEASE-PIN-RECHECK-2026-12-15.md) · [Registro](docs/changes/a00-p420-upstream-latest-release-pin-recheck-2026-12-15.md).
 - P419 reúne D1–D8 numa folha de revisão do titular, incorporando P416/P418 sem aprovar escopo, alterar SPEC ou liberar execução. [Análise](docs/analysis/A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md) · [Registro](docs/changes/a00-p419-g1-d1-d8-owner-review-packet-2026-12-15.md).

@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Freenet Unsubscribe na branch móvel — 15/12/2026 (P422)
+
+P422 detalha o commit #6835: unsubscribe seletivo remove o listener e a demanda do cliente, libera o interesse compartilhado apenas quando cabe e responde se havia assinatura. O lock evita interleaving de estado, mas não ordena requests; o cliente deve aguardar a resposta Subscribe. O código também registra caminho preexistente de auto-subscribe Delegate sem hold correspondente. Revisão estática da main; pin .177, P149/P292, notas e seleção não mudam. [Relatório](../analysis/A00-P422-FREENET-UNSUBSCRIBE-BRANCH-STATIC-REVIEW-2026-12-15.md) · [Registro](../changes/a00-p422-freenet-unsubscribe-branch-static-review-2026-12-15.md).
+
 ## Heads móveis dos candidatos — 15/12/2026 (P421)
 
 P421 revalida as branches desde P360: FIPS master avançou com notas v0.5.4 e documentação sem arquivos Rust no diff; Freenet main adicionou unsubscribe seletivo de contrato na camada client/hosting; rust-libp2p master permaneceu igual. Os pins P292 continuam nos releases registrados em P420. Nenhuma nota, seleção ou execução. [Relatório](../analysis/A00-P421-UPSTREAM-BRANCH-HEAD-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p421-upstream-branch-head-recheck-2026-12-15.md).
