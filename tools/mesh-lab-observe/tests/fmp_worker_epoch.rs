@@ -14,6 +14,8 @@ struct Model {
     current: Option<Session>,
     previous: Option<Session>,
     queued: Option<Session>,
+    worker_job: Option<Session>,
+    rx_busy: bool,
     fault: Fault,
 }
 
@@ -23,6 +25,8 @@ impl Model {
             current: None,
             previous: None,
             queued: None,
+            worker_job: None,
+            rx_busy: false,
             fault,
         }
     }
@@ -51,6 +55,32 @@ impl Adapter for Model {
                 self.previous = None;
             }
             Action::ExpirePrevious => self.previous = None,
+            Action::BeginRxPacket => {
+                if self.rx_busy {
+                    return Err("RX já processa um pacote".into());
+                }
+                self.rx_busy = true;
+            }
+            Action::EndRxPacket => {
+                if !self.rx_busy {
+                    return Err("RX não processa um pacote".into());
+                }
+                self.rx_busy = false;
+            }
+            Action::DispatchToWorker(session) => {
+                if self.worker_job.is_some()
+                    || (self.current != Some(session) && self.previous != Some(session))
+                {
+                    return Err("sessão indisponível para despacho".into());
+                }
+                self.worker_job = Some(session);
+            }
+            Action::CompleteWorker => {
+                if self.queued.is_some() {
+                    return Err("resultado anterior ainda pendente".into());
+                }
+                self.queued = Some(self.worker_job.take().ok_or("worker sem job")?);
+            }
             Action::AuthenticateAndQueue(session) => {
                 if self.queued.is_some()
                     || (self.current != Some(session) && self.previous != Some(session))
@@ -60,6 +90,9 @@ impl Adapter for Model {
                 self.queued = Some(session);
             }
             Action::DeliverQueued => {
+                if self.rx_busy {
+                    return Err("RX ocupado não consome fallback".into());
+                }
                 let frame = self.queued.take().ok_or("fila vazia")?;
                 let slot = if self.matches(self.current, frame) {
                     Slot::Current
@@ -95,11 +128,40 @@ fn detects_index_only_and_drop_all_controls() {
             .iter()
             .all(|m| m.step > 0 && m.expected != m.observed)
     );
-    for case in ["reused-index", "different-transport"] {
+    for case in [
+        "reused-index",
+        "worker-after-promotion",
+        "different-transport",
+    ] {
         assert!(index_only.iter().any(|m| m.case == case), "{index_only:?}");
     }
     let drop_all = scenario::run(|| Model::new(Fault::DropAll)).unwrap();
     for case in ["reused-index", "drain-and-expire"] {
         assert!(drop_all.iter().any(|m| m.case == case), "{drop_all:?}");
     }
+}
+
+#[test]
+fn rx_cannot_consume_worker_result_during_packet_handler() {
+    let session = Session {
+        peer: 1,
+        transport: 1,
+        index: 42,
+        epoch: 1,
+    };
+    let mut model = Model::new(Fault::None);
+    for action in [
+        Action::Install(session),
+        Action::DispatchToWorker(session),
+        Action::BeginRxPacket,
+        Action::CompleteWorker,
+    ] {
+        assert_eq!(model.apply(action).unwrap(), None);
+    }
+    assert!(model.apply(Action::DeliverQueued).is_err());
+    model.apply(Action::EndRxPacket).unwrap();
+    assert_eq!(
+        model.apply(Action::DeliverQueued).unwrap().unwrap().slot,
+        Slot::Current
+    );
 }

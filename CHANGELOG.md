@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Intercalamento RX e worker — 15/12/2026 (sem release)
+
+- A00 P488 ajusta o ensaio de vida útil FMP à ordem de processamento do RX. [Registro](docs/changes/a00-p488-rx-worker-interleaving-2026-12-15.md).
+
 ## Vida útil do worker FMP — 15/12/2026 (sem release)
 
 - A00 P487 registra a hipótese de reutilização de índice e adiciona um ensaio sintético de troca de sessão. [Registro](docs/changes/a00-p487-worker-session-lifetime-2026-12-15.md).

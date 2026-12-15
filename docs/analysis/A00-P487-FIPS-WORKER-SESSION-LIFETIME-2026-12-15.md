@@ -10,6 +10,8 @@ O [alocador](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109
 
 ## Hipótese a verificar
 
+O [adendo P488](A00-P488-FIPS-RX-WORKER-INTERLEAVING-2026-12-15.md) delimita a ordem do RX e do worker. A seleção prioriza resultados já disponíveis e o handler de um pacote pode permanecer em andamento enquanto o worker conclui um job anterior.
+
 1. O worker autentica um frame da sessão antiga e o resultado aguarda no canal.
 2. O RX remove a sessão. O mesmo peer estabelece outra sessão e recebe o mesmo índice numérico no mesmo transporte.
 3. O RX consome o resultado antigo. A comparação por endereço e índice pode coincidir com a nova sessão.

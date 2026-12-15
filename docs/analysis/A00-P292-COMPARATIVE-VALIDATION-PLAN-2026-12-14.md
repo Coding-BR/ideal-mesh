@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P488 — ordem de processamento do worker
+
+O [intercalamento P488](A00-P488-FIPS-RX-WORKER-INTERLEAVING-2026-12-15.md) delimita a hipótese P487 com a prioridade do RX e a conclusão de jobs durante o handler de reinício. A execução no pin continua pendente.
+
 ## Adendo P487 — resultado do worker após troca de sessão
 
 O [ensaio proposto](A00-P487-FIPS-WORKER-SESSION-LIFETIME-2026-12-15.md) cobre a vida útil de resultados FMP na fila durante desconexão, rekey e reutilização de índice. A hipótese é estática e a execução do candidato permanece pendente.
