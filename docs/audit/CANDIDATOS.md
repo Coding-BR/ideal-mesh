@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P417): a comparação de FIPS, Freenet e rust-libp2p deve usar fichas por papel, pin e perfil; suas evidências de segurança, interop e desempenho não formam um ranking comum. P417 não atribui nota nem seleção; dependências e gates permanecem N/D. [P417](../analysis/A00-P417-ROLE-ALIGNED-EVIDENCE-MAP-DRAFT-2026-12-15.md).
+
 Atualização de 15/12/2026 (P414): a exclusão de `PHASE_MSG1` em P413/P405 refere-se ao dispatcher FMP externo; o handshake FSP interno continua necessário e é carregado em frames FMP estabelecidos. Sem execução, nota ou seleção. [P414](../analysis/A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md).
 
 Atualização de 15/12/2026 (P413): identificou que a topologia FMP não cria sessões FSP; o preflight multi-peer deve abrir e validar uma sessão de dados por spoke antes do backdate. Sem execução ou seleção. [P413](../analysis/A00-P413-FIPS-V053-FMP-FSP-SESSION-SETUP-ORDER-2026-12-15.md).

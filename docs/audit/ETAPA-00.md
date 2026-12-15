@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Evidências da matriz alinhadas ao papel — 15/12/2026 (P417)
+
+P417 define perguntas específicas de evidência para os papéis de overlay IP (FIPS), rede de serviços/contratos (Freenet) e biblioteca de transporte/Swarm (rust-libp2p). O mapa não pontua nem ranqueia camadas diferentes; pesos e gates P408 seguem rascunho, valores continuam N/D. Execução comparativa depende de G1 aprovado, P35 aceito e revisão independente. [Relatório](../analysis/A00-P417-ROLE-ALIGNED-EVIDENCE-MAP-DRAFT-2026-12-15.md) · [Registro](../changes/a00-p417-role-aligned-evidence-map-draft-2026-12-15.md).
+
 ## Fronteira G1/G2 e socket do peer — 15/12/2026 (P416)
 
 P416 separa daemon/SDK/IPC geral (G2 na SPEC v0.9) do socket de transporte peer-a-peer que pode ser necessário na LAN isolada de G1. A expressão “sem listener remoto” de P378 D5 não deve proibir o socket de teste; deve excluir serviço público, wildcard e listener de controle. D3 (confiança da fixture) e D6 (semântica replay/downgrade P207) continuam abertas. Revisão documental, sem execução; Gate A00/P35 permanecem pendentes. [Relatório](../analysis/A00-P416-G1-D5-FOREGROUND-AND-PEER-SOCKET-SCOPE-2026-12-15.md) · [Registro](../changes/a00-p416-g1-d5-foreground-and-peer-socket-scope-2026-12-15.md).
@@ -430,7 +434,7 @@ P272 descreveu o contador compartilhado corretamente, mas inferiu ocupação con
 
 ## Atualização do estado — 14/12/2026 (P271)
 
-P271 rastreia a admissão inbound do `msg1`: as classes estranho/estabelecido usam buckets separados, mas o bucket estabelecido é comum aos links do nó e, esgotado, recusa antes do core de rekey. Heartbeats seguem por caminho separado e podem manter liveness. Default derivado 128/6,4 s⁻¹; overrides menores positivos são aceitos. Risco condicional de atraso, sem exploração ou falha persistente demonstrada; lacuna de teste integrado permanece. Gate A00 PENDENTE. [Relatório](analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md).
+P271 rastreia a admissão inbound do `msg1`: as classes estranho/estabelecido usam buckets separados, mas o bucket estabelecido é comum aos links do nó e, esgotado, recusa antes do core de rekey. Heartbeats seguem por caminho separado e podem manter liveness. Default derivado 128/6,4 s⁻¹; overrides menores positivos são aceitos. Risco condicional de atraso, sem exploração ou falha persistente demonstrada; lacuna de teste integrado permanece. Gate A00 PENDENTE. [Relatório](../analysis/A00-P271-FIPS-ESTABLISHED-MSG1-RATE-LIMIT-LIVENESS-2026-12-14.md).
 
 ## Atualização do estado — 14/12/2026 (P270)
 
