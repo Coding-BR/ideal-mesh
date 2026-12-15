@@ -7,6 +7,7 @@
 
 ## Arquivos principais
 
+- [Observador P35](tools/mesh-lab-observe/README.md) verifica a configuração de rede do guest Linux e gera uma saída sanitizada. O aceite da bancada continua pendente.
 - [P427 — proposta de bancada privada Hyper-V](docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md): duas VMs descartáveis, orçamento, mídia offline e critérios de isolamento para revisão; nada foi configurado.
 - [P426 — busca por VM local para P35](docs/analysis/A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md): não encontrou alternativa instalada ao Docker Desktop; P35 continua sem uma bancada isolada comprovada.
 - [P425 — CI G0 no commit P424](docs/analysis/G0-P425-GITHUB-ACTIONS-P424-CI-RECHECK-2026-12-15.md): workflow público passou para formatação, testes e ferramenta de arquitetura; não valida runtime, candidatos ou bancada P35.
@@ -384,6 +385,7 @@
 - `architecture/ideal_mesh_v0.9.svg`: mapa vetorial; `architecture/snapshots/`: nove versões históricas.
 - `docs/historico/`: documentos anteriores preservados.
 - `tools/mesh-architecture/`: ferramenta Rust candidata; sem dependência Python ativa.
+- `tools/mesh-lab-observe/`: observador Rust de configuração de rede do guest Linux para a preparação P35.
 
 ## Etapa zero obrigatória
 Leia `docs/audit/ETAPA-00.md` e `docs/audit/CANDIDATOS.md`; preencha as fichas e a matriz. Nenhum núcleo pode ser implementado antes do gate A00 aprovado.

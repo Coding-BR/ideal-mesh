@@ -14,3 +14,7 @@ Data: 15/12/2026.
 Quinze testes do workspace passaram com Rust 1.98.1 GNU LLVM e `rust-lld`, incluindo cinco do observador. A formatação passou. A coleta Linux real é exercitada no runner da CI, fora da bancada P35. Nenhum guest foi criado ou testado nesta etapa.
 
 Para reverter, reverter o commit P431. Os relatórios de configuração não autenticam a origem dos dados e não autorizam a execução de candidatos.
+
+## CI P431
+
+O [run 49557943354](https://github.com/Coding-BR/ideal-mesh/actions/runs/49557943354) passou no commit `9e4078d5dabbd6c9bf1b26dc7e26692490fdcbe0`. A CI executou os testes, coletou a configuração do próprio runner Linux e publicou os dois executáveis com o recibo verificado. O runner não é a bancada P35.
