@@ -38,3 +38,7 @@ O titular precisa escolher entre fornecer laboratório dedicado ou autorizar a p
 - [Microsoft — tipos de switch Hyper-V](https://learn.microsoft.com/windows-server/virtualization/hyper-v/features-terminology) · [instalação e requisitos](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v) · [Linux em Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/supported-ubuntu-virtual-machines-on-hyper-v).
 - [Ubuntu — verificação de imagem](https://documentation.ubuntu.com/security/software-integrity/image-verification/) · [P35 — matriz](A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md) · [P313 — cobertura dev](A00-P313-SBOM-TEST-PROFILE-COVERAGE-2026-12-14.md).
 - [P419 — decisões G1](A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md) · [P426 — inventário local](A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md) · [P292 — perfis](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md).
+
+## Adendo P439
+
+As fontes dos três commits P292 foram preparadas e verificadas em armazenamento local privado. A mídia completa, as toolchains e a bancada continuam pendentes. [Evidência](A00-P439-PINNED-SOURCE-MEDIA-2026-12-15.md).

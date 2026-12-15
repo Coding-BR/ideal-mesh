@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Fontes P35 — 15/12/2026 (sem release)
+
+- P439 prepara e verifica localmente os três arquivos de fontes nos commits P292. A mídia completa e a bancada permanecem pendentes. [Evidência](docs/analysis/A00-P439-PINNED-SOURCE-MEDIA-2026-12-15.md) · [Registro](docs/changes/a00-p439-pinned-source-media-2026-12-15.md).
+
 ## Mídia P35 — 15/12/2026 (sem release)
 
 - P438 acrescenta inventário e verificação offline de arquivos da mídia P427. [ADR-0007](docs/adr/0007-p35-media-inventory.md) · [Registro](docs/changes/a00-p438-offline-media-inventory-2026-12-15.md).
