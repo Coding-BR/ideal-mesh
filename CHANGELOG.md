@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Precondições dos vetores FIPS — 15/12/2026 (sem release)
+
+- A00 P486 adiciona vetores de replay com chamadas válidas à API. [Registro](docs/changes/a00-p486-replay-contract-vectors-2026-12-15.md).
+
 ## Comparação do checkout — 15/12/2026 (sem release)
 
 - A00 P485 gera o comparativo P463 a partir de snapshots locais antes e depois da rodada. [Registro](docs/changes/a00-p485-checkout-comparison-2026-12-15.md).

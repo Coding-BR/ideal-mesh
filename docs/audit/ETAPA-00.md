@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Precondições dos vetores FIPS — P486
+
+Os [vetores revisados](../analysis/A00-P486-FIPS-REPLAY-CHECKED-VECTORS-2026-12-15.md) respeitam a ordem check e accept do pin. A execução autenticada e a bancada permanecem pendentes.
+
 ## Revisão dedicada com guests emulados — P479
 
 O [ensaio P479](../../tools/mesh-lab-observe/experiments/p479/README.md) verifica a integração de relatórios reais com P462. Os controles são locais e as capacidades ficam abaixo das metas. O aceite físico P35 permanece pendente. [Registro](../changes/a00-p479-dedicated-review-integration-2026-12-15.md).

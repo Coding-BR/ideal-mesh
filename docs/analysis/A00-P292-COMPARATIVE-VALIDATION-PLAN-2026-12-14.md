@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P486 — sequência válida de replay
+
+Os vetores de estado recomendados para P292-FIP-01 são os da [versão 2](A00-P486-FIPS-REPLAY-CHECKED-VECTORS-2026-12-15.md). Eles verificam a precondição de check antes de accept. A versão 1 inclui chamadas diretas fora do fluxo normal do pin. A autenticação e a execução no candidato seguem pendentes.
+
 ## Adendo P423 — notas provisórias v0.5.4 não substituem critérios do pin
 
 Em 15/12/2026, as notas FIPS v0.5.4 em `master` (`5bdff67513cf88362f11242eae9196562b9999ca`) seguem provisórias; não há tag v0.5.4 e a página de releases ainda indica v0.5.3 como Latest. O relato de replay de `msg1` trata de peering, não da ReplayWindow Noise ARM32 de FIP-01; a redução do custo de `msg2` forjado não mede o bucket/retries/refill multi-peer de rekey de FIP-02; e as notas não descrevem counters/nonce/cutover de FIP-03. Nenhum critério ou pin é alterado por este cruzamento documental. Ver [P423](A00-P423-FIPS-V054-PROVISIONAL-NOTES-P292-CROSSWALK-2026-12-15.md).

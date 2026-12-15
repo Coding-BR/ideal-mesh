@@ -24,10 +24,12 @@ pub fn run<T: ReplayState>(
     fixture: &Value,
     mut create: impl FnMut() -> T,
 ) -> Result<Vec<Mismatch>, String> {
-    if fixture["schema"] != 1
-        || fixture["kind"] != "p292-fips-replay-state-vectors"
-        || fixture["window"] != 2048
-    {
+    let checked = match (fixture["schema"].as_u64(), fixture["kind"].as_str()) {
+        (Some(1), Some("p292-fips-replay-state-vectors")) => false,
+        (Some(2), Some("p292-fips-replay-checked-vectors")) => true,
+        _ => return Err("cabeçalho de vetores inválido".into()),
+    };
+    if fixture["window"] != 2048 {
         return Err("cabeçalho de vetores inválido".into());
     }
     let cases = fixture["cases"]
@@ -49,6 +51,7 @@ pub fn run<T: ReplayState>(
         }
         let mut operations = Vec::new();
         let mut checks = 0usize;
+        let mut previous_check = None;
         for step in steps {
             let text = step["counter"].as_str().ok_or("contador inválido")?;
             let counter = text
@@ -60,14 +63,22 @@ pub fn run<T: ReplayState>(
             let operation = match step["op"].as_str() {
                 Some("check") => {
                     checks += 1;
-                    Operation::Check(
-                        counter,
-                        step["expected"]
-                            .as_bool()
-                            .ok_or("resultado esperado inválido")?,
-                    )
+                    let expected = step["expected"]
+                        .as_bool()
+                        .ok_or("resultado esperado inválido")?;
+                    if checked && counter == u64::MAX && expected {
+                        return Err("contador reservado não pode ser aceito".into());
+                    }
+                    previous_check = Some((counter, expected));
+                    Operation::Check(counter, expected)
                 }
-                Some("accept") if step.get("expected").is_none() => Operation::Accept(counter),
+                Some("accept") if step.get("expected").is_none() => {
+                    if checked && previous_check != Some((counter, true)) {
+                        return Err("accept exige check positivo imediatamente anterior".into());
+                    }
+                    previous_check = None;
+                    Operation::Accept(counter)
+                }
                 _ => return Err("operação inválida".into()),
             };
             operations.push(operation);
@@ -95,7 +106,19 @@ pub fn run<T: ReplayState>(
                         });
                     }
                 }
-                Operation::Accept(counter) => state.accept(counter),
+                Operation::Accept(counter) => {
+                    if checked && !state.check(counter) {
+                        mismatches.push(Mismatch {
+                            case: id.to_owned(),
+                            step,
+                            counter,
+                            expected: true,
+                            observed: false,
+                        });
+                    } else {
+                        state.accept(counter);
+                    }
+                }
             }
         }
     }
