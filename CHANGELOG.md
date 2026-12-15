@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Topologia sintética em VMs — 15/12/2026 (sem release)
+
+- A00 P476 verifica três VMs em enlaces locais e registra os limites frente ao laboratório dedicado P461. [Registro](docs/changes/a00-p476-isolated-vm-prototype-2026-12-15.md).
+
 ## Driver de reconexão FMP — 15/12/2026 (sem release)
 
 - A00 P475 executa a agenda P399 por um adaptador de teste e verifica observações sintéticas. [Registro](docs/changes/a00-p475-fmp-rekey-driver-2026-12-15.md).

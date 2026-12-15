@@ -1,0 +1,41 @@
+name: P476 synthetic VM prototype
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build prototype image
+        run: docker build --platform linux/amd64 -t ideal-mesh-p476-prototype tools/mesh-lab-observe/experiments/p476
+      - name: Run synthetic guests without external networking
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --cap-add NET_ADMIN \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,size=512m \
+            ideal-mesh-p476-prototype sh -c '
+              set -eu
+              test "$(ls /sys/class/net)" = lo
+              ip link set lo up
+              ip addr add 192.0.2.1/32 dev lo
+              ip addr add 192.0.2.2/32 dev lo
+              cd /opt/p476
+              sha256sum -c SHA256SUMS
+              cat kernel-package.txt packages.txt
+              if ./probe; then exit 1; else status=$?; test "$status" -eq 2; fi
+              ./probe run /opt/p476/vmlinuz /opt/p476/initrd /tmp/p476-logs || {
+                for log in /tmp/p476-logs/*; do
+                  echo "--- $log"
+                  tail -35 "$log"
+                done
+                exit 1
+              }
+            ' | tee "$RUNNER_TEMP/p476-prototype.log"
+          grep -F 'P476_TOPOLOGY_OK guests=3 pairs=3 controls=2' "$RUNNER_TEMP/p476-prototype.log"
