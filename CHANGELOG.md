@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Driver de reconexão FMP — 15/12/2026 (sem release)
+
+- A00 P475 executa a agenda P399 por um adaptador de teste e verifica observações sintéticas. [Registro](docs/changes/a00-p475-fmp-rekey-driver-2026-12-15.md).
+
 ## Replay sintético ARM32 — 15/12/2026 (sem release)
 
 - A00 P474 executa o ensaio de replay em ARMv7 emulado na CI. [Registro](docs/changes/a00-p474-arm32-synthetic-replay-2026-12-15.md).
