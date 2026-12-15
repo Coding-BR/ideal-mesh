@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Referência de bancada dedicada — P478
+
+O [plano P478](../analysis/A00-P478-DEDICATED-LAB-REFERENCE-BRAZIL-2026-12-15.md) apresenta equipamentos e estimativa para cotação. A bancada física ainda precisa ser definida e verificada. [Registro](../changes/a00-p478-dedicated-lab-reference-2026-12-15.md).
+
 ## Observador em guests Linux — P477
 
 O [ensaio P477](../../tools/mesh-lab-observe/experiments/p477/README.md) executa o observador P35 com `iproute2` real em dois guests emulados. Os controles são locais ao contêiner. A bancada física e o aceite P35 continuam pendentes. [Registro](../changes/a00-p477-real-guest-observer-2026-12-15.md).

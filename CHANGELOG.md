@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Referência física da bancada — 15/12/2026 (sem release)
+
+- A00 P478 detalha uma configuração cotável e os critérios de verificação do laboratório dedicado. [Registro](docs/changes/a00-p478-dedicated-lab-reference-2026-12-15.md).
+
 ## Observador em guests Linux — 15/12/2026 (sem release)
 
 - A00 P477 executa `observe` e `probe` em dois guests sintéticos, incluindo rejeição de rota padrão. [Registro](docs/changes/a00-p477-real-guest-observer-2026-12-15.md).
