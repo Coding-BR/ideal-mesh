@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Análise estática do workspace — 15/12/2026 (sem release)
+
+- G0 P481 incorpora Clippy estrito à CI das ferramentas Rust. [Registro](docs/changes/g0-p481-clippy-quality-gate-2026-12-15.md).
+
 ## Integração sintética do recibo — 15/12/2026 (sem release)
 
 - A00 P480 verifica a passagem de relatórios reais de pré-verificação e revisão dedicada ao revisor de recibos. [Registro](docs/changes/a00-p480-producer-consumer-integration-2026-12-15.md).

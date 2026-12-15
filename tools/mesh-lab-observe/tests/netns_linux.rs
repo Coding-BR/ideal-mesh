@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![cfg(target_os = "linux")]
 
 use serde_json::Value;
 use std::{
@@ -42,7 +43,6 @@ struct Lab {
 
 impl Lab {
     fn new() -> Self {
-        assert!(cfg!(target_os = "linux"), "o teste requer Linux");
         assert_eq!(std::env::var("GITHUB_ACTIONS").as_deref(), Ok("true"));
         assert_eq!(
             std::env::var("RUNNER_ENVIRONMENT").as_deref(),
@@ -170,10 +170,10 @@ impl Server {
         thread::spawn(move || {
             let mut sender = Some(sender);
             for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-                if line.contains("P35_SERVER_READY") {
-                    if let Some(sender) = sender.take() {
-                        let _ = sender.send(());
-                    }
+                if line.contains("P35_SERVER_READY")
+                    && let Some(sender) = sender.take()
+                {
+                    let _ = sender.send(());
                 }
             }
         });

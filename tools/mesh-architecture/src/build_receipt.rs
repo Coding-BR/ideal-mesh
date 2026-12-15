@@ -44,11 +44,11 @@ fn file_record(path: &Path) -> R<Value> {
 
 fn artifact_paths(args: &[String]) -> R<BTreeMap<String, PathBuf>> {
     require(
-        !args.is_empty() && args.len() % 2 == 0,
+        !args.is_empty() && args.len().is_multiple_of(2),
         "informe --artifact FILE ao menos uma vez",
     )?;
     let mut paths = BTreeMap::new();
-    for pair in args.chunks_exact(2) {
+    for pair in args.as_chunks::<2>().0 {
         require(pair[0] == "--artifact", "opção de recibo desconhecida")?;
         let path = PathBuf::from(&pair[1]);
         let name = path

@@ -340,7 +340,7 @@ fn joined(values: &BTreeSet<String>) -> String {
 fn nodes_csv(atlas: &Atlas) -> String {
     let mut output = String::new();
     csv_row(
-        &[
+        [
             "component_purl",
             "name",
             "version",
@@ -388,7 +388,7 @@ fn nodes_csv(atlas: &Atlas) -> String {
 fn edges_csv(atlas: &Atlas) -> R<String> {
     let mut output = String::new();
     csv_row(
-        &[
+        [
             "profile",
             "from_purl",
             "from_name",
@@ -449,7 +449,7 @@ fn repositories_csv(atlas: &Atlas) -> String {
     }
     let mut output = String::new();
     csv_row(
-        &[
+        [
             "repository_url",
             "package_node_count",
             "registry_node_count",

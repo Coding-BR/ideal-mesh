@@ -303,20 +303,19 @@ pub(super) fn run(root: &Path, pin: &str) -> R<Value> {
         string(&plan, "preflight_sha256")?,
         &mut issues,
     );
-    if let Some(doc) = preflight {
-        if !preflight_matches(&doc, &plan["profile"]) {
-            issue(&mut issues, "preflight", "preflight_inconsistent");
-        }
+    if let Some(doc) = preflight
+        && !preflight_matches(&doc, &plan["profile"])
+    {
+        issue(&mut issues, "preflight", "preflight_inconsistent");
     }
     if let Some(doc) = pinned_json(
         root,
         "lab-review.json",
         string(&plan, "lab_review_sha256")?,
         &mut issues,
-    ) {
-        if !lab_matches(&doc) {
-            issue(&mut issues, "lab-review", "lab_review_inconsistent");
-        }
+    ) && !lab_matches(&doc)
+    {
+        issue(&mut issues, "lab-review", "lab_review_inconsistent");
     }
     match review::read_regular(&root.join("authorization.txt")) {
         Ok(bytes) if review::hash(&bytes) == plan["authorization_sha256"].as_str().unwrap() => (),

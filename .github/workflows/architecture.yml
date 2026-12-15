@@ -37,6 +37,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
       - run: cargo fmt --all -- --check
+      - name: Analyze workspace with Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Test workspace
         shell: bash
         run: |

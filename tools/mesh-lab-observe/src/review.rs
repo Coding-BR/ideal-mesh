@@ -212,10 +212,10 @@ pub(super) fn run(manifest: &Path) -> R<Value> {
         }
         let item = format!("guest-{id}");
         let name = filename(&guest["observation"])?;
-        if let Some(doc) = evidence.document(dir, name, &item)? {
-            if !guest_checks_consistent(&doc) || !evidence.timestamp(&doc, &item) {
-                evidence.issue(&item, "guest_configuration_needs_review");
-            }
+        if let Some(doc) = evidence.document(dir, name, &item)?
+            && (!guest_checks_consistent(&doc) || !evidence.timestamp(&doc, &item))
+        {
+            evidence.issue(&item, "guest_configuration_needs_review");
         }
     }
     for id in ["build", "peer"] {

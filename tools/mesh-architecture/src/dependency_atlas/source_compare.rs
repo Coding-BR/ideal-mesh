@@ -897,18 +897,28 @@ fn compare_archives(
     Ok((counts, status.to_owned()))
 }
 
-fn candidate_csv_row(
-    candidate: &Candidate,
-    status: &str,
-    vcs_dirty: &str,
-    metadata_check: &str,
-    submodule_status: &str,
-    submodule_gitlinks: &str,
-    counts: &ComparisonCounts,
-    generated_sha: &str,
-    diagnostic: &str,
-    output: &mut String,
-) {
+struct CandidateReport<'a> {
+    status: &'a str,
+    vcs_dirty: &'a str,
+    metadata_check: &'a str,
+    submodule_status: &'a str,
+    submodule_gitlinks: &'a str,
+    counts: &'a ComparisonCounts,
+    generated_sha: &'a str,
+    diagnostic: &'a str,
+}
+
+fn candidate_csv_row(candidate: &Candidate, report: CandidateReport<'_>, output: &mut String) {
+    let CandidateReport {
+        status,
+        vcs_dirty,
+        metadata_check,
+        submodule_status,
+        submodule_gitlinks,
+        counts,
+        generated_sha,
+        diagnostic,
+    } = report;
     csv_row(
         &[
             candidate.package.purl.clone(),
@@ -961,14 +971,19 @@ fn unavailable_file_row(
     );
 }
 
+#[derive(Clone, Copy)]
+struct CandidateWorkspace<'a> {
+    repo: &'a Path,
+    git_config: &'a Path,
+    temp_root: &'a Path,
+    cargo_home: &'a Path,
+    target_root: &'a Path,
+    fetch_submodules: bool,
+}
+
 fn process_candidate(
     candidate: &Candidate,
-    repo: &Path,
-    git_config: &Path,
-    temp_root: &Path,
-    cargo_home: &Path,
-    target_root: &Path,
-    fetch_submodules: bool,
+    workspace: CandidateWorkspace<'_>,
     file_rows: &mut String,
 ) -> (
     String,
@@ -980,6 +995,14 @@ fn process_candidate(
     String,
     String,
 ) {
+    let CandidateWorkspace {
+        repo,
+        git_config,
+        temp_root,
+        cargo_home,
+        target_root,
+        fetch_submodules,
+    } = workspace;
     let empty_counts = ComparisonCounts::default();
     if let Err(error) = checkout_commit(repo, git_config, &candidate.commit) {
         let status = "source-unavailable".to_owned();
@@ -1344,12 +1367,14 @@ pub(crate) fn run(args: &[String]) -> R<()> {
             } else {
                 process_candidate(
                     candidate,
-                    &repo_dir,
-                    &git_config,
-                    temp_root,
-                    &cargo_home,
-                    &target_root,
-                    fetch_submodules,
+                    CandidateWorkspace {
+                        repo: &repo_dir,
+                        git_config: &git_config,
+                        temp_root,
+                        cargo_home: &cargo_home,
+                        target_root: &target_root,
+                        fetch_submodules,
+                    },
                     &mut file_output,
                 )
             };
@@ -1382,17 +1407,22 @@ pub(crate) fn run(args: &[String]) -> R<()> {
             file_totals.cargo_generated_entries += counts.cargo_generated_entries;
             candidate_csv_row(
                 candidate,
-                &status,
-                &dirty,
-                &metadata_check,
-                &submodule_status,
-                &submodule_gitlinks,
-                &counts,
-                &generated_sha,
-                &diagnostic,
+                CandidateReport {
+                    status: &status,
+                    vcs_dirty: &dirty,
+                    metadata_check: &metadata_check,
+                    submodule_status: &submodule_status,
+                    submodule_gitlinks: &submodule_gitlinks,
+                    counts: &counts,
+                    generated_sha: &generated_sha,
+                    diagnostic: &diagnostic,
+                },
                 &mut candidate_output,
             );
-            if completed == candidate_total || completed % 10 == 0 || !diagnostic.is_empty() {
+            if completed == candidate_total
+                || completed.is_multiple_of(10)
+                || !diagnostic.is_empty()
+            {
                 println!(
                     "{report_id} progresso: {completed}/{candidate_total}; {} {status}",
                     candidate.package.purl
@@ -1500,4 +1530,56 @@ pub(crate) fn run(args: &[String]) -> R<()> {
     println!("{}", files_path.display());
     println!("{}", summary_path.display());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn candidate_report_preserves_csv_column_order_and_escaping() {
+        let candidate = Candidate {
+            package: RegistryPackage {
+                purl: "pkg".into(),
+                name: "name".into(),
+                version: "version".into(),
+                repository: "repo".into(),
+                path_in_vcs: "path".into(),
+                commits: Vec::new(),
+                pin_basis: "pin".into(),
+                archive_sha256: "archive".into(),
+                archive_path: PathBuf::new(),
+                vcs_metadata: "vcs".into(),
+            },
+            commit: "commit".into(),
+        };
+        let counts = ComparisonCounts {
+            files_compared: 1,
+            exact_matches: 2,
+            line_ending_matches: 3,
+            content_differences: 4,
+            archive_only_files: 5,
+            regenerated_only_files: 6,
+            cargo_generated_entries: 7,
+        };
+        let mut output = String::new();
+        candidate_csv_row(
+            &candidate,
+            CandidateReport {
+                status: "status",
+                vcs_dirty: "dirty",
+                metadata_check: "metadata",
+                submodule_status: "submodules",
+                submodule_gitlinks: "gitlinks",
+                counts: &counts,
+                generated_sha: "generated",
+                diagnostic: "detail, \"quoted\"",
+            },
+            &mut output,
+        );
+        assert_eq!(
+            output,
+            "pkg,name,version,repo,commit,path,pin,submodules,gitlinks,archive,generated,vcs,dirty,metadata,status,1,2,3,4,5,6,7,\"detail, \"\"quoted\"\"\"\n"
+        );
+    }
 }
