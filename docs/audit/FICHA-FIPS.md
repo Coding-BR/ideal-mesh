@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 15/12/2026 (P414): esclarecer que `FSP_PHASE_MSG1/2/3` são fases internas do handshake de sessão FSP, transportadas em frames FMP externos `PHASE_ESTABLISHED`. O observador P405 mede o `PHASE_MSG1` externo FMP; setup FSP continua obrigatório aos dados P412 e deve preceder o snapshot baseline. Revisão estática, sem execução. [P414](../analysis/A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md).
+
 Atualização de 15/12/2026 (P413): os peers da árvore são FMP; preparar uma sessão FSP por spoke e provar baseline bidirecional antes do backdate dos enlaces. Depois do setup, idade de ambos os ActivePeer e snapshot do observador. Evidência estática, sem execução. [P413](../analysis/A00-P413-FIPS-V053-FMP-FSP-SESSION-SETUP-ORDER-2026-12-15.md).
 
 Atualização de 15/12/2026 (P412): após cutover, observar dados FSP exatos nos dois sentidos; heartbeat direto deve chegar autenticado (`packets_recv +1`, sem decrypt failures). O teste de par existente é controle, não fecha multi-peer; heartbeat sozinho não prova liveness nem o timer periódico. Sem execução. [P412](../analysis/A00-P412-FIPS-V053-FMP-POST-CUTOVER-TRAFFIC-OBSERVABILITY-2026-12-15.md).

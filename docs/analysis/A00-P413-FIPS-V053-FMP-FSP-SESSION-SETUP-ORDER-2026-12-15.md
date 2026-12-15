@@ -35,6 +35,10 @@ Para o hub H e spokes A/B/C, sobre as mesmas três arestas durante todo o cenár
 
 Os pacotes FSP de setup/data percorrem o dispatcher como frames FMP estabelecidos, não como `PHASE_MSG1`; portanto não consomem decisões do bucket de novos msg1 no observador P405. Ainda assim, capturar o baseline do observador depois do setup, para excluir qualquer tráfego de preparação e garantir que os deltas reflitam apenas T0–T4.
 
+## Precisão de camada — P414
+
+`PHASE_ESTABLISHED` e `PHASE_MSG1` nessa conclusão referem-se ao frame FMP externo. O setup de sessão FSP continua tendo fases internas `FSP_PHASE_MSG1/2/3`, encapsuladas em `SessionDatagram` e enviadas pelo enlace FMP estabelecido. O handshake interno é necessário para os witnesses de dados; apenas não chama o limiter externo que P405 observa. [Detalhe e fontes](A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md).
+
 ## Limites
 
 Este roteiro comprova por leitura que os controles e acessos de teste existem; não comprova que a fixture multi-peer está implementada ou passa. P292-FIP-02 ainda exige execução no P35, recuperação/cutover de A/B/C e os resultados de tráfego por aresta. P35 e Gate A00 permanecem pendentes. Sem mudança em candidato, nota, seleção, dependência, ADR, arquitetura ou snapshot.

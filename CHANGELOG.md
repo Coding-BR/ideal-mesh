@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Continuidade A00 — 15/12/2026 (sem release)
+
+- P414 esclarece que o handshake FSP interno viaja em frames FMP externos `PHASE_ESTABLISHED`; o limiter P405 observa o `PHASE_MSG1` externo. Setup FSP continua necessário aos witnesses de dados. Revisão estática, sem fixture. [Análise](docs/analysis/A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md) · [Registro](docs/changes/a00-p414-fips-v053-fmp-outer-vs-inner-fsp-phases-2026-12-15.md).
+
 ## Rechecagem G0 — 14/12/2026
 
 - P359 acrescenta nota append-only ao ADR-0004: a ferramenta de governança já foi compilada/testada no G0; o runtime de rede continua não iniciado e A00 segue pendente. [Relatório](docs/analysis/G0-P359-ADR0004-GOVERNANCE-STATUS-ADDENDUM-2026-12-14.md).

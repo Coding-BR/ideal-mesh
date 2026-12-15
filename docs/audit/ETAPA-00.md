@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Fases externas FMP e internas FSP — 15/12/2026 (P414)
+
+P414 esclarece a terminologia de P413: FSP tem handshake próprio (`FSP_PHASE_MSG1/2/3`), carregado em SessionDatagram dentro de frames externos FMP `PHASE_ESTABLISHED`. O limiter observado em P405 roda no handler de `PHASE_MSG1` externo. Setup FSP continua necessário para os witnesses de dados, e o baseline do limiter deve ser capturado depois dele. Revisão estática; P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md) · [Registro](../changes/a00-p414-fips-v053-fmp-outer-vs-inner-fsp-phases-2026-12-15.md).
+
 ## Sessões FSP no setup hub-spoke — 15/12/2026 (P413)
 
 A árvore `run_tree_test_with_configs` estabelece peers FMP, não FSP. Antes dos witnesses de dados, abrir uma sessão `initiate_session` por spoke, processar frames e confirmar established; verificar payload baseline exato nos dois sentidos. Só então backdate os dois ActivePeer por aresta, ativar o clock do limiter e capturar baseline das decisões. P413 verifica que o harness dispõe desse caminho, sem executar fixture. P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P413-FIPS-V053-FMP-FSP-SESSION-SETUP-ORDER-2026-12-15.md) · [Registro](../changes/a00-p413-fips-v053-fmp-fsp-session-setup-order-2026-12-15.md).
