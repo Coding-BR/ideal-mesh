@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Verificação nativa P35 — 15/12/2026 (sem release)
+
+- P450 adiciona a verificação offline dos pacotes Ubuntu no observador Rust. [Evidência](docs/analysis/A00-P450-NATIVE-PACKAGE-VERIFIER-2026-12-15.md) · [Registro](docs/changes/a00-p450-native-package-verifier-2026-12-15.md).
+
 ## Toolchain rust-libp2p P35 — 15/12/2026 (sem release)
 
 - P449 propõe Rust 1.93.1 com base no CI upstream e prepara uma mídia verificada. A execução permanece pendente. [Evidência](docs/analysis/A00-P449-RUST-LIBP2P-TOOLCHAIN-SELECTION-2026-12-15.md) · [Registro](docs/changes/a00-p449-rust-libp2p-toolchain-2026-12-15.md).

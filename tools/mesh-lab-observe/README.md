@@ -68,4 +68,16 @@ Use o perfil esperado obtido de uma referência independente. O código `0` indi
 
 O [ADR-0007](../../docs/adr/0007-p35-media-inventory.md) descreve os limites. Verifique separadamente a proveniência das fontes, assinaturas, toolchains, cache, ferramentas de sistema e a integridade do inventário. Nenhum código da mídia é executado.
 
+### Pacotes nativos Ubuntu
+
+Para a mídia organizada em P448/P449, confira `native/deb` contra o manifesto P447 obtido de uma referência independente.
+
+```text
+mesh-lab-observe bundle native-verify MEDIA MANIFEST
+```
+
+Cada `.deb` deve ter o nome SHA-256 seguido de `.deb`. O comando compara tamanho e hash dos arquivos e o conteúdo de `native/manifest.json` com a referência. O código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura. O relatório mantém `lab_acceptance` como `not_assessed`.
+
+Confirme separadamente a autenticidade da referência e as assinaturas dos índices Ubuntu. A conferência pressupõe uma árvore estável durante a leitura e não comprova resolução ou instalação offline.
+
 Consulte o [plano P427](../../docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) antes de preparar a bancada.

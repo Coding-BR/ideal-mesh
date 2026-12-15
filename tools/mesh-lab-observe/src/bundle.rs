@@ -8,6 +8,8 @@ use std::{
     path::Path,
 };
 
+mod native;
+
 const MAX_ENTRIES: usize = 100_000;
 const MAX_DEPTH: usize = 48;
 const MAX_MANIFEST_BYTES: u64 = 32 * 1024 * 1024;
@@ -244,7 +246,10 @@ pub(super) fn run(args: &[String]) -> R<(Value, bool)> {
             let expected = profile(candidate, commit, target, toolchain)?;
             verify(Path::new(root), Path::new(manifest), &expected)
         }
-        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN".into()),
+        [mode, root, manifest] if mode == "native-verify" => {
+            native::verify(Path::new(root), Path::new(manifest))
+        }
+        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST".into()),
     }
 }
 

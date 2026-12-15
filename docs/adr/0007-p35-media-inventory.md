@@ -15,3 +15,7 @@ O observador oferece inventário e verificação offline de arquivos regulares. 
 O inventário precisa ser protegido e verificado por uma fonte independente. Ele não comprova a origem do commit, a completude das dependências, a licença, a assinatura da mídia ou o isolamento da bancada. A leitura pressupõe uma árvore estável. P35 permanece sem aceite.
 
 Para reverter, reverter o commit P438. O protocolo e seus snapshots permanecem inalterados.
+
+## Complemento P450 — pacotes nativos
+
+O comando `bundle native-verify` compara os arquivos de `native/deb` e o manifesto embarcado com uma referência JSON fornecida pelo operador. O relatório identifica arquivos ausentes, extras e divergentes. A referência e as assinaturas Ubuntu exigem verificação independente. O comando mantém o aceite da bancada como `not_assessed` e pressupõe mídia estável durante a leitura.
