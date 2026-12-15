@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P395
+# Matriz de avaliação — notas N/D; revisão documental até P396
+
+P396 fecha estaticamente o desenho da seam de relógio/refusal para P292-FIP-02 e identifica helpers existentes que usam relógio real; ainda não há patch nem execução. Sem nota ou seleção. [Análise](../analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md).
 
 P395 fecha estaticamente a rota do msg1 de rekey até o envio ao `current_addr` do peer hub; com P394, a origem do spoke classifica como EstablishedLink no harness loopback. Sem execução ou equivalência UDP real; P292-FIP-02 segue pendente. [Análise](../analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md).
 

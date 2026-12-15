@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Clock fake e observação do limiter FMP — 15/12/2026 (P396)
+
+P396 especifica relógio test-only no wrapper FMP, reancoragem preservando tokens e contadores por classe/decisão. Identifica que helpers atuais consultam `Instant::now()` e podem contaminar a fixture após a injeção do relógio. Desenho estático, sem patch/build/teste; P292-FIP-02, Gate A00 e P35 pendentes. [Relatório](../analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md) · [Registro](../changes/a00-p396-fips-v053-test-clock-observer-compatibility-2026-12-15.md).
+
 ## Envio de rekey pelo endereço do peer ativo — 14/12/2026 (P395)
 
 P395 segue `check_rekey` até `initiate_rekey`: cada spoke usa o `current_addr` do peer hub para enviar msg1 e o loopback reporta como origem o endereço próprio do spoke. Com P394, fica confirmada estaticamente a classe `EstablishedLink` do hub-spoke no harness; execução, refill e recuperação continuam pendentes. [Relatório](../analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md) · [Registro](../changes/a00-p395-fips-v053-rekey-current-address-send-trace-2026-12-14.md).

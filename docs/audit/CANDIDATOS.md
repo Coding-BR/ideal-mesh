@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P396): seam do limiter test-only deve encaminhar o mesmo relógio a ambos os buckets e evitar helpers que reancoram com `Instant::now()`. Contadores propostos no resultado do wrapper; sem patch, execução ou mudança de seleção. [P396](../analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md).
+
 Atualização de 14/12/2026 (P395): `check_rekey` lê o `current_addr` do peer e envia msg1 no mesmo transporte; combinado com P394, confirma a classificação EstablishedLink da fixture loopback hub-spoke. Sem execução, UDP real ou mudança de seleção. [P395](../analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P394): endereço de origem no harness loopback é preservado até o peer ativo e coincide com a origem dos rekeys seguintes; confirma a classe pretendida da fixture P393. Evidência estática, sem execução, UDP real ou mudança de seleção. [P394](../analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md).
