@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Localização de teste terminal de nonce no FIPS — 14/12/2026 (P385)
+
+Um teste em `noise/session.rs` pode semear `NoiseSession.send_cipher.nonce` usando privacidade do módulo, sem setter/API de produção, e exercitar cifra com AAD e reserva para worker em casos separados. Isso não cobre a recusa no despacho Node nem a ausência de datagrama, que exigem fixture integrada. Desenho sem compilação; P292-FIP-03, A00 e P35 pendentes. [Relatório](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p385-fips-v053-nonce-test-seam-placement-review-2026-12-14.md).
+
 ## Overflow do nonce de envio no FIPS v0.5.3 — 14/12/2026 (P384)
 
 Os testes `u64::MAX` localizados exercitam ReplayWindow RX; `CipherState::advance_nonce` e `NoiseSession::take_send_counter` têm guards TX independentes sem regressão de fronteira localizada na árvore consultada. P384 especifica fixtures separadas em `MAX-1` para cifra inline e reserva do worker. Busca estática no source fixado, sem execução; P292-FIP-03, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p384-fips-v053-send-nonce-overflow-coverage-recheck-2026-12-14.md).

@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P384
+# Matriz de avaliação — notas N/D; revisão documental até P385
+
+P385 localiza a fixture terminal nos testes privados de `noise/session.rs`, sem ampliar API de produção; a prova de recusa integrada no Node segue pendente. Sem teste, nota, peso ou seleção. [Análise](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md).
 
 P384 separa os testes RX de ReplayWindow em `u64::MAX` da falta de regressões para os guards de nonce TX inline e worker. Propõe testes de limite independentes; análise estática, sem mudança de nota, peso ou seleção. [Análise](../analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md).
 

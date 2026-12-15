@@ -22,7 +22,7 @@ FIPS v0.5.3, commit `f4a5b4a8e61e340e6be7551608109a5c399f8353`. Checkout estáti
 
 ## Critérios futuros para P292-FIP-03
 
-Manter o limite terminal separado da janela de replay, do rekey próximo a `2^32` e da semântica FMP integrada. Com material de teste sintético e seam `cfg(test)` para semear o counter:
+Manter o limite terminal separado da janela de replay, do rekey próximo a `2^32` e da semântica FMP integrada. Com material sintético numa fixture `cfg(test)` que semeie o counter por acesso interno:
 
 1. **Cifra inline:** começar em `u64::MAX - 1`; confirmar que a cifra desse counter é bem-sucedida e que o estado passa a `u64::MAX`. A chamada seguinte deve retornar exatamente `NonceOverflow` e deixar o estado em `u64::MAX`, sem wrap.
 2. **Reserva para worker:** iniciar a sessão em `u64::MAX - 1`; `take_send_counter` deve devolver esse valor, a reserva seguinte deve retornar exatamente `NonceOverflow` e o estado não deve avançar nem voltar a zero. Se a fixture envolver o encrypt worker, confirmar também que nenhuma reserva/ciphertext é produzido após a recusa.
