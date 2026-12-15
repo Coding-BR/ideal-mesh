@@ -157,6 +157,13 @@ Não substituir o `cargo metadata` interno de `tun` por `--no-deps` sem análise
 
 P381 diferencia `none` de uma bridge `--internal`: `none` mantém apenas loopback e não interliga peers; a bridge interna permite peer-to-peer e remove a rota externa, mas o gateway pode alcançar serviços do host. Para Docker Desktop Windows, o processo de rede documentado é `com.docker.backend.exe`; a leitura local o encontrou, mas não identificou regra de bloqueio específica com eficácia comprovada. Um ensaio P35 futuro pode usar dois peers nessa bridge, `RUN --network=none` nas etapas de build, imagem/dependências pré-carregadas, sem host network, portas, Docker socket ou mounts graváveis, mais bloqueio de egress no backend. A bridge e o bloqueio não foram configurados nem validados; host continua não aceito. [P381](A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p381-docker-internal-network-p35-containment-review-2026-12-14.md).
 
+## Adendo P456 — alternativa hospedada para revisão
+
+O [experimento sintético P456](A00-P456-HOSTED-CONTAINER-ISOLATION-EXPERIMENT-2026-12-15.md) passou em runner Linux hospedado com dois contêineres, veth exclusivo e controles positivos no host. O resultado permite avaliar essa alternativa na revisão da bancada.
+
+A opção exige revisão do kernel compartilhado, da confiança no runner, da proveniência das entradas e do tratamento de artefatos e logs. A preparação da mídia e o ensaio dos builds offline precisam de plano e autorização. A conectividade externa real permanece sem teste. P35 continua sem aceite e nenhum candidato foi executado.
+
 ## Limites e decisão
+
 
 Esta matriz não seleciona um candidato, não aprova builds e não cobre os 128 scripts linha a linha. Os perfis P25 são somente Linux x86_64; targets adicionais vêm de workflows estáticos, sem resultados. A opção Docker `--network none` foi delimitada em P306, mas este host ainda não foi validado como laboratório isolado; nenhum passo de execução foi iniciado. Não houve teste, benchmark, score ou mudança arquitetural; gate A00 permanece PENDENTE.

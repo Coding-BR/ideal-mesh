@@ -42,3 +42,9 @@ O titular precisa escolher entre fornecer laboratório dedicado ou autorizar a p
 ## Adendo P439
 
 As fontes dos três commits P292 foram preparadas e verificadas em armazenamento local privado. A mídia completa, as toolchains e a bancada continuam pendentes. [Evidência](A00-P439-PINNED-SOURCE-MEDIA-2026-12-15.md).
+
+## Alternativa P456 — runner hospedado
+
+O [ensaio sintético P456](A00-P456-HOSTED-CONTAINER-ISOLATION-EXPERIMENT-2026-12-15.md) demonstrou comunicação entre contêineres e negação a controles sintéticos do host em um runner hospedado. A opção pode ser submetida à revisão de P35.
+
+O kernel é compartilhado. Antes de qualquer candidato, a revisão precisa tratar isolamento contra escape, confiança no provedor, política de rede efetiva, mídia, credenciais, custos e retenção dos recibos. O teste não verificou acesso à Internet real nem executou builds de candidatos. A opção local P427 continua disponível para avaliação de capacidade e autorização específica.
