@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 15/12/2026 (P410): `pending_count()` mede guard de handler Msg1 em voo; não mede a sessão responder/msg2 que continua no `ActivePeer` depois do retorno do handler. O harness serial torna `PendingLimit=0` esperado, sem cobrir saturação concorrente. P292-FIP-02 deve observar esses estados separadamente. Análise estática, sem execução. [P410](../analysis/A00-P410-FIPS-V053-FMP-LIMITER-VS-PROTOCOL-PENDING-2026-12-15.md).
+
 Atualização de 15/12/2026 (P407): `resend_pending_rekeys(now_ms)` permite dirigir os retries, limita cada candidato a uma ação por chamada e só atualiza contador/deadline quando o envio tem sucesso. Para representar perda T1 no loopback, remover da fila do hub o pacote já enfileirado. Análise estática; P292-FIP-02 segue sem execução. [P407](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md).
 
 Atualização de 15/12/2026 (P406): reancorar cada bucket uma vez após setup preserva tokens; o relógio fake deve avançar monotonicamente. `pending_since`, idade de peer e `now_ms` de retry seguem domínios separados; evitar helpers que leem `Instant::now()` durante o cenário fake. Sem patch ou execução. [P406](../analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md).
