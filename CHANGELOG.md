@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Backend AVX-512 — 15/12/2026 (sem release)
+
+- A00 P469 qualifica o alerta de `curve25519-dalek` por versão e backend. [Registro](docs/changes/a00-p469-dalek-avx512-backend-2026-12-15.md).
+
 ## Handshake rust-libp2p — 15/12/2026 (sem release)
 
 - A00 P468 rastreia a propagação de erros de `snow` no pin e delimita as verificações pendentes. [Registro](docs/changes/a00-p468-snow-libp2p-rollback-trace-2026-12-15.md).

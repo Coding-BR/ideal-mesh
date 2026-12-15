@@ -1,5 +1,7 @@
 # A00 P467 — triagem OSV dos perfis Linux fixados
 
+[P469](A00-P469-DALEK-AVX512-BACKEND-QUALIFICATION-2026-12-15.md) qualifica as condições de backend de RUSTSEC-2026-0620 por versão.
+
 Consulta em 15/12/2026 aos pacotes crates.io presentes nos SBOMs P217/P218, vinculados aos commits P292. Os [dados da coleta](sbom/A00-P467-OSV-NATIVE-PROFILE-MATCHES-2026-12-15.json) registram hashes dos SBOMs, pares afetados, IDs, datas, aliases, intervalos e caminhos mínimos no grafo.
 
 | Perfil | Pacotes crates.io | Pares com correspondência | IDs retornados por perfil | Grupos por aliases |
