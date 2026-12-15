@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Pacotes nativos P35 — 15/12/2026 (sem release)
+
+- P444 prepara 36 pacotes Ubuntu com índices assinados e hashes conferidos. A resolução transitiva continua pendente. [Evidência](docs/analysis/A00-P444-UBUNTU-NATIVE-PACKAGE-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p444-ubuntu-native-packages-2026-12-15.md).
+
 ## Imagem P35 — 15/12/2026 (sem release)
 
 - P443 prepara a ISO Ubuntu Server 24.04.5 com SHA-256 e assinatura verificados. [Evidência](docs/analysis/A00-P443-UBUNTU-SERVER-IMAGE-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p443-ubuntu-server-image-2026-12-15.md).

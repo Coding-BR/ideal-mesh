@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "scope": "FIPS Linux native package staging; incomplete dependency closure",
+  "archive": "https://archive.ubuntu.com/ubuntu",
+  "signingKeyFingerprint": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+  "indices": [
+    {
+      "id": "noble-main-Packages",
+      "pocket": "noble",
+      "path": "main/binary-amd64/Packages.xz",
+      "inReleaseSha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+      "indexSha256": "2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451",
+      "indexBytes": 1401160
+    },
+    {
+      "id": "noble-security-main-Packages",
+      "pocket": "noble-security",
+      "path": "main/binary-amd64/Packages.xz",
+      "inReleaseSha256": "9acbdde0e314fdd62ab623aa7a49f9d718cf6e57c3f1640d5b49e8aeab93383b",
+      "indexSha256": "721a2aeb4bf5ded1b13e46c3ac39e31673daa8c1edbe2beac44bba0cdd4781b5",
+      "indexBytes": 1311568
+    },
+    {
+      "id": "noble-universe-Packages",
+      "pocket": "noble",
+      "path": "universe/binary-amd64/Packages.xz",
+      "inReleaseSha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+      "indexSha256": "ba9057fa1b91438cc8a1d26808d00c85389fe101d0c1496254df97236405599a",
+      "indexBytes": 15037908
+    },
+    {
+      "id": "noble-updates-main-Packages",
+      "pocket": "noble-updates",
+      "path": "main/binary-amd64/Packages.xz",
+      "inReleaseSha256": "6348253fc5b21800501194196f424f720b76ab1971df18a8a7e5f3a12f6d1d39",
+      "indexSha256": "c1463b786ad391dd430b66eed627aa0cb96ade7561ecaa9d7ffc86a300260386",
+      "indexBytes": 1549324
+    },
+    {
+      "id": "noble-updates-universe-Packages",
+      "pocket": "noble-updates",
+      "path": "universe/binary-amd64/Packages.xz",
+      "inReleaseSha256": "6348253fc5b21800501194196f424f720b76ab1971df18a8a7e5f3a12f6d1d39",
+      "indexSha256": "fb445c0ffe4527b946945c61ed5972874ebddc86d5b74514746dbc1c316344ca",
+      "indexBytes": 1756772
+    }
+  ],
+  "packages": [
+    {
+      "name": "binutils",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/b/binutils/binutils_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "ddae2b7db560b9e182021e83216aab2dbc979d9a289414b9e7dc94d2bbe531d5",
+      "bytes": 18132,
+      "depends": "binutils-common (= 2.42-4ubuntu2.12), libbinutils (= 2.42-4ubuntu2.12), binutils-x86-64-linux-gnu (= 2.42-4ubuntu2.12)",
+      "preDepends": null
+    },
+    {
+      "name": "binutils-x86-64-linux-gnu",
+      "version": "2.42-4ubuntu2.12",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/b/binutils/binutils-x86-64-linux-gnu_2.42-4ubuntu2.12_amd64.deb",
+      "sha256": "bd898cf6c8a202568504ad00b8553c3ccc28fef3a3a3f6bad49c2c616566c79c",
+      "bytes": 2462772,
+      "depends": "binutils-common (= 2.42-4ubuntu2.12), libbinutils (= 2.42-4ubuntu2.12), libc6 (>= 2.38), libctf-nobfd0 (>= 2.36), libctf0 (>= 2.36), libgcc-s1 (>= 4.2), libgprofng0 (>= 2.41), libjansson4 (>= 2.14), libsframe1 (>= 2.41), libstdc++6 (>= 13.1), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+      "preDepends": null
+    },
+    {
+      "name": "build-essential",
+      "version": "12.10ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/b/build-essential/build-essential_12.10ubuntu1_amd64.deb",
+      "sha256": "9b2159b95a4c01937309783c7c8a6ec8dfbcb7ffd604951c9713ac52ee9c7268",
+      "bytes": 4928,
+      "depends": "libc6-dev | libc-dev, gcc (>= 4:12.3), g++ (>= 4:12.3), make, dpkg-dev (>= 1.17.11)",
+      "preDepends": null
+    },
+    {
+      "name": "cpp",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/g/gcc-defaults/cpp_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "b51f8094760f7b41afdcb1fe1b5a57fc64b75a090859918af17450a10f8c7d31",
+      "bytes": 22442,
+      "depends": "cpp-13 (>= 13.2.0-11~), cpp-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1)",
+      "preDepends": null
+    },
+    {
+      "name": "cpp-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/cpp-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "5bf207be113f6a6771e5b0aafcb596b31f1ebadecf0ccea6031aff410265e2d5",
+      "bytes": 1042,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), cpp-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2)",
+      "preDepends": null
+    },
+    {
+      "name": "cpp-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "49ed57cca1eec0b6225f97102a2f2de11f2c634357918d8a1c10e8a999fb2cd0",
+      "bytes": 10717460,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libc6 (>= 2.38), libgmp10 (>= 2:6.3.0+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+      "preDepends": null
+    },
+    {
+      "name": "cpp-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/g/gcc-defaults/cpp-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "85059b30960de3582e8612740614da3dfe47241d0368a28dea686188cf7648dd",
+      "bytes": 5326,
+      "depends": "cpp-13-x86-64-linux-gnu (>= 13.2.0-11~)",
+      "preDepends": null
+    },
+    {
+      "name": "g++",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/g/gcc-defaults/g++_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "800a84b369c64b18d65f0fb5c1533de0446c880ee4f1cadad64e3363327f63f0",
+      "bytes": 1100,
+      "depends": "cpp (= 4:13.2.0-7ubuntu1), cpp-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc (= 4:13.2.0-7ubuntu1), g++-13 (>= 13.2.0-11~), g++-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc-13 (>= 13.2.0-11~)",
+      "preDepends": null
+    },
+    {
+      "name": "g++-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/g++-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "4d6849b49049b564502e6b40bdc488d4066a0e10624e1b2fed4e379bb58d0322",
+      "bytes": 16052,
+      "depends": "g++-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), gcc-13 (= 13.3.0-6ubuntu2~24.04.2)",
+      "preDepends": null
+    },
+    {
+      "name": "g++-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "cd4b9acb2e97fa3a1e060ad9a0c22163b0872ee8caacc710d3b8fa68eda3df0b",
+      "bytes": 12158808,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), gcc-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), libstdc++-13-dev (= 13.3.0-6ubuntu2~24.04.2), libc6 (>= 2.38), libgmp10 (>= 2:6.3.0+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+      "preDepends": null
+    },
+    {
+      "name": "g++-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/g/gcc-defaults/g++-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "145b027a542db5b21f85d4f9e242f51c62c69914fc484adb3a4881ca8e2f3913",
+      "bytes": 964,
+      "depends": "cpp-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1), g++-13-x86-64-linux-gnu (>= 13.2.0-11~)",
+      "preDepends": null
+    },
+    {
+      "name": "gcc",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/g/gcc-defaults/gcc_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "0e0bb8b25153ed1c44ab92bc219eed469fcb5820c5c0bc6454b2fd366a33d3ee",
+      "bytes": 5018,
+      "depends": "cpp (= 4:13.2.0-7ubuntu1), cpp-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc-13 (>= 13.2.0-11~), gcc-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1)",
+      "preDepends": null
+    },
+    {
+      "name": "gcc-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/gcc-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "07f6b710dcaecc2e68e30252b8a568b4c717eda4144ba011f0a7e2447aeab36f",
+      "bytes": 494246,
+      "depends": "gcc-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), cpp-13 (= 13.3.0-6ubuntu2~24.04.2), binutils (>= 2.39)",
+      "preDepends": null
+    },
+    {
+      "name": "gcc-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "473138991ceb188c8e2c8f474221d8c60401ea2875a8765847163958b64da60e",
+      "bytes": 21092894,
+      "depends": "cpp-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libcc1-0 (>= 13.3.0-6ubuntu2~24.04.2), binutils-x86-64-linux-gnu (>= 2.39), libgcc-13-dev (= 13.3.0-6ubuntu2~24.04.2), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgmp10 (>= 2:6.3.0+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libstdc++6 (>= 5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+      "preDepends": null
+    },
+    {
+      "name": "gcc-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/g/gcc-defaults/gcc-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb",
+      "sha256": "72e79089a10e381360bfc6f03c5e5d8c2ff177d6dbac2cd7ffb3cc1383f57591",
+      "bytes": 1212,
+      "depends": "cpp-x86-64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc-13-x86-64-linux-gnu (>= 13.2.0-11~)",
+      "preDepends": null
+    },
+    {
+      "name": "git",
+      "version": "1:2.43.0-1ubuntu7.5",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/git/git_2.43.0-1ubuntu7.5_amd64.deb",
+      "sha256": "ed3a35ddf6bc131de8153dcbb66ffacb62285504d4fbb9ee8f6ef0507b71b77e",
+      "bytes": 3686538,
+      "depends": "libc6 (>= 2.38), libcurl3t64-gnutls (>= 7.63.0), libexpat1 (>= 2.0.1), libpcre2-8-0 (>= 10.34), zlib1g (>= 1:1.2.2), perl, liberror-perl, git-man (>> 1:2.43.0), git-man (<< 1:2.43.0-.)",
+      "preDepends": null
+    },
+    {
+      "name": "libc-dev-bin",
+      "version": "2.39-0ubuntu8.13",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/glibc/libc-dev-bin_2.39-0ubuntu8.13_amd64.deb",
+      "sha256": "f7b3bfd606da7458d889cb98b87741bf24e436b379c666c221ea01ddb7abdc76",
+      "bytes": 20426,
+      "depends": "libc6 (>> 2.39), libc6 (<< 2.40)",
+      "preDepends": null
+    },
+    {
+      "name": "libc6",
+      "version": "2.39-0ubuntu8.13",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/glibc/libc6_2.39-0ubuntu8.13_amd64.deb",
+      "sha256": "e6fe66bfd5bbb40043020611458689937464965f928832128bb952deb6c4e37f",
+      "bytes": 3265412,
+      "depends": "libgcc-s1",
+      "preDepends": null
+    },
+    {
+      "name": "libc6-dev",
+      "version": "2.39-0ubuntu8.13",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/glibc/libc6-dev_2.39-0ubuntu8.13_amd64.deb",
+      "sha256": "130349d4f3ac508d349fcd822aa7b27516c27d21996e6fd1c448bc36741c2a49",
+      "bytes": 2123998,
+      "depends": "libc6 (= 2.39-0ubuntu8.13), libc-dev-bin (= 2.39-0ubuntu8.13), linux-libc-dev, libcrypt-dev, rpcsvc-proto",
+      "preDepends": null
+    },
+    {
+      "name": "libclang-18-dev",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-updates-universe-Packages",
+      "filename": "pool/universe/l/llvm-toolchain-18/libclang-18-dev_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "c7575822ec648defe1b04d83a1d6b7779fc26da548c2453acfa120e26d47ed53",
+      "bytes": 28788538,
+      "depends": "libstdc++-13-dev, libgcc-13-dev, libobjc-13-dev, libclang1-18 (= 1:18.1.3-1ubuntu1), libclang-common-18-dev (= 1:18.1.3-1ubuntu1)",
+      "preDepends": null
+    },
+    {
+      "name": "libclang-common-18-dev",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-updates-universe-Packages",
+      "filename": "pool/universe/l/llvm-toolchain-18/libclang-common-18-dev_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "d41631bb752815a8196261d1030c096591c59678c8adfbf2e6a740a691b49e80",
+      "bytes": 735998,
+      "depends": null,
+      "preDepends": null
+    },
+    {
+      "name": "libclang-dev",
+      "version": "1:18.0-59~exp2",
+      "architecture": "amd64",
+      "index": "noble-universe-Packages",
+      "filename": "pool/universe/l/llvm-defaults/libclang-dev_18.0-59~exp2_amd64.deb",
+      "sha256": "4089fd3e1ee1245b0d17a6da51fd9ea42910bff8e630b72ac3348e5f04b3ee7c",
+      "bytes": 5424,
+      "depends": "libclang-18-dev (>= 18~)",
+      "preDepends": null
+    },
+    {
+      "name": "libclang1-18",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-updates-main-Packages",
+      "filename": "pool/main/l/llvm-toolchain-18/libclang1-18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "1ed67106d743ab4f12db2726c5fc11c436c5e1fba613e9f1006bf3fa05cc69bd",
+      "bytes": 7803214,
+      "depends": "libc6 (>= 2.38), libllvm18, libstdc++6 (>= 11)",
+      "preDepends": null
+    },
+    {
+      "name": "libcrypt-dev",
+      "version": "1:4.4.36-4build1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/libx/libxcrypt/libcrypt-dev_4.4.36-4build1_amd64.deb",
+      "sha256": "2edff420ef80b4a3f3751e65c33423ef30e563122a58b759e4854ea8d84ba1b1",
+      "bytes": 111780,
+      "depends": "libcrypt1 (= 1:4.4.36-4build1)",
+      "preDepends": null
+    },
+    {
+      "name": "libdbus-1-3",
+      "version": "1.14.10-4ubuntu4.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/d/dbus/libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb",
+      "sha256": "5542bd2ade4f6442c1d35f5d8e24ca15874dc656e7b5c48b181d4c736d32e898",
+      "bytes": 210662,
+      "depends": "libc6 (>= 2.38), libsystemd0",
+      "preDepends": null
+    },
+    {
+      "name": "libdbus-1-dev",
+      "version": "1.14.10-4ubuntu4.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/d/dbus/libdbus-1-dev_1.14.10-4ubuntu4.2_amd64.deb",
+      "sha256": "1141efd15fba027554cee90ccdd4799057fe790ef7163e3eaa13cc03a25384bb",
+      "bytes": 189842,
+      "depends": "libdbus-1-3 (= 1.14.10-4ubuntu4.2), pkgconf, xml-core (>= 0.14)",
+      "preDepends": null
+    },
+    {
+      "name": "libgcc-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "577669ab6c521d0b874575d0a680b716cbc8bbdcd03840551c61fe249a4b7b4c",
+      "bytes": 2680802,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libgcc-s1 (>= 13.3.0-6ubuntu2~24.04.2), libgomp1 (>= 13.3.0-6ubuntu2~24.04.2), libitm1 (>= 13.3.0-6ubuntu2~24.04.2), libatomic1 (>= 13.3.0-6ubuntu2~24.04.2), libasan8 (>= 13.3.0-6ubuntu2~24.04.2), liblsan0 (>= 13.3.0-6ubuntu2~24.04.2), libtsan2 (>= 13.3.0-6ubuntu2~24.04.2), libubsan1 (>= 13.3.0-6ubuntu2~24.04.2), libhwasan0 (>= 13.3.0-6ubuntu2~24.04.2), libquadmath0 (>= 13.3.0-6ubuntu2~24.04.2)",
+      "preDepends": null
+    },
+    {
+      "name": "libllvm18",
+      "version": "1:18.1.3-1ubuntu1",
+      "architecture": "amd64",
+      "index": "noble-updates-main-Packages",
+      "filename": "pool/main/l/llvm-toolchain-18/libllvm18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "af6197096ce3b89aab86de59f01c1b5feb008b2ae1514a03906c0664edb8b0b1",
+      "bytes": 27518500,
+      "depends": "libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libffi8 (>= 3.4), libgcc-s1 (>= 3.3), libstdc++6 (>= 12), libtinfo6 (>= 6), libxml2 (>= 2.7.4), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)",
+      "preDepends": null
+    },
+    {
+      "name": "libpkgconf3",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/p/pkgconf/libpkgconf3_1.8.1-2build1_amd64.deb",
+      "sha256": "fc3a57e8f931ec06cb7c51acc56878f1fec247ff02a7adcab26905c2faeb2792",
+      "bytes": 30652,
+      "depends": "libc6 (>= 2.38)",
+      "preDepends": null
+    },
+    {
+      "name": "libstdc++-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/g/gcc-13/libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "5e1ad07b7381a525c63f02bf0132ca4d57d496f1500812dbf0ef2d16ba584f59",
+      "bytes": 2419818,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libgcc-13-dev (= 13.3.0-6ubuntu2~24.04.2), libstdc++6 (>= 13.3.0-6ubuntu2~24.04.2), libc6-dev (>= 2.13-0ubuntu6)",
+      "preDepends": null
+    },
+    {
+      "name": "linux-libc-dev",
+      "version": "6.8.0-155.155",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/l/linux/linux-libc-dev_6.8.0-155.155_amd64.deb",
+      "sha256": "e262d0bc15e79084d4d2b4f56bb208716f2cc4d4361309d9a6ea7d6a01f00a40",
+      "bytes": 1633618,
+      "depends": null,
+      "preDepends": null
+    },
+    {
+      "name": "make",
+      "version": "4.3-4.1build2",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/m/make-dfsg/make_4.3-4.1build2_amd64.deb",
+      "sha256": "1fe6a815b56c7b6e9ce4086a363f09444bbd0a0d30e230c453d0b78e44b57a99",
+      "bytes": 179752,
+      "depends": "libc6 (>= 2.38)",
+      "preDepends": null
+    },
+    {
+      "name": "pkg-config",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/p/pkgconf/pkg-config_1.8.1-2build1_amd64.deb",
+      "sha256": "16bda455d9216da31ad55d72df5a7380cb9d5ac32a2393941cab262a4e5b526f",
+      "bytes": 7264,
+      "depends": "pkgconf (>= 1.8.0-7~)",
+      "preDepends": null
+    },
+    {
+      "name": "pkgconf",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/p/pkgconf/pkgconf_1.8.1-2build1_amd64.deb",
+      "sha256": "834a58031069d97d7cfb8b2f5bfd5effc69cecf7f30cc362071875f1f8dc1828",
+      "bytes": 16790,
+      "depends": "pkgconf-bin",
+      "preDepends": null
+    },
+    {
+      "name": "pkgconf-bin",
+      "version": "1.8.1-2build1",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/p/pkgconf/pkgconf-bin_1.8.1-2build1_amd64.deb",
+      "sha256": "7a812f05ee1610154b433e2ad54f6e4163fcbb306b9fb31afe959afb2e5e1545",
+      "bytes": 20730,
+      "depends": "libc6 (>= 2.34), libpkgconf3 (>= 1.8.0)",
+      "preDepends": null
+    },
+    {
+      "name": "rpcsvc-proto",
+      "version": "1.4.2-0ubuntu7",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/r/rpcsvc-proto/rpcsvc-proto_1.4.2-0ubuntu7_amd64.deb",
+      "sha256": "7eb710fe148d224c159ddec1ceb0ba53ead52a80a6793dcdae1474acf20d8f71",
+      "bytes": 67446,
+      "depends": "libc6 (>= 2.38)",
+      "preDepends": null
+    }
+  ]
+}
