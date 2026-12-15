@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Handshake rust-libp2p — 15/12/2026 (sem release)
+
+- A00 P468 rastreia a propagação de erros de `snow` no pin e delimita as verificações pendentes. [Registro](docs/changes/a00-p468-snow-libp2p-rollback-trace-2026-12-15.md).
+
 ## Triagem OSV dos perfis Linux — 15/12/2026 (sem release)
 
 - A00 P467 atualiza os advisories dos SBOMs fixados e registra caminhos por perfil. [Registro](docs/changes/a00-p467-native-profile-osv-refresh-2026-12-15.md).
