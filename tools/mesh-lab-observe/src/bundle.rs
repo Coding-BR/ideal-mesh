@@ -201,7 +201,11 @@ fn read_manifest(path: &Path) -> R<Vec<u8>> {
 
 fn verify(root: &Path, manifest: &Path, expected: &Value) -> R<(Value, bool)> {
     let bytes = read_manifest(manifest)?;
-    let (declared, records) = parse_inventory(&bytes)?;
+    verify_contents(root, &bytes, expected)
+}
+
+fn verify_contents(root: &Path, bytes: &[u8], expected: &Value) -> R<(Value, bool)> {
+    let (declared, records) = parse_inventory(bytes)?;
     let actual = collect(root)?;
     let missing = records
         .keys()
@@ -221,11 +225,38 @@ fn verify(root: &Path, manifest: &Path, expected: &Value) -> R<(Value, bool)> {
         json!({
             "schema": 1, "kind": "p35-media-verification", "matches": matches,
             "profile_matches": profile_matches, "missing": missing, "unexpected": unexpected,
-            "changed": changed, "manifest_sha256": format!("{:x}", Sha256::digest(&bytes)),
+            "changed": changed, "manifest_sha256": format!("{:x}", Sha256::digest(bytes)),
             "lab_acceptance": "not_assessed"
         }),
         matches,
     ))
+}
+
+fn verify_pinned(
+    root: &Path,
+    manifest: &Path,
+    expected: &Value,
+    expected_hash: &str,
+) -> R<(Value, bool)> {
+    if !hex(expected_hash, 64) {
+        return Err("SHA-256 esperado deve ter 64 dígitos hexadecimais minúsculos".into());
+    }
+    let bytes = read_manifest(manifest)?;
+    let actual_hash = format!("{:x}", Sha256::digest(&bytes));
+    if actual_hash != expected_hash {
+        return Ok((
+            json!({
+                "schema": 1, "kind": "p35-media-verification", "matches": false,
+                "manifest_hash_matches": false, "manifest_sha256": actual_hash,
+                "media_checked": false, "lab_acceptance": "not_assessed"
+            }),
+            false,
+        ));
+    }
+    let (mut report, matches) = verify_contents(root, &bytes, expected)?;
+    report["manifest_hash_matches"] = json!(true);
+    report["media_checked"] = json!(true);
+    Ok((report, matches))
 }
 
 pub(super) fn run(args: &[String]) -> R<(Value, bool)> {
@@ -246,10 +277,16 @@ pub(super) fn run(args: &[String]) -> R<(Value, bool)> {
             let expected = profile(candidate, commit, target, toolchain)?;
             verify(Path::new(root), Path::new(manifest), &expected)
         }
+        [mode, root, manifest, hash, candidate, commit, target, toolchain]
+            if mode == "verify-pinned" =>
+        {
+            let expected = profile(candidate, commit, target, toolchain)?;
+            verify_pinned(Path::new(root), Path::new(manifest), &expected, hash)
+        }
         [mode, root, manifest] if mode == "native-verify" => {
             native::verify(Path::new(root), Path::new(manifest))
         }
-        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST".into()),
+        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify-pinned ROOT MANIFEST SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST".into()),
     }
 }
 
@@ -322,6 +359,31 @@ mod tests {
         assert_eq!(report["missing"], 1);
         assert_eq!(report["unexpected"], 1);
         assert_eq!(report["lab_acceptance"], "not_assessed");
+    }
+
+    #[test]
+    fn checks_inventory_hash_before_reading_media() {
+        let f = Fixture::new();
+        f.save_inventory();
+        let manifest = f.0.join("inventory.json");
+        let hash = format!("{:x}", Sha256::digest(fs::read(&manifest).unwrap()));
+        let (report, matches) =
+            verify_pinned(&f.0.join("media"), &manifest, &f.profile(), &hash).unwrap();
+        assert!(matches);
+        assert_eq!(report["manifest_hash_matches"], true);
+        assert_eq!(report["media_checked"], true);
+
+        let (report, matches) = verify_pinned(
+            &f.0.join("missing-media"),
+            &manifest,
+            &f.profile(),
+            &"0".repeat(64),
+        )
+        .unwrap();
+        assert!(!matches);
+        assert_eq!(report["manifest_hash_matches"], false);
+        assert_eq!(report["media_checked"], false);
+        assert!(verify_pinned(&f.0.join("media"), &manifest, &f.profile(), "invalid").is_err());
     }
 
     #[test]

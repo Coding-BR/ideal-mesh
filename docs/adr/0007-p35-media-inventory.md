@@ -19,3 +19,7 @@ Para reverter, reverter o commit P438. O protocolo e seus snapshots permanecem i
 ## Complemento P450 — pacotes nativos
 
 O comando `bundle native-verify` compara os arquivos de `native/deb` e o manifesto embarcado com uma referência JSON fornecida pelo operador. O relatório identifica arquivos ausentes, extras e divergentes. A referência e as assinaturas Ubuntu exigem verificação independente. O comando mantém o aceite da bancada como `not_assessed` e pressupõe mídia estável durante a leitura.
+
+## Complemento P451 — hash do inventário
+
+O modo `bundle verify-pinned` recebe o SHA-256 esperado do inventário e o compara antes de percorrer a mídia. O hash deve vir de uma referência independente confiável. Em caso de divergência, a mídia permanece sem verificação.

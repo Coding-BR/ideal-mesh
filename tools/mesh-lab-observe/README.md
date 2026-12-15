@@ -68,6 +68,14 @@ Use o perfil esperado obtido de uma referência independente. O código `0` indi
 
 O [ADR-0007](../../docs/adr/0007-p35-media-inventory.md) descreve os limites. Verifique separadamente a proveniência das fontes, assinaturas, toolchains, cache, ferramentas de sistema e a integridade do inventário. Nenhum código da mídia é executado.
 
+Para conferir primeiro o hash do inventário obtido de uma referência independente, use o modo com hash fixado.
+
+```text
+mesh-lab-observe bundle verify-pinned MEDIA INVENTORY SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN
+```
+
+O SHA-256 deve conter 64 dígitos hexadecimais minúsculos. Em caso de divergência, o comando retorna `2` com `media_checked=false` e não lê a mídia. Uma correspondência confirma os bytes do inventário e permite conferir a árvore. A origem do hash ainda precisa ser validada pelo operador.
+
 ### Pacotes nativos Ubuntu
 
 Para a mídia organizada em P448/P449, confira `native/deb` contra o manifesto P447 obtido de uma referência independente.
