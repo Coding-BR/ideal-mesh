@@ -66,7 +66,7 @@ jobs:
             echo 'Falha ao coletar configuração de rede' >&2
             exit "$result"
           fi
-          jq -e '.schema == 1 and .kind == "p35-guest-network-observation" and .lab_acceptance == "not_assessed"' "$RUNNER_TEMP/guest-observation.json"
+          jq -e '.schema == 2 and .kind == "p35-guest-network-observation" and .lab_acceptance == "not_assessed"' "$RUNNER_TEMP/guest-observation.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: g0-${{ github.sha }}-linux-x86_64

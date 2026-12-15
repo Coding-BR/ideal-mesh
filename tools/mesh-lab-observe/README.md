@@ -15,6 +15,8 @@ Execute a segunda linha dentro do guest autorizado. O código de saída `0` indi
 
 O perfil verifica uma interface Ethernet conectada além da loopback, IPv4 privado, rotas locais sem gateway dentro dos prefixos configurados na interface, ausência de rotas padrão utilizáveis e regras de roteamento padrão. Rotas para outras sub-redes privadas exigem revisão. A avaliação é conservadora e pode exigir revisão de configurações legítimas.
 
+O relatório de `observe` usa schema 2. Recolha observações geradas no schema 1 para demonstrar a validação de sub-redes. O número de schema não autentica a origem do arquivo.
+
 ## Limites da evidência
 
 O relatório cobre a configuração observada no namespace do guest naquele instante. Ele não demonstra o tipo do switch Hyper-V, a configuração do host, a ausência de NAT, a comunicação entre peers ou a negação efetiva de acesso externo. O P35 exige verificação independente do host e testes de conectividade com controles positivos. O comando `observe` não gera tráfego de teste. Ambos os comandos registram `lab_acceptance` como `not_assessed`.
@@ -42,6 +44,8 @@ mesh-lab-observe review manifest.json > review.json
 ```
 
 A revisão confere as observações dos dois guests, a comunicação nos dois sentidos, os casos de host e destino externo com controles positivos, os rótulos e os hashes dos arquivos. Código `0` indica consistência das entradas. Código `2` indica lacunas ou resultados que exigem revisão. Código `1` indica manifesto inválido ou falha ao lê-lo.
+
+A revisão exige observações de guest no schema 2 e emite seu próprio relatório no schema 2. O manifesto e os relatórios de sonda continuam no schema 1. Veja o [ADR-0006](../../docs/adr/0006-p35-observation-schema.md).
 
 O responsável precisa conferir a identidade dos guests, o vínculo privado entre cada rótulo e seu destino, a simultaneidade das medições e a evidência do host. A revisão não autentica esses dados e mantém `lab_acceptance` como `not_assessed`.
 

@@ -271,6 +271,7 @@ fn synthetic_namespaces() {
     for (ns, name) in [(0, "build-guest.json"), (1, "peer-guest.json")] {
         let observation = lab.tool(ns, &["observe"], 0);
         let json: Value = serde_json::from_slice(&observation).unwrap();
+        assert_eq!(json["schema"], 2);
         assert_eq!(json["guest_configuration_checks_passed"], true);
         files.write(name, &observation);
     }
@@ -322,6 +323,7 @@ fn synthetic_namespaces() {
         String::from_utf8_lossy(&output.stdout)
     );
     let review: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(review["schema"], 2);
     assert_eq!(review["evidence_consistent"], true);
     assert_eq!(review["lab_acceptance"], "not_assessed");
 

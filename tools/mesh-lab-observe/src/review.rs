@@ -1,4 +1,4 @@
-use super::R;
+use super::{GUEST_SCHEMA, R, REVIEW_SCHEMA};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -159,7 +159,7 @@ impl Evidence {
 
 fn guest_checks_consistent(doc: &Value) -> bool {
     let counts = &doc["counts"];
-    doc["schema"] == 1
+    doc["schema"] == GUEST_SCHEMA
         && doc["kind"] == "p35-guest-network-observation"
         && doc["lab_acceptance"] == "not_assessed"
         && doc["guest_configuration_checks_passed"] == true
@@ -301,7 +301,7 @@ pub(super) fn run(manifest: &Path) -> R<Value> {
         .zip(evidence.times.iter().max())
         .map(|(min, max)| json!({"first": min, "last": max}));
     Ok(json!({
-        "schema": 1,
+        "schema": REVIEW_SCHEMA,
         "kind": "p35-evidence-review",
         "manifest_sha256": hash(&bytes),
         "evidence_consistent": evidence.issues.is_empty(),
@@ -338,7 +338,7 @@ mod tests {
             let fixture = Self(path);
             fs::write(fixture.0.join("host.txt"), b"synthetic host evidence").unwrap();
             let guest = json!({
-                "schema": 1, "kind": "p35-guest-network-observation", "tool": "mesh-lab-observe/test",
+                "schema": GUEST_SCHEMA, "kind": "p35-guest-network-observation", "tool": "mesh-lab-observe/test",
                 "lab_acceptance": "not_assessed", "guest_configuration_checks_passed": true,
                 "observed_at_unix_seconds": 100,
                 "counts": {"non_loopback_interfaces": 1, "connected_interfaces": 1,
@@ -412,6 +412,7 @@ mod tests {
     fn consistent_inputs_still_require_independent_review() {
         let fixture = Fixture::new();
         let result = fixture.review();
+        assert_eq!(result["schema"], 2);
         assert_eq!(result["evidence_consistent"], true);
         assert_eq!(result["lab_acceptance"], "not_assessed");
         assert_eq!(result["independent_review_required"], true);
@@ -420,6 +421,24 @@ mod tests {
             json!({"first": 100, "last": 101})
         );
         assert!(result["evidence_sha256"]["host"].as_str().is_some());
+    }
+
+    #[test]
+    fn rejects_legacy_and_unknown_guest_schemas() {
+        for schema in [1, 3] {
+            let fixture = Fixture::new();
+            let mut guest = fixture.read("build.json");
+            guest["schema"] = json!(schema);
+            fixture.write("build.json", &guest);
+            let result = fixture.review();
+            assert_eq!(result["evidence_consistent"], false);
+            assert!(
+                result["issues"]
+                    .to_string()
+                    .contains("guest_configuration_needs_review")
+            );
+            assert_eq!(result["lab_acceptance"], "not_assessed");
+        }
     }
 
     #[test]

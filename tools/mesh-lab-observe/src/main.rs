@@ -9,6 +9,8 @@ use serde_json::json;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 type R<T> = Result<T, Box<dyn std::error::Error>>;
+const GUEST_SCHEMA: u8 = 2;
+const REVIEW_SCHEMA: u8 = 2;
 
 #[cfg(target_os = "linux")]
 use guest::observe;

@@ -1,4 +1,4 @@
-use super::R;
+use super::{GUEST_SCHEMA, R};
 use serde_json::{Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -322,7 +322,7 @@ fn evaluate(
         && counts.custom_rules == 0
         && counts.missing_standard_rules == 0;
     Ok(json!({
-        "schema": 1,
+        "schema": GUEST_SCHEMA,
         "kind": "p35-guest-network-observation",
         "guest_configuration_checks_passed": passed,
         "lab_acceptance": "not_assessed",
@@ -399,6 +399,7 @@ mod tests {
     #[test]
     fn accepts_private_guest_and_redacts_identifiers() {
         let result = assess(&fixture()).unwrap();
+        assert_eq!(result["schema"], 2);
         assert_eq!(result["guest_configuration_checks_passed"], true);
         assert_eq!(result["lab_acceptance"], "not_assessed");
         let output = result.to_string();
