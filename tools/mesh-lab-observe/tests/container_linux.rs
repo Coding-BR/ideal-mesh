@@ -297,3 +297,179 @@ fn synthetic_container_isolation() {
     lab.close();
     println!("P35_SYNTHETIC_CONTAINER_CHECKS_PASSED");
 }
+
+#[test]
+#[ignore = "requer runner Linux hospedado dedicado e habilitação explícita"]
+fn synthetic_offline_build() {
+    assert_eq!(std::env::var("GITHUB_ACTIONS").as_deref(), Ok("true"));
+    assert_eq!(
+        std::env::var("RUNNER_ENVIRONMENT").as_deref(),
+        Ok("github-hosted")
+    );
+    assert_eq!(
+        std::env::var("MESH_P35_OFFLINE_SYNTHETIC").as_deref(),
+        Ok("1")
+    );
+    assert_ne!(text(checked("id", &["-u"])), "0");
+    assert!(std::env::var_os("DOCKER_HOST").is_none());
+    assert_eq!(text(checked("docker", &["context", "show"])), "default");
+    let bootstrap = PathBuf::from(std::env::var_os("MESH_P35_OFFLINE_BOOTSTRAP").unwrap());
+    assert!(bootstrap.is_file());
+    let cargo_home = std::env::var_os("CARGO_HOME")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap()).join(".cargo"));
+    let nonce = format!(
+        "{:x}-{:x}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    );
+    let dir = std::env::temp_dir().join(format!("mesh-offline-{nonce}"));
+    fs::create_dir(&dir).unwrap();
+    let mut lab = Lab {
+        dir,
+        tag: format!("ideal-mesh-p35-offline-{nonce}"),
+        containers: Vec::new(),
+        host_links: Vec::new(),
+    };
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/p35-offline");
+    for relative in ["Cargo.toml", "Cargo.lock", "build.rs", "src/lib.rs"] {
+        let destination = lab.dir.join("src").join(relative);
+        fs::create_dir_all(destination.parent().unwrap()).unwrap();
+        fs::copy(fixture.join(relative), destination).unwrap();
+    }
+    fs::copy(&bootstrap, lab.dir.join("bootstrap")).unwrap();
+    let seed = lab.dir.join("seed");
+    fs::create_dir_all(&seed).unwrap();
+    fs::copy(fixture.join("Cargo.lock"), seed.join("Cargo.lock")).unwrap();
+    let index = "registry/index/index.crates.io-1949cf8c6b5b557f";
+    let archive = "registry/cache/index.crates.io-1949cf8c6b5b557f/itoa-1.0.19.crate";
+    for relative in [
+        format!("{index}/config.json"),
+        format!("{index}/.cache/it/oa/itoa"),
+        archive.to_owned(),
+    ] {
+        let destination = seed.join("cargo-home").join(&relative);
+        fs::create_dir_all(destination.parent().unwrap()).unwrap();
+        fs::copy(cargo_home.join(relative), destination).unwrap();
+    }
+    let lock = fixture.join("Cargo.lock");
+    for mode in ["cargo-verify", "index-verify"] {
+        checked(
+            env!("CARGO_BIN_EXE_mesh-lab-observe"),
+            &[
+                "bundle",
+                mode,
+                seed.to_str().unwrap(),
+                lock.to_str().unwrap(),
+            ],
+        );
+    }
+    let image = "rust:1.100.1-slim-bookworm@sha256:7f55bdacb9854ccd96333fc949abd7a6d8b8eff9e0e50463b4980dd2b30eba57";
+    checked("docker", &["pull", "--platform", "linux/amd64", image]);
+    let inspect: Value =
+        serde_json::from_slice(&checked("docker", &["image", "inspect", image])).unwrap();
+    assert_eq!(inspect[0]["Architecture"], "amd64");
+    assert_eq!(inspect[0]["Os"], "linux");
+    assert!(
+        inspect[0]["RepoDigests"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|d| d.as_str().is_some_and(|s| s.ends_with(
+                "@sha256:7f55bdacb9854ccd96333fc949abd7a6d8b8eff9e0e50463b4980dd2b30eba57"
+            )))
+    );
+    fs::write(
+        lab.dir.join("Dockerfile"),
+        format!("FROM {image}\nCOPY src /src\nCOPY seed /seed\nCOPY bootstrap /bootstrap\n"),
+    )
+    .unwrap();
+    checked(
+        "docker",
+        &[
+            "build",
+            "--network",
+            "none",
+            "--tag",
+            &lab.tag,
+            lab.dir.to_str().unwrap(),
+        ],
+    );
+    let (_listener, address) = control_listener(host_private_address());
+    let id = text(checked(
+        "docker",
+        &[
+            "create",
+            "--network",
+            "none",
+            "--ipc",
+            "none",
+            "--read-only",
+            "--cap-drop",
+            "ALL",
+            "--security-opt",
+            "no-new-privileges=true",
+            "--user",
+            "65534:65534",
+            "--pids-limit",
+            "64",
+            "--memory",
+            "512m",
+            "--cpus",
+            "2",
+            "--tmpfs",
+            "/work:rw,nosuid,nodev,size=256m,uid=65534,gid=65534,mode=0700",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,size=64m,mode=1777",
+            "--env",
+            &format!("P35_CONTROL_ADDR={address}"),
+            "--entrypoint",
+            "/bootstrap",
+            &lab.tag,
+        ],
+    ));
+    assert!(id.len() == 64 && id.bytes().all(|b| b.is_ascii_hexdigit()));
+    lab.containers.push(id.clone());
+    let inspect: Value = serde_json::from_slice(&checked("docker", &["inspect", &id])).unwrap();
+    let c = &inspect[0];
+    assert_eq!(c["HostConfig"]["NetworkMode"], "none");
+    assert_eq!(c["HostConfig"]["ReadonlyRootfs"], true);
+    assert_eq!(c["HostConfig"]["Privileged"], false);
+    assert_eq!(c["Config"]["User"], "65534:65534");
+    assert!(
+        c["HostConfig"]["CapDrop"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v == "ALL")
+    );
+    assert!(
+        c["HostConfig"]["SecurityOpt"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v
+                .as_str()
+                .is_some_and(|s| s.starts_with("no-new-privileges")))
+    );
+    assert!(
+        c["Mounts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|m| m["Type"] == "tmpfs")
+    );
+    assert!(c["HostConfig"]["Binds"].is_null());
+    let result = output("docker", &["start", "-a", &id]);
+    assert!(
+        result.status.success(),
+        "compilação sintética: {}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    assert!(String::from_utf8_lossy(&result.stdout).contains("P35_OFFLINE_SYNTHETIC_BUILD_PASSED"));
+    lab.close();
+    println!("P35_OFFLINE_SYNTHETIC_BUILD_PASSED");
+}

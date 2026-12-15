@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Compilação sintética offline P35 — 15/12/2026 (sem release)
+
+- P457 acrescenta um experimento de compilação Rust em contêiner sem rede. [Registro](docs/changes/a00-p457-hosted-offline-build-experiment-2026-12-15.md).
+
 ## Experimento de contêineres P35 — 15/12/2026 (sem release)
 
 - P456 acrescenta um teste sintético de isolamento em runner Linux hospedado. [Escopo](docs/analysis/A00-P456-HOSTED-CONTAINER-ISOLATION-EXPERIMENT-2026-12-15.md) · [Registro](docs/changes/a00-p456-hosted-container-isolation-experiment-2026-12-15.md).

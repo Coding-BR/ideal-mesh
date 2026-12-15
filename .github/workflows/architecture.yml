@@ -31,6 +31,14 @@ jobs:
           export MESH_P35_STATIC_OBSERVER="$static_dir/x86_64-unknown-linux-gnu/release/mesh-lab-observe"
           export MESH_P35_STATIC_PEER="$static_dir/peer"
           cargo test --locked -p mesh-lab-observe --target x86_64-unknown-linux-gnu --test container_linux -- --ignored --exact synthetic_container_isolation --nocapture 2>&1 | tee -a "$RUNNER_TEMP/g0-evidence/tests.txt"
+      - name: Test synthetic offline build on hosted runner
+        shell: bash
+        env:
+          MESH_P35_OFFLINE_SYNTHETIC: "1"
+        run: |
+          export MESH_P35_OFFLINE_BOOTSTRAP="$RUNNER_TEMP/p35-offline-bootstrap"
+          rustc --edition=2024 -C target-feature=+crt-static tools/mesh-lab-observe/tests/fixtures/p35_offline_bootstrap.rs -o "$MESH_P35_OFFLINE_BOOTSTRAP"
+          cargo test --locked -p mesh-lab-observe --target x86_64-unknown-linux-gnu --test container_linux -- --ignored --exact synthetic_offline_build --nocapture 2>&1 | tee -a "$RUNNER_TEMP/g0-evidence/tests.txt"
       - run: cargo run --locked -p mesh-architecture -- check
       - run: cargo run --locked -p mesh-architecture -- diff 0.8 0.9
       - run: cargo run --locked -p mesh-architecture -- atlas
