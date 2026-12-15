@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P407
+# Matriz de avaliação — notas N/D; revisão documental até P408
+
+P408 propõe uma escala 0–5 e aplicação por papel para revisão, preservando N/D, os pesos atuais como provisórios e a ausência de seleção. O rascunho não altera notas ou gates. [Proposta](../analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md).
 
 P407 confirma que o driver de retry usa `now_ms`, tenta no máximo um resend por candidato e só avança após envio bem-sucedido; para simular perda T1, retirar da fila o pacote já enfileirado. Revisão estática; sem nota ou seleção. [Análise](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md).
 
@@ -365,6 +367,8 @@ P27 faz apenas pré-revisão [de build e instalação](../analysis/A00-P27-BUILD
 P28 usa marcadores estáticos nesses alvos para priorizar Bindgen/libclang, pkg-config, compiladores C e CMake; não valida segurança ou reprodutibilidade. Critérios e notas continuam N/D.
 
 Todas as notas continuam N/D; nenhum gate aprovado. Atualizar por evidência, não por reputação. A leitura estática dos commits de release de FIPS v0.5.3, Freenet v0.2.176 e rust-libp2p v0.57.1 está em [A00-P0-STATIC-REVIEW](../analysis/A00-P0-STATIC-REVIEW-2026-12-11.md); a triagem preliminar dos lockfiles está em [A00-P1-OSV-TRIAGE](../analysis/A00-P1-OSV-TRIAGE-2026-12-11.md); o rastreamento parcial de chamadas e alcance está em [A00-P2-CALLPATH-REVIEW](../analysis/A00-P2-CALLPATH-REVIEW-2026-12-11.md); a comparação dos patches corrigidos está em [A00-P3-UPSTREAM-FIX-REVIEW](../analysis/A00-P3-UPSTREAM-FIX-REVIEW-2026-12-11.md); o inventário preliminar de licenças de dependências está em [A00-P4-LICENSE-METADATA](../analysis/A00-P4-LICENSE-METADATA-2026-12-11.md); o alcance das licenças em três perfis de dependências está em [A00-P5-LICENSE-PROFILE](../analysis/A00-P5-LICENSE-PROFILE-REVIEW-2026-12-11.md); a checagem pontual de sete crates está em [A00-P6-LICENSE-FILE-SPOTCHECK](../analysis/A00-P6-LICENSE-FILE-SPOTCHECK-2026-12-11.md); a varredura nominal das fontes registry no inventário P4 está em [A00-P7-LICENSE-FILE-INVENTORY](../analysis/A00-P7-LICENSE-FILE-INVENTORY-2026-12-11.md), com detalhes em [CSV P7](../analysis/A00-P7-LICENSE-FILES-2026-12-11.csv); a checagem nominal dos 88 membros locais está em [A00-P8-WORKSPACE-LICENSE-FILE-REVIEW](../analysis/A00-P8-WORKSPACE-LICENSE-FILE-REVIEW-2026-12-11.md), com caminhos em [CSV P8](../analysis/A00-P8-WORKSPACE-LICENSE-FILES-2026-12-11.csv). O conteúdo, a inclusão nos pacotes publicados, headers, assets, compatibilidade, definição de alvos, interoperabilidade e revisão humana continuam pendentes; essas lacunas não justificam notas.
+
+Os pesos abaixo totalizam 100, mas ainda não têm escala aprovada nem geram ranking entre papéis diferentes. P408 é proposta para revisão; todas as notas ficam N/D até os critérios e os gates serem aprovados.
 
 | Candidato | Segurança 25 | Descentralização 20 | Rust 15 | Interop 15 | Desempenho 10 | Licença 10 | Manutenção 5 | Decisão |
 |---|---|---|---|---|---|---|---|---|

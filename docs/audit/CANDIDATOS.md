@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P408): propõe comparar candidatos por papel com escala 0–5, mantendo pesos provisórios e N/D até aprovação de critérios e aceite P35. Não atribui notas ou seleciona fundação. [P408](../analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md).
+
 Atualização de 15/12/2026 (P407): o retry FMP consome `now_ms`, faz um envio por candidato e só conta após sucesso; a perda T1 é retirada da fila do hub após envio loopback. Sem execução ou mudança de seleção. [P407](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md).
 
 Atualização de 15/12/2026 (P406): seam instala relógio uma vez, preserva tokens ao reancorar `last_refill`, avança instante monotônico e evita helpers de tempo real enquanto ativa. Sem patch, execução ou mudança de seleção. [P406](../analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md).

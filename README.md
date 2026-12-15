@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md: propõe escala de pontuação por papel e critérios de veto, sem atribuir notas ou selecionar candidato.
 - docs/analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md: confirma os deadlines T0–T4, o envio único por chamada e a perda após sucesso de envio.
 - docs/analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md: fixa reancoragem única, avanço monotônico e os limites do relógio fake do bucket.
 - docs/analysis/A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md: localiza o observador test-only no resultado real do limiter e define snapshots/deltas por fase.

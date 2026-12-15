@@ -16,3 +16,5 @@
 - ADR / snapshot / diff / rollback:
 
 Estado padrão: PENDENTE. Não preencher resultados por inferência de documentação.
+
+Proposta de escala, papel comparado e gates em [P408](../analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md). A proposta ainda precisa de aprovação; até lá, mantenha cada nota como N/D quando não houver evidência suficiente e não calcule ranking agregado.

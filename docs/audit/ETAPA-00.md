@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Método de pontuação por papel — 15/12/2026 (P408)
+
+P408 propõe escala de 0–5, separa `N/D` de falha demonstrada e recomenda fichas comparáveis por camada, sem ranking agregado. Os pesos atuais somam 100, mas seguem provisórios; gates, papéis e escopo G1 aguardam revisão do titular. Nenhuma nota ou seleção muda; P35 continua sem aceite. [Relatório](../analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md) · [Registro](../changes/a00-p408-role-aligned-matrix-scoring-draft-2026-12-15.md).
+
 ## Driver e deadlines de retry FMP — 15/12/2026 (P407)
 
 `resend_pending_rekeys(now_ms)` avalia retries no horário informado, retorna no máximo um retry por candidato/chamada e só incrementa contador/agendamento se o envio obtiver sucesso. Para perda pré-handler, a fixture deve retirar do hub o pacote loopback já enfileirado depois do retorno do helper. Chamadas por spoke respeitam T1/T3 para A, T2 para B e T4 para C. Revisão estática; P292-FIP-02, Gate A00 e P35 permanecem pendentes. [Relatório](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p407-fips-v053-fmp-retry-driver-timing-recheck-2026-12-15.md).
