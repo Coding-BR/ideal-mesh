@@ -9,14 +9,14 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const INDEX: [&str; 4] = [
+pub(super) const INDEX: [&str; 4] = [
     "cargo-home",
     "registry",
     "index",
     "index.crates.io-1949cf8c6b5b557f",
 ];
 
-fn index_key(name: &str) -> PathBuf {
+pub(super) fn index_key(name: &str) -> PathBuf {
     let name = name.to_ascii_lowercase();
     match name.len() {
         1 => Path::new("1").join(&name),
@@ -26,7 +26,7 @@ fn index_key(name: &str) -> PathBuf {
     }
 }
 
-fn read_optional(root: &Path, relative: &Path) -> R<Option<Vec<u8>>> {
+pub(super) fn read_optional(root: &Path, relative: &Path) -> R<Option<Vec<u8>>> {
     let mut path = root.to_path_buf();
     let parts: Vec<_> = relative.components().collect();
     for (i, part) in parts.iter().enumerate() {
@@ -43,7 +43,26 @@ fn read_optional(root: &Path, relative: &Path) -> R<Option<Vec<u8>>> {
     Ok(Some(read_manifest(&path)?))
 }
 
-fn parse_cache(bytes: &[u8], name: &str) -> R<BTreeMap<String, String>> {
+pub(super) fn record_version(value: &Value, name: &str) -> R<String> {
+    let record_name = value.get("name").and_then(Value::as_str);
+    let version = value
+        .get("vers")
+        .and_then(Value::as_str)
+        .ok_or("versão de índice Cargo ausente")?;
+    let checksum = value
+        .get("cksum")
+        .and_then(Value::as_str)
+        .ok_or("checksum do índice Cargo ausente")?;
+    if !record_name.is_some_and(|n| n.eq_ignore_ascii_case(name))
+        || !cargo::crate_version(version)
+        || !hex(checksum, 64)
+    {
+        return Err("registro de índice Cargo inválido".into());
+    }
+    Ok(version.to_owned())
+}
+
+pub(super) fn parse_cache(bytes: &[u8], name: &str) -> R<BTreeMap<String, Value>> {
     let rest = bytes
         .strip_prefix(&[3, 2, 0, 0, 0])
         .ok_or("versão de cache Cargo não suportada")?;
@@ -63,18 +82,8 @@ fn parse_cache(bytes: &[u8], name: &str) -> R<BTreeMap<String, String>> {
         }
         let record = fields.next().ok_or("registro de índice Cargo incompleto")?;
         let value: Value = serde_json::from_slice(record)?;
-        let record_name = value.get("name").and_then(Value::as_str);
-        let record_version = value.get("vers").and_then(Value::as_str);
-        let checksum = value
-            .get("cksum")
-            .and_then(Value::as_str)
-            .ok_or("checksum do índice Cargo ausente")?;
-        if !record_name.is_some_and(|n| n.eq_ignore_ascii_case(name))
-            || record_version != Some(version)
-            || !hex(checksum, 64)
-            || versions
-                .insert(version.to_owned(), checksum.to_owned())
-                .is_some()
+        if record_version(&value, name)? != version
+            || versions.insert(version.to_owned(), value).is_some()
         {
             return Err("registro de índice Cargo inválido ou duplicado".into());
         }
@@ -121,7 +130,9 @@ pub(super) fn verify(root: &Path, reference: &Path) -> R<(Value, bool)> {
         for (version, checksum) in expected {
             match records.get(version) {
                 None => missing_versions += 1,
-                Some(actual) if actual != checksum => changed += 1,
+                Some(actual) if actual.get("cksum").and_then(Value::as_str) != Some(checksum) => {
+                    changed += 1
+                }
                 Some(_) => {}
             }
         }
@@ -179,7 +190,10 @@ mod tests {
     fn validates_cache_structure_and_record_identity() {
         let hash = "0".repeat(64);
         let data = cache("Example", "1.2.3+build", &hash);
-        assert_eq!(parse_cache(&data, "example").unwrap()["1.2.3+build"], hash);
+        assert_eq!(
+            parse_cache(&data, "example").unwrap()["1.2.3+build"]["cksum"],
+            hash
+        );
         assert!(parse_cache(&data, "other").is_err());
         assert!(parse_cache(&data[..data.len() - 1], "example").is_err());
         let mut bad_header = data.clone();

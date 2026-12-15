@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Origem dos índices Cargo P35 — 15/12/2026 (sem release)
+
+- P454 compara os metadados selecionados com uma coleta HTTPS de crates.io. [Evidência](docs/analysis/A00-P454-CARGO-INDEX-SOURCE-COMPARISON-2026-12-15.md) · [Registro](docs/changes/a00-p454-cargo-index-source-comparison-2026-12-15.md).
+
 ## Índice Cargo P35 — 15/12/2026 (sem release)
 
 - P453 confere os registros selecionados dos índices das três mídias privadas contra os locks. [Evidência](docs/analysis/A00-P453-CARGO-INDEX-VERIFIER-2026-12-15.md) · [Registro](docs/changes/a00-p453-cargo-index-verification-2026-12-15.md).

@@ -113,3 +113,13 @@ mesh-lab-observe bundle index-verify MEDIA TRUSTED_CARGO_LOCK
 O comando confere a configuração crates.io e os nomes, versões e checksums exigidos pelo lock. Reconhece o cache versão 3 com schema 2. O código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura.
 
 O lock não autentica os metadados de dependências do índice. Confira a proveniência e o inventário da mídia separadamente. A ferramenta não testa a compatibilidade com as toolchains Linux nem executa resolução offline.
+
+### Comparação com o índice público
+
+```text
+mesh-lab-observe bundle index-compare MEDIA TRUSTED_CARGO_LOCK RAW_INDEX_DIRECTORY
+```
+
+O diretório de referência deve conter `config.json` e os arquivos JSONL do índice público no layout crates.io. O comando compara os objetos JSON completos das versões selecionadas e emite um hash agregado da coleta. Código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura.
+
+A coleta e sua autenticação são responsabilidade do operador. A comparação não valida a autoria dos pacotes nem o isolamento da bancada.
