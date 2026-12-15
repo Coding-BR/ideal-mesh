@@ -1,5 +1,9 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P391): o pacote L pode ser replayado diretamente no handler após expiração; a pending do novo rekey pode reutilizar numericamente o índice liberado. A análise recomenda distinguir pending nova da sessão antiga na asserção. Sem reprodução ou mudança de seleção. [P391](../analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md).
+
+Atualização de 14/12/2026 (P390): a fixture `stored_msg2` cobre drain expirado após 12 s, próxima msg1, adoção e liberação do índice; falta combinar essa sequência com H autenticado. Sem execução ou mudança de seleção. [P390](../analysis/A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md).
+
 Atualização de 14/12/2026 (P389): a fixture recria B com mesma identidade e startup epoch novo; P389 propõe testar frame autenticado baixo na sessão nova enquanto a sessão anterior em A retém H no drain. Sem execução ou mudança de seleção. [P389](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
 
 Atualização de 14/12/2026 (P388): a fixture `rekey_parity` comporta a sequência autenticada H → rekey/cutover → frame antigo L durante drain → counter baixo na nova sessão. Usa counter semeado e não prova alcance natural. Sem execução ou mudança de seleção. [P388](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).

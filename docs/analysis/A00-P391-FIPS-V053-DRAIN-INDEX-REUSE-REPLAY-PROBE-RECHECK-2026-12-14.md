@@ -1,0 +1,24 @@
+# A00 P391 — replay do pacote antigo e reutilização do índice no drain FIPS
+
+Data: 14/12/2026. Rechecagem estática de P390 no source FIPS v0.5.3 fixado em `f4a5b4a8e61e340e6be7551608109a5c399f8353`. Nenhum teste, build ou tráfego foi executado.
+
+## Reentrada determinística de um pacote capturado
+
+`ReceivedPacket` implementa `Clone`; a fixture já retém pacotes pela fila `TestNode.packet_rx`. Testes dentro de `crate::node` podem chamar `Node::handle_encrypted_frame` diretamente, como faz o teste BLE após retirar um frame da fila. O handler procura `(transport_id, receiver_idx)` em `peers_by_index` antes de tentar decriptar; índice desconhecido retorna sem consultar uma sessão. Assim, um pacote L guardado pode ser reapresentado ao handler durante o drain e novamente depois da expiração, sem transporte ou sleep. [Tipo e clone](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/transport/mod.rs#L51-L88) · [Lookup e retorno para índice desconhecido](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/dataplane/encrypted.rs#L47-L67) · [Teste que passa um pacote retido diretamente ao handler](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/ble.rs#L1358-L1370) · [Fila usada na fixture de expiração](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/stored_msg2.rs#L767-L810).
+
+Durante drain, o `receiver_idx` antigo ainda deve mapear a sessão anterior. Reentregar L nesse ponto testa a janela de replay: nenhum heartbeat pode ser contado como recebido e H deve permanecer na janela anterior. Depois que o drain expira, o caminho de msg1 conclui o drain, remove o índice e libera-o antes de alocar o índice da nova pending. Se o índice antigo continuar ausente, a mesma cópia de L é descartada no lookup; isso prova roteamento/retirada do índice, não uma segunda propriedade criptográfica de replay. [Ordem drain → liberação → alocação da pending](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/handlers/handshake.rs#L964-L1010) · [Limpeza do mapa e do allocator](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/handlers/rekey.rs#L358-L376).
+
+## Guarda necessária: o índice aleatório pode ser reutilizado
+
+`IndexAllocator` escolhe índices aleatórios de 32 bits e `free` devolve o índice ao conjunto disponível. Como o responder aloca a nova pending logo após completar o drain, há uma probabilidade pequena, mas não nula, de receber de volta o mesmo valor numérico `p0`. Nesse caso, `maps_index(p0)` será verdadeiro para a nova pending, embora a sessão antiga tenha sido removida. O teste atual `answered_and_adopted` trata qualquer mapeamento de `p0` como vazamento, sem distinguir essa reutilização. Não houve execução para reproduzir a colisão. [Allocator aleatório](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/utils/index.rs#L74-L122) · [Alocação no caminho responder](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/handlers/handshake.rs#L990-L1010) · [Asserção atual](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/stored_msg2.rs#L831-L858).
+
+O futuro teste deve verificar `previous_session().is_none()` e `previous_our_index().is_none()` para provar que o slot anterior saiu; depois comparar `pending_our_index()` com `p0` antes de interpretar o lookup:
+
+- Se a pending recebeu outro índice, reentregar L deve cair no retorno de índice desconhecido, sem mudar estado RX atual/pending nem contagem de pacotes recebidos.
+- Se a pending reutilizou `p0`, o handler seleciona a tentativa pending pelo receiver index. Exigir que o frame não seja promovido/entregue e que `check_replay(L)` continue aceitando L na pending, provando que AEAD inválida não avançou sua janela. Não classificar esse caso como sessão antiga ainda mapeada. [Seleção da pending](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/dataplane/encrypted.rs#L100-L119) · [Janela só avança após AEAD válida](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/noise/session.rs#L142-L167).
+
+Em ambos os ramos, a aceitação explícita do primeiro heartbeat legítimo na sessão nova segue necessária; um `highest_received_counter()` baixo sozinho pode significar janela vazia. O seam de TX test-only e a sequência H/L continuam os de P387/P388; P391 só melhora a observação depois da expiração.
+
+## Limites
+
+P391 torna viável reapresentar o mesmo pacote capturado e identifica uma possível colisão de índice que a asserção de cobertura atual não distingue. É análise estática, sem reprodução ou conclusão de falha operacional. Não altera produção, seleção ou snapshots; implementação do teste, Gate A00 e P35 continuam pendentes.

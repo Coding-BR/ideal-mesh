@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Reentrada de replay e índice reusado após drain FIPS — 14/12/2026 (P391)
+
+O harness pode reapresentar um `ReceivedPacket` capturado ao handler. P391 identifica que o índice do drain é liberado antes de uma nova alocação aleatória; pending pode, raramente, reutilizar o mesmo número. A asserção deve distinguir sessão anterior removida de pending nova nesse índice. Análise estática, sem reprodução; Gate A00/P35 pendentes. [Relatório](../analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p391-fips-v053-drain-index-reuse-replay-probe-recheck-2026-12-14.md).
+
 ## Counter RX alto autenticado e expiração do drain FIPS — 14/12/2026 (P390)
 
 `stored_msg2` já cobre expiração FMP após 12 s, próxima msg1, adoção e liberação do índice anterior. P390 propõe verificar H autenticado na sessão anterior antes da expiração, replay de L durante o drain e aceitação de counter baixo na sessão após o handshake subsequente. Rechecagem estática, sem execução; Gate A00/P35 pendentes. [Relatório](../analysis/A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p390-fips-v053-high-counter-drain-expiry-test-design-2026-12-14.md).

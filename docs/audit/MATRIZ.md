@@ -1,4 +1,8 @@
-# Matriz de avaliação — notas N/D; revisão documental até P389
+# Matriz de avaliação — notas N/D; revisão documental até P391
+
+P391 confirma que a fixture pode reapresentar L após o drain e alerta que o índice liberado pode ser reutilizado pela pending recém-alocada. O teste deve distinguir esse alias de sessão anterior ainda registrada. Análise estática, sem execução, nota ou seleção. [Análise](../analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md).
+
+P390 localiza a fixture `stored_msg2` de drain expirado, próxima msg1, adoção e liberação do índice, e propõe combinar H autenticado antes do cutover. Desenho estático, sem execução, nota ou seleção. [Análise](../analysis/A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md).
 
 P389 especifica a transição após restart com janela H retida em `previous_session` e frame baixo autenticado na NoiseSession nova. Desenho estático; sem teste, nota ou seleção. [Análise](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
 
