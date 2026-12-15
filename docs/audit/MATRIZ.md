@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P383
+# Matriz de avaliação — notas N/D; revisão documental até P384
+
+P384 separa os testes RX de ReplayWindow em `u64::MAX` da falta de regressões para os guards de nonce TX inline e worker. Propõe testes de limite independentes; análise estática, sem mudança de nota, peso ou seleção. [Análise](../analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md).
 
 P383 identifica que o TokenBucket recebe horário explícito, mas o wrapper FMP não; a fixture multi-peer precisará de seam cfg(test) e contadores de admissão/recusa. Só desenho estático; P292-FIP-02 pendente, notas N/D e sem seleção. [Análise](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md).
 

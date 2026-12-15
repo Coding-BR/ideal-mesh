@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Overflow do nonce de envio no FIPS v0.5.3 — 14/12/2026 (P384)
+
+Os testes `u64::MAX` localizados exercitam ReplayWindow RX; `CipherState::advance_nonce` e `NoiseSession::take_send_counter` têm guards TX independentes sem regressão de fronteira localizada na árvore consultada. P384 especifica fixtures separadas em `MAX-1` para cifra inline e reserva do worker. Busca estática no source fixado, sem execução; P292-FIP-03, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p384-fips-v053-send-nonce-overflow-coverage-recheck-2026-12-14.md).
+
 ## Viabilidade da seam de relógio no limiter FMP — 14/12/2026 (P383)
 
 TokenBucket aceita horário explícito, mas HandshakeRateLimiter usa Instant::now e é criado antes de o teste controlar o relógio. P383 propõe reancorar os buckets em cfg(test), separar o relógio de refill do now_ms dos retries e contar admissão/recusa no handler. Nenhuma alteração ou execução; P292-FIP-02 e Gate A00 pendentes. [Relatório](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p383-fips-v053-fmp-limiter-clock-seam-design-2026-12-14.md).
