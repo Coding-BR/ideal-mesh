@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Cache P35 — 15/12/2026 (sem release)
+
+- P440 prepara os archives de registry dos locks P292 com SHA-256 conferido. [Evidência](docs/analysis/A00-P440-LOCAL-CARGO-CACHE-2026-12-15.md) · [Registro](docs/changes/a00-p440-local-cargo-cache-2026-12-15.md).
+
 ## Fontes P35 — 15/12/2026 (sem release)
 
 - P439 prepara e verifica localmente os três arquivos de fontes nos commits P292. A mídia completa e a bancada permanecem pendentes. [Evidência](docs/analysis/A00-P439-PINNED-SOURCE-MEDIA-2026-12-15.md) · [Registro](docs/changes/a00-p439-pinned-source-media-2026-12-15.md).
