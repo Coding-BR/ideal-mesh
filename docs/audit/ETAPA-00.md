@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Traço de rekey multi-peer no limiter FMP — 14/12/2026 (P393)
+
+P393 propõe um hub com três spokes reais: burst simultâneo no bucket compartilhado, métricas test-only para admissão/RateLimit/PendingLimit, msg1/msg2 perdidas separadamente, refill e retry em relógios distintos, depois cutover e tráfego autenticado. Plano estático; a seam e a execução continuam pendentes. Gate A00/P35 obrigatórios. [Relatório](../analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md) · [Registro](../changes/a00-p393-fips-v053-multipeer-fmp-limiter-fixture-trace-2026-12-14.md).
+
 ## Bucket EstablishedLink e testes UDP FMP — 14/12/2026 (P392)
 
 P392 encontra controles wire-level que provam separação Stranger/EstablishedLink, usando origens sintéticas e burst EstablishedLink não saturado. Eles não cobrem rekeys de peers ativos, refill, recusa do bucket compartilhado ou recuperação multi-peer. P383 segue como fixture necessária; revisão estática, sem execução. Gate A00/P35 pendentes. [Relatório](../analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p392-fips-v053-established-limiter-integration-recheck-2026-12-14.md).

@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P392
+# Matriz de avaliação — notas N/D; revisão documental até P393
+
+P393 define um traço de teste futuro para disputar o bucket EstablishedLink entre três peers e demonstrar RateLimit/refill/retry/cutover com perdas controladas. Desenho estático; P292-FIP-02 segue pendente, sem execução, nota ou seleção. [Análise](../analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md).
 
 P392 confirma cobertura wire-level da separação Stranger/EstablishedLink, mas não de competição entre peers ativos, refill ou recuperação após RateLimit. P292-FIP-02 segue pendente; sem execução, nota ou seleção. [Análise](../analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md).
 

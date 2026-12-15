@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md: define um traço de hub-spoke para saturar o bucket compartilhado, separar perdas de RateLimit e verificar recovery/cutover.
 - docs/analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md: qualifica os controles UDP existentes de classe do limiter e delimita a falta de rekey multi-peer/refill.
 - docs/analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md: confirma reentrada direta de pacote salvo e detecta possível colisão de `p0` com o índice da pending após expiração do drain.
 - docs/analysis/A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md: localiza a fixture existente de expiração do drain FMP e propõe combiná-la ao counter RX alto autenticado.
