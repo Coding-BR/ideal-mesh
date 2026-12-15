@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Descompressão Freenet — 15/12/2026 (sem release)
+
+- A00 P470 qualifica os 12 avisos de `zstd-safe` e registra os testes de execução pendentes. [Registro](docs/changes/a00-p470-zstd-safe-freenet-2026-12-15.md).
+
 ## Backend AVX-512 — 15/12/2026 (sem release)
 
 - A00 P469 qualifica o alerta de `curve25519-dalek` por versão e backend. [Registro](docs/changes/a00-p469-dalek-avx512-backend-2026-12-15.md).
