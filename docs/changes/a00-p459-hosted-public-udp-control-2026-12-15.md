@@ -6,3 +6,7 @@
 - **Interfaces:** sondas Rust sintéticas nos contêineres e no fixture de build. Sem execução de candidatos.
 - **Aceite:** resposta DNS válida no host e negação de rota em ambos os peers e no build offline. Registrar o resultado da CI.
 - **Arquitetura:** sem mudança de arquitetura. P35 e A00 continuam pendentes.
+
+## Resultado
+
+O [run 49610335368](https://github.com/Coding-BR/ideal-mesh/actions/runs/49610335368) passou. Os dois peers e o build sintético negaram a saída UDP antes do envio. O controle positivo no runner recebeu resposta DNS antes e depois de cada ensaio. Os marcadores de sucesso dos dois testes constam nos logs.

@@ -167,6 +167,10 @@ A opção exige revisão do kernel compartilhado, da confiança no runner, da pr
 
 O [ensaio P457](A00-P457-HOSTED-OFFLINE-BUILD-EXPERIMENT-2026-12-15.md) compilou e testou um fixture com dependência pré-carregada, raiz somente leitura e rede desativada. A mídia real e os candidatos continuam sem execução. O resultado apoia a revisão da alternativa hospedada.
 
+## Adendo P458–P460 — controles públicos e revisão
+
+O [run 49610335368](https://github.com/Coding-BR/ideal-mesh/actions/runs/49610335368) passou nos controles TCP e UDP IPv4. A cobertura de IPv6 público e a confiança no runner continuam pendentes. O [pacote P460](A00-P460-HOSTED-LAB-REVIEW-PACKET-2026-12-15.md) relaciona evidências e decisões necessárias para o aceite.
+
 ## Limites e decisão
 
 

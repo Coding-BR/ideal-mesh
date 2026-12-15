@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Revisão da bancada P35 — 15/12/2026 (sem release)
+
+- P460 reúne os ensaios hospedados e as decisões pendentes. [Registro](docs/changes/a00-p460-hosted-lab-review-packet-2026-12-15.md).
+
 ## Controle público UDP P35 — 15/12/2026 (sem release)
 
 - P459 acrescenta uma sonda UDP com controle positivo no runner. [Registro](docs/changes/a00-p459-hosted-public-udp-control-2026-12-15.md).
