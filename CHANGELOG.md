@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Observador P35 — 15/12/2026 (sem release)
+
+- P436 verifica se as rotas locais pertencem aos prefixos da interface e cobre rotas privadas fora da sub-rede. [Registro](docs/changes/a00-p436-guest-route-subnet-validation-2026-12-15.md).
+
 ## Revisão de produto G1 — 15/12/2026 (sem release)
 
 - P435 propõe decisões anti-replay e observações condicionais para D6, ainda sem aprovação. [Análise](docs/analysis/A00-P435-G1-REPLAY-POLICY-DECISION-DRAFT-2026-12-15.md) · [Registro](docs/changes/a00-p435-g1-replay-policy-decision-draft-2026-12-15.md).

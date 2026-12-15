@@ -13,7 +13,7 @@ mesh-lab-observe observe > guest-observation.json
 
 Execute a segunda linha dentro do guest autorizado. O código de saída `0` indica que as verificações de configuração passaram. O código `2` indica que alguma condição precisa de revisão e o JSON ainda é emitido. O código `1` indica falha na coleta ou entrada inválida.
 
-O perfil verifica uma interface Ethernet conectada além da loopback, IPv4 privado, rotas locais sem gateway, ausência de rotas padrão utilizáveis e regras de roteamento padrão. A avaliação é conservadora e pode exigir revisão de configurações legítimas.
+O perfil verifica uma interface Ethernet conectada além da loopback, IPv4 privado, rotas locais sem gateway dentro dos prefixos configurados na interface, ausência de rotas padrão utilizáveis e regras de roteamento padrão. Rotas para outras sub-redes privadas exigem revisão. A avaliação é conservadora e pode exigir revisão de configurações legítimas.
 
 ## Limites da evidência
 

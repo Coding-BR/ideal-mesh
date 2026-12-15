@@ -63,6 +63,23 @@ fn prefix(value: &str, ipv6: bool) -> R<(IpAddr, u8)> {
     Ok((ip, bits))
 }
 
+fn contains_prefix(address: IpAddr, address_bits: u8, route: IpAddr, route_bits: u8) -> bool {
+    if route_bits < address_bits {
+        return false;
+    }
+    match (address, route) {
+        (IpAddr::V4(a), IpAddr::V4(b)) if address_bits <= 32 && route_bits <= 32 => {
+            address_bits == 0
+                || u32::from(a) >> (32 - address_bits) == u32::from(b) >> (32 - address_bits)
+        }
+        (IpAddr::V6(a), IpAddr::V6(b)) if address_bits <= 128 && route_bits <= 128 => {
+            address_bits == 0
+                || u128::from(a) >> (128 - address_bits) == u128::from(b) >> (128 - address_bits)
+        }
+        _ => false,
+    }
+}
+
 fn local_special(ip: IpAddr, bits: u8, kind: &str) -> bool {
     match (ip, kind) {
         (IpAddr::V4(ip), "broadcast") => ip == Ipv4Addr::BROADCAST && bits == 32,
@@ -123,7 +140,13 @@ fn rules(value: &Value, counts: &mut Counts) -> R<()> {
     Ok(())
 }
 
-fn routes(value: &Value, ipv6: bool, links: &BTreeMap<String, bool>, counts: &mut Counts) -> R<()> {
+fn routes(
+    value: &Value,
+    ipv6: bool,
+    links: &BTreeMap<String, bool>,
+    prefixes: &BTreeMap<String, Vec<(IpAddr, u8)>>,
+    counts: &mut Counts,
+) -> R<()> {
     for route in array(value)? {
         let kind = match route.get("type") {
             Some(value) => text(value)?,
@@ -171,7 +194,14 @@ fn routes(value: &Value, ipv6: bool, links: &BTreeMap<String, bool>, counts: &mu
         if !dev.is_some_and(|name| links.contains_key(name)) {
             counts.unexpected_interfaces += 1;
         }
-        let local = local_prefix(ip, bits) || local_special(ip, bits, kind);
+        let on_interface = dev
+            .and_then(|name| prefixes.get(name))
+            .is_some_and(|addresses| {
+                addresses.iter().any(|(address, address_bits)| {
+                    contains_prefix(*address, *address_bits, ip, bits)
+                })
+            });
+        let local = (local_prefix(ip, bits) && on_interface) || local_special(ip, bits, kind);
         if !local {
             counts.nonlocal += 1;
         }
@@ -219,6 +249,7 @@ fn evaluate(
         return Err("interface loopback ausente".into());
     }
     let mut seen = BTreeSet::new();
+    let mut prefixes = BTreeMap::<String, Vec<(IpAddr, u8)>>::new();
     for address in array(addresses)? {
         let name = text(&address["ifname"])?;
         let loopback = *names.get(name).ok_or("interface mudou durante a coleta")?;
@@ -234,7 +265,15 @@ fn evaluate(
             ) {
                 return Err("família de endereço inválida".into());
             }
+            let bits = info["prefixlen"]
+                .as_u64()
+                .filter(|bits| *bits <= if ip.is_ipv6() { 128 } else { 32 })
+                .ok_or("prefixo de endereço inválido")? as u8;
             if loopback {
+                prefixes
+                    .entry(name.to_owned())
+                    .or_default()
+                    .push((ip, bits));
                 continue;
             }
             let invalid_state = info["tentative"] == true
@@ -245,8 +284,19 @@ fn evaluate(
                         .any(|flag| matches!(flag.as_str(), Some("tentative" | "dadfailed")))
                 });
             match ip {
-                IpAddr::V4(ip) if private_v4(ip) && !invalid_state => counts.private_ipv4 += 1,
-                IpAddr::V6(ip) if local_v6(ip) && !invalid_state => (),
+                IpAddr::V4(v4) if private_v4(v4) && local_prefix(ip, bits) && !invalid_state => {
+                    counts.private_ipv4 += 1;
+                    prefixes
+                        .entry(name.to_owned())
+                        .or_default()
+                        .push((ip, bits));
+                }
+                IpAddr::V6(v6) if local_v6(v6) && local_prefix(ip, bits) && !invalid_state => {
+                    prefixes
+                        .entry(name.to_owned())
+                        .or_default()
+                        .push((ip, bits));
+                }
                 _ => counts.disallowed_addresses += 1,
             }
         }
@@ -254,8 +304,8 @@ fn evaluate(
     if seen.len() != names.len() {
         return Err("coleta de endereços incompleta".into());
     }
-    routes(routes4, false, &names, &mut counts)?;
-    routes(routes6, true, &names, &mut counts)?;
+    routes(routes4, false, &names, &prefixes, &mut counts)?;
+    routes(routes6, true, &names, &prefixes, &mut counts)?;
     rules(rules4, &mut counts)?;
     rules(rules6, &mut counts)?;
     let passed = counts.interfaces == 1
@@ -324,10 +374,10 @@ mod tests {
                 {"ifname": "eth0", "link_type": "ether", "flags": ["BROADCAST", "UP", "LOWER_UP"]}
             ]),
             json!([
-                {"ifname": "lo", "addr_info": [{"family": "inet", "local": "127.0.0.1"}]},
+                {"ifname": "lo", "addr_info": [{"family": "inet", "local": "127.0.0.1", "prefixlen": 8}]},
                 {"ifname": "eth0", "addr_info": [
-                    {"family": "inet", "local": "10.77.0.2"},
-                    {"family": "inet6", "local": "fe80::2"}
+                    {"family": "inet", "local": "10.77.0.2", "prefixlen": 24},
+                    {"family": "inet6", "local": "fe80::2", "prefixlen": 64}
                 ]}
             ]),
             json!([{"dst": "10.77.0.0/24", "dev": "eth0"},
@@ -376,6 +426,52 @@ mod tests {
     }
 
     #[test]
+    fn requires_routes_within_the_interface_subnet() {
+        for (family, destination) in [
+            (2, "10.77.1.0/24"),
+            (2, "10.0.0.0/8"),
+            (3, "fe80:1::/64"),
+            (3, "fe80::/10"),
+        ] {
+            let mut input = fixture();
+            input[family]
+                .as_array_mut()
+                .unwrap()
+                .push(json!({"dst": destination, "dev": "eth0"}));
+            let result = assess(&input).unwrap();
+            assert_eq!(
+                result["guest_configuration_checks_passed"], false,
+                "{destination}"
+            );
+            assert_eq!(result["counts"]["nonlocal_routes"], 1, "{destination}");
+        }
+        let mut input = fixture();
+        input[2]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({"dst": "10.77.0.128/25", "dev": "eth0"}));
+        assert_eq!(
+            assess(&input).unwrap()["guest_configuration_checks_passed"],
+            true
+        );
+    }
+
+    #[test]
+    fn rejects_invalid_address_prefixes() {
+        for prefix in [json!(33), json!(-1), json!(null), json!("24")] {
+            let mut input = fixture();
+            input[1][1]["addr_info"][0]["prefixlen"] = prefix;
+            assert!(assess(&input).is_err());
+        }
+        let mut input = fixture();
+        input[1][1]["addr_info"][0]["prefixlen"] = json!(7);
+        assert_eq!(
+            assess(&input).unwrap()["guest_configuration_checks_passed"],
+            false
+        );
+    }
+
+    #[test]
     fn rejects_extra_interfaces_public_addresses_and_policy_rules() {
         let mut extra = fixture();
         extra[0]
@@ -394,7 +490,7 @@ mod tests {
         public[1][1]["addr_info"]
             .as_array_mut()
             .unwrap()
-            .push(json!({"family": "inet6", "local": "2001:db8::1"}));
+            .push(json!({"family": "inet6", "local": "2001:db8::1", "prefixlen": 64}));
         assert_eq!(
             assess(&public).unwrap()["guest_configuration_checks_passed"],
             false

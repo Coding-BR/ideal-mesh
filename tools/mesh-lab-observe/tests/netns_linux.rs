@@ -342,6 +342,26 @@ fn synthetic_namespaces() {
     ip(&[
         "-n",
         &lab.names[0],
+        "route",
+        "add",
+        "10.77.1.0/24",
+        "dev",
+        "eth0",
+    ]);
+    let rejected: Value = serde_json::from_slice(&lab.tool(0, &["observe"], 2)).unwrap();
+    assert_eq!(rejected["counts"]["nonlocal_routes"], 1);
+    ip(&[
+        "-n",
+        &lab.names[0],
+        "route",
+        "del",
+        "10.77.1.0/24",
+        "dev",
+        "eth0",
+    ]);
+    ip(&[
+        "-n",
+        &lab.names[0],
         "rule",
         "add",
         "priority",
