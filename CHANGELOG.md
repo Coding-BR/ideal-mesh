@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Experimento de contêineres P35 — 15/12/2026 (sem release)
+
+- P456 acrescenta um teste sintético de isolamento em runner Linux hospedado. [Escopo](docs/analysis/A00-P456-HOSTED-CONTAINER-ISOLATION-EXPERIMENT-2026-12-15.md) · [Registro](docs/changes/a00-p456-hosted-container-isolation-experiment-2026-12-15.md).
+
 ## Pré-verificação P35 — 15/12/2026 (sem release)
 
 - P455 integra as verificações estáticas de mídia e registra os resultados das três mídias. [Evidência](docs/analysis/A00-P455-P35-PREFLIGHT-RESULTS-2026-12-15.md) · [Registro](docs/changes/a00-p455-p35-preflight-2026-12-15.md).

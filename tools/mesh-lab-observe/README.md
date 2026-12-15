@@ -55,6 +55,8 @@ A CI executa um teste Linux em namespaces e pares `veth` descartáveis no runner
 
 Essa topologia sintética não comprova o isolamento Hyper-V ou a ausência de NAT no host e não aceita P35.
 
+A CI também executa o experimento P456 em dois contêineres sintéticos de raiz somente leitura, com capacidades removidas e um par veth exclusivo. O teste confere comunicação, controles positivos no host e ausência de rotas padrão. Ele exige runner hospedado e permanece ignorado por padrão. O kernel compartilhado e a ausência de candidatos limitam a evidência. Veja [P456](../../docs/analysis/A00-P456-HOSTED-CONTAINER-ISOLATION-EXPERIMENT-2026-12-15.md).
+
 ## Inventário da mídia offline
 
 Os comandos abaixo leem arquivos locais e calculam SHA-256. Grave o inventário fora da árvore inventariada e mantenha a mídia estável durante a leitura.
