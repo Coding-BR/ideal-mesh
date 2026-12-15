@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Observador do guest — P431
+
+O [observador Rust](../../tools/mesh-lab-observe/README.md) coleta contagens de interfaces, endereços, rotas e regras no guest Linux. A saída não contém endereços ou nomes de interfaces. A coleta auxilia a revisão do P427 e permanece insuficiente para aceitar P35 sem evidências independentes do host e da conectividade. [Registro](../changes/a00-p431-guest-network-observer-2026-12-15.md).
+
 ## Proposta de bancada Hyper-V privada — 15/12/2026 (P427)
 
 P427 define duas VMs descartáveis, switch privado, entradas verificadas e evidências exigidas para isolamento e comunicação. A memória livre observada não comporta o orçamento inicial; a preparação exige decisão do titular e eventual reinício. Nenhum host foi alterado e P35 não foi aceito. [Plano](../analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) · [Registro](../changes/a00-p427-p35-private-hyperv-lab-proposal-2026-12-15.md).

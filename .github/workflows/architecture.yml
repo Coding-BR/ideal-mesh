@@ -24,28 +24,43 @@ jobs:
           cargo build --locked --workspace --target x86_64-unknown-linux-gnu
           evidence="$RUNNER_TEMP/g0-evidence"
           cp target/x86_64-unknown-linux-gnu/debug/mesh-architecture "$evidence/mesh-architecture"
-          "$evidence/mesh-architecture" receipt build 0.9 x86_64-unknown-linux-gnu "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" > "$evidence/receipt.json"
+          cp target/x86_64-unknown-linux-gnu/debug/mesh-lab-observe "$evidence/mesh-lab-observe"
+          "$evidence/mesh-architecture" receipt build 0.9 x86_64-unknown-linux-gnu "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" > "$evidence/receipt.json"
           commit="$(git rev-parse HEAD)"
           source_hash="$(git -c tar.umask=0000 archive --format=tar "$commit" | sha256sum | cut -d' ' -f1)"
           snapshot_hash="$(git show "$commit:architecture/snapshots/v0.9.json" | sha256sum | cut -d' ' -f1)"
           test_hash="$(sha256sum "$evidence/tests.txt" | cut -d' ' -f1)"
           binary_hash="$(sha256sum "$evidence/mesh-architecture" | cut -d' ' -f1)"
-          jq -e --arg commit "$commit" --arg source "$source_hash" --arg snapshot "$snapshot_hash" --arg tests "$test_hash" --arg binary "$binary_hash" '
+          observer_hash="$(sha256sum "$evidence/mesh-lab-observe" | cut -d' ' -f1)"
+          jq -e --arg commit "$commit" --arg source "$source_hash" --arg snapshot "$snapshot_hash" --arg tests "$test_hash" --arg binary "$binary_hash" --arg observer "$observer_hash" '
             .kind == "build-receipt" and .commit == $commit and
             .target == "x86_64-unknown-linux-gnu" and .snapshot == "0.9" and
             .source_archive_sha256 == $source and .snapshot_sha256 == $snapshot and
-            .test_report.sha256 == $tests and (.artifacts | length) == 1 and
-            .artifacts[0].name == "mesh-architecture" and .artifacts[0].sha256 == $binary
+            .test_report.sha256 == $tests and (.artifacts | length) == 2 and
+            .artifacts[0].name == "mesh-architecture" and .artifacts[0].sha256 == $binary and
+            .artifacts[1].name == "mesh-lab-observe" and .artifacts[1].sha256 == $observer
           ' "$evidence/receipt.json"
-          "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$evidence/mesh-architecture"
+          "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe"
           mkdir -p "$RUNNER_TEMP/tampered"
           cp "$evidence/tests.txt" "$RUNNER_TEMP/tampered/tests.txt"
           printf '\ntampered\n' >> "$RUNNER_TEMP/tampered/tests.txt"
-          if "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$RUNNER_TEMP/tampered/tests.txt" --artifact "$evidence/mesh-architecture" 2> "$RUNNER_TEMP/tampered/error.txt"; then
+          if "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$RUNNER_TEMP/tampered/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" 2> "$RUNNER_TEMP/tampered/error.txt"; then
             echo 'Relatório adulterado foi aceito' >&2
             exit 1
           fi
           grep -F 'relatório de testes diverge do recibo' "$RUNNER_TEMP/tampered/error.txt"
+      - name: Smoke test guest observer on CI host
+        shell: bash
+        run: |
+          set +e
+          "$RUNNER_TEMP/g0-evidence/mesh-lab-observe" observe > "$RUNNER_TEMP/guest-observation.json"
+          result=$?
+          set -e
+          if (( result != 0 && result != 2 )); then
+            echo 'Falha ao coletar configuração de rede' >&2
+            exit "$result"
+          fi
+          jq -e '.schema == 1 and .kind == "p35-guest-network-observation" and .lab_acceptance == "not_assessed"' "$RUNNER_TEMP/guest-observation.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: g0-${{ github.sha }}-linux-x86_64

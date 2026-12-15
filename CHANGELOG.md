@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Preparação P35 — 15/12/2026 (sem release)
+
+- P431 acrescenta um observador Rust de configuração de rede do guest, com saída sanitizada. A bancada e a conectividade continuam sem aceite. [Registro](docs/changes/a00-p431-guest-network-observer-2026-12-15.md).
+
 ## Validação G0 — 15/12/2026 (sem release)
 
 - P430 acrescenta verificação de recibos distribuídos contra o commit e os arquivos fornecidos. [Registro](docs/changes/g0-p430-receipt-verification-2026-12-15.md).

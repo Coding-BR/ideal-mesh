@@ -83,6 +83,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "mesh-lab-observe"
+version = "0.9.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
