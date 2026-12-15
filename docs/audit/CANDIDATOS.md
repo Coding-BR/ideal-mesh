@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P403): o harness `run_tree_test_with_configs` não inicia o tick RX periódico; a fixture pode controlar `check_rekey` e filas manualmente, respeitando um salto por passe. Sem execução ou mudança de seleção. [P403](../analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md).
+
 Atualização de 15/12/2026 (P402): P393/P399 agora incorporam o backdate dos dois ActivePeer por enlace e a configuração hub-responder, corrigindo as instruções da fixture. Sem patch/teste ou mudança de seleção. [P402](../analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md).
 
 Atualização de 15/12/2026 (P401): para o hub responder a rekeys reais, os timestamps localmente avaliados precisam passar os gates de link/sessão de 30/10 s em ambas as pontas; envelhecer só o spoke não basta. Hub enabled com gatilho local u64::MAX; fixture ainda sem execução. Sem mudança de seleção. [P401](../analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md).

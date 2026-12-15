@@ -4,7 +4,7 @@ Data: 15/12/2026. Refinamento estático do traço P393 no source FIPS v0.5.3 pin
 
 ## Parâmetros e relógios
 
-Manter a topologia de quatro Nodes e uma única fixture por execução: hub 0, spokes 1–3. Depois de estabelecer os links, configurar o bucket `EstablishedLink` do hub com burst 1 e refill 1 token/s. O setup usa a classe `Stranger`; antes de processar os três rekeys, reancorar o relógio test-only do mesmo limiter preservando seu token disponível. O seam e o observador ainda precisam ser implementados conforme P396. Antes de T0, envelhecer ambos os registros ActivePeer de cada enlace e manter o hub somente como responder, conforme P401 e a consolidação P402.
+Manter a topologia de quatro Nodes e uma única fixture por execução: hub 0, spokes 1–3. `run_tree_test_with_configs` não inicia o loop RX; não há tick periódico automático, então `check_rekey` e a entrega dos pacotes ficam sob controle da fixture, desde que nenhum `Node::start`/`run_rx_loop` seja iniciado (P403). Depois de estabelecer os links, configurar o bucket `EstablishedLink` do hub com burst 1 e refill 1 token/s. O setup usa a classe `Stranger`; antes de processar os três rekeys, reancorar o relógio test-only do mesmo limiter preservando seu token disponível. O seam e o observador ainda precisam ser implementados conforme P396. Antes de T0, envelhecer ambos os registros ActivePeer de cada enlace e manter o hub somente como responder, conforme P401 e a consolidação P402.
 
 Capturar `retry_base_ms = Node::now_ms()` depois dos três envios iniciais. Esse timestamp só dirige `resend_pending_rekeys`; o refill avança o `Instant` fake separado. Para não depender de qual peer venceu por identidade/ordem de alocação, chamar de A o primeiro msg1 entregue ao hub em T0 e identificar B/C pelas origens dos pacotes retidos.
 
@@ -22,7 +22,7 @@ A configuração padrão de retry é intervalo 1.000 ms, backoff 2 e orçamento 
 
 Após T4, os deltas agregados devem ser `admitted=4`, `RateLimit=2`, `PendingLimit=0`: três mensagens iniciais (uma aceita, duas recusadas), uma perda antes do handler (sem delta), um retry de B, o retry repetido de A que recupera a resposta, e um retry de C. A responder existente conserva sua pending entre T0 e T3; as recusas iniciais de B/C não criam pending. O limite de pending deve ficar acima do pequeno número de handlers simultaneamente processados.
 
-A ordem em T0 identifica A dinamicamente; não assumir que é o spoke de menor índice. As chamadas de resend devem ser dirigidas a um spoke por vez, sem chamar o tick de todos os nós num horário atrasado: isso evita disparar juntos retries que estavam vencidos desde T1. A cada retry, registrar o peer, ordinal, classe, resultado do limiter e estado da sessão via observador somente de teste. O observador atual não é telemetria de produção.
+A ordem em T0 identifica A dinamicamente; não assumir que é o spoke de menor índice. As chamadas de resend devem ser dirigidas a um spoke por vez, sem chamar o tick de todos os nós num horário atrasado: isso evita disparar juntos retries que estavam vencidos desde T1. A cada retry, registrar o peer, ordinal, classe, resultado do limiter e estado da sessão via observador somente de teste. O observador atual não é telemetria de produção. O processamento de filas faz snapshot do tamanho no início de cada passe, então pacotes criados durante um handler só devem ser inspecionados/entregues no passe seguinte (P403).
 
 ## Critérios de conclusão e limites
 

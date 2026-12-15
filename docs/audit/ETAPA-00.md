@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Controle manual de ticks no harness multi-peer — 15/12/2026 (P403)
+
+`run_tree_test_with_configs` devolve `TestNode`s sem iniciar `run_rx_loop`; `check_rekey` não dispara por tick automático. A fixture pode conduzir ações e entregas manualmente, mas deve evitar `Node::start`/`run_rx_loop` e respeitar o snapshot das filas por passe. Revisão estática; P292-FIP-02, Gate A00 e P35 continuam pendentes. [Relatório](../analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md) · [Registro](../changes/a00-p403-fips-v053-multipeer-harness-manual-tick-control-2026-12-15.md).
+
 ## Consolidação do traço hub-spoke com idades dos dois lados — 15/12/2026 (P402)
 
 P402 aplica P401 às instruções P393/P399: backdate das seis cópias de ActivePeer, spokes como iniciadores e hub habilitado apenas para responder. Sem implementação da fixture ou execução; P292-FIP-02, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md) · [Registro](../changes/a00-p402-fips-v053-multipeer-fixture-precondition-consolidation-2026-12-15.md).
