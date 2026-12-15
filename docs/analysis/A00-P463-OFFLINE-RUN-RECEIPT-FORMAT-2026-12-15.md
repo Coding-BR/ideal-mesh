@@ -34,6 +34,8 @@ O arquivo de diferenças usa `schema=1`, `kind=p35-checkout-diff` e `changes`, u
 
 ## Limites da revisão
 
+O [coletor P485](../../tools/mesh-lab-observe/README.md#revisão-de-recibo-de-rodada) gera o comparativo a partir de snapshots locais. Preserve os snapshots fora do checkout e confira sua origem e seus horários de coleta de forma independente.
+
 O verificador confere os hashes dos arquivos apresentados e a correspondência dos registros. O relatório de diferenças e as identidades das ferramentas são declarações do operador. O revisor precisa confirmar a origem do plano, o aceite de P35, a autorização, os binários realmente usados, a execução, a política de rede e a comparação do checkout. O verificador não autentica assinaturas, não observa processos e não aprova candidatos. Ele não substitui a verificação da mídia nem a revisão de segurança e licença.
 
 [Plano de laboratório P461](A00-P461-DEDICATED-LAB-PLAN-2026-12-15.md) · [Pré-verificação P455](A00-P455-P35-PREFLIGHT-RESULTS-2026-12-15.md).

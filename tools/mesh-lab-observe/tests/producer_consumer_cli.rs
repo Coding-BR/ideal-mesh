@@ -293,12 +293,29 @@ fn real_reports_flow_into_receipt_review_without_executing_the_plan() {
     let plan = json!({"schema": 2, "kind": "p35-run-plan", "profile": profile,
         "preflight_sha256": preflight_pin, "lab_review_sha256": lab_pin, "authorization_sha256": auth_pin,
         "environment": environment, "tools": tools, "steps": steps, "case_steps": cases,
-        "artifacts": ["output.bin"], "allowed_checkout_changes": []});
+        "artifacts": ["output.bin"], "allowed_checkout_changes": ["Cargo.lock"]});
     let plan_pin = f.json("run/plan.json", &plan);
-    let diff = f.json(
-        "run/checkout-diff.json",
-        &json!({"schema": 1, "kind": "p35-checkout-diff", "changes": []}),
+    f.write("checkout/Cargo.lock", b"original lock");
+    let checkout = f.0.join("checkout");
+    let before = cli(&["checkout", "snapshot", path_str(&checkout)]);
+    assert!(before.status.success());
+    f.write("before.json", &before.stdout);
+    f.write("checkout/Cargo.lock", b"changed lock");
+    let after = cli(&["checkout", "snapshot", path_str(&checkout)]);
+    assert!(after.status.success());
+    f.write("after.json", &after.stdout);
+    let difference = cli(&[
+        "checkout",
+        "diff",
+        path_str(&f.0.join("before.json")),
+        path_str(&f.0.join("after.json")),
+    ]);
+    let difference_doc = report(difference, 0);
+    assert_eq!(
+        difference_doc["changes"],
+        json!([{"path": "Cargo.lock", "status": "modified"}])
     );
+    let diff = f.json("run/checkout-diff.json", &difference_doc);
     let build_log = f.record("build.log", b"synthetic build log");
     let test_log = f.record("test.log", b"synthetic test log");
     let artifact = f.record("output.bin", b"synthetic artifact");

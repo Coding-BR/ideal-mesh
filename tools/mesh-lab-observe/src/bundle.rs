@@ -80,7 +80,7 @@ pub(super) fn profile(candidate: &str, commit: &str, target: &str, toolchain: &s
     Ok(json!({"candidate": candidate, "commit": commit, "target": target, "toolchain": toolchain}))
 }
 
-fn digest(mut input: impl Read) -> R<(String, u64)> {
+pub(super) fn digest(mut input: impl Read) -> R<(String, u64)> {
     let mut sha = Sha256::new();
     let mut size = 0u64;
     let mut buffer = [0u8; 64 * 1024];
@@ -196,7 +196,7 @@ fn parse_inventory(bytes: &[u8]) -> R<(Value, Records)> {
     Ok((checked, files))
 }
 
-fn read_manifest(path: &Path) -> R<Vec<u8>> {
+pub(super) fn read_manifest(path: &Path) -> R<Vec<u8>> {
     let meta = fs::symlink_metadata(path)?;
     if !plain(&meta) || !meta.is_file() || meta.len() > MAX_MANIFEST_BYTES {
         return Err("manifesto inválido ou grande demais".into());

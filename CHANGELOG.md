@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Comparação do checkout — 15/12/2026 (sem release)
+
+- A00 P485 gera o comparativo P463 a partir de snapshots locais antes e depois da rodada. [Registro](docs/changes/a00-p485-checkout-comparison-2026-12-15.md).
+
 ## Evidências do atlas desktop — 15/12/2026 (sem release)
 
 - G0 P484 vincula o binário desktop a testes, SBOM e recibo na CI e corrige a consulta de dependências opcionais. [Registro](docs/changes/g0-p484-desktop-evidence-2026-12-15.md).

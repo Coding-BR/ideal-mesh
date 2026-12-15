@@ -3,18 +3,22 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  desktop-atlas-windows:
+  windows-tools:
     runs-on: windows-latest
     env:
       RUSTUP_TOOLCHAIN: "1.100.1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install 1.100.1 --profile minimal --component clippy
-      - name: Check desktop atlas on Windows
+      - name: Check desktop atlas and lab tools on Windows
         run: |
           cargo clippy --locked -p mesh-architecture --features desktop --all-targets -- -D warnings
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --locked -p mesh-architecture --features desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo clippy --locked -p mesh-lab-observe --all-targets -- -D warnings
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p mesh-lab-observe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   desktop-atlas:
     runs-on: ubuntu-latest
@@ -140,6 +144,19 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/g0-evidence"
           cargo test --locked --workspace --target x86_64-unknown-linux-gnu 2>&1 | tee "$RUNNER_TEMP/g0-evidence/tests.txt"
+      - name: Verify checkout comparison on a source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/p485-checkout"
+          binary="target/x86_64-unknown-linux-gnu/debug/mesh-lab-observe"
+          mkdir -p "$root"
+          git -c tar.umask=0000 archive HEAD | tar -xf - -C "$root"
+          "$binary" checkout snapshot "$root" > "$RUNNER_TEMP/p485-before.json"
+          printf '\n' >> "$root/Cargo.lock"
+          "$binary" checkout snapshot "$root" > "$RUNNER_TEMP/p485-after.json"
+          "$binary" checkout diff "$RUNNER_TEMP/p485-before.json" "$RUNNER_TEMP/p485-after.json" > "$RUNNER_TEMP/p485-diff.json"
+          jq -e '.changes == [{path:"Cargo.lock",status:"modified"}]' "$RUNNER_TEMP/p485-diff.json" | tee -a "$RUNNER_TEMP/g0-evidence/tests.txt"
       - name: Test synthetic P35 topology on hosted runner
         shell: bash
         env:

@@ -22,6 +22,18 @@ O código 0 indica consistência dos arquivos, 2 indica lacunas ou divergências
 
 ### Revisão de recibo de rodada
 
+Para coletar o comparativo do checkout, grave os dois snapshots e o resultado fora da árvore examinada. Faça a primeira coleta antes da rodada autorizada e a segunda após seu encerramento.
+
+~~~text
+mesh-lab-observe checkout snapshot CHECKOUT > ANTES.json
+mesh-lab-observe checkout snapshot CHECKOUT > DEPOIS.json
+mesh-lab-observe checkout diff ANTES.json DEPOIS.json > checkout-diff.json
+~~~
+
+O comparativo inclui arquivos ignorados pelo Git, conteúdo e permissões. Metadados .git são excluídos. Em Unix, o modo inclui os bits de permissão. Nos demais sistemas, registra o atributo somente leitura. Use o mesmo sistema operacional nas duas coletas. Direcione a saída do build para fora do checkout quando ela não fizer parte das mudanças previstas.
+
+Links, arquivos especiais e caminhos ambíguos são recusados. Alterações em caminhos que o P463 não consegue representar também são recusadas. A árvore deve permanecer estável durante cada coleta. Preserve os snapshots e seus hashes em evidência privada para revisão independente. A ferramenta não autentica a máquina, o operador ou o intervalo da rodada.
+
 ```text
 mesh-lab-observe run-review DIRETORIO PLAN_SHA256
 ```
