@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rechecagem do host P35 — 15/12/2026 (P424)
+
+Só há a distribuição WSL `docker-desktop`; o contexto `desktop-linux` já contém contêineres ativos de outros projetos. Os perfis do Windows Firewall reportam padrão de saída `Allow` e logging desligado. Essa leitura não demonstra bloqueio efetivo de egress nem isolamento do daemon compartilhado. P35 continua não aceito; nenhum ambiente ou candidato foi iniciado. [Relatório](../analysis/A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p424-p35-docker-desktop-current-state-recheck-2026-12-15.md).
+
 ## Notas provisórias FIPS v0.5.4 versus P292 — 15/12/2026 (P423)
 
 As notas v0.5.4 na branch `master` seguem marcadas como provisórias; a página oficial ainda mostra v0.5.3 como Latest e não foi encontrada tag v0.5.4. O relato de replay de `msg1` descreve peering, não demonstra a ReplayWindow Noise ARM32 de FIP-01. A nota sobre custo de `msg2` forjado não mede o limiter FMP multi-peer de FIP-02; counters/cutover FIP-03 também não são cobertos no texto consultado. Pin P292, notas, seleção e arquitetura não mudam. Revisão documental; sem diff de implementação, teste, build ou execução. [Relatório](../analysis/A00-P423-FIPS-V054-PROVISIONAL-NOTES-P292-CROSSWALK-2026-12-15.md) · [Registro](../changes/a00-p423-fips-v054-provisional-notes-p292-crosswalk-2026-12-15.md).

@@ -7,6 +7,7 @@
 
 ## Arquivos principais
 
+- [P424 — estado atual do host P35](docs/analysis/A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md): Docker Desktop está compartilhado com outros contêineres; Firewall mantém saída padrão Allow e sem logs, então não comprova isolamento.
 - [P423 — notas provisórias FIPS v0.5.4 e critérios P292](docs/analysis/A00-P423-FIPS-V054-PROVISIONAL-NOTES-P292-CROSSWALK-2026-12-15.md): replay de handshake de peering e custo de `msg2` não substituem os critérios de ReplayWindow ARM32, limiter FMP multi-peer ou counters/cutover do pin.
 - [P422 — unsubscribe no Freenet main](docs/analysis/A00-P422-FREENET-UNSUBSCRIBE-BRANCH-STATIC-REVIEW-2026-12-15.md): detalha o fluxo de client/contract, sua cobertura-fonte e os limites de interesse ainda explícitos; não altera o pin P292.
 - [P421 — heads móveis dos candidatos](docs/analysis/A00-P421-UPSTREAM-BRANCH-HEAD-RECHECK-2026-12-15.md): atualiza branches após P360; FIPS mudou em documentação/release-prep, Freenet em unsubscribe de contrato e rust-libp2p não avançou.

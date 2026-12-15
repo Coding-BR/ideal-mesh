@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Estado atual do host — P424, 15/12/2026
+
+O recheck read-only encontra somente WSL `docker-desktop` e o contexto Docker `desktop-linux`, já com contêineres ativos de outros projetos. Os perfis Windows Firewall têm padrão de saída `Allow` e logging desligado. Não há prova de egress bloqueado nem daemon dedicado e descartável; P35 segue não aceito. Nenhuma alteração, build ou execução ocorreu. [P424](A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md).
+
 ## Crosswalk source/archive dos build scripts Freenet — P347, 14/12/2026
 
 P347 fecha 55/55 entrypoints de dependências do Freenet `.177`: 51 em P233 (49 byte a byte, dois normalizados) e quatro fora do índice (object/redb exatos; serde/serde_core normalizados). O `build.rs` raiz consulta Git e admite overrides para hash, estado dirty e versão mínima compatível; `SOURCE_DATE_EPOCH` controla o timestamp e, ausente, usa o relógio atual. Registre/fixe esses valores, wrappers e `ISLE_SOURCE_DIR`; mantenha `FREENET_REGEN_FLATBUFFERS` ausente no padrão e controle `JEMALLOC_*`. P234 resolve as diferenças submodule de lzma, jemalloc e zstd; P235/P242 deixam a origem dos 106 arquivos `pregenerated/` de `ring` sem prova. Ver [P347](A00-P347-FREENET-BUILD-SCRIPT-SOURCE-CROSSWALK-2026-12-14.md) e [P348](A00-P348-FREENET-NATIVE-ARCHIVE-FOLLOWUP-2026-12-14.md).

@@ -2,6 +2,10 @@
 
 Data: 15/12/2026. **Revisão documental; Gate A00 segue pendente e nenhum candidato foi selecionado.**
 
+## Addendum P424 — host Docker Desktop ainda não aceito
+
+Rechecagem read-only em 15/12: WSL só lista `docker-desktop`; contexto `desktop-linux` tem contêineres ativos de outros projetos; Firewall mantém `DefaultOutboundAction=Allow` nos perfis e logging desativado. Isso não comprova bloqueio de egress nem um daemon descartável dedicado. P35 segue sem aceite; ver [P424](A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md). Nenhum candidato ou teste foi executado.
+
 ## Objetivo, escopo e aceite
 
 **Objetivo:** reunir em um quadro curto os papéis, pins de auditoria, evidências mais recentes e bloqueios dos três candidatos prioritários, distinguindo evidência estática, CI upstream e resultados que ainda dependem da bancada P35.
