@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Navegação do repositório — 15/12/2026 (sem release)
+
+- G0 P489 reorganiza o README e preserva o índice histórico. [Registro](docs/changes/g0-p489-readme-navigation-2026-12-15.md).
+
 ## Intercalamento RX e worker — 15/12/2026 (sem release)
 
 - A00 P488 ajusta o ensaio de vida útil FMP à ordem de processamento do RX. [Registro](docs/changes/a00-p488-rx-worker-interleaving-2026-12-15.md).
