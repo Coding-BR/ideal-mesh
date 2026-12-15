@@ -89,3 +89,15 @@ Cada `.deb` deve ter o nome SHA-256 seguido de `.deb`. O comando compara tamanho
 Confirme separadamente a autenticidade da referência e as assinaturas dos índices Ubuntu. A conferência pressupõe uma árvore estável durante a leitura e não comprova resolução ou instalação offline.
 
 Consulte o [plano P427](../../docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) antes de preparar a bancada.
+
+## Cache Cargo
+
+Para conferir os arquivos `.crate` da mídia P448/P449 contra um `Cargo.lock` obtido do commit fixado por uma referência independente, execute
+
+```text
+mesh-lab-observe bundle cargo-verify MEDIA TRUSTED_CARGO_LOCK
+```
+
+O comando compara o `Cargo.lock` embarcado byte a byte com a referência e calcula o SHA-256 dos arquivos em `cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f`. Confere todos os pacotes crates.io do lock, inclusive os condicionais e de desenvolvimento. Pacotes locais são contados separadamente. Fontes Git e registries alternativos são rejeitados.
+
+O código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura. O relatório mantém `lab_acceptance` como `not_assessed`. A referência precisa ter sua origem verificada. A conferência pressupõe uma árvore estável e não valida os índices Cargo nem demonstra um build offline.

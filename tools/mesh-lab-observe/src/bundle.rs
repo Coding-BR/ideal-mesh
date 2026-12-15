@@ -8,6 +8,7 @@ use std::{
     path::Path,
 };
 
+mod cargo;
 mod native;
 
 const MAX_ENTRIES: usize = 100_000;
@@ -24,6 +25,14 @@ fn plain(meta: &Metadata) -> bool {
         }
     }
     !meta.file_type().is_symlink()
+}
+
+fn directory(path: &Path) -> R<()> {
+    let meta = fs::symlink_metadata(path)?;
+    if !plain(&meta) || !meta.is_dir() {
+        return Err("diretório inválido ou com link".into());
+    }
+    Ok(())
 }
 
 fn component(name: &str) -> bool {
@@ -286,7 +295,10 @@ pub(super) fn run(args: &[String]) -> R<(Value, bool)> {
         [mode, root, manifest] if mode == "native-verify" => {
             native::verify(Path::new(root), Path::new(manifest))
         }
-        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify-pinned ROOT MANIFEST SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST".into()),
+        [mode, root, lock] if mode == "cargo-verify" => {
+            cargo::verify(Path::new(root), Path::new(lock))
+        }
+        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify-pinned ROOT MANIFEST SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST | bundle cargo-verify ROOT LOCK".into()),
     }
 }
 

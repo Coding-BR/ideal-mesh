@@ -1,4 +1,4 @@
-use super::{MAX_ENTRIES, digest, hex, plain, read_manifest, token};
+use super::{MAX_ENTRIES, digest, directory, hex, plain, read_manifest, token};
 use crate::R;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -7,14 +7,6 @@ use std::{
     fs::{self, File},
     path::Path,
 };
-
-fn directory(path: &Path) -> R<()> {
-    let meta = fs::symlink_metadata(path)?;
-    if !plain(&meta) || !meta.is_dir() {
-        return Err("diretório inválido ou com link".into());
-    }
-    Ok(())
-}
 
 fn package_name(value: &str) -> bool {
     value.len() <= 200

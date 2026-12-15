@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Cache Cargo P35 — 15/12/2026 (sem release)
+
+- P452 confere os archives crates.io das três mídias privadas contra os locks fixados. [Evidência](docs/analysis/A00-P452-CARGO-CACHE-VERIFIER-2026-12-15.md) · [Registro](docs/changes/a00-p452-cargo-cache-verification-2026-12-15.md).
+
 ## Inventário com hash fixado P35 — 15/12/2026 (sem release)
 
 - P451 verifica o hash do inventário antes de ler a mídia. [Evidência](docs/analysis/A00-P451-PINNED-MEDIA-INVENTORY-2026-12-15.md) · [Registro](docs/changes/a00-p451-pinned-media-inventory-2026-12-15.md).
