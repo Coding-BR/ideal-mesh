@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Proposta de bancada Hyper-V privada — 15/12/2026 (P427)
+
+P427 define duas VMs descartáveis, switch privado, entradas verificadas e evidências exigidas para isolamento e comunicação. A memória livre observada não comporta o orçamento inicial; a preparação exige decisão do titular e eventual reinício. Nenhum host foi alterado e P35 não foi aceito. [Plano](../analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) · [Registro](../changes/a00-p427-p35-private-hyperv-lab-proposal-2026-12-15.md).
+
 ## Alternativas locais de VM para P35 — 15/12/2026 (P426)
 
 O inventário read-only não encontrou Hyper-V PowerShell, VirtualBox, VMware, QEMU, Multipass ou Windows Sandbox; somente Docker Desktop apareceu entre os produtos pesquisados. O daemon Docker já é compartilhado e sua saída não está provada como bloqueada. P35 segue não aceito; nenhuma VM/sandbox foi iniciada nem configuração alterada. [Relatório](../analysis/A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md) · [Registro](../changes/a00-p426-p35-alternate-local-lab-inventory-2026-12-15.md).

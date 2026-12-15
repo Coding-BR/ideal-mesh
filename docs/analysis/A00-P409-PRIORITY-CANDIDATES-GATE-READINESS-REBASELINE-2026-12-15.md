@@ -2,6 +2,10 @@
 
 Data: 15/12/2026. **Revisão documental; Gate A00 segue pendente e nenhum candidato foi selecionado.**
 
+## Addendum P427 — opção de laboratório dedicado
+
+P427 propõe duas VMs Linux e switch Hyper-V privado, com mídia offline, critérios de isolamento, orçamento e rollback. A memória livre observada está abaixo do orçamento e a disponibilidade do gerenciamento Hyper-V requer confirmação. O plano não autoriza mudanças no host nem aceita P35; decisões G1, critérios e evidências de isolamento continuam pendentes. [P427](A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md).
+
 ## Addendum P426 — sem alternativa local identificada para P35
 
 Uma busca read-only por Hyper-V PowerShell, VirtualBox, VMware, QEMU, Multipass e Windows Sandbox não encontrou provedor alternativo; somente Docker Desktop apareceu entre os produtos pesquisados. Isso não exclui VM portátil ou externa, mas nenhuma bancada dedicada ficou disponível nesta consulta. P35 permanece não aceito. P343/P340 referem-se a Hyper-V/WSL sem configuração que prove egress; P424 registra `DefaultOutboundAction=Allow` no Windows Firewall. São camadas distintas, e nenhuma evidência aqui demonstra isolamento efetivo. [P426](A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md).

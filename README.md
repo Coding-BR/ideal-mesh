@@ -7,6 +7,7 @@
 
 ## Arquivos principais
 
+- [P427 — proposta de bancada privada Hyper-V](docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md): duas VMs descartáveis, orçamento, mídia offline e critérios de isolamento para revisão; nada foi configurado.
 - [P426 — busca por VM local para P35](docs/analysis/A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md): não encontrou alternativa instalada ao Docker Desktop; P35 continua sem uma bancada isolada comprovada.
 - [P425 — CI G0 no commit P424](docs/analysis/G0-P425-GITHUB-ACTIONS-P424-CI-RECHECK-2026-12-15.md): workflow público passou para formatação, testes e ferramenta de arquitetura; não valida runtime, candidatos ou bancada P35.
 - [P424 — estado atual do host P35](docs/analysis/A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md): Docker Desktop está compartilhado com outros contêineres; Firewall mantém saída padrão Allow e sem logs, então não comprova isolamento.
