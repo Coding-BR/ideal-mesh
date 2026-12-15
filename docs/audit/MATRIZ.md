@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P393
+# Matriz de avaliação — notas N/D; revisão documental até P394
+
+P394 confirma a precondição de endereço para P393 no harness loopback: a origem do rekey do spoke coincide com `current_addr` no hub. Não executa o caso nem prova UDP real; P292-FIP-02 segue pendente, sem nota ou seleção. [Análise](../analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md).
 
 P393 define um traço de teste futuro para disputar o bucket EstablishedLink entre três peers e demonstrar RateLimit/refill/retry/cutover com perdas controladas. Desenho estático; P292-FIP-02 segue pendente, sem execução, nota ou seleção. [Análise](../analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md).
 

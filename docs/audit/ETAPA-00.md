@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Origem do peer ativo na fixture loopback FMP — 14/12/2026 (P394)
+
+P394 rastreia `remote_addr` do envio loopback, captura no handshake, promoção e rekey subsequente: o hub compara o mesmo endereço que registrou no `current_addr` do spoke, sustentando classificação `EstablishedLink` em P393. Evidência estática do harness; sem execução e sem extrapolação para UDP real. P292-FIP-02, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md) · [Registro](../changes/a00-p394-fips-v053-established-link-source-address-trace-2026-12-14.md).
+
 ## Traço de rekey multi-peer no limiter FMP — 14/12/2026 (P393)
 
 P393 propõe um hub com três spokes reais: burst simultâneo no bucket compartilhado, métricas test-only para admissão/RateLimit/PendingLimit, msg1/msg2 perdidas separadamente, refill e retry em relógios distintos, depois cutover e tráfego autenticado. Plano estático; a seam e a execução continuam pendentes. Gate A00/P35 obrigatórios. [Relatório](../analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md) · [Registro](../changes/a00-p393-fips-v053-multipeer-fmp-limiter-fixture-trace-2026-12-14.md).
