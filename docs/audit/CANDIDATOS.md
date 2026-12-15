@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P400): pending responder que retém o msg2 tem hold default de 120 s; o clock fake do bucket e o now_ms não avançam o Instant real dessa retenção. O traço T0–T3 deve evitar espera real e confirmar a pending antes do retry. Revisão estática; sem execução ou mudança de seleção. [P400](../analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md).
+
 Atualização de 15/12/2026 (P399): agenda T0–T4 espaça retries com bucket burst 1/refill 1 token/s, mantém separados o descarte antes do handler e a recuperação de msg2, e prevê deltas 4 admitidos/2 RateLimit/0 PendingLimit. É refinamento estático; seam, fixture e execução continuam pendentes, sem mudança de seleção. [P399](../analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md).
 
 Atualização de 15/12/2026 (P398): teste integrado do FIPS prova recuperação de msg2 perdido em um par, incluindo igualdade byte a byte e cutover; burst/refill compartilhado multi-peer continuam sem cobertura. Sem execução ou mudança de seleção. [P398](../analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md).

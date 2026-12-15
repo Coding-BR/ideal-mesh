@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md: confirma hold padrão de 120 s da pending responder de A e distingue o terceiro relógio real do traço T0–T4.
 - docs/analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md: fixa ordem de retries espaçados em T0–T4 para dois RateLimit, perda pré-handler e recuperação de msg2; continua desenho estático.
 - docs/analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md: localiza o teste de par que comprova reenvio byte a byte do msg2 perdido; delimita o que falta para a validação multi-peer do limiter.
 - docs/analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md: confirma perda seletiva por fila e registra que cleanup_nodes não remove entradas do registry loopback global.

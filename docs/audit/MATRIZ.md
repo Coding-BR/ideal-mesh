@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P399
+# Matriz de avaliação — notas N/D; revisão documental até P400
+
+P400 confirma hold responder default de 120 s e distingue o relógio real de pending_since dos relógios de refill e retry em P399. Fixture ainda está sem execução; não muda nota ou seleção. [Análise](../analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md).
 
 P399 detalha uma agenda de retries espaçados e seus deltas esperados para a fixture multi-peer do P292-FIP-02. É desenho estático; não muda nota ou seleção. [Análise](../analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md).
 

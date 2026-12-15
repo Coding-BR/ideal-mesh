@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Hold da pending responder e relógios do FMP — 15/12/2026 (P400)
+
+P400 confirma que a resposta msg2 guardada para A tem hold de 120 s nos defaults. pending_since usa Instant::now() real, diferente do clock fake do bucket e do now_ms dos retries; T3 avança somente os relógios de teste, sem sleep real. A fixture deve verificar a pending antes do retry. Análise estática; nenhum teste/build/tráfego. P292-FIP-02, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md) · [Registro](../changes/a00-p400-fips-v053-responder-pending-hold-clock-trace-2026-12-15.md).
+
 ## Sequência espaçada de retry do limiter FMP — 15/12/2026 (P399)
 
 P399 organiza o traço P393: burst 1 admite A e recusa B/C; o primeiro retry de A é perdido antes do handler em T1, B progride em T2, A recupera o msg2 retido em T3 e C progride em T4. Com refill 1 token/s e backoff padrão, deltas esperados são 4 admitidos, 2 `RateLimit`, 0 `PendingLimit`. Uma chamada de resend atrasada emite só um pacote por candidato. Relógios, observador e fixture seguem por implementar; análise estática, sem teste/build/tráfego. P292-FIP-02, Gate A00 e P35 permanecem pendentes. [Relatório](../analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md) · [Registro](../changes/a00-p399-fips-v053-fmp-retry-spacing-trace-2026-12-15.md).
