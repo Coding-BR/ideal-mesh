@@ -9,6 +9,8 @@ use std::{
     process::{Command, Stdio},
 };
 
+const SOURCE_FORMAT: &str = "git archive --format=tar (tar.umask=0000)";
+
 fn digest_reader(mut reader: impl Read) -> R<(String, u64)> {
     let mut digest = Sha256::new();
     let mut size = 0u64;
@@ -75,6 +77,34 @@ fn source_archive_hash(root: &Path, commit: &str) -> R<String> {
     Ok(result?.0)
 }
 
+fn committed_snapshot(root: &Path, commit: &str, version: &str) -> R<(Value, String)> {
+    super::version(version)?;
+    let snapshot_ref = format!("{commit}:architecture/snapshots/v{version}.json");
+    let blob = Command::new("git")
+        .current_dir(root)
+        .args(["show", &snapshot_ref])
+        .output()?;
+    require(blob.status.success(), "snapshot ausente no commit")?;
+    let snapshot: Value = serde_json::from_slice(&blob.stdout)?;
+    super::validate(&snapshot)?;
+    require(
+        s(&snapshot, "version")? == version,
+        "versão do snapshot divergente",
+    )?;
+    Ok((snapshot, format!("{:x}", Sha256::digest(&blob.stdout))))
+}
+
+fn artifact_records(paths: &BTreeMap<String, PathBuf>) -> R<Vec<Value>> {
+    paths.values().map(|path| file_record(path)).collect()
+}
+
+fn valid_commit(commit: &str) -> bool {
+    matches!(commit.len(), 40 | 64)
+        && commit
+            .bytes()
+            .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
+}
+
 pub(super) fn run(
     root: &Path,
     snapshot: &Value,
@@ -92,22 +122,13 @@ pub(super) fn run(
         "árvore Git deve estar limpa",
     )?;
     let commit = git(root, &["rev-parse", "HEAD"])?;
+    require(valid_commit(&commit), "commit inválido")?;
     let version = s(snapshot, "version")?;
-    let snapshot_ref = format!("{commit}:architecture/snapshots/v{version}.json");
-    let blob = Command::new("git")
-        .current_dir(root)
-        .args(["show", &snapshot_ref])
-        .output()?;
-    require(blob.status.success(), "snapshot ausente no commit")?;
-    let committed: Value = serde_json::from_slice(&blob.stdout)?;
+    let (committed, snapshot_hash) = committed_snapshot(root, &commit, version)?;
     require(&committed == snapshot, "snapshot local diverge do commit")?;
-    let snapshot_hash = format!("{:x}", Sha256::digest(&blob.stdout));
     let source_hash = source_archive_hash(root, &commit)?;
     let test_report = file_record(report)?;
-    let artifacts = paths
-        .values()
-        .map(|path| file_record(path))
-        .collect::<R<Vec<_>>>()?;
+    let artifacts = artifact_records(&paths)?;
     let rustc = Command::new("rustc")
         .current_dir(root)
         .arg("-vV")
@@ -126,7 +147,7 @@ pub(super) fn run(
         "schema": 1,
         "kind": "build-receipt",
         "commit": commit,
-        "source_archive_format": "git archive --format=tar (tar.umask=0000)",
+        "source_archive_format": SOURCE_FORMAT,
         "source_archive_sha256": source_hash,
         "snapshot": version,
         "snapshot_sha256": snapshot_hash,
@@ -137,6 +158,56 @@ pub(super) fn run(
         "artifacts": artifacts,
         "status": "recibo local não assinado; hashes identificam entradas fornecidas"
     }))
+}
+
+pub(super) fn verify(root: &Path, receipt: &Path, report: &Path, args: &[String]) -> R<()> {
+    let paths = artifact_paths(args)?;
+    let value: Value = serde_json::from_reader(File::open(receipt)?)?;
+    require(
+        value["schema"].as_u64() == Some(1) && s(&value, "kind")? == "build-receipt",
+        "tipo de recibo inválido",
+    )?;
+    require(
+        s(&value, "source_archive_format")? == SOURCE_FORMAT,
+        "formato de fonte desconhecido",
+    )?;
+    let commit = s(&value, "commit")?;
+    require(valid_commit(commit), "commit inválido")?;
+    let commit_ref = format!("{commit}^{{commit}}");
+    require(
+        git(root, &["rev-parse", "--verify", &commit_ref])? == commit,
+        "commit não encontrado",
+    )?;
+    let target = s(&value, "target")?;
+    require(
+        !target.trim().is_empty() && !target.chars().any(char::is_control),
+        "alvo inválido",
+    )?;
+    for key in ["receipt_tool", "receipt_environment_rustc"] {
+        require(
+            !s(&value, key)?.trim().is_empty(),
+            "metadado de ferramenta ausente",
+        )?;
+    }
+    require(
+        value["test_report"] == file_record(report)?,
+        "relatório de testes diverge do recibo",
+    )?;
+    require(
+        value["artifacts"] == Value::Array(artifact_records(&paths)?),
+        "artefatos divergem do recibo",
+    )?;
+    let version = s(&value, "snapshot")?;
+    let (_, snapshot_hash) = committed_snapshot(root, commit, version)?;
+    require(
+        s(&value, "snapshot_sha256")? == snapshot_hash,
+        "hash do snapshot diverge",
+    )?;
+    require(
+        s(&value, "source_archive_sha256")? == source_archive_hash(root, commit)?,
+        "hash da fonte diverge",
+    )?;
+    Ok(())
 }
 
 #[cfg(test)]
@@ -151,6 +222,15 @@ mod tests {
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         );
         assert_eq!(size, 3);
+    }
+
+    #[test]
+    fn accepts_only_full_lowercase_commits() {
+        assert!(valid_commit(&"a".repeat(40)));
+        assert!(valid_commit(&"0".repeat(64)));
+        assert!(!valid_commit("HEAD"));
+        assert!(!valid_commit(&"A".repeat(40)));
+        assert!(!valid_commit(&format!("{}:file", "a".repeat(40))));
     }
 
     #[test]

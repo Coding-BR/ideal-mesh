@@ -2,6 +2,7 @@
 
 ## Validação G0 — 15/12/2026 (sem release)
 
+- P430 acrescenta verificação de recibos distribuídos contra o commit e os arquivos fornecidos. [Registro](docs/changes/g0-p430-receipt-verification-2026-12-15.md).
 - P429 gera e verifica em CI um recibo do build de governança com hashes da fonte, snapshot, testes e executável. [Registro](docs/changes/g0-p429-build-receipt-2026-12-15.md).
 - P428 exige que o nome de cada arquivo de snapshot corresponda à versão interna, protegendo a associação de hashes nos recibos. Sem mudança de arquitetura. [Registro e resultados](docs/changes/g0-p428-snapshot-file-identity-2026-12-15.md).
 

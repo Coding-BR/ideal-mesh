@@ -37,6 +37,15 @@ jobs:
             .test_report.sha256 == $tests and (.artifacts | length) == 1 and
             .artifacts[0].name == "mesh-architecture" and .artifacts[0].sha256 == $binary
           ' "$evidence/receipt.json"
+          "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$evidence/mesh-architecture"
+          mkdir -p "$RUNNER_TEMP/tampered"
+          cp "$evidence/tests.txt" "$RUNNER_TEMP/tampered/tests.txt"
+          printf '\ntampered\n' >> "$RUNNER_TEMP/tampered/tests.txt"
+          if "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$RUNNER_TEMP/tampered/tests.txt" --artifact "$evidence/mesh-architecture" 2> "$RUNNER_TEMP/tampered/error.txt"; then
+            echo 'Relatório adulterado foi aceito' >&2
+            exit 1
+          fi
+          grep -F 'relatório de testes diverge do recibo' "$RUNNER_TEMP/tampered/error.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: g0-${{ github.sha }}-linux-x86_64

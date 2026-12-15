@@ -220,6 +220,10 @@ fn run() -> R<()> {
                 t.replace("__DATA__", &data),
             )?;
         }
+        ["receipt", "verify", receipt, report, ..] => {
+            build_receipt::verify(&root, Path::new(receipt), Path::new(report), &args[4..])?;
+            println!("recibo consistente com os arquivos e o commit locais; assinatura não verificada");
+        }
         ["receipt", "build", v, target, report, ..] => println!(
             "{}",
             serde_json::to_string_pretty(&build_receipt::run(
@@ -239,7 +243,7 @@ fn run() -> R<()> {
                 Path::new(report)
             )?)?
         ),
-        _ => return Err("uso: check | diff V1 V2 | atlas | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-evidence OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P220.csv | atlas cargo-sourcepins OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P225_NODES.csv | atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules] [--report-id P233|P234|P235] | receipt V TARGET REPORT | receipt build V TARGET REPORT --artifact FILE [--artifact FILE ...] | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
+        _ => return Err("uso: check | diff V1 V2 | atlas | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-evidence OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P220.csv | atlas cargo-sourcepins OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P225_NODES.csv | atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules] [--report-id P233|P234|P235] | receipt V TARGET REPORT | receipt build V TARGET REPORT --artifact FILE [--artifact FILE ...] | receipt verify RECEIPT REPORT --artifact FILE [--artifact FILE ...] | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
     }
     Ok(())
 }
