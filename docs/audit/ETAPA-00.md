@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Counter RX alto autenticado e expiração do drain FIPS — 14/12/2026 (P390)
+
+`stored_msg2` já cobre expiração FMP após 12 s, próxima msg1, adoção e liberação do índice anterior. P390 propõe verificar H autenticado na sessão anterior antes da expiração, replay de L durante o drain e aceitação de counter baixo na sessão após o handshake subsequente. Rechecagem estática, sem execução; Gate A00/P35 pendentes. [Relatório](../analysis/A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p390-fips-v053-high-counter-drain-expiry-test-design-2026-12-14.md).
+
 ## Handshake após restart com janela antiga em drain — 14/12/2026 (P389)
 
 P389 estende `restart_revealed_by_our_rekey`: semear H antes de B reiniciar; após cutover, manter H em `previous_session`, aceitar frame baixo do B recriado e rejeitar replay L sem contaminar a sessão nova. Fixture proposta, sem execução; drain expiration, A00 e P35 pendentes. [Relatório](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p389-fips-v053-restart-replay-epoch-test-design-2026-12-14.md).

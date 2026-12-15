@@ -185,6 +185,10 @@ Para a parte de rekey/drain do P292-FIP-04, P388 mapeia `rekey_parity::linked_pa
 
 P389 adapta `restart_revealed_by_our_rekey`: antes de reiniciar B, A autentica H na sessão recebida de B; B reinicia com mesma identidade e startup epoch novo; depois do cutover, A conserva H em `previous_session`, aceita frame baixo do handshake novo e rejeita novamente o frame L antigo durante o drain. A rejeição após o restart e a aceitação do frame novo devem ser observadas separadamente. A expiração efetiva do drain continua um caso adicional; sem execução. [P389](A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
 
+### Addendum P390 — counter alto autenticado ao expirar o drain
+
+P390 localiza em `stored_msg2` o caminho já integrado de drain expirado: com 12 s, B recebe a próxima msg1, remove `previous_session` e o índice antigo, responde e adota a sessão seguinte. Estender um caso irmão para autenticar H na sessão de B antes do cutover, observar H em `previous_session`, rejeitar L durante o drain e confirmar que o novo handshake aceita counter baixo depois que o slot antigo expira. A cobertura existente não registra H; desenho sem execução. [P390](A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md).
+
 ## Fontes adicionais
 
 ### Addendum P379 — P292-FIP-04, isolamento de replay window por época
