@@ -48,3 +48,5 @@ As fontes dos três commits P292 foram preparadas e verificadas em armazenamento
 O [ensaio sintético P456](A00-P456-HOSTED-CONTAINER-ISOLATION-EXPERIMENT-2026-12-15.md) demonstrou comunicação entre contêineres e negação a controles sintéticos do host em um runner hospedado. A opção pode ser submetida à revisão de P35.
 
 O kernel é compartilhado. Antes de qualquer candidato, a revisão precisa tratar isolamento contra escape, confiança no provedor, política de rede efetiva, mídia, credenciais, custos e retenção dos recibos. O teste não verificou acesso à Internet real nem executou builds de candidatos. A opção local P427 continua disponível para avaliação de capacidade e autorização específica.
+
+O [ensaio P457](A00-P457-HOSTED-OFFLINE-BUILD-EXPERIMENT-2026-12-15.md) acrescenta evidência de compilação sintética offline em contêiner hospedado. A revisão independente de P35 permanece pendente.

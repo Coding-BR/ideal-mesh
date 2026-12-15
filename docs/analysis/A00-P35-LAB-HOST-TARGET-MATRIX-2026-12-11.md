@@ -163,6 +163,10 @@ O [experimento sintético P456](A00-P456-HOSTED-CONTAINER-ISOLATION-EXPERIMENT-2
 
 A opção exige revisão do kernel compartilhado, da confiança no runner, da proveniência das entradas e do tratamento de artefatos e logs. A preparação da mídia e o ensaio dos builds offline precisam de plano e autorização. A conectividade externa real permanece sem teste. P35 continua sem aceite e nenhum candidato foi executado.
 
+## Adendo P457 — compilação sintética offline
+
+O [ensaio P457](A00-P457-HOSTED-OFFLINE-BUILD-EXPERIMENT-2026-12-15.md) compilou e testou um fixture com dependência pré-carregada, raiz somente leitura e rede desativada. A mídia real e os candidatos continuam sem execução. O resultado apoia a revisão da alternativa hospedada.
+
 ## Limites e decisão
 
 

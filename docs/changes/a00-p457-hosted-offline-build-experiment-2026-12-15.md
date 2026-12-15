@@ -13,4 +13,8 @@ Data: 15/12/2026.
 
 O fixture usa `itoa` 1.0.19, já presente no lock do workspace, sob licença MIT ou Apache-2.0. A biblioteca é mantida no projeto upstream de David Tolnay e fornece formatação de inteiros. O teste verifica o archive e o índice contra o lock antes de copiá-los. O código de compilação do fixture é próprio e verifica o bloqueio de acesso ao host. A versão publicada de `itoa` não contém `build.rs`. A alternativa de usar apenas a biblioteca padrão não exercitaria a pré-carga de uma dependência de registro.
 
-A imagem oficial Rust 1.100.1 slim Bookworm é preparada antes do isolamento e fixada pelo digest do manifesto Linux amd64. O contêiner recebe apenas o fixture sintético, o executável de inicialização e o cache verificado. Não há montagem do sistema de arquivos do runner. Os resultados da CI e as limitações serão registrados após a execução.
+A imagem oficial Rust 1.100.1 slim Bookworm é preparada antes do isolamento e fixada pelo digest do manifesto Linux amd64. O contêiner recebe apenas o fixture sintético, o executável de inicialização e o cache verificado. Não há montagem do sistema de arquivos do runner.
+
+## Resultado
+
+O [run 49608372575](https://github.com/Coding-BR/ideal-mesh/actions/runs/49608372575) passou após corrigir a execução no tmpfs de trabalho. A primeira tentativa falhou com `Permission denied` no build script. [Evidência e limites](../analysis/A00-P457-HOSTED-OFFLINE-BUILD-EXPERIMENT-2026-12-15.md). P35 continua sem aceite.
