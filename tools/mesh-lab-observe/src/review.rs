@@ -23,7 +23,7 @@ fn label(value: &Value) -> R<&str> {
     Ok(value)
 }
 
-fn filename(value: &Value) -> R<&str> {
+pub(super) fn filename(value: &Value) -> R<&str> {
     let name = value.as_str().ok_or("nome de arquivo ausente")?;
     if name.is_empty()
         || name.len() > 128
@@ -38,7 +38,7 @@ fn filename(value: &Value) -> R<&str> {
     Ok(name)
 }
 
-fn read_regular(path: &Path) -> R<Vec<u8>> {
+pub(super) fn read_regular(path: &Path) -> R<Vec<u8>> {
     let metadata = fs::symlink_metadata(path)?;
     if !metadata.file_type().is_file() || metadata.len() == 0 || metadata.len() > MAX_FILE_BYTES {
         return Err("arquivo ausente, vazio ou grande demais".into());
@@ -53,7 +53,7 @@ fn read_regular(path: &Path) -> R<Vec<u8>> {
     Ok(bytes)
 }
 
-fn hash(bytes: &[u8]) -> String {
+pub(super) fn hash(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 

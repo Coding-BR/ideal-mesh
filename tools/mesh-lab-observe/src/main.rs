@@ -1,10 +1,10 @@
 #![forbid(unsafe_code)]
 
 mod bundle;
-#[cfg(any(target_os = "linux", test))]
 mod capacity;
 #[cfg(any(target_os = "linux", test))]
 mod guest;
+mod lab_review;
 mod probe;
 mod review;
 
@@ -43,11 +43,14 @@ fn run() -> R<bool> {
     let mut result = match args.first().map(String::as_str) {
         Some("observe") if args.len() == 1 => observe()?,
         Some("capacity") if args.len() == 3 => capacity(&args[1], &args[2])?,
+        Some("dedicated-review") if args.len() == 2 => {
+            lab_review::run(std::path::Path::new(&args[1]))?
+        }
         Some("probe") => probe::run(&args[1..])?,
         Some("review") if args.len() == 2 => review::run(std::path::Path::new(&args[1]))?,
         _ => {
             return Err(
-                "uso: mesh-lab-observe observe | capacity build|peer DIRECTORY | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS | review MANIFEST | bundle ...".into(),
+                "uso: mesh-lab-observe observe | capacity build|peer DIRECTORY | dedicated-review MANIFEST | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS | review MANIFEST | bundle ...".into(),
             );
         }
     };
@@ -58,6 +61,7 @@ fn run() -> R<bool> {
     Ok(match args[0].as_str() {
         "probe" => true,
         "review" => result["evidence_consistent"] == true,
+        "dedicated-review" => result["evidence_consistent"] == true,
         "capacity" => result["planning_targets_met"] == true,
         _ => result["guest_configuration_checks_passed"] == true,
     })

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "physical_evidence": "physical-evidence.txt",
+  "nodes": [
+    { "id": "build", "capacity": "build-capacity.json" },
+    { "id": "peer-a", "capacity": "peer-a-capacity.json" },
+    { "id": "peer-b", "capacity": "peer-b-capacity.json" }
+  ],
+  "pairs": [
+    { "left": "build", "right": "peer-a" },
+    { "left": "build", "right": "peer-b" },
+    { "left": "peer-a", "right": "peer-b" }
+  ]
+}

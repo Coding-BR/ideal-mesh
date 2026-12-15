@@ -68,7 +68,7 @@ fn disk(text: &str) -> R<u64> {
     Ok(available)
 }
 
-fn report(
+pub(super) fn report(
     profile: &str,
     architecture: &str,
     parallelism: usize,

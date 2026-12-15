@@ -4,6 +4,18 @@
 
 Em Linux com GNU `df`, execute `mesh-lab-observe capacity build|peer DIRETORIO` usando um perfil por vez. O relatório informa CPU lógica disponível ao processo, memória e espaço livre no diretório. O código 0 indica metas estimadas atingidas, 2 indica metas não atingidas e 1 indica erro. A coleta não identifica a máquina nem comprova isolamento. Consulte o [plano P461](../../docs/analysis/A00-P461-DEDICATED-LAB-PLAN-2026-12-15.md).
 
+### Revisão dos três nós
+
+Reúna os relatórios em diretório privado e use o [manifesto dedicado](p35-dedicated-manifest.example.json). `physical-evidence.txt` deve registrar, com rótulos sintéticos, a inspeção de máquinas, interfaces, switch e caminhos de gerenciamento. Colete uma observação de capacidade por nó.
+
+Para cada par, crie um subdiretório `build-peer-a`, `build-peer-b` ou `peer-a-peer-b`. Dentro dele, reúna um `manifest.json` no formato do [manifesto de rede](p35-manifest.example.json) e seus arquivos. Nesse manifesto de par, `build` representa o nó à esquerda e `peer` o nó à direita, inclusive no par entre peers. Registre a correspondência física e os destinos em evidência privada para o revisor.
+
+```text
+mesh-lab-observe dedicated-review manifest.json
+```
+
+O código 0 indica consistência dos arquivos, 2 indica lacunas ou divergências e 1 indica manifesto inválido ou falha de leitura. As metas de capacidade são relatadas separadamente. O relatório inclui hashes e intervalo de observação. O revisor precisa verificar identidade física, origem, destinos, horários e topologia. Arquivos iguais ou coerentes podem ter sido atribuídos incorretamente. O aceite P35 permanece `not_assessed`.
+
 Ferramenta Rust de leitura para Linux com `iproute2`. Consulta interfaces, endereços, rotas IPv4/IPv6 e regras de roteamento do namespace atual. Os identificadores e endereços são processados em memória. A saída contém contagens, horário e resultado das verificações de configuração.
 
 As consultas usam a saída JSON de [ip(8)](https://man7.org/linux/man-pages/man8/ip.8.html), [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html) e [ip-rule(8)](https://man7.org/linux/man-pages/man8/ip-rule.8.html).

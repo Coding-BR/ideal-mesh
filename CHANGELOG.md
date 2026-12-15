@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Revisão do laboratório dedicado — 15/12/2026 (sem release)
+
+- P462 integra as observações de capacidade e de rede dos três nós. [Registro](docs/changes/a00-p462-dedicated-lab-evidence-review-2026-12-15.md).
+
 ## Laboratório dedicado P35 — 15/12/2026 (sem release)
 
 - P461 propõe a topologia e adiciona coleta de capacidade em Rust. [Registro](docs/changes/a00-p461-dedicated-lab-capacity-2026-12-15.md).

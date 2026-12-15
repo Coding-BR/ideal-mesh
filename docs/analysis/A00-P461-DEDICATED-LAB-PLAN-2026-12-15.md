@@ -29,6 +29,8 @@ O comando lê `/proc/meminfo`, a paralelização disponível ao processo e o esp
 
 ## O que testar
 
+O [verificador P462](../../tools/mesh-lab-observe/README.md) reúne as observações de capacidade e os relatórios P433 para cada par. A correspondência física e a simultaneidade exigem revisão humana.
+
 1. **Bancada P35.** Inspecionar fisicamente conexões e interfaces, registrar rotas IPv4/IPv6 e regras em cada nó, confirmar comunicação entre peers e negação aos controles de host e externo. Confirmar os controles positivos fora da LAN no mesmo intervalo. Recolher `observe`, `probe` e `review` conforme o [observador](../../tools/mesh-lab-observe/README.md). A revisão do relatório é independente da inspeção física. Verificar cada par relevante e guardar a evidência privada.
 2. **Entradas e build.** Conferir os pins P292, mídia P448/P449, assinaturas, toolchains e pacotes. Revisar scripts e subprocessos. Após aceite P35 e autorização de execução, usar cópia descartável, cache isolado, `CARGO_NET_OFFLINE=true` e `--frozen`. Registrar hash do lock, comandos, versões, resultados e diferenças da cópia. Interromper em divergência, saída de rede ou entrada ausente.
 3. **FIPS.** P292-FIP-01 verifica replay em alvo de 32 bits, incluindo limites e controles autenticados. P292-FIP-02 verifica rekey multi-peer, perdas e refill. P292-FIP-03 verifica contadores, nonce e troca de época. ARM32 exige bancada própria ou emulação revisada com execução de 32 bits.
@@ -39,5 +41,9 @@ O comando lê `/proc/meminfo`, a paralelização disponível ao processo e o esp
 ## Autorização e encerramento
 
 Faltam local responsável, máquinas e switch identificados, orçamento e autorização de preparação. A aquisição, instalação e alteração de rede exigem autorização específica. Após cada ensaio, preservar recibos sanitizados, conferir alterações e descartar apenas cópias próprias autorizadas. Não executar instaladores ou código de candidatos antes da revisão e do aceite aplicável.
+
+### Alternativa de locação
+
+Servidores físicos alugados exigem confirmação contratual e técnica da topologia. A documentação do [vSwitch Hetzner](https://docs.hetzner.com/robot/dedicated-server/network/vswitch/) informa que ele usa o uplink e que os IPs públicos podem continuar acessíveis. A [configuração padrão de Bare Metal Solution](https://docs.cloud.google.com/bare-metal/docs/bms-deploy) inclui uma rede de cliente ligada ao Google Cloud. Nenhuma dessas descrições comprova o isolamento físico proposto. Antes de contratar, confirmar disponibilidade, custo, controle de todas as interfaces, isolamento de saída e procedimento de descarte. Nenhum fornecedor foi escolhido ou contratado.
 
 [Plano P292](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md) · [Matriz P35](A00-P35-LAB-HOST-TARGET-MATRIX-2026-12-11.md) · [Decisões G1](A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md) · [Método P408](A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md).
