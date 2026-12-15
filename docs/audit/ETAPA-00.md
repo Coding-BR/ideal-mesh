@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Vida útil do worker FMP — P487
+
+A [revisão](../analysis/A00-P487-FIPS-WORKER-SESSION-LIFETIME-2026-12-15.md) delimita uma hipótese de reutilização de índice e os controles necessários para testá-la.
+
 ## Precondições dos vetores FIPS — P486
 
 Os [vetores revisados](../analysis/A00-P486-FIPS-REPLAY-CHECKED-VECTORS-2026-12-15.md) respeitam a ordem check e accept do pin. A execução autenticada e a bancada permanecem pendentes.

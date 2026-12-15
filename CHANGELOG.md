@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Vida útil do worker FMP — 15/12/2026 (sem release)
+
+- A00 P487 registra a hipótese de reutilização de índice e adiciona um ensaio sintético de troca de sessão. [Registro](docs/changes/a00-p487-worker-session-lifetime-2026-12-15.md).
+
 ## Precondições dos vetores FIPS — 15/12/2026 (sem release)
 
 - A00 P486 adiciona vetores de replay com chamadas válidas à API. [Registro](docs/changes/a00-p486-replay-contract-vectors-2026-12-15.md).

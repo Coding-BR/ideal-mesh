@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P487 — resultado do worker após troca de sessão
+
+O [ensaio proposto](A00-P487-FIPS-WORKER-SESSION-LIFETIME-2026-12-15.md) cobre a vida útil de resultados FMP na fila durante desconexão, rekey e reutilização de índice. A hipótese é estática e a execução do candidato permanece pendente.
+
 ## Adendo P486 — sequência válida de replay
 
 Os vetores de estado recomendados para P292-FIP-01 são os da [versão 2](A00-P486-FIPS-REPLAY-CHECKED-VECTORS-2026-12-15.md). Eles verificam a precondição de check antes de accept. A versão 1 inclui chamadas diretas fora do fluxo normal do pin. A autenticação e a execução no candidato seguem pendentes.
