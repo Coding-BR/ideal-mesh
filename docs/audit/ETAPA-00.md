@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Sessões FSP no setup hub-spoke — 15/12/2026 (P413)
+
+A árvore `run_tree_test_with_configs` estabelece peers FMP, não FSP. Antes dos witnesses de dados, abrir uma sessão `initiate_session` por spoke, processar frames e confirmar established; verificar payload baseline exato nos dois sentidos. Só então backdate os dois ActivePeer por aresta, ativar o clock do limiter e capturar baseline das decisões. P413 verifica que o harness dispõe desse caminho, sem executar fixture. P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P413-FIPS-V053-FMP-FSP-SESSION-SETUP-ORDER-2026-12-15.md) · [Registro](../changes/a00-p413-fips-v053-fmp-fsp-session-setup-order-2026-12-15.md).
+
 ## Witnesses de dados e heartbeat pós-cutover — 15/12/2026 (P412)
 
 P412 localiza controle Node de tráfego FSP nos dois sentidos após recuperação de msg2 e helper de heartbeat FMP autenticado. Para cada spoke, verificar índices/pending/cutover, payload exato em cada TUN receiver e heartbeat recebido nos dois sentidos (`packets_recv +1`, zero falhas de decriptação). Heartbeat isolado não prova liveness nem o timer periódico. Revisão estática, sem execução; P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P412-FIPS-V053-FMP-POST-CUTOVER-TRAFFIC-OBSERVABILITY-2026-12-15.md) · [Registro](../changes/a00-p412-fips-v053-fmp-post-cutover-traffic-observability-2026-12-15.md).

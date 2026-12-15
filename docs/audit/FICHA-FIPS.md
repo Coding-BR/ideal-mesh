@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 15/12/2026 (P413): os peers da árvore são FMP; preparar uma sessão FSP por spoke e provar baseline bidirecional antes do backdate dos enlaces. Depois do setup, idade de ambos os ActivePeer e snapshot do observador. Evidência estática, sem execução. [P413](../analysis/A00-P413-FIPS-V053-FMP-FSP-SESSION-SETUP-ORDER-2026-12-15.md).
+
 Atualização de 15/12/2026 (P412): após cutover, observar dados FSP exatos nos dois sentidos; heartbeat direto deve chegar autenticado (`packets_recv +1`, sem decrypt failures). O teste de par existente é controle, não fecha multi-peer; heartbeat sozinho não prova liveness nem o timer periódico. Sem execução. [P412](../analysis/A00-P412-FIPS-V053-FMP-POST-CUTOVER-TRAFFIC-OBSERVABILITY-2026-12-15.md).
 
 Atualização de 15/12/2026 (P411): para observar a pending responder, a fixture pode usar `get_peer`, `pending_new_session`, índices e papel já expostos a testes da crate; não precisa criar seam/API nova. Confirme papel/índices em T0/T3, msg2 byte-idêntico e cutover autenticado. Sem execução. [P411](../analysis/A00-P411-FIPS-V053-FMP-PENDING-OBSERVER-ACCESS-2026-12-15.md).
