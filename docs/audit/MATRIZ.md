@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P400
+# Matriz de avaliação — notas N/D; revisão documental até P401
+
+P401 acrescenta à fixture o backdate dos seis registros de peer no hub e spokes; a classe do limiter não prova a idade necessária à decisão FMP de rekey. Seleção e nota não mudam; sem execução. [Análise](../analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md).
 
 P400 confirma hold responder default de 120 s e distingue o relógio real de pending_since dos relógios de refill e retry em P399. Fixture ainda está sem execução; não muda nota ou seleção. [Análise](../analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md).
 

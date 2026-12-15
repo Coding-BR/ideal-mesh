@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P401): para o hub responder a rekeys reais, os timestamps localmente avaliados precisam passar os gates de link/sessão de 30/10 s em ambas as pontas; envelhecer só o spoke não basta. Hub enabled com gatilho local u64::MAX; fixture ainda sem execução. Sem mudança de seleção. [P401](../analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md).
+
 Atualização de 15/12/2026 (P400): pending responder que retém o msg2 tem hold default de 120 s; o clock fake do bucket e o now_ms não avançam o Instant real dessa retenção. O traço T0–T3 deve evitar espera real e confirmar a pending antes do retry. Revisão estática; sem execução ou mudança de seleção. [P400](../analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md).
 
 Atualização de 15/12/2026 (P399): agenda T0–T4 espaça retries com bucket burst 1/refill 1 token/s, mantém separados o descarte antes do handler e a recuperação de msg2, e prevê deltas 4 admitidos/2 RateLimit/0 PendingLimit. É refinamento estático; seam, fixture e execução continuam pendentes, sem mudança de seleção. [P399](../analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md).
