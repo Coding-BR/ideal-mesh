@@ -1,4 +1,14 @@
-# Matriz de avaliação — notas N/D; revisão documental até P402
+# Matriz de avaliação — notas N/D; revisão documental até P407
+
+P407 confirma que o driver de retry usa `now_ms`, tenta no máximo um resend por candidato e só avança após envio bem-sucedido; para simular perda T1, retirar da fila o pacote já enfileirado. Revisão estática; sem nota ou seleção. [Análise](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md).
+
+P406 define reancoragem única dos buckets sem alterar tokens, avanço monotônico do relógio fake e separação dos relógios de pending, idade do peer e retry. Desenho estático; sem patch, execução, nota ou seleção. [Análise](../analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md).
+
+P405 localiza a observação de classe/resultado em `start_handshake`; snapshots/deltas test-only podem ser sequenciais porque o dispatcher usa `&mut`. Sem patch ou execução; nota e seleção inalteradas. [Análise](../analysis/A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md).
+
+P404 confirma que threshold `u64::MAX` é aceito e recomenda overrides explícitos de burst/taxa, além de observar que o hub não inicia msg1 localmente. Revisão estática; sem nota ou seleção. [Análise](../analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md).
+
+P403 confirma que `TestNode` não inicia o tick RX periódico; a fixture pode conduzir rekey e filas manualmente respeitando um salto por passe. Desenho estático; sem execução, nota ou seleção. [Análise](../analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md).
 
 P402 incorpora a precondição P401 diretamente aos roteiros P393/P399; não muda nota ou seleção e não executa a fixture. [Análise](../analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md).
 

@@ -1,5 +1,15 @@
 # Ficha A00 — FIPS
 
+Atualização de 15/12/2026 (P407): `resend_pending_rekeys(now_ms)` permite dirigir os retries, limita cada candidato a uma ação por chamada e só atualiza contador/deadline quando o envio tem sucesso. Para representar perda T1 no loopback, remover da fila do hub o pacote já enfileirado. Análise estática; P292-FIP-02 segue sem execução. [P407](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md).
+
+Atualização de 15/12/2026 (P406): reancorar cada bucket uma vez após setup preserva tokens; o relógio fake deve avançar monotonicamente. `pending_since`, idade de peer e `now_ms` de retry seguem domínios separados; evitar helpers que leem `Instant::now()` durante o cenário fake. Sem patch ou execução. [P406](../analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md).
+
+Atualização de 15/12/2026 (P405): `start_handshake` é o ponto real para observar classe e resultado da admissão FMP, antes de Noise. O dispatcher serializado permite contadores `cfg(test)` com snapshots/deltas por fase sem sincronização extra. Sem implementação ou execução. [P405](../analysis/A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md).
+
+Atualização de 15/12/2026 (P404): threshold responder `u64::MAX` passa pela validação; a fixture deve fixar `established_handshake_burst=1` e `established_handshake_rate=1.0` e observar que o hub não inicia msg1 localmente. Revisão estática. [P404](../analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md).
+
+Atualização de 15/12/2026 (P403): `run_tree_test_with_configs` devolve `TestNode`s sem iniciar `run_rx_loop`, então a fixture precisa controlar manualmente `check_rekey` e as filas; cada passe processa o snapshot disponível. Sem execução. [P403](../analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md).
+
 Atualização de 14/12/2026 (P389): `restarted_node` preserva identidade/endereço, cria startup epoch novo e começa sem peers. A fixture pode verificar H na sessão anterior de A e aceitar counter baixo no handshake novo antes do fim do drain. [P389](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
 
 Atualização de 14/12/2026 (P388): `rekey_parity` fornece par de nós, entrega controlada de msg1/msg2 e cutover. Com setter `cfg(test)` P387, o sender produz H autenticado; o caso pode testar L antigo durante drain e counter baixo novo. Sem execução; reconnect continua separado. [P388](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
