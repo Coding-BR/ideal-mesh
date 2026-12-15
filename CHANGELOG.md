@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Complemento nativo P35 — 15/12/2026 (sem release)
+
+- P445 prepara CMake e liblzma com hashes conferidos para os caminhos condicionais dos perfis rust-libp2p e Freenet. [Evidência](docs/analysis/A00-P445-NATIVE-PROFILE-SUPPLEMENT-2026-12-15.md) · [Registro](docs/changes/a00-p445-native-profile-supplement-2026-12-15.md).
+
 ## Pacotes nativos P35 — 15/12/2026 (sem release)
 
 - P444 prepara 36 pacotes Ubuntu com índices assinados e hashes conferidos. A resolução transitiva continua pendente. [Evidência](docs/analysis/A00-P444-UBUNTU-NATIVE-PACKAGE-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p444-ubuntu-native-packages-2026-12-15.md).

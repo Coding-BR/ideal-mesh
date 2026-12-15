@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "scope": "Freenet liblzma and rust-libp2p CMake supplemental staging; incomplete dependency closure",
+  "indexManifest": "A00-P444-UBUNTU-NATIVE-PACKAGES-2026-12-15.json",
+  "packages": [
+    {
+      "name": "cmake",
+      "version": "3.28.3-1build7",
+      "architecture": "amd64",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+      "sha256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295",
+      "bytes": 11190006,
+      "depends": "libarchive13t64 (>= 3.3.3), libc6 (>= 2.38), libcurl4t64 (>= 7.16.2), libexpat1 (>= 2.0.1), libgcc-s1 (>= 3.0), libjsoncpp25 (>= 1.9.5), librhash0 (>= 1.2.6), libstdc++6 (>= 13.1), libuv1t64 (>= 1.38.0), zlib1g (>= 1:1.1.4), cmake-data (= 3.28.3-1build7), procps",
+      "preDepends": null
+    },
+    {
+      "name": "cmake-data",
+      "version": "3.28.3-1build7",
+      "architecture": "all",
+      "index": "noble-main-Packages",
+      "filename": "pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb",
+      "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f",
+      "bytes": 2154936,
+      "depends": null,
+      "preDepends": null
+    },
+    {
+      "name": "liblzma-dev",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/x/xz-utils/liblzma-dev_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+      "sha256": "a6af1ee2bd2d5c532465734f474d03d8e08977c881f10898eda0c88b70ff2e5d",
+      "bytes": 176184,
+      "depends": "liblzma5 (= 5.6.1+really5.4.5-1ubuntu0.4)",
+      "preDepends": null
+    },
+    {
+      "name": "liblzma5",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "architecture": "amd64",
+      "index": "noble-security-main-Packages",
+      "filename": "pool/main/x/xz-utils/liblzma5_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+      "sha256": "5bcf5da2339331e21d3f42a831e82c61c54c6b2f29804010e8d59abd0ae52167",
+      "bytes": 127704,
+      "depends": "libc6 (>= 2.34)",
+      "preDepends": null
+    }
+  ]
+}
