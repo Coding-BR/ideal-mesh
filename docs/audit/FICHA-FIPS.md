@@ -10,6 +10,32 @@ Atualização de 15/12/2026 (P404): threshold responder `u64::MAX` passa pela va
 
 Atualização de 15/12/2026 (P403): `run_tree_test_with_configs` devolve `TestNode`s sem iniciar `run_rx_loop`, então a fixture precisa controlar manualmente `check_rekey` e as filas; cada passe processa o snapshot disponível. Sem execução. [P403](../analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md).
 
+Atualização de 15/12/2026 (P402): incorpora a precondição P401 diretamente aos roteiros P393/P399. Fixture não executada; sem mudança de nota ou seleção. [P402](../analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md).
+
+Atualização de 15/12/2026 (P401): a fixture precisa envelhecer os seis registros `ActivePeer` no hub e nos spokes; a classe do limiter não satisfaz a idade exigida pelo gatilho de rekey FMP. Sem execução, nota ou seleção. [P401](../analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md).
+
+Atualização de 15/12/2026 (P400): o hold responder padrão é 120 s e usa `pending_since` real; isso é separado dos relógios fake de refill e `now_ms` de retry. Fixture não executada. [P400](../analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md).
+
+Atualização de 15/12/2026 (P399): especifica retries espaçados e deltas esperados para a fixture multi-peer P292-FIP-02, com perda de pacotes controlada. Desenho estático, sem execução. [P399](../analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md).
+
+Atualização de 15/12/2026 (P398): existe recuperação integrada de msg2 perdido em um par, com resposta idêntica, pending preservada e cutover; falta integrar o caso ao bucket compartilhado sob disputa e refill. P292-FIP-02 permanece pendente. [P398](../analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md).
+
+Atualização de 15/12/2026 (P397): o registro global loopback retém entradas após `cleanup_nodes`; use uma topologia por execução da fixture. As filas permitem perda seletiva sem alterar o transporte. Revisão estática. [P397](../analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md).
+
+Atualização de 15/12/2026 (P396): fecha estaticamente o desenho de relógio fake e observação do limiter; helpers existentes que chamam `Instant::now()` não devem ser usados durante o cenário controlado. Sem patch ou execução. [P396](../analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md).
+
+Atualização de 14/12/2026 (P395): rastreia msg1 de rekey até o envio ao `current_addr` e, com P394, a classificação EstablishedLink no harness loopback. Não demonstra equivalência com UDP real; P292-FIP-02 segue pendente. [P395](../analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md).
+
+Atualização de 14/12/2026 (P394): confirma que a origem loopback do spoke coincide com `current_addr` no hub para o rekey. Não executa o caso nem comprova UDP real. [P394](../analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md).
+
+Atualização de 14/12/2026 (P393): define um traço futuro entre três peers para disputar o bucket EstablishedLink e observar RateLimit, refill, retry e cutover com perdas controladas. Apenas desenho; P292-FIP-02 continua pendente. [P393](../analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md).
+
+Atualização de 14/12/2026 (P392): há controles wire-level da separação Stranger/EstablishedLink, mas não de competição entre peers, refill ou recuperação após RateLimit. P292-FIP-02 segue sem execução ou seleção. [P392](../analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md).
+
+Atualização de 14/12/2026 (P391): a fixture pode reapresentar pacote L no drain e após sua expiração; o teste deve distinguir sessão antiga removida de eventual reutilização do índice pela pending nova. Análise estática. [P391](../analysis/A00-P391-FIPS-V053-DRAIN-INDEX-REUSE-REPLAY-PROBE-RECHECK-2026-12-14.md).
+
+Atualização de 14/12/2026 (P390): localiza fixture de drain expirado, próxima msg1, adoção e liberação do índice; propõe combiná-la com H autenticado antes do cutover. Desenho estático, sem execução. [P390](../analysis/A00-P390-FIPS-V053-HIGH-COUNTER-DRAIN-EXPIRY-TEST-DESIGN-2026-12-14.md).
+
 Atualização de 14/12/2026 (P389): `restarted_node` preserva identidade/endereço, cria startup epoch novo e começa sem peers. A fixture pode verificar H na sessão anterior de A e aceitar counter baixo no handshake novo antes do fim do drain. [P389](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
 
 Atualização de 14/12/2026 (P388): `rekey_parity` fornece par de nós, entrega controlada de msg1/msg2 e cutover. Com setter `cfg(test)` P387, o sender produz H autenticado; o caso pode testar L antigo durante drain e counter baixo novo. Sem execução; reconnect continua separado. [P388](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
