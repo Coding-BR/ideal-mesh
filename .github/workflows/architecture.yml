@@ -43,6 +43,29 @@ jobs:
       - run: cargo run --locked -p mesh-architecture -- diff 0.8 0.9
       - run: cargo run --locked -p mesh-architecture -- atlas
       - run: git diff --exit-code -- architecture/atlas.html
+      - name: Generate and verify workspace SBOMs
+        shell: bash
+        run: |
+          cargo fetch --locked
+          evidence="$RUNNER_TEMP/g0-evidence"
+          commit="$(git rev-parse HEAD)"
+          lock_hash="$(sha256sum Cargo.lock | cut -d' ' -f1)"
+          for package in mesh-architecture mesh-lab-observe; do
+            sbom="$evidence/$package.cdx.json"
+            cargo run --locked --offline -p mesh-architecture -- sbom cargo "$GITHUB_WORKSPACE/Cargo.toml" "$package@0.9.0" x86_64-unknown-linux-gnu --output "$sbom"
+            cargo run --locked --offline -p mesh-architecture -- sbom cargo "$GITHUB_WORKSPACE/Cargo.toml" "$package@0.9.0" x86_64-unknown-linux-gnu --output "$RUNNER_TEMP/$package-repeat.json"
+            cmp "$sbom" "$RUNNER_TEMP/$package-repeat.json"
+            jq -e --arg package "$package" --arg commit "$commit" --arg lock "$lock_hash" '
+              ([.metadata.component."bom-ref"] + [.components[]."bom-ref"]) as $refs |
+              .bomFormat == "CycloneDX" and .specVersion == "1.6" and
+              .metadata.component.name == $package and
+              any(.metadata.component.properties[]; .name == "audit:upstream-commit" and .value == $commit) and
+              any(.metadata.component.properties[]; .name == "audit:cargo-lock-sha256-lf" and .value == $lock) and
+              (($refs | unique | length) == ($refs | length)) and
+              ([.dependencies[]."ref"] | sort) == ($refs | sort) and
+              (([.dependencies[].dependsOn[]] - $refs) | length) == 0
+            ' "$sbom"
+          done
       - name: Build and verify receipt
         shell: bash
         run: |
@@ -50,30 +73,40 @@ jobs:
           evidence="$RUNNER_TEMP/g0-evidence"
           cp target/x86_64-unknown-linux-gnu/debug/mesh-architecture "$evidence/mesh-architecture"
           cp target/x86_64-unknown-linux-gnu/debug/mesh-lab-observe "$evidence/mesh-lab-observe"
-          "$evidence/mesh-architecture" receipt build 0.9 x86_64-unknown-linux-gnu "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" > "$evidence/receipt.json"
+          "$evidence/mesh-architecture" receipt build 0.9 x86_64-unknown-linux-gnu "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" --artifact "$evidence/mesh-architecture.cdx.json" --artifact "$evidence/mesh-lab-observe.cdx.json" > "$evidence/receipt.json"
           commit="$(git rev-parse HEAD)"
           source_hash="$(git -c tar.umask=0000 archive --format=tar "$commit" | sha256sum | cut -d' ' -f1)"
           snapshot_hash="$(git show "$commit:architecture/snapshots/v0.9.json" | sha256sum | cut -d' ' -f1)"
           test_hash="$(sha256sum "$evidence/tests.txt" | cut -d' ' -f1)"
           binary_hash="$(sha256sum "$evidence/mesh-architecture" | cut -d' ' -f1)"
           observer_hash="$(sha256sum "$evidence/mesh-lab-observe" | cut -d' ' -f1)"
-          jq -e --arg commit "$commit" --arg source "$source_hash" --arg snapshot "$snapshot_hash" --arg tests "$test_hash" --arg binary "$binary_hash" --arg observer "$observer_hash" '
+          architecture_sbom="$(sha256sum "$evidence/mesh-architecture.cdx.json" | cut -d' ' -f1)"
+          observer_sbom="$(sha256sum "$evidence/mesh-lab-observe.cdx.json" | cut -d' ' -f1)"
+          jq -e --arg commit "$commit" --arg source "$source_hash" --arg snapshot "$snapshot_hash" --arg tests "$test_hash" --arg binary "$binary_hash" --arg observer "$observer_hash" --arg architecture_sbom "$architecture_sbom" --arg observer_sbom "$observer_sbom" '
             .kind == "build-receipt" and .commit == $commit and
             .target == "x86_64-unknown-linux-gnu" and .snapshot == "0.9" and
             .source_archive_sha256 == $source and .snapshot_sha256 == $snapshot and
-            .test_report.sha256 == $tests and (.artifacts | length) == 2 and
-            .artifacts[0].name == "mesh-architecture" and .artifacts[0].sha256 == $binary and
-            .artifacts[1].name == "mesh-lab-observe" and .artifacts[1].sha256 == $observer
+            .test_report.sha256 == $tests and
+            ([.artifacts[] | {name, sha256}] | sort_by(.name)) ==
+              ([{name:"mesh-architecture",sha256:$binary}, {name:"mesh-lab-observe",sha256:$observer},
+                {name:"mesh-architecture.cdx.json",sha256:$architecture_sbom}, {name:"mesh-lab-observe.cdx.json",sha256:$observer_sbom}] | sort_by(.name))
           ' "$evidence/receipt.json"
-          "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe"
+          "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" --artifact "$evidence/mesh-architecture.cdx.json" --artifact "$evidence/mesh-lab-observe.cdx.json"
           mkdir -p "$RUNNER_TEMP/tampered"
           cp "$evidence/tests.txt" "$RUNNER_TEMP/tampered/tests.txt"
           printf '\ntampered\n' >> "$RUNNER_TEMP/tampered/tests.txt"
-          if "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$RUNNER_TEMP/tampered/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" 2> "$RUNNER_TEMP/tampered/error.txt"; then
+          if "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$RUNNER_TEMP/tampered/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" --artifact "$evidence/mesh-architecture.cdx.json" --artifact "$evidence/mesh-lab-observe.cdx.json" 2> "$RUNNER_TEMP/tampered/error.txt"; then
             echo 'Relatório adulterado foi aceito' >&2
             exit 1
           fi
           grep -F 'relatório de testes diverge do recibo' "$RUNNER_TEMP/tampered/error.txt"
+          cp "$evidence/mesh-architecture.cdx.json" "$RUNNER_TEMP/tampered/mesh-architecture.cdx.json"
+          printf '\ntampered\n' >> "$RUNNER_TEMP/tampered/mesh-architecture.cdx.json"
+          if "$evidence/mesh-architecture" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" --artifact "$evidence/mesh-lab-observe" --artifact "$RUNNER_TEMP/tampered/mesh-architecture.cdx.json" --artifact "$evidence/mesh-lab-observe.cdx.json" 2> "$RUNNER_TEMP/tampered/sbom-error.txt"; then
+            echo 'SBOM adulterado foi aceito' >&2
+            exit 1
+          fi
+          grep -F 'artefatos divergem do recibo' "$RUNNER_TEMP/tampered/sbom-error.txt"
       - name: Smoke test guest observer on CI host
         shell: bash
         run: |

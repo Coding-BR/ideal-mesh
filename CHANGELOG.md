@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Inventários de build G0 — 15/12/2026 (sem release)
+
+- G0 P465 gera e verifica os SBOMs das duas ferramentas próprias na CI e os vincula ao recibo. [Registro](docs/changes/g0-p465-workspace-sbom-ci-2026-12-15.md).
+
 ## Testes locais offline — 15/12/2026 (sem release)
 
 - G0 P464 documenta a execução dos testes do workspace em Linux com fontes somente para leitura. [Registro](docs/changes/g0-p464-local-offline-workspace-check-2026-12-15.md).
