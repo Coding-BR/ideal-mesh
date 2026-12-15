@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Witnesses de dados e heartbeat pós-cutover — 15/12/2026 (P412)
+
+P412 localiza controle Node de tráfego FSP nos dois sentidos após recuperação de msg2 e helper de heartbeat FMP autenticado. Para cada spoke, verificar índices/pending/cutover, payload exato em cada TUN receiver e heartbeat recebido nos dois sentidos (`packets_recv +1`, zero falhas de decriptação). Heartbeat isolado não prova liveness nem o timer periódico. Revisão estática, sem execução; P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P412-FIPS-V053-FMP-POST-CUTOVER-TRAFFIC-OBSERVABILITY-2026-12-15.md) · [Registro](../changes/a00-p412-fips-v053-fmp-post-cutover-traffic-observability-2026-12-15.md).
+
 ## Getters existentes para a pending responder — 15/12/2026 (P411)
 
 A fixture interna pode observar A via `Node::get_peer` e getters existentes de `ActivePeer`: sessão pending, índices e papel responder (`pub(crate)`). Não é necessário adicionar accessor. Snapshot do estado em T0/T3 deve acompanhar resposta msg2 byte-idêntica e cutover autenticado; isso não mede o slot `pending_count()` do limiter. Revisão estática, sem fixture executada; P292-FIP-02, P35 e Gate A00 seguem pendentes. [Relatório](../analysis/A00-P411-FIPS-V053-FMP-PENDING-OBSERVER-ACCESS-2026-12-15.md) · [Registro](../changes/a00-p411-fips-v053-fmp-pending-observer-access-2026-12-15.md).

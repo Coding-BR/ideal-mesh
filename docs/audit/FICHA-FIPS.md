@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 15/12/2026 (P412): após cutover, observar dados FSP exatos nos dois sentidos; heartbeat direto deve chegar autenticado (`packets_recv +1`, sem decrypt failures). O teste de par existente é controle, não fecha multi-peer; heartbeat sozinho não prova liveness nem o timer periódico. Sem execução. [P412](../analysis/A00-P412-FIPS-V053-FMP-POST-CUTOVER-TRAFFIC-OBSERVABILITY-2026-12-15.md).
+
 Atualização de 15/12/2026 (P411): para observar a pending responder, a fixture pode usar `get_peer`, `pending_new_session`, índices e papel já expostos a testes da crate; não precisa criar seam/API nova. Confirme papel/índices em T0/T3, msg2 byte-idêntico e cutover autenticado. Sem execução. [P411](../analysis/A00-P411-FIPS-V053-FMP-PENDING-OBSERVER-ACCESS-2026-12-15.md).
 
 Atualização de 15/12/2026 (P410): `pending_count()` mede guard de handler Msg1 em voo; não mede a sessão responder/msg2 que continua no `ActivePeer` depois do retorno do handler. O harness serial torna `PendingLimit=0` esperado, sem cobrir saturação concorrente. P292-FIP-02 deve observar esses estados separadamente. Análise estática, sem execução. [P410](../analysis/A00-P410-FIPS-V053-FMP-LIMITER-VS-PROTOCOL-PENDING-2026-12-15.md).
