@@ -248,6 +248,10 @@ fn add_lock_package(
 
 fn parse_lockfile(path: &Path) -> R<BTreeMap<LockKey, Option<String>>> {
     let content = String::from_utf8(fs::read(path)?)?;
+    parse_lockfile_content(&content)
+}
+
+fn parse_lockfile_content(content: &str) -> R<BTreeMap<LockKey, Option<String>>> {
     let mut packages = BTreeMap::new();
     let mut current: Option<BTreeMap<String, String>> = None;
     let mut inside_dependencies = false;
@@ -653,4 +657,149 @@ pub fn run(args: &[String]) -> R<()> {
         None => io::stdout().write_all(&bytes)?,
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn package(name: &str, source: Option<&str>) -> Package {
+        Package {
+            id: format!("{}#{name}@1.0.0", source.unwrap_or("workspace")),
+            name: name.to_owned(),
+            version: "1.0.0".to_owned(),
+            source: source.map(str::to_owned),
+            license: Some("MIT".to_owned()),
+            license_file: None,
+            repository: None,
+            workspace_member: source.is_none(),
+        }
+    }
+
+    fn options() -> Options {
+        Options {
+            manifest: PathBuf::from("Cargo.toml"),
+            package: "root@1.0.0".to_owned(),
+            target: "x86_64-unknown-linux-gnu".to_owned(),
+            no_default_features: false,
+            features: BTreeSet::new(),
+            output: None,
+        }
+    }
+
+    fn catalog() -> BTreeMap<String, Vec<Package>> {
+        [
+            ("root@1.0.0".to_owned(), vec![package("root", None)]),
+            (
+                "dep@1.0.0".to_owned(),
+                vec![package("dep", Some("registry+example"))],
+            ),
+        ]
+        .into_iter()
+        .collect()
+    }
+
+    #[test]
+    fn tree_preserves_edges_and_rejects_invalid_structure() {
+        let options = options();
+        let catalog = catalog();
+        let graph = build_graph(
+            b"0root v1.0.0 (path)\n1dep v1.0.0\n1dep v1.0.0 (*)\n",
+            &options,
+            &catalog,
+        )
+        .unwrap();
+        assert_eq!(graph.root, "root@1.0.0");
+        assert_eq!(graph.nodes.len(), 2);
+        assert_eq!(
+            graph.edges,
+            [("root@1.0.0".to_owned(), "dep@1.0.0".to_owned())]
+                .into_iter()
+                .collect()
+        );
+        for invalid in [
+            "",
+            "0dep v1.0.0\n",
+            "0root v1.0.0\n2dep v1.0.0\n",
+            "0root v1.0.0\n0root v1.0.0\n",
+            "0root v1.0.0\n1missing v1.0.0\n",
+            "0root 1.0.0\n",
+        ] {
+            assert!(build_graph(invalid.as_bytes(), &options, &catalog).is_err());
+        }
+    }
+
+    #[test]
+    fn ambiguous_package_sources_are_rejected() {
+        let mut catalog = catalog();
+        catalog
+            .get_mut("dep@1.0.0")
+            .unwrap()
+            .push(package("dep", Some("git+example")));
+        assert!(build_graph(b"0root v1.0.0\n1dep v1.0.0\n", &options(), &catalog).is_err());
+    }
+
+    #[test]
+    fn lock_parser_preserves_sources_and_rejects_invalid_records() {
+        let checksum = "a".repeat(64);
+        let content = format!(
+            "version = 4\n[[package]]\nname = \"root\"\nversion = \"1.0.0\"\n\
+             dependencies = [\n \"dep\",\n]\n[[package]]\nname = \"dep\"\nversion = \"1.0.0\"\n\
+             source = \"registry+example\"\nchecksum = \"{checksum}\"\n"
+        );
+        let locks = parse_lockfile_content(&content).unwrap();
+        assert_eq!(locks.len(), 2);
+        assert_eq!(
+            lock_checksum(&package("dep", Some("registry+example")), &locks).unwrap(),
+            Some(checksum)
+        );
+        assert!(lock_checksum(&package("dep", Some("git+example")), &locks).is_err());
+        assert!(
+            parse_lockfile_content(
+                "[[package]]\nname = \"x\"\nversion = \"1\"\nchecksum = \"bad\"\n"
+            )
+            .is_err()
+        );
+        assert!(
+            parse_lockfile_content("[[package]]\nname = \"x\"\nname = \"y\"\nversion = \"1\"\n")
+                .is_err()
+        );
+        assert!(parse_lockfile_content("version = 4\n").is_err());
+    }
+
+    #[test]
+    fn bom_is_stable_and_links_components_to_locked_checksums() {
+        let options = options();
+        let graph = build_graph(b"0root v1.0.0\n1dep v1.0.0\n", &options, &catalog()).unwrap();
+        let checksum = "b".repeat(64);
+        let locks = [
+            (("root".to_owned(), "1.0.0".to_owned(), None), None),
+            (
+                (
+                    "dep".to_owned(),
+                    "1.0.0".to_owned(),
+                    Some("registry+example".to_owned()),
+                ),
+                Some(checksum.clone()),
+            ),
+        ]
+        .into_iter()
+        .collect();
+        let document = bom(&graph, &options, "commit", "host", "lock", &locks).unwrap();
+        assert_eq!(
+            document,
+            bom(&graph, &options, "commit", "host", "lock", &locks).unwrap()
+        );
+        assert_eq!(
+            document["metadata"]["component"]["bom-ref"],
+            "pkg:cargo/root@1.0.0"
+        );
+        assert_eq!(document["components"][0]["hashes"][0]["content"], checksum);
+        assert_eq!(document["dependencies"][1]["ref"], "pkg:cargo/root@1.0.0");
+        assert_eq!(
+            document["dependencies"][1]["dependsOn"],
+            json!(["pkg:cargo/dep@1.0.0"])
+        );
+        assert!(bom(&graph, &options, "commit", "host", "lock", &BTreeMap::new()).is_err());
+    }
 }

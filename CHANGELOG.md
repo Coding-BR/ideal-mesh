@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Testes do gerador SBOM — 15/12/2026 (sem release)
+
+- G0 P466 cobre grafos, identidades ambíguas, lockfiles e serialização do gerador existente. [Registro](docs/changes/g0-p466-legacy-sbom-tests-2026-12-15.md).
+
 ## Inventários de build G0 — 15/12/2026 (sem release)
 
 - G0 P465 gera e verifica os SBOMs das duas ferramentas próprias na CI e os vincula ao recibo. [Registro](docs/changes/g0-p465-workspace-sbom-ci-2026-12-15.md).
