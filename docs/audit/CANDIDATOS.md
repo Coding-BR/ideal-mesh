@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P398): teste integrado do FIPS prova recuperação de msg2 perdido em um par, incluindo igualdade byte a byte e cutover; burst/refill compartilhado multi-peer continuam sem cobertura. Sem execução ou mudança de seleção. [P398](../analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md).
+
 Atualização de 15/12/2026 (P397): a perda seletiva por fila funciona no harness, mas cleanup não desregistra senders da registry loopback global. A fixture proposta deve reutilizar a mesma topologia em suas fases. Sem patch, execução ou mudança de seleção. [P397](../analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md).
 
 Atualização de 15/12/2026 (P396): seam do limiter test-only deve encaminhar o mesmo relógio a ambos os buckets e evitar helpers que reancoram com `Instant::now()`. Contadores propostos no resultado do wrapper; sem patch, execução ou mudança de seleção. [P396](../analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md).

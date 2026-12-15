@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P397
+# Matriz de avaliação — notas N/D; revisão documental até P398
+
+P398 encontra cobertura de recuperação após perda de msg2 em um par: mesma resposta byte a byte, pending preservada e cutover. O critério P292-FIP-02 ainda exige integrar a recuperação ao bucket compartilhado sob disputa e refill. Sem nota ou seleção. [Análise](../analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md).
 
 P397 registra a retenção das entradas loopback após `cleanup_nodes` e recomenda uma topologia por execução da fixture; perda seletiva de pacotes já é suportada pelas filas. Sem mudança de nota ou seleção. [Análise](../analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md).
 

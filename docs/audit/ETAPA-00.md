@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Retry do msg1 após perda do msg2 de rekey — 15/12/2026 (P398)
+
+P398 encontra teste Node de dois peers que descarta o msg2, reenvia o mesmo msg1, confirma bytes idênticos, pending inalterada e cutover com tráfego autenticado. Controle válido do mecanismo de retry; não cobre disputa/refill do limiter entre vários peers. P292-FIP-02 segue pendente. [Relatório](../analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md) · [Registro](../changes/a00-p398-fips-v053-lost-rekey-msg2-recovery-coverage-2026-12-15.md).
+
 ## Isolamento do harness loopback FMP — 15/12/2026 (P397)
 
 P397 confirma a perda seletiva por `packet_rx.try_recv` e identifica que `cleanup_nodes` só para transports: a registry global retém senders em endereços únicos após o teste. Para P393, percorrer fases na mesma topologia de quatro nodes; se houver repetição, usar registry escopada ou cleanup com aliases. Revisão estática, sem patch/teste; P292-FIP-02, A00 e P35 pendentes. [Relatório](../analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md) · [Registro](../changes/a00-p397-fips-v053-loopback-fixture-isolation-review-2026-12-15.md).

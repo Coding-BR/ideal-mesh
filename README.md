@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md: localiza o teste de par que comprova reenvio byte a byte do msg2 perdido; delimita o que falta para a validação multi-peer do limiter.
 - docs/analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md: confirma perda seletiva por fila e registra que cleanup_nodes não remove entradas do registry loopback global.
 - docs/analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md: especifica a seam test-only e aponta helpers temporais que precisam ser evitados ou adaptados durante o relógio fake.
 - docs/analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md: confirma que check_rekey envia o msg1 pela conexão existente, usando current_addr do peer ativo; completa a cadeia do harness P393/P394.
