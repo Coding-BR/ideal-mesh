@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Imagem P35 — 15/12/2026 (sem release)
+
+- P443 prepara a ISO Ubuntu Server 24.04.5 com SHA-256 e assinatura verificados. [Evidência](docs/analysis/A00-P443-UBUNTU-SERVER-IMAGE-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p443-ubuntu-server-image-2026-12-15.md).
+
 ## Toolchains P35 — 15/12/2026 (sem release)
 
 - P442 prepara os instaladores Rust Linux 1.94.1 e 1.95.0 com assinaturas verificadas. [Evidência](docs/analysis/A00-P442-RUST-LINUX-TOOLCHAIN-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p442-rust-linux-toolchains-2026-12-15.md).
