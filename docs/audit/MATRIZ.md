@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P408
+# Matriz de avaliação — notas N/D; revisão documental até P409
+
+P409 rebaseia os bloqueios dos candidatos por papel e reafirma que P35, execução comparativa e revisão humana não fecharam. A matriz permanece integralmente N/D e sem seleção. [Rebaseline](../analysis/A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md).
 
 P408 propõe uma escala 0–5 e aplicação por papel para revisão, preservando N/D, os pesos atuais como provisórios e a ausência de seleção. O rascunho não altera notas ou gates. [Proposta](../analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md).
 

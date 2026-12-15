@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rebaseline dos três candidatos prioritários — 15/12/2026 (P409)
+
+P409 consolida os papéis e bloqueios sem tratar FIPS, Freenet e rust-libp2p como substitutos diretos. A fixture multi-peer FIPS, P149 do Freenet e interop do perfil rust-libp2p seguem pendentes; P35 não está aceito, notas continuam N/D e a decisão de licença do próprio repositório cabe ao titular. Nenhuma tecnologia foi selecionada. [Relatório](../analysis/A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md) · [Registro](../changes/a00-p409-priority-candidates-gate-readiness-rebaseline-2026-12-15.md).
+
 ## Método de pontuação por papel — 15/12/2026 (P408)
 
 P408 propõe escala de 0–5, separa `N/D` de falha demonstrada e recomenda fichas comparáveis por camada, sem ranking agregado. Os pesos atuais somam 100, mas seguem provisórios; gates, papéis e escopo G1 aguardam revisão do titular. Nenhuma nota ou seleção muda; P35 continua sem aceite. [Relatório](../analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md) · [Registro](../changes/a00-p408-role-aligned-matrix-scoring-draft-2026-12-15.md).

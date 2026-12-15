@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P409): consolida por papel os pins prioritários e as lacunas que impedem nota/seleção: FIPS ARM32/FMP, Freenet P149 e rust-libp2p interop/Relay. P35, critérios G1, licenças e revisão independente seguem pendentes. [P409](../analysis/A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md).
+
 Atualização de 15/12/2026 (P408): propõe comparar candidatos por papel com escala 0–5, mantendo pesos provisórios e N/D até aprovação de critérios e aceite P35. Não atribui notas ou seleciona fundação. [P408](../analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md).
 
 Atualização de 15/12/2026 (P407): o retry FMP consome `now_ms`, faz um envio por candidato e só conta após sucesso; a perda T1 é retirada da fila do hub após envio loopback. Sem execução ou mudança de seleção. [P407](../analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md).
