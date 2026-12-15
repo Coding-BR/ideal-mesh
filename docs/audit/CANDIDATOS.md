@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P389): a fixture recria B com mesma identidade e startup epoch novo; P389 propõe testar frame autenticado baixo na sessão nova enquanto a sessão anterior em A retém H no drain. Sem execução ou mudança de seleção. [P389](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
+
 Atualização de 14/12/2026 (P388): a fixture `rekey_parity` comporta a sequência autenticada H → rekey/cutover → frame antigo L durante drain → counter baixo na nova sessão. Usa counter semeado e não prova alcance natural. Sem execução ou mudança de seleção. [P388](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
 
 Atualização de 14/12/2026 (P387): a fixture pode semear a sessão do peer usando acessores existentes; nenhum accessor Node/peer adicional é necessário. Somente setter `cfg(test)` em `NoiseSession`; sem execução ou mudança de seleção. [P387](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).

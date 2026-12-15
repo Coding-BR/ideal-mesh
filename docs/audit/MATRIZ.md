@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P388
+# Matriz de avaliação — notas N/D; revisão documental até P389
+
+P389 especifica a transição após restart com janela H retida em `previous_session` e frame baixo autenticado na NoiseSession nova. Desenho estático; sem teste, nota ou seleção. [Análise](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
 
 P388 especifica a fixture de P292-FIP-04 para H autenticado, cutover e isolamento de ReplayWindow entre sessão anterior em drain e sessão nova. Desenho estático, sem teste, nota ou seleção. [Análise](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
 

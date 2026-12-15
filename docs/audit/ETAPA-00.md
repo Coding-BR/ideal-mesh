@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Handshake após restart com janela antiga em drain — 14/12/2026 (P389)
+
+P389 estende `restart_revealed_by_our_rekey`: semear H antes de B reiniciar; após cutover, manter H em `previous_session`, aceitar frame baixo do B recriado e rejeitar replay L sem contaminar a sessão nova. Fixture proposta, sem execução; drain expiration, A00 e P35 pendentes. [Relatório](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p389-fips-v053-restart-replay-epoch-test-design-2026-12-14.md).
+
 ## Replay window por época e rekey FIPS — 14/12/2026 (P388)
 
 P388 mapeia os helpers de dois nós para autenticar H, completar rekey/cutover e testar L na sessão anterior durante drain e counter baixo na sessão nova. `H = L + 2048` força L fora da janela release. Desenho sem execução; restart, master e P35/A00 seguem pendentes. [Relatório](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p388-fips-v053-authenticated-high-counter-rekey-fixture-design-2026-12-14.md).

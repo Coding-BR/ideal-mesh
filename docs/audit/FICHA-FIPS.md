@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P389): `restarted_node` preserva identidade/endereço, cria startup epoch novo e começa sem peers. A fixture pode verificar H na sessão anterior de A e aceitar counter baixo no handshake novo antes do fim do drain. [P389](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md).
+
 Atualização de 14/12/2026 (P388): `rekey_parity` fornece par de nós, entrega controlada de msg1/msg2 e cutover. Com setter `cfg(test)` P387, o sender produz H autenticado; o caso pode testar L antigo durante drain e counter baixo novo. Sem execução; reconnect continua separado. [P388](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
 
 Atualização de 14/12/2026 (P387): `Node::get_peer_mut` e `ActivePeer::noise_session_mut` já permitem obter a sessão na fixture. A seam necessária fica em `NoiseSession` sob `cfg(test)`; não é preciso ampliar API do Node/peer. [P387](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).
@@ -197,6 +199,7 @@ Atualização de 14/12/2026 (P290): no `master` `10c95bf`, a conversão de `diff
 - [P386 — fixture Node do overflow TX](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md): usa a fixture UDP/worker existente para confirmar que a recusa em `MAX` não chega ao dispatch nem envia datagrama.
 - [P387 — acesso de teste à sessão Node](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md): confirma o caminho pelos acessores existentes e limita a seam a um setter `cfg(test)` em `NoiseSession`.
 - [P388 — replay window na troca de época](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md): especifica fixture integrada de H autenticado, cutover, sessão anterior em drain e counter baixo na sessão nova.
+- [P389 — handshake novo após restart](../analysis/A00-P389-FIPS-V053-RESTART-REPLAY-EPOCH-TEST-DESIGN-2026-12-14.md): prolonga a sessão com H pelo drain enquanto prova que o handshake após reinício aceita counters baixos na sessão nova.
 - [P385 — ponto de teste interno para nonce](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md): testes sob `noise/session.rs` podem acessar o campo privado sem setter; prova de recusa no Node continua integrada e pendente.
 - [P384 — overflow terminal no envio](../analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md): separa ReplayWindow RX dos guards TX independentes em cifra inline e reserva de counter para worker.
 - [P383 — seam de relógio e contagem de resultados](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md): TokenBucket permite receber Instant, mas o wrapper FMP não injeta relógio; desenho test-only pendente de implementação e execução.
