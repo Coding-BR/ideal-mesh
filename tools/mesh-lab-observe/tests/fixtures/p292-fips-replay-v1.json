@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "p292-fips-replay-state-vectors",
+  "window": 2048,
+  "cases": [
+    {"id": "boundary-and-duplicates", "steps": [
+      {"op": "check", "counter": "0", "expected": true},
+      {"op": "accept", "counter": "0"},
+      {"op": "check", "counter": "0", "expected": false},
+      {"op": "accept", "counter": "2048"},
+      {"op": "check", "counter": "0", "expected": false},
+      {"op": "check", "counter": "1", "expected": true},
+      {"op": "accept", "counter": "1"},
+      {"op": "check", "counter": "1", "expected": false},
+      {"op": "check", "counter": "2048", "expected": false},
+      {"op": "check", "counter": "2049", "expected": true}
+    ]},
+    {"id": "check-large-distance", "steps": [
+      {"op": "accept", "counter": "0"},
+      {"op": "accept", "counter": "2048"},
+      {"op": "accept", "counter": "4294967297"},
+      {"op": "check", "counter": "0", "expected": false},
+      {"op": "check", "counter": "4294967296", "expected": true},
+      {"op": "check", "counter": "4294967297", "expected": false}
+    ]},
+    {"id": "advance-large-distance", "steps": [
+      {"op": "accept", "counter": "0"},
+      {"op": "accept", "counter": "4294967297"},
+      {"op": "check", "counter": "4294967296", "expected": true},
+      {"op": "check", "counter": "0", "expected": false},
+      {"op": "accept", "counter": "4294967296"},
+      {"op": "check", "counter": "4294967296", "expected": false}
+    ]},
+    {"id": "direct-stale-accept", "steps": [
+      {"op": "accept", "counter": "0"},
+      {"op": "accept", "counter": "2048"},
+      {"op": "accept", "counter": "4294967297"},
+      {"op": "check", "counter": "4294967296", "expected": true},
+      {"op": "accept", "counter": "0"},
+      {"op": "check", "counter": "4294967296", "expected": true},
+      {"op": "check", "counter": "4294967297", "expected": false},
+      {"op": "check", "counter": "0", "expected": false}
+    ]},
+    {"id": "u64-boundary", "steps": [
+      {"op": "accept", "counter": "18446744073709551615"},
+      {"op": "check", "counter": "18446744073709551615", "expected": false},
+      {"op": "check", "counter": "18446744073709549568", "expected": true},
+      {"op": "check", "counter": "18446744073709549567", "expected": false},
+      {"op": "accept", "counter": "18446744073709549568"},
+      {"op": "check", "counter": "18446744073709549568", "expected": false},
+      {"op": "accept", "counter": "0"},
+      {"op": "check", "counter": "18446744073709549568", "expected": false}
+    ]}
+  ]
+}

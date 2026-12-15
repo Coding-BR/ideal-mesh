@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Vetores de replay FIPS — 15/12/2026 (sem release)
+
+- A00 P472 adiciona cinco sequências determinísticas de estado para P292-FIP-01. [Registro](docs/changes/a00-p472-fips-replay-vectors-2026-12-15.md).
+
 ## Cobertura de casos P35 — 15/12/2026 (sem release)
 
 - A00 P471 vincula os casos P292 às etapas de planos e recibos schema 2. [Registro](docs/changes/a00-p471-p35-case-coverage-2026-12-15.md).
