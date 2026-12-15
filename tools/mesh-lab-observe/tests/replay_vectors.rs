@@ -1,6 +1,11 @@
 #[path = "fixtures/p292_replay_vectors.rs"]
 mod vectors;
 
+#[path = "fixtures/replay_bitmap_model.rs"]
+mod bitmap;
+#[path = "fixtures/replay_conformance.rs"]
+mod conformance;
+
 #[test]
 fn generated_vectors_match_the_pinned_fixture() {
     let expected = include_str!("fixtures/p292-fips-replay-v1.json").replace("\r\n", "\n");
@@ -27,4 +32,54 @@ fn fixture_is_valid_json_with_lossless_counters() {
     }
     assert_eq!(ids.len(), 5);
     assert!(ids.contains("u64-boundary"));
+}
+
+fn fixture() -> serde_json::Value {
+    serde_json::from_str(include_str!("fixtures/p292-fips-replay-v1.json")).unwrap()
+}
+
+#[test]
+fn independent_bitmap_matches_all_vectors() {
+    let mismatches =
+        conformance::run(&fixture(), || bitmap::Bitmap::new(bitmap::Fault::None)).unwrap();
+    assert!(mismatches.is_empty(), "{mismatches:?}");
+}
+
+#[test]
+fn detects_each_narrowing_fault_in_its_own_case() {
+    for (fault, expected_case) in [
+        (bitmap::Fault::Check, "check-large-distance"),
+        (bitmap::Fault::Advance, "advance-large-distance"),
+        (bitmap::Fault::OldAccept, "direct-stale-accept"),
+    ] {
+        let mismatches = conformance::run(&fixture(), || bitmap::Bitmap::new(fault)).unwrap();
+        assert!(
+            mismatches.iter().any(|m| m.case == expected_case),
+            "{expected_case}: {mismatches:?}"
+        );
+    }
+}
+
+#[test]
+fn rejects_invalid_vectors_before_creating_adapters() {
+    let original = fixture();
+    let mut bad_counter = original.clone();
+    bad_counter["cases"][0]["steps"][0]["counter"] = serde_json::json!("18446744073709551616");
+    let mut duplicate = original.clone();
+    duplicate["cases"][1]["id"] = duplicate["cases"][0]["id"].clone();
+    let mut bad_op = original;
+    bad_op["cases"][0]["steps"][0]["op"] = serde_json::json!("unknown");
+    let mut no_checks = fixture();
+    no_checks["cases"][0]["steps"] = serde_json::json!([{"op": "accept", "counter": "0"}]);
+    for invalid in [bad_counter, duplicate, bad_op, no_checks] {
+        let mut created = false;
+        assert!(
+            conformance::run(&invalid, || {
+                created = true;
+                bitmap::Bitmap::new(bitmap::Fault::None)
+            })
+            .is_err()
+        );
+        assert!(!created);
+    }
 }

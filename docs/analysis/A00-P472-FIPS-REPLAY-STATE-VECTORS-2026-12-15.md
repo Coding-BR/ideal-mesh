@@ -1,5 +1,7 @@
 # A00 P472 — vetores independentes da janela de replay
 
+O [ensaio P473](A00-P473-REPLAY-CONFORMANCE-2026-12-15.md) executa os vetores por um adaptador de estado.
+
 Os [vetores JSON](../../tools/mesh-lab-observe/tests/fixtures/p292-fips-replay-v1.json) cobrem cinco sequências de estado para [P292-FIP-01](A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md). O [gerador Rust](../../tools/mesh-lab-observe/tests/fixtures/p292_replay_vectors.rs) usa um conjunto de contadores aceitos como modelo de referência. A janela tem 2048 posições conforme o pin FIPS v0.5.3.
 
 | Sequência | Verificação |

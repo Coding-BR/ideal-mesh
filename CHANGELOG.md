@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Ensaio de replay — 15/12/2026 (sem release)
+
+- A00 P473 executa os vetores com adaptadores e verifica a detecção de três mutações sintéticas. [Registro](docs/changes/a00-p473-replay-conformance-runner-2026-12-15.md).
+
 ## Vetores de replay FIPS — 15/12/2026 (sem release)
 
 - A00 P472 adiciona cinco sequências determinísticas de estado para P292-FIP-01. [Registro](docs/changes/a00-p472-fips-replay-vectors-2026-12-15.md).
