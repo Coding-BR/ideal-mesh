@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P396
+# Matriz de avaliação — notas N/D; revisão documental até P397
+
+P397 registra a retenção das entradas loopback após `cleanup_nodes` e recomenda uma topologia por execução da fixture; perda seletiva de pacotes já é suportada pelas filas. Sem mudança de nota ou seleção. [Análise](../analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md).
 
 P396 fecha estaticamente o desenho da seam de relógio/refusal para P292-FIP-02 e identifica helpers existentes que usam relógio real; ainda não há patch nem execução. Sem nota ou seleção. [Análise](../analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md).
 

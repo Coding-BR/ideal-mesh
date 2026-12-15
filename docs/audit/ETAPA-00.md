@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Isolamento do harness loopback FMP — 15/12/2026 (P397)
+
+P397 confirma a perda seletiva por `packet_rx.try_recv` e identifica que `cleanup_nodes` só para transports: a registry global retém senders em endereços únicos após o teste. Para P393, percorrer fases na mesma topologia de quatro nodes; se houver repetição, usar registry escopada ou cleanup com aliases. Revisão estática, sem patch/teste; P292-FIP-02, A00 e P35 pendentes. [Relatório](../analysis/A00-P397-FIPS-V053-LOOPBACK-FIXTURE-ISOLATION-REVIEW-2026-12-15.md) · [Registro](../changes/a00-p397-fips-v053-loopback-fixture-isolation-review-2026-12-15.md).
+
 ## Clock fake e observação do limiter FMP — 15/12/2026 (P396)
 
 P396 especifica relógio test-only no wrapper FMP, reancoragem preservando tokens e contadores por classe/decisão. Identifica que helpers atuais consultam `Instant::now()` e podem contaminar a fixture após a injeção do relógio. Desenho estático, sem patch/build/teste; P292-FIP-02, Gate A00 e P35 pendentes. [Relatório](../analysis/A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md) · [Registro](../changes/a00-p396-fips-v053-test-clock-observer-compatibility-2026-12-15.md).
