@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P380
+# Matriz de avaliação — notas N/D; revisão documental até P381
+
+P381 detalha uma opção de bridge Docker interna para dois peers P35 e identifica o gateway/backend como controle ainda necessário. A máquina continua não aceita e a opção não foi executada; notas, critérios de candidato e seleção não mudam. [Análise](../analysis/A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md).
 
 P380 separa no FIPS v0.5.3 o teste existente de ciphertexts inválidos com headers altos da lacuna de uma AEAD válida seguida de rekey e drain. P292 registra a sequência autenticada que ainda falta; notas, pesos e seleção não mudam. [Análise](../analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md).
 

@@ -141,6 +141,10 @@ As linhas adicionais representam declarações YAML/manifests nos SHAs P25; não
 
 Não substituir o `cargo metadata` interno de `tun` por `--no-deps` sem análise: o script procura `wintun-bindings` no array `packages`, enquanto a opção oficial `--no-deps` limita a saída aos membros do workspace ([opções de `cargo metadata`](https://doc.rust-lang.org/cargo/commands/cargo-metadata.html)). O isolamento de rede, cache descartável e inspeção de alterações do P33/P34 são a contenção proposta; nenhuma modificação upstream foi feita.
 
+## Addendum P381 — peers Docker sem egress externo (14/12/2026)
+
+P381 diferencia `none` de uma bridge `--internal`: `none` mantém apenas loopback e não interliga peers; a bridge interna permite peer-to-peer e remove a rota externa, mas o gateway pode alcançar serviços do host. Para Docker Desktop Windows, o processo de rede documentado é `com.docker.backend.exe`; a leitura local o encontrou, mas não identificou regra de bloqueio específica com eficácia comprovada. Um ensaio P35 futuro pode usar dois peers nessa bridge, `RUN --network=none` nas etapas de build, imagem/dependências pré-carregadas, sem host network, portas, Docker socket ou mounts graváveis, mais bloqueio de egress no backend. A bridge e o bloqueio não foram configurados nem validados; host continua não aceito. [P381](A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p381-docker-internal-network-p35-containment-review-2026-12-14.md).
+
 ## Limites e decisão
 
 Esta matriz não seleciona um candidato, não aprova builds e não cobre os 128 scripts linha a linha. Os perfis P25 são somente Linux x86_64; targets adicionais vêm de workflows estáticos, sem resultados. A opção Docker `--network none` foi delimitada em P306, mas este host ainda não foi validado como laboratório isolado; nenhum passo de execução foi iniciado. Não houve teste, benchmark, score ou mudança arquitetural; gate A00 permanece PENDENTE.

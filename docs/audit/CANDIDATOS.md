@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P381): proposta de bancada P35 com peers em bridge Docker `--internal`, `RUN --network=none` e regra de egress direcionada ao backend. O gateway ainda pode alcançar host; regra e peer-to-peer não validados. Sem execução ou mudança de seleção. [P381](../analysis/A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md).
+
 Atualização de 14/12/2026 (P380): release FIPS já tem teste de frames com header counter alto e AEAD inválida, mais heartbeat genuíno; não combina alta autenticada com rekey/drain. A lacuna do P292 segue delimitada e nenhuma nota muda. [P380](../analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P379): o estado do replay counter é por NoiseSession/época em ambos os pins; sessão nova de rekey/reconexão começa com janela própria, enquanto a época anterior pode permanecer no drain. A cobertura integrada desse cenário continua pendente; nenhuma nota ou seleção muda. [P379](../analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md).
