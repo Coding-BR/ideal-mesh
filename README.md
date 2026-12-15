@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md: identifica o teste release de headers altos com ciphertext inválido e delimita que ele não testa counter autenticado seguido de rekey.
 - docs/analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md: delimita estaticamente o counter RX alto à NoiseSession/época; novo handshake cria janela vazia, enquanto a sessão anterior pode conservar sua própria janela no drain. Integração counter alto + rekey ainda não localizada.
 - docs/analysis/A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md: proposta revisável para escopo mínimo G1; não altera SPEC nem seleciona candidato.
 - docs/analysis/A00-P377-FREENET-RELEASE-VERIFIER-FALLBACK-RECHECK-2026-12-14.md: confirma que o shell atual continua sem autenticar o manifesto quando falta verificador; os testes-fonte esperam sucesso nesse cenário e a release não publica `.sshsig`.

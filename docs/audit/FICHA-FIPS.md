@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P380): no release v0.5.3, decrypt_forged envia headers com counters 1.000.001–1.000.025 e ciphertext aleatório que falha AEAD; o peer depois autentica heartbeat genuíno. É controle de forged high-counter, não alta autenticada seguida de rekey/drain. [P380](../analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P379): replay window é estado da NoiseSession/época em master e v0.5.3. Handshake novo inicia uma janela própria; a janela corrente antiga permanece isolada no slot previous durante o drain. A leitura estática não prova recuperação temporal. Não foi localizada cobertura integrada de counter autenticado alto seguido de rekey/reconexão; P292 recebe caso futuro. [P379](../analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P375): em `master` `b3f8910`, o counter FMP do header chega a `FrameHint`; a máquina verifica replay, autentica e marca depois. Não há teto de gap além do `u64::MAX` rejeitado. `messages`/`soft`/`hard` usam `session.sent()` (TX local). Um peer autenticado pode potencialmente deslocar a janela; impacto/recovery não demonstrados, sem bypass de AEAD. [P375](../analysis/A00-P375-FIPS-MASTER-INBOUND-COUNTER-REKEY-REBASELINE-2026-12-14.md).

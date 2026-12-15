@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rechecagem da cobertura release para counter alto no FIPS — 14/12/2026 (P380)
+
+O pin v0.5.3 já envia frames com header counter a partir de 1.000.001 e ciphertext inválido pelos caminhos inline/worker; o heartbeat genuíno posterior confirma que o peer segue capaz de autenticar. Isso não valida frame autenticado com counter alto antes de rekey/cutover. A lacuna integrada persiste; leitura estática, sem execução, nota ou seleção. [P380](../analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p380-fips-v053-high-counter-test-coverage-recheck-2026-12-14.md).
+
 ## Alcance do counter RX alto por época no FIPS — 14/12/2026 (P379)
 
 No master b3f8910 e no release v0.5.3, cada NoiseSession formada por handshake recebe uma ReplayWindow nova. O cutover mantém a sessão anterior separada durante o drain, então o highest não é herdado pela época nova, mas ainda rege frames atrasados da antiga. Testes unitários de janela e cutover/restart existem separadamente; a sequência integrada counter alto autenticado → rekey/reconexão não foi localizada. Evidência estática, sem execução, impacto, duração de recovery, nota ou seleção. [P379](../analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p379-fips-high-counter-epoch-scope-recheck-2026-12-14.md).

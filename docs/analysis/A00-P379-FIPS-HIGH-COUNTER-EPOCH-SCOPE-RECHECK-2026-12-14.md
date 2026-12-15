@@ -39,6 +39,7 @@ Isso não prova que um counter alto cause indisponibilidade, que o rekey ocorra 
 
 ## Cobertura de testes-fonte localizada
 
+- No release v0.5.3, decrypt_forged usa counter de header a partir de 1.000.001, mas ciphertext aleatório que falha AEAD; o caso inline depois autentica heartbeat genuíno. É controle integrado de high-counter não autenticado, não a sequência de counter válido alto com rekey. [P380](A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md) detalha a cobertura release.
 - O teste master test_replay_window_accepts_highest_counter_an_honest_peer_can_send verifica a fronteira unitária da ReplayWindow; não injeta counter autenticado muito alto num link FMP e não percorre rekey.
 - Os testes master de rekey_parity cobrem divergência de K-bit, peer reiniciado e cutover/pending; nas buscas dirigidas e arquivos revisados, não foi localizada uma sequência integrada com injeção de counter RX alto autenticado antes do cutover.
 - O teste restart_replay cobre replay de msg1 de handshake após reinício; isso não testa replay de frame FMP cifrado com counter alto.

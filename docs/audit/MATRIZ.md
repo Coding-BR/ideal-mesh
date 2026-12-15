@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P379
+# Matriz de avaliação — notas N/D; revisão documental até P380
+
+P380 separa no FIPS v0.5.3 o teste existente de ciphertexts inválidos com headers altos da lacuna de uma AEAD válida seguida de rekey e drain. P292 registra a sequência autenticada que ainda falta; notas, pesos e seleção não mudam. [Análise](../analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md).
 
 P379 delimita o counter RX alto ao NoiseSession/época que o autenticou; o cutover cria janela nova e retém a janela antiga somente junto ao slot de drain. A integração correspondente fica proposta no P292; nenhuma nota, peso ou seleção muda. [Análise](../analysis/A00-P379-FIPS-HIGH-COUNTER-EPOCH-SCOPE-RECHECK-2026-12-14.md).
 
