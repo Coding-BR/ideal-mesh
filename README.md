@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md: confirma a validade dos thresholds u64::MAX e fixa os overrides de burst/taxa do hub.
 - docs/analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md: confirma que o harness hub-spoke permite controlar manualmente ticks, filas e a cadência dos pacotes.
 - docs/analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md: incorpora a precondição de idade dos dois lados nos roteiros operacionais P393/P399.
 - docs/analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md: mostra que o hub também precisa ter os timestamps do peer envelhecidos para classificar o msg1 no ramo RekeyRespond, além da classe EstablishedLink.

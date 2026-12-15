@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Validade da configuração responder do hub — 15/12/2026 (P404)
+
+O validador do pin permite thresholds grandes; o trigger compara com `>=`, então `u64::MAX` suprime iniciação no cenário curto, mas a fixture ainda deve observar que o hub não emite msg1 local. Configurar explicitamente `established_handshake_burst=1` e `established_handshake_rate=1.0` para manter o bucket previsível. Revisão estática; P292-FIP-02, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md) · [Registro](../changes/a00-p404-fips-v053-hub-responder-config-validity-2026-12-15.md).
+
 ## Controle manual de ticks no harness multi-peer — 15/12/2026 (P403)
 
 `run_tree_test_with_configs` devolve `TestNode`s sem iniciar `run_rx_loop`; `check_rekey` não dispara por tick automático. A fixture pode conduzir ações e entregas manualmente, mas deve evitar `Node::start`/`run_rx_loop` e respeitar o snapshot das filas por passe. Revisão estática; P292-FIP-02, Gate A00 e P35 continuam pendentes. [Relatório](../analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md) · [Registro](../changes/a00-p403-fips-v053-multipeer-harness-manual-tick-control-2026-12-15.md).

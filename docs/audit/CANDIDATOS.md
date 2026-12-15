@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P404): configuração `u64::MAX` passa a validação por ausência de teto; o hub precisa fixar overrides explícitos de burst e taxa, e a fixture deve observar ausência de iniciação local. Revisão estática, sem mudança de seleção. [P404](../analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md).
+
 Atualização de 15/12/2026 (P403): o harness `run_tree_test_with_configs` não inicia o tick RX periódico; a fixture pode controlar `check_rekey` e filas manualmente, respeitando um salto por passe. Sem execução ou mudança de seleção. [P403](../analysis/A00-P403-FIPS-V053-MULTIPEER-HARNESS-MANUAL-TICK-CONTROL-2026-12-15.md).
 
 Atualização de 15/12/2026 (P402): P393/P399 agora incorporam o backdate dos dois ActivePeer por enlace e a configuração hub-responder, corrigindo as instruções da fixture. Sem patch/teste ou mudança de seleção. [P402](../analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md).
