@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Replay window por época e rekey FIPS — 14/12/2026 (P388)
+
+P388 mapeia os helpers de dois nós para autenticar H, completar rekey/cutover e testar L na sessão anterior durante drain e counter baixo na sessão nova. `H = L + 2048` força L fora da janela release. Desenho sem execução; restart, master e P35/A00 seguem pendentes. [Relatório](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p388-fips-v053-authenticated-high-counter-rekey-fixture-design-2026-12-14.md).
+
 ## Acesso de teste à sessão Noise no Node FIPS — 14/12/2026 (P387)
 
 Na fixture UDP existente, `node.get_peer_mut(&node_addr)?.noise_session_mut()` alcança a sessão promovida. Os dois acessores já existem; o único seam necessário é setter `#[cfg(test)]` dentro de `NoiseSession`, sem nova API de Node/peer. Rechecagem estática, sem teste; A00/P35 pendentes. [Relatório](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p387-fips-v053-node-test-session-access-recheck-2026-12-14.md).

@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P388): `rekey_parity` fornece par de nós, entrega controlada de msg1/msg2 e cutover. Com setter `cfg(test)` P387, o sender produz H autenticado; o caso pode testar L antigo durante drain e counter baixo novo. Sem execução; reconnect continua separado. [P388](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
+
 Atualização de 14/12/2026 (P387): `Node::get_peer_mut` e `ActivePeer::noise_session_mut` já permitem obter a sessão na fixture. A seam necessária fica em `NoiseSession` sob `cfg(test)`; não é preciso ampliar API do Node/peer. [P387](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P386): envio FMP direto no Node tem fixture loopback existente com worker UDP; a recusa em `MAX` precede dispatch e não deve aumentar `UdpStats`. P386 define observáveis para `MAX-1`/`MAX` e destaca que o caminho de dados reserva FSP antes do counter FMP. Sem teste ou build. [P386](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md).
@@ -194,6 +196,7 @@ Atualização de 14/12/2026 (P290): no `master` `10c95bf`, a conversão de `diff
 - [P279 — aplicabilidade ao release v0.5.3](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md): confirma o mesmo desalinhamento e a pressão de P278 na janela inicial do candidato pinado; o release mantém um rung FMP adicional em 31 s, diferente do prazo de tentativa analisado no `master`.
 - [P386 — fixture Node do overflow TX](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md): usa a fixture UDP/worker existente para confirmar que a recusa em `MAX` não chega ao dispatch nem envia datagrama.
 - [P387 — acesso de teste à sessão Node](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md): confirma o caminho pelos acessores existentes e limita a seam a um setter `cfg(test)` em `NoiseSession`.
+- [P388 — replay window na troca de época](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md): especifica fixture integrada de H autenticado, cutover, sessão anterior em drain e counter baixo na sessão nova.
 - [P385 — ponto de teste interno para nonce](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md): testes sob `noise/session.rs` podem acessar o campo privado sem setter; prova de recusa no Node continua integrada e pendente.
 - [P384 — overflow terminal no envio](../analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md): separa ReplayWindow RX dos guards TX independentes em cifra inline e reserva de counter para worker.
 - [P383 — seam de relógio e contagem de resultados](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md): TokenBucket permite receber Instant, mas o wrapper FMP não injeta relógio; desenho test-only pendente de implementação e execução.

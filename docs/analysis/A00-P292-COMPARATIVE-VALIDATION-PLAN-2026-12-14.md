@@ -177,6 +177,10 @@ A busca da árvore `src` completa no pin v0.5.3 confirma guards separados em `Ci
 
 P387 confirma que `get_peer_mut` e `noise_session_mut` fornecem a sessão Noise promovida usada pelo envio integrado. Não é necessário adicionar accessors a Node ou ActivePeer; o setter `cfg(test)` pode permanecer em `NoiseSession`. [P387](A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).
 
+### Addendum P388 — fixture para counter autenticado e cutover
+
+Para a parte de rekey/drain do P292-FIP-04, P388 mapeia `rekey_parity::linked_pair`, `rekey_to_pending` e `cutover`. Semear o TX do sender em `H = L + REPLAY_WINDOW_SIZE` permite testar ciphertext inválido em H sem avanço, H autenticado, replay do frame L antes/depois do cutover e aceitação de counter baixo na sessão nova. O frame antigo deve ser processado durante o drain e manter o highest da sessão anterior separado do highest atual. A reconexão após restart continua uma sequência distinta; nenhum teste executado. [P388](A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
+
 ## Fontes adicionais
 
 ### Addendum P379 — P292-FIP-04, isolamento de replay window por época

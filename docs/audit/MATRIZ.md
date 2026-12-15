@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P387
+# Matriz de avaliação — notas N/D; revisão documental até P388
+
+P388 especifica a fixture de P292-FIP-04 para H autenticado, cutover e isolamento de ReplayWindow entre sessão anterior em drain e sessão nova. Desenho estático, sem teste, nota ou seleção. [Análise](../analysis/A00-P388-FIPS-V053-AUTHENTICATED-HIGH-COUNTER-REKEY-FIXTURE-DESIGN-2026-12-14.md).
 
 P387 confirma que a fixture Node pode semear a sessão via acessores já existentes; apenas o setter de nonce em `NoiseSession` é test-only. Rechecagem estática, sem teste, nota ou seleção. [Análise](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).
 
