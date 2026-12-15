@@ -17,6 +17,20 @@ O perfil verifica uma interface Ethernet conectada além da loopback, IPv4 priva
 
 ## Limites da evidência
 
-O relatório cobre a configuração observada no namespace do guest naquele instante. Ele não demonstra o tipo do switch Hyper-V, a configuração do host, a ausência de NAT, a comunicação entre peers ou a negação efetiva de acesso externo. O P35 exige verificação independente do host e testes de conectividade com controles positivos. A ferramenta não gera tráfego de teste e sempre registra `lab_acceptance` como `not_assessed`.
+O relatório cobre a configuração observada no namespace do guest naquele instante. Ele não demonstra o tipo do switch Hyper-V, a configuração do host, a ausência de NAT, a comunicação entre peers ou a negação efetiva de acesso externo. O P35 exige verificação independente do host e testes de conectividade com controles positivos. O comando `observe` não gera tráfego de teste. Ambos os comandos registram `lab_acceptance` como `not_assessed`.
+
+## Sonda TCP opcional
+
+O comando `probe` realiza uma conexão TCP a um único IP numérico e porta informados pelo operador. Não faz resolução DNS, varredura, repetição pela aplicação ou envio de conteúdo. Use somente destinos sintéticos autorizados na bancada.
+
+```text
+mesh-lab-observe probe peer guest caso01 192.168.77.2:4000 2000
+```
+
+Os argumentos são o papel do destino (`peer`, `host` ou `external`), a origem declarada (`guest` ou `control`), um rótulo sintético de caso, o endereço numérico com porta e o timeout entre 100 e 10000 ms. Use o mesmo rótulo para medições do mesmo destino. Mantenha o vínculo entre rótulo e endereço em registro privado separado.
+
+O JSON registra `connected`, `refused`, `timed_out`, `unreachable`, `permission_denied`, `reset` ou `other_error`. Uma tentativa concluída retorna código `0`, inclusive quando a conexão falha. Entrada inválida retorna `1`. A origem e o rótulo são declarações do operador.
+
+Para avaliar negação, obtenha um controle positivo independente para o mesmo destino e confirme a comunicação entre peers. Recusa, timeout e erros de rota isolados permanecem inconclusivos. A sonda sempre mantém `lab_acceptance` como `not_assessed`.
 
 Consulte o [plano P427](../../docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) antes de preparar a bancada.
