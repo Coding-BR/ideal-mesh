@@ -14,6 +14,12 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/g0-evidence"
           cargo test --locked --workspace --target x86_64-unknown-linux-gnu 2>&1 | tee "$RUNNER_TEMP/g0-evidence/tests.txt"
+      - name: Test synthetic P35 topology on hosted runner
+        shell: bash
+        env:
+          MESH_P35_SYNTHETIC: "1"
+        run: |
+          cargo test --locked -p mesh-lab-observe --target x86_64-unknown-linux-gnu --test netns_linux -- --ignored --exact synthetic_namespaces --nocapture 2>&1 | tee -a "$RUNNER_TEMP/g0-evidence/tests.txt"
       - run: cargo run --locked -p mesh-architecture -- check
       - run: cargo run --locked -p mesh-architecture -- diff 0.8 0.9
       - run: cargo run --locked -p mesh-architecture -- atlas

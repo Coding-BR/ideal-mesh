@@ -45,4 +45,10 @@ A revisão confere as observações dos dois guests, a comunicação nos dois se
 
 O responsável precisa conferir a identidade dos guests, o vínculo privado entre cada rótulo e seu destino, a simultaneidade das medições e a evidência do host. A revisão não autentica esses dados e mantém `lab_acceptance` como `not_assessed`.
 
+## Teste de integração sintético
+
+A CI executa um teste Linux em namespaces e pares `veth` descartáveis no runner hospedado do GitHub. Ele exercita coleta, sondas e revisão com controles positivos e rotas ausentes, além de verificar a rejeição de rotas padrão e regras customizadas. A criação de namespaces usa privilégios no runner. Os executáveis do teste rodam como usuário sem privilégios. O teste é ignorado por padrão e exige o ambiente hospedado e `MESH_P35_SYNTHETIC=1`.
+
+Essa topologia sintética não comprova o isolamento Hyper-V ou a ausência de NAT no host e não aceita P35.
+
 Consulte o [plano P427](../../docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) antes de preparar a bancada.

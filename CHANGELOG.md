@@ -2,6 +2,7 @@
 
 ## Preparação P35 — 15/12/2026 (sem release)
 
+- P434 adiciona teste Linux da coleta, sondas e revisão P35 em namespaces sintéticos na CI. [Registro](docs/changes/a00-p434-synthetic-linux-network-test-2026-12-15.md).
 - P433 acrescenta revisão offline de evidências da bancada com hashes e verificação de cobertura. [Registro](docs/changes/a00-p433-lab-evidence-review-2026-12-15.md).
 - P432 acrescenta uma sonda TCP de destino único com resultado sanitizado e origem declarada. [Registro](docs/changes/a00-p432-controlled-tcp-probe-2026-12-15.md).
 - P431 acrescenta um observador Rust de configuração de rede do guest, com saída sanitizada. A bancada e a conectividade continuam sem aceite. [Registro](docs/changes/a00-p431-guest-network-observer-2026-12-15.md).
