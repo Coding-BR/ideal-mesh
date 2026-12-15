@@ -9,8 +9,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
       - run: cargo fmt --all -- --check
-      - run: cargo test --locked --workspace
+      - name: Test workspace
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/g0-evidence"
+          cargo test --locked --workspace --target x86_64-unknown-linux-gnu 2>&1 | tee "$RUNNER_TEMP/g0-evidence/tests.txt"
       - run: cargo run --locked -p mesh-architecture -- check
       - run: cargo run --locked -p mesh-architecture -- diff 0.8 0.9
       - run: cargo run --locked -p mesh-architecture -- atlas
       - run: git diff --exit-code -- architecture/atlas.html
+      - name: Build and verify receipt
+        shell: bash
+        run: |
+          cargo build --locked --workspace --target x86_64-unknown-linux-gnu
+          evidence="$RUNNER_TEMP/g0-evidence"
+          cp target/x86_64-unknown-linux-gnu/debug/mesh-architecture "$evidence/mesh-architecture"
+          "$evidence/mesh-architecture" receipt build 0.9 x86_64-unknown-linux-gnu "$evidence/tests.txt" --artifact "$evidence/mesh-architecture" > "$evidence/receipt.json"
+          commit="$(git rev-parse HEAD)"
+          source_hash="$(git -c tar.umask=0000 archive --format=tar "$commit" | sha256sum | cut -d' ' -f1)"
+          snapshot_hash="$(git show "$commit:architecture/snapshots/v0.9.json" | sha256sum | cut -d' ' -f1)"
+          test_hash="$(sha256sum "$evidence/tests.txt" | cut -d' ' -f1)"
+          binary_hash="$(sha256sum "$evidence/mesh-architecture" | cut -d' ' -f1)"
+          jq -e --arg commit "$commit" --arg source "$source_hash" --arg snapshot "$snapshot_hash" --arg tests "$test_hash" --arg binary "$binary_hash" '
+            .kind == "build-receipt" and .commit == $commit and
+            .target == "x86_64-unknown-linux-gnu" and .snapshot == "0.9" and
+            .source_archive_sha256 == $source and .snapshot_sha256 == $snapshot and
+            .test_report.sha256 == $tests and (.artifacts | length) == 1 and
+            .artifacts[0].name == "mesh-architecture" and .artifacts[0].sha256 == $binary
+          ' "$evidence/receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: g0-${{ github.sha }}-linux-x86_64
+          path: ${{ runner.temp }}/g0-evidence/
+          if-no-files-found: error
