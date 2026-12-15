@@ -171,6 +171,10 @@ O [ensaio P457](A00-P457-HOSTED-OFFLINE-BUILD-EXPERIMENT-2026-12-15.md) compilou
 
 O [run 49610335368](https://github.com/Coding-BR/ideal-mesh/actions/runs/49610335368) passou nos controles TCP e UDP IPv4. A cobertura de IPv6 público e a confiança no runner continuam pendentes. O [pacote P460](A00-P460-HOSTED-LAB-REVIEW-PACKET-2026-12-15.md) relaciona evidências e decisões necessárias para o aceite.
 
+## Adendo P461 — laboratório dedicado
+
+O titular escolheu definir um laboratório dedicado. O [plano P461](A00-P461-DEDICATED-LAB-PLAN-2026-12-15.md) propõe uma LAN física isolada, metas de capacidade e ensaios por perfil. A infraestrutura ainda precisa ser identificada e verificada. P35, G1 e P408 permanecem pendentes.
+
 ## Limites e decisão
 
 

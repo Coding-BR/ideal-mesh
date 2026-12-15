@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Laboratório dedicado P35 — 15/12/2026 (sem release)
+
+- P461 propõe a topologia e adiciona coleta de capacidade em Rust. [Registro](docs/changes/a00-p461-dedicated-lab-capacity-2026-12-15.md).
+
 ## Revisão da bancada P35 — 15/12/2026 (sem release)
 
 - P460 reúne os ensaios hospedados e as decisões pendentes. [Registro](docs/changes/a00-p460-hosted-lab-review-packet-2026-12-15.md).

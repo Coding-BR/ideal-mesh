@@ -2,6 +2,8 @@
 
 mod bundle;
 #[cfg(any(target_os = "linux", test))]
+mod capacity;
+#[cfg(any(target_os = "linux", test))]
 mod guest;
 mod probe;
 mod review;
@@ -15,6 +17,16 @@ const REVIEW_SCHEMA: u8 = 2;
 
 #[cfg(target_os = "linux")]
 use guest::observe;
+
+#[cfg(target_os = "linux")]
+fn capacity(profile: &str, directory: &str) -> R<serde_json::Value> {
+    capacity::collect(profile, std::path::Path::new(directory))
+}
+
+#[cfg(not(target_os = "linux"))]
+fn capacity(_: &str, _: &str) -> R<serde_json::Value> {
+    Err("a coleta de capacidade requer Linux e GNU df".into())
+}
 
 #[cfg(not(target_os = "linux"))]
 fn observe() -> R<serde_json::Value> {
@@ -30,11 +42,12 @@ fn run() -> R<bool> {
     }
     let mut result = match args.first().map(String::as_str) {
         Some("observe") if args.len() == 1 => observe()?,
+        Some("capacity") if args.len() == 3 => capacity(&args[1], &args[2])?,
         Some("probe") => probe::run(&args[1..])?,
         Some("review") if args.len() == 2 => review::run(std::path::Path::new(&args[1]))?,
         _ => {
             return Err(
-                "uso: mesh-lab-observe observe | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS | review MANIFEST | bundle ...".into(),
+                "uso: mesh-lab-observe observe | capacity build|peer DIRECTORY | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS | review MANIFEST | bundle ...".into(),
             );
         }
     };
@@ -45,6 +58,7 @@ fn run() -> R<bool> {
     Ok(match args[0].as_str() {
         "probe" => true,
         "review" => result["evidence_consistent"] == true,
+        "capacity" => result["planning_targets_met"] == true,
         _ => result["guest_configuration_checks_passed"] == true,
     })
 }
