@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md: incorpora a precondição de idade dos dois lados nos roteiros operacionais P393/P399.
 - docs/analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md: mostra que o hub também precisa ter os timestamps do peer envelhecidos para classificar o msg1 no ramo RekeyRespond, além da classe EstablishedLink.
 - docs/analysis/A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md: confirma hold padrão de 120 s da pending responder de A e distingue o terceiro relógio real do traço T0–T4.
 - docs/analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md: fixa ordem de retries espaçados em T0–T4 para dois RateLimit, perda pré-handler e recuperação de msg2; continua desenho estático.

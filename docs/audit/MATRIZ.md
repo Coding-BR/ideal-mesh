@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P401
+# Matriz de avaliação — notas N/D; revisão documental até P402
+
+P402 incorpora a precondição P401 diretamente aos roteiros P393/P399; não muda nota ou seleção e não executa a fixture. [Análise](../analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md).
 
 P401 acrescenta à fixture o backdate dos seis registros de peer no hub e spokes; a classe do limiter não prova a idade necessária à decisão FMP de rekey. Seleção e nota não mudam; sem execução. [Análise](../analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md).
 

@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Consolidação do traço hub-spoke com idades dos dois lados — 15/12/2026 (P402)
+
+P402 aplica P401 às instruções P393/P399: backdate das seis cópias de ActivePeer, spokes como iniciadores e hub habilitado apenas para responder. Sem implementação da fixture ou execução; P292-FIP-02, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P402-FIPS-V053-MULTIPEER-FIXTURE-PRECONDITION-CONSOLIDATION-2026-12-15.md) · [Registro](../changes/a00-p402-fips-v053-multipeer-fixture-precondition-consolidation-2026-12-15.md).
+
 ## Idade dos dois lados no rekey hub-spoke — 15/12/2026 (P401)
 
 P401 encontra um gate após o limiter: o receiver só chama o ramo de rekey com sessão e link locais suficientemente antigos (10 s e 30 s). A classe EstablishedLink prova apenas a classificação por endereço. Backdate as seis cópias de ActivePeer após convergir a árvore; manter rekey habilitado no hub, mas after_secs/after_messages em u64::MAX para evitar iniciação do hub. A fixture atual não faz esse backdate; P292-FIP-02 continua pendente. Revisão estática, sem teste/build/tráfego. [Relatório](../analysis/A00-P401-FIPS-V053-HUB-SPOKE-REKEY-AGE-PRECONDITION-2026-12-15.md) · [Registro](../changes/a00-p401-fips-v053-hub-spoke-rekey-age-precondition-2026-12-15.md).

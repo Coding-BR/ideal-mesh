@@ -4,7 +4,7 @@ Data: 15/12/2026. Refinamento estático do traço P393 no source FIPS v0.5.3 pin
 
 ## Parâmetros e relógios
 
-Manter a topologia de quatro Nodes e uma única fixture por execução: hub 0, spokes 1–3. Depois de estabelecer os links, configurar o bucket `EstablishedLink` do hub com burst 1 e refill 1 token/s. O setup usa a classe `Stranger`; antes de processar os três rekeys, reancorar o relógio test-only do mesmo limiter preservando seu token disponível. O seam e o observador ainda precisam ser implementados conforme P396.
+Manter a topologia de quatro Nodes e uma única fixture por execução: hub 0, spokes 1–3. Depois de estabelecer os links, configurar o bucket `EstablishedLink` do hub com burst 1 e refill 1 token/s. O setup usa a classe `Stranger`; antes de processar os três rekeys, reancorar o relógio test-only do mesmo limiter preservando seu token disponível. O seam e o observador ainda precisam ser implementados conforme P396. Antes de T0, envelhecer ambos os registros ActivePeer de cada enlace e manter o hub somente como responder, conforme P401 e a consolidação P402.
 
 Capturar `retry_base_ms = Node::now_ms()` depois dos três envios iniciais. Esse timestamp só dirige `resend_pending_rekeys`; o refill avança o `Instant` fake separado. Para não depender de qual peer venceu por identidade/ordem de alocação, chamar de A o primeiro msg1 entregue ao hub em T0 e identificar B/C pelas origens dos pacotes retidos.
 
