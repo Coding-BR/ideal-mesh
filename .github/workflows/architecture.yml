@@ -28,17 +28,77 @@ jobs:
           sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev libxkbcommon-x11-0 libx11-dev libxi-dev libxrandr-dev libxcursor-dev xvfb xauth libgl1-mesa-dri libglx-mesa0
           rustup toolchain install 1.100.1 --profile minimal --component clippy
       - name: Check desktop atlas
+        shell: bash
         run: |
-          cargo clippy --locked -p mesh-architecture --features desktop --all-targets -- -D warnings
-          cargo test --locked -p mesh-architecture --features desktop
-          cargo build --locked -p mesh-architecture --features desktop
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/g0-desktop-evidence"
+          mkdir -p "$evidence"
+          cargo clippy --locked -p mesh-architecture --features desktop --all-targets -- -D warnings 2>&1 | tee "$evidence/tests.txt"
+          cargo test --locked -p mesh-architecture --features desktop 2>&1 | tee -a "$evidence/tests.txt"
+      - name: Build desktop release candidate
+        run: |
+          cargo build --locked --release -p mesh-architecture --features desktop --target x86_64-unknown-linux-gnu
+          cp target/x86_64-unknown-linux-gnu/release/mesh-architecture "$RUNNER_TEMP/g0-desktop-evidence/mesh-architecture-desktop"
       - name: Render native window on virtual display
         shell: bash
         run: |
           set -euo pipefail
+          evidence="$RUNNER_TEMP/g0-desktop-evidence"
           LIBGL_ALWAYS_SOFTWARE=1 MESH_ATLAS_DESKTOP_SMOKE=1 timeout 60s xvfb-run -a \
-            target/debug/mesh-architecture atlas desktop 0.9 0.8 | tee "$RUNNER_TEMP/desktop-atlas.log"
-          grep -F 'P483_DESKTOP_RENDERED' "$RUNNER_TEMP/desktop-atlas.log"
+            "$evidence/mesh-architecture-desktop" atlas desktop 0.9 0.8 2>&1 | tee -a "$evidence/tests.txt"
+          grep -F 'P483_DESKTOP_RENDERED' "$evidence/tests.txt"
+      - name: Generate and verify desktop evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/g0-desktop-evidence"
+          binary="$evidence/mesh-architecture-desktop"
+          sbom="$evidence/mesh-architecture-desktop.cdx.json"
+          cargo fetch --locked
+          "$binary" sbom cargo "$GITHUB_WORKSPACE/Cargo.toml" mesh-architecture@0.9.0 x86_64-unknown-linux-gnu --features desktop --output "$sbom"
+          "$binary" sbom cargo "$GITHUB_WORKSPACE/Cargo.toml" mesh-architecture@0.9.0 x86_64-unknown-linux-gnu --features desktop --output "$RUNNER_TEMP/desktop-repeat.json"
+          cmp "$sbom" "$RUNNER_TEMP/desktop-repeat.json"
+          commit="$(git rev-parse HEAD)"
+          lock_hash="$(sha256sum Cargo.lock | cut -d' ' -f1)"
+          jq -e --arg commit "$commit" --arg lock "$lock_hash" '
+            ([.metadata.component."bom-ref"] + [.components[]."bom-ref"]) as $refs |
+            .bomFormat == "CycloneDX" and .specVersion == "1.6" and
+            .metadata.component.name == "mesh-architecture" and
+            any(.metadata.component.properties[]; .name == "audit:upstream-commit" and .value == $commit) and
+            any(.metadata.component.properties[]; .name == "audit:cargo-lock-sha256-lf" and .value == $lock) and
+            any(.metadata.component.properties[]; .name == "audit:dependency-profile" and .value == "default features; additional features=desktop") and
+            ([.components[] | select(.name == "eframe" and .version == "0.38.1")] | length) == 1 and
+            (($refs | unique | length) == ($refs | length)) and
+            ([.dependencies[]."ref"] | sort) == ($refs | sort) and
+            (([.dependencies[].dependsOn[]] - $refs) | length) == 0
+          ' "$sbom"
+          "$binary" receipt build 0.9 x86_64-unknown-linux-gnu "$evidence/tests.txt" --artifact "$binary" --artifact "$sbom" > "$evidence/receipt.json"
+          "$binary" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$binary" --artifact "$sbom"
+          binary_hash="$(sha256sum "$binary" | cut -d' ' -f1)"
+          sbom_hash="$(sha256sum "$sbom" | cut -d' ' -f1)"
+          tests_hash="$(sha256sum "$evidence/tests.txt" | cut -d' ' -f1)"
+          source_hash="$(git -c tar.umask=0000 archive --format=tar "$commit" | sha256sum | cut -d' ' -f1)"
+          snapshot_hash="$(git show "$commit:architecture/snapshots/v0.9.json" | sha256sum | cut -d' ' -f1)"
+          jq -e --arg commit "$commit" --arg source "$source_hash" --arg snapshot "$snapshot_hash" --arg tests "$tests_hash" --arg binary "$binary_hash" --arg sbom "$sbom_hash" '
+            .kind == "build-receipt" and .commit == $commit and .snapshot == "0.9" and
+            .target == "x86_64-unknown-linux-gnu" and .source_archive_sha256 == $source and
+            .snapshot_sha256 == $snapshot and .test_report.sha256 == $tests and
+            ([.artifacts[] | {name, sha256}] | sort_by(.name)) ==
+              ([{name:"mesh-architecture-desktop",sha256:$binary}, {name:"mesh-architecture-desktop.cdx.json",sha256:$sbom}] | sort_by(.name))
+          ' "$evidence/receipt.json"
+          mkdir -p "$RUNNER_TEMP/desktop-tampered"
+          cp "$sbom" "$RUNNER_TEMP/desktop-tampered/mesh-architecture-desktop.cdx.json"
+          printf '\ntampered\n' >> "$RUNNER_TEMP/desktop-tampered/mesh-architecture-desktop.cdx.json"
+          if "$binary" receipt verify "$evidence/receipt.json" "$evidence/tests.txt" --artifact "$binary" --artifact "$RUNNER_TEMP/desktop-tampered/mesh-architecture-desktop.cdx.json" 2> "$RUNNER_TEMP/desktop-tampered/error.txt"; then
+            echo 'SBOM adulterado foi aceito' >&2
+            exit 1
+          fi
+          grep -F 'artefatos divergem do recibo' "$RUNNER_TEMP/desktop-tampered/error.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: g0-${{ github.sha }}-desktop-linux-x86_64
+          path: ${{ runner.temp }}/g0-desktop-evidence/
+          if-no-files-found: error
   synthetic-arm32-replay:
     runs-on: ubuntu-latest
     env:

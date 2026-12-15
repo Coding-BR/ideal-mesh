@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Evidências do atlas desktop — 15/12/2026 (sem release)
+
+- G0 P484 vincula o binário desktop a testes, SBOM e recibo na CI e corrige a consulta de dependências opcionais. [Registro](docs/changes/g0-p484-desktop-evidence-2026-12-15.md).
+
 ## Atlas desktop — 15/12/2026 (sem release)
 
 - G0 P483 adiciona interface gráfica opcional ao atlas. [Registro](docs/changes/g0-p483-desktop-atlas-2026-12-15.md).

@@ -110,20 +110,45 @@ fn command_output(command: &mut Command, label: &str) -> R<Vec<u8>> {
     Ok(output.stdout)
 }
 
-fn cargo_metadata(manifest: &Path) -> R<Value> {
+fn metadata_features(options: &Options) -> R<Vec<String>> {
+    let package = options
+        .package
+        .split_once('@')
+        .ok_or("pacote sem versão")?
+        .0;
+    Ok(options
+        .features
+        .iter()
+        .map(|feature| {
+            if feature.contains('/') {
+                feature.clone()
+            } else {
+                format!("{package}/{feature}")
+            }
+        })
+        .collect())
+}
+
+fn cargo_metadata(manifest: &Path, options: &Options) -> R<Value> {
     let cwd = manifest.parent().ok_or("manifest sem diretório pai")?;
-    let output = command_output(
-        Command::new("cargo")
-            .current_dir(cwd)
-            .arg("metadata")
-            .arg("--offline")
-            .arg("--locked")
-            .arg("--manifest-path")
-            .arg(manifest)
-            .arg("--format-version")
-            .arg("1"),
-        "cargo metadata --offline --locked",
-    )?;
+    let mut command = Command::new("cargo");
+    command
+        .current_dir(cwd)
+        .arg("metadata")
+        .arg("--offline")
+        .arg("--locked")
+        .arg("--manifest-path")
+        .arg(manifest)
+        .arg("--format-version")
+        .arg("1");
+    if options.no_default_features {
+        command.arg("--no-default-features");
+    }
+    let features = metadata_features(options)?;
+    if !features.is_empty() {
+        command.arg("--features").arg(features.join(","));
+    }
+    let output = command_output(&mut command, "cargo metadata --offline --locked")?;
     Ok(serde_json::from_slice(&output)?)
 }
 
@@ -613,7 +638,7 @@ fn bom(
 pub fn run(args: &[String]) -> R<()> {
     let options = parse_options(args)?;
     let manifest = fs::canonicalize(&options.manifest)?;
-    let metadata = cargo_metadata(&manifest)?;
+    let metadata = cargo_metadata(&manifest, &options)?;
     let (workspace_root, catalog) = package_catalog(&metadata)?;
     let status = git(
         &workspace_root,
@@ -697,6 +722,21 @@ mod tests {
         ]
         .into_iter()
         .collect()
+    }
+
+    #[test]
+    fn metadata_qualifies_features_with_the_selected_package() {
+        let mut options = options();
+        assert!(metadata_features(&options).unwrap().is_empty());
+        options.features = ["desktop".to_owned(), "other/feature".to_owned()]
+            .into_iter()
+            .collect();
+        assert_eq!(
+            metadata_features(&options).unwrap(),
+            ["root/desktop", "other/feature"]
+        );
+        options.package = "invalid".to_owned();
+        assert!(metadata_features(&options).is_err());
     }
 
     #[test]
