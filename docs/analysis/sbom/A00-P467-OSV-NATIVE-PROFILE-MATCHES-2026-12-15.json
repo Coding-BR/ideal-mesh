@@ -1,0 +1,2327 @@
+{
+  "schema": 1,
+  "kind": "osv-native-profile-triage",
+  "observed_utc": "2026-12-15T18:51:23.4513280Z",
+  "endpoint": "https://api.osv.dev/v1/querybatch",
+  "scope": "crates.io normal/build Linux x86_64; workspace packages and dev excluded",
+  "unique_registry_pairs": 650,
+  "profiles": [
+    {
+      "sbom": "docs/analysis/sbom/A00-P218-FIPS-V0.5.3-LINUX-DEFAULT.cdx.json",
+      "sbom_sha256": "302af27605ab56772852d3ed9d7e629b37832d0bc410e70e56fca4449b4fa2fd",
+      "commit": "f4a5b4a8e61e340e6be7551608109a5c399f8353",
+      "name": "fips",
+      "target": "x86_64-unknown-linux-gnu",
+      "registry_packages": 302
+    },
+    {
+      "sbom": "docs/analysis/sbom/A00-P217-FREENET-V0.2.177-LINUX-DEFAULT.cdx.json",
+      "sbom_sha256": "36a11871226a8a1b446ddf0006036e7410bce81569c670726a23ffc04ce3ff5e",
+      "commit": "725d894a545d5c80abed12f53253413d800f336f",
+      "name": "freenet",
+      "target": "x86_64-unknown-linux-gnu",
+      "registry_packages": 402
+    },
+    {
+      "sbom": "docs/analysis/sbom/A00-P218-RUST-LIBP2P-V0.57.1-LINUX-NO-DEFAULT-NOISE-QUIC.cdx.json",
+      "sbom_sha256": "2003c05f41b3247aafb53463b745de9f62c0c575b96abd0526d0ff187e35ac6b",
+      "commit": "2fed78f074af91e0c7440eedd08b8f898ad4a3fe",
+      "name": "rust-libp2p",
+      "target": "x86_64-unknown-linux-gnu",
+      "registry_packages": 195
+    }
+  ],
+  "matches": [
+    {
+      "version": "1.3.3",
+      "name": "bincode",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2025-0141",
+          "modified": "2026-01-16T11:07:28.867553Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "bincode@1.3.3"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "name": "block-buffer",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "GHSA-qwgh-2vcv-g2f7",
+          "modified": "2026-10-30T15:45:11.580215Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "blake3@1.8.7",
+            "digest@0.11.3",
+            "block-buffer@0.12.0"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "0.4.45",
+      "name": "chrono",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0543",
+          "modified": "2026-11-17T10:15:02.344223Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "chrono@0.4.45"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "0.4.2",
+      "name": "ctutils",
+      "profiles": [
+        "fips",
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0385",
+          "modified": "2026-10-23T08:30:02.389575Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "hmac@0.13.0",
+            "digest@0.11.3",
+            "ctutils@0.4.2"
+          ],
+          "profile": "fips"
+        },
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-identity@0.3.0",
+            "sha2@0.11.0",
+            "digest@0.11.3",
+            "ctutils@0.4.2"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "4.1.3",
+      "name": "curve25519-dalek",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0620",
+          "modified": "2026-11-29T16:45:02.223195Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "curve25519-dalek@4.1.3"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "5.0.0",
+      "name": "curve25519-dalek",
+      "profiles": [
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0620",
+          "modified": "2026-11-29T16:45:02.223195Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-identity@0.3.0",
+            "ed25519-dalek@3.0.0",
+            "curve25519-dalek@5.0.0"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "0.16.4",
+      "name": "lru",
+      "profiles": [
+        "fips"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0253",
+          "modified": "2026-08-11T11:15:06.101553Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "nostr-sdk@0.44.1",
+            "nostr-database@0.44.0",
+            "lru@0.16.4"
+          ],
+          "profile": "fips"
+        }
+      ]
+    },
+    {
+      "version": "0.5.1",
+      "name": "negentropy",
+      "profiles": [
+        "fips"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0365",
+          "modified": "2026-10-16T23:30:02.383532Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "nostr-sdk@0.44.1",
+            "nostr-relay-pool@0.44.3",
+            "negentropy@0.5.1"
+          ],
+          "profile": "fips"
+        }
+      ]
+    },
+    {
+      "version": "0.44.3",
+      "name": "nostr-relay-pool",
+      "profiles": [
+        "fips"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0243",
+          "modified": "2026-08-09T12:45:04.234361Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "nostr-sdk@0.44.1",
+            "nostr-relay-pool@0.44.3"
+          ],
+          "profile": "fips"
+        }
+      ]
+    },
+    {
+      "version": "1.0.15",
+      "name": "paste",
+      "profiles": [
+        "fips",
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2024-0436",
+          "modified": "2026-01-27T22:03:15.694766Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "netlink-packet-core@0.8.2",
+            "paste@1.0.15"
+          ],
+          "profile": "fips"
+        },
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-quic@0.14.0",
+            "if-watch@3.2.2",
+            "netlink-packet-core@0.8.1",
+            "paste@1.0.15"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "0.5.15",
+      "name": "quinn-udp",
+      "profiles": [
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0538",
+          "modified": "2026-12-04T19:11:04.175516Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-quic@0.14.0",
+            "quinn@0.11.12",
+            "quinn-udp@0.5.15"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "1.1.4",
+      "name": "rustix",
+      "profiles": [
+        "fips",
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0486",
+          "modified": "2026-11-11T08:45:02.466292Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "procfs@0.18.0",
+            "rustix@1.1.4"
+          ],
+          "profile": "fips"
+        },
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "tempfile@3.27.0",
+            "rustix@1.1.4"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "0.103.15",
+      "name": "rustls-webpki",
+      "profiles": [
+        "fips",
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0382",
+          "modified": "2026-10-29T10:55:54.096394Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "nostr-sdk@0.44.1",
+            "nostr-relay-pool@0.44.3",
+            "async-wsocket@0.13.2",
+            "tokio-rustls@0.26.4",
+            "rustls@0.23.46",
+            "rustls-webpki@0.103.15"
+          ],
+          "profile": "fips"
+        },
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-quic@0.14.0",
+            "libp2p-tls@0.7.0",
+            "rustls-webpki@0.103.15"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "0.23.45",
+      "name": "rustls",
+      "profiles": [
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "GHSA-c8m5-c952-6cm4",
+          "modified": "2026-11-08T10:55:36.514447Z"
+        },
+        {
+          "id": "GHSA-h2v8-394m-p7vv",
+          "modified": "2026-11-08T10:55:59.261359Z"
+        },
+        {
+          "id": "GHSA-vp88-798v-h67f",
+          "modified": "2026-11-08T10:55:39.094187Z"
+        },
+        {
+          "id": "GHSA-w44r-93j7-qv28",
+          "modified": "2026-11-08T10:55:46.312019Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0346",
+          "modified": "2026-11-09T09:21:20Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0347",
+          "modified": "2026-11-09T09:21:20Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0348",
+          "modified": "2026-11-09T09:21:20Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0349",
+          "modified": "2026-11-09T09:21:20Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-quic@0.14.0",
+            "libp2p-tls@0.7.0",
+            "rustls@0.23.45"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "1.0.151",
+      "name": "serde_json",
+      "profiles": [
+        "fips"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0649",
+          "modified": "2026-12-07T09:15:02.493995Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0650",
+          "modified": "2026-12-07T09:45:02.269115Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0659",
+          "modified": "2026-12-08T08:30:07.106567Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "serde_json@1.0.151"
+          ],
+          "profile": "fips"
+        }
+      ]
+    },
+    {
+      "version": "1.0.154",
+      "name": "serde_json",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0649",
+          "modified": "2026-12-07T09:15:02.493995Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0650",
+          "modified": "2026-12-07T09:45:02.269115Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0659",
+          "modified": "2026-12-08T08:30:07.106567Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "serde_json@1.0.154"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "0.10.0",
+      "name": "snow",
+      "profiles": [
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0626",
+          "modified": "2026-12-01T17:15:02.63582Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-noise@0.47.0",
+            "snow@0.10.0"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "1.53.1",
+      "name": "tokio",
+      "profiles": [
+        "fips",
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0386",
+          "modified": "2026-10-23T14:45:03.847864Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "tokio@1.53.1"
+          ],
+          "profile": "fips"
+        },
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "tokio@1.53.1"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "1.53.2",
+      "name": "tokio",
+      "profiles": [
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0386",
+          "modified": "2026-10-23T14:45:03.847864Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "libp2p-quic@0.14.0",
+            "quinn@0.11.12",
+            "tokio@1.53.2"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "0.2.11",
+      "name": "unsafe-libyaml",
+      "profiles": [
+        "fips"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2024-0449",
+          "modified": "2026-10-12T11:45:02.518189Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "serde_yaml@0.9.34+deprecated",
+            "unsafe-libyaml@0.2.11"
+          ],
+          "profile": "fips"
+        }
+      ]
+    },
+    {
+      "version": "2.5.8",
+      "name": "url",
+      "profiles": [
+        "fips",
+        "rust-libp2p"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0592",
+          "modified": "2026-11-22T10:00:02.260974Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "nostr@0.44.8",
+            "url@2.5.8"
+          ],
+          "profile": "fips"
+        },
+        {
+          "shortest_path": [
+            "libp2p@0.57.1",
+            "multiaddr@0.19.1",
+            "url@2.5.8"
+          ],
+          "profile": "rust-libp2p"
+        }
+      ]
+    },
+    {
+      "version": "1.0.9",
+      "name": "webpki-roots",
+      "profiles": [
+        "fips"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0381",
+          "modified": "2026-10-29T10:55:54.096394Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "fips-mesh@0.5.3",
+            "nostr-sdk@0.44.1",
+            "nostr-relay-pool@0.44.3",
+            "async-wsocket@0.13.2",
+            "tokio-tungstenite@0.26.2",
+            "webpki-roots@0.26.11",
+            "webpki-roots@1.0.9"
+          ],
+          "profile": "fips"
+        }
+      ]
+    },
+    {
+      "version": "7.2.4",
+      "name": "zstd-safe",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0395",
+          "modified": "2026-11-02T09:30:03.420559Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0396",
+          "modified": "2026-11-02T09:30:03.400899Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0397",
+          "modified": "2026-11-02T09:30:03.445177Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0398",
+          "modified": "2026-11-02T09:30:03.419709Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0399",
+          "modified": "2026-11-02T09:30:03.328955Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0400",
+          "modified": "2026-11-02T09:30:03.428341Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0401",
+          "modified": "2026-11-02T09:30:03.353698Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0402",
+          "modified": "2026-11-02T09:30:04.162155Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0403",
+          "modified": "2026-11-02T09:30:04.136442Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0404",
+          "modified": "2026-11-02T09:30:04.168804Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0405",
+          "modified": "2026-11-02T09:30:03.399517Z"
+        },
+        {
+          "id": "RUSTSEC-2026-0406",
+          "modified": "2026-11-02T09:30:03.591194Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "zstd@0.13.3",
+            "zstd-safe@7.2.4"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "2.0.16+zstd.1.5.7",
+      "name": "zstd-sys",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0410",
+          "modified": "2026-10-26T14:00:05.788985Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "zstd@0.13.3",
+            "zstd-safe@7.2.4",
+            "zstd-sys@2.0.16+zstd.1.5.7"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    },
+    {
+      "version": "0.13.3",
+      "name": "zstd",
+      "profiles": [
+        "freenet"
+      ],
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0391",
+          "modified": "2026-11-02T09:30:03.590733Z"
+        }
+      ],
+      "profile_paths": [
+        {
+          "shortest_path": [
+            "freenet@0.2.177",
+            "zstd@0.13.3"
+          ],
+          "profile": "freenet"
+        }
+      ]
+    }
+  ],
+  "advisory_details": [
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "informational": null,
+      "affected": [
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        },
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.24.0-dev.1"
+                },
+                {
+                  "fixed": "0.24.0-dev.2"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-08T10:55:36.514447652Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123609",
+        "RUSTSEC-2026-0346"
+      ]
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "informational": null,
+      "affected": [
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        },
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.24.0-dev.1"
+                },
+                {
+                  "fixed": "0.24.0-dev.2"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-08T10:55:59.261359726Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123610",
+        "RUSTSEC-2026-0348"
+      ]
+    },
+    {
+      "id": "GHSA-qwgh-2vcv-g2f7",
+      "informational": null,
+      "affected": [
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.11.0"
+                },
+                {
+                  "fixed": "0.12.1"
+                }
+              ]
+            }
+          ],
+          "package": "block_buffer",
+          "informational": null
+        }
+      ],
+      "modified": "2026-10-30T15:45:11.580215361Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "GHSA-vp88-798v-h67f",
+      "informational": null,
+      "affected": [
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.23.44"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        },
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.24.0-dev.1"
+                },
+                {
+                  "fixed": "0.24.0-dev.2"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-08T10:55:39.094187294Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123612",
+        "RUSTSEC-2026-0347"
+      ]
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "informational": null,
+      "affected": [
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        },
+        {
+          "affects": null,
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.24.0-dev.1"
+                },
+                {
+                  "fixed": "0.24.0-dev.2"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-08T10:55:46.312019109Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123611",
+        "RUSTSEC-2026-0349"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2024-0436",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "os": [],
+            "arch": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                }
+              ]
+            }
+          ],
+          "package": "paste",
+          "informational": "unmaintained"
+        }
+      ],
+      "modified": "2026-01-27T22:03:15.694766Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2024-0449",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                }
+              ]
+            }
+          ],
+          "package": "unsafe-libyaml",
+          "informational": "unmaintained"
+        }
+      ],
+      "modified": "2026-10-12T11:45:02.518189315Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2025-0141",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "os": [],
+            "arch": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                }
+              ]
+            }
+          ],
+          "package": "bincode",
+          "informational": "unmaintained"
+        }
+      ],
+      "modified": "2026-01-16T11:07:28.867553Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0243",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                }
+              ]
+            }
+          ],
+          "package": "nostr-relay-pool",
+          "informational": "unmaintained"
+        }
+      ],
+      "modified": "2026-08-09T12:45:04.234361580Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0253",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "0.18.2"
+                }
+              ]
+            }
+          ],
+          "package": "lru",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-08-11T11:15:06.101553049Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.21.0"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-09T09:21:20Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123609",
+        "GHSA-c8m5-c952-6cm4"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0347",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.23.44"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-09T09:21:20Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123612",
+        "GHSA-vp88-798v-h67f"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.23.9"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-09T09:21:20Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123610",
+        "GHSA-h2v8-394m-p7vv"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "0.23.46"
+                }
+              ]
+            }
+          ],
+          "package": "rustls",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-09T09:21:20Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-123611",
+        "GHSA-w44r-93j7-qv28"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0365",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.2.0"
+                },
+                {
+                  "fixed": "0.4.4"
+                },
+                {
+                  "introduced": "0.5.0"
+                },
+                {
+                  "fixed": "0.5.2"
+                }
+              ]
+            }
+          ],
+          "package": "negentropy",
+          "informational": null
+        }
+      ],
+      "modified": "2026-10-16T23:30:02.383532013Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0381",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "os": [],
+            "functions": [],
+            "arch": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "0.26.11"
+                },
+                {
+                  "introduced": "0.26.12-0"
+                },
+                {
+                  "fixed": "1.0.10"
+                }
+              ]
+            }
+          ],
+          "package": "webpki-roots",
+          "informational": null
+        }
+      ],
+      "modified": "2026-10-29T10:55:54.096394276Z",
+      "withdrawn": null,
+      "aliases": [
+        "BIT-golang-2026-111943",
+        "CVE-2026-111943",
+        "GO-2026-6809",
+        "RUSTSEC-2026-0382",
+        "RUSTSEC-2026-0383"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0382",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "os": [],
+            "functions": [],
+            "arch": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "0.103.16"
+                },
+                {
+                  "introduced": "0.104.0-alpha.1"
+                },
+                {
+                  "fixed": "0.104.0-alpha.8"
+                }
+              ]
+            }
+          ],
+          "package": "rustls-webpki",
+          "informational": null
+        }
+      ],
+      "modified": "2026-10-29T10:55:54.096394276Z",
+      "withdrawn": null,
+      "aliases": [
+        "BIT-golang-2026-111943",
+        "CVE-2026-111943",
+        "GO-2026-6809",
+        "RUSTSEC-2026-0381",
+        "RUSTSEC-2026-0383"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0385",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "0.4.4"
+                }
+              ]
+            }
+          ],
+          "package": "ctutils",
+          "informational": null
+        }
+      ],
+      "modified": "2026-10-23T08:30:02.389575143Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "tokio::io::unix::AsyncFd::new",
+              "tokio::io::unix::AsyncFd::try_new",
+              "tokio::io::unix::AsyncFd::try_with_interest",
+              "tokio::io::unix::AsyncFd::with_interest"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.3.2"
+                },
+                {
+                  "fixed": "1.51.6"
+                },
+                {
+                  "introduced": "1.52.0"
+                },
+                {
+                  "fixed": "1.53.3"
+                }
+              ]
+            }
+          ],
+          "package": "tokio",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-10-23T14:45:03.847864944Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0391",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "zstd::stream::raw::Decoder::with_context",
+              "zstd::stream::raw::Encoder::with_context"
+            ]
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.13.2"
+                },
+                {
+                  "fixed": "0.13.4"
+                },
+                {
+                  "introduced": "0.14.0-0"
+                },
+                {
+                  "fixed": "0.14.3"
+                }
+              ]
+            }
+          ],
+          "package": "zstd",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.590733846Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0395",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "zstd_safe::CCtx::set_parameter"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.1.0"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.420559993Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0396",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "zstd_safe::seekable::SeekTable::frame_decompressed_size",
+              "zstd_safe::seekable::Seekable::decompress",
+              "zstd_safe::seekable::Seekable::decompress_frame",
+              "zstd_safe::seekable::Seekable::frame_decompressed_size",
+              "zstd_safe::seekable::Seekable::offset_to_frame_index"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.2.2"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.400899521Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0397",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "zstd_safe::OutBuffer::around_pos"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.445177143Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0398",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "zstd_safe::seekable::AdvancedSeekable::decompress",
+              "zstd_safe::seekable::Seekable::decompress"
+            ]
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.2.2"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.419709171Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0399",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "zstd_safe::CCtx::init_using_cdict",
+              "zstd_safe::DCtx::init_using_ddict"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.328955732Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0400",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "zstd_safe::DCtx::decompress",
+              "zstd_safe::DCtx::decompress_using_ddict",
+              "zstd_safe::DCtx::decompress_using_dict"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.1"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.428341570Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0401",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "os": [],
+            "functions": [
+              "zstd_safe::train_from_buffer"
+            ],
+            "arch": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.353698025Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0402",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "zstd_safe::CCtx::try_clone"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.1.4"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:04.162155944Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0403",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "zstd_safe::DCtx::decompress_stream"
+            ]
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-02T09:30:04.136442771Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0404",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "zstd_safe::DCtx::try_clone"
+            ]
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.1.4"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:04.168804805Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0405",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [
+              "zstd_safe::seekable::SeekableCStream::compress_stream"
+            ],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.2.2"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.399517581Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0406",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "os": [],
+            "functions": [
+              "zstd_safe::CCtx::disable_dictionary",
+              "zstd_safe::CCtx::init",
+              "zstd_safe::CCtx::load_dictionary",
+              "zstd_safe::CCtx::ref_cdict",
+              "zstd_safe::CCtx::ref_prefix",
+              "zstd_safe::CCtx::reset",
+              "zstd_safe::CCtx::set_parameter"
+            ],
+            "arch": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "7.4.0"
+                },
+                {
+                  "introduced": "8.0.0-0"
+                },
+                {
+                  "fixed": "8.2.0"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-safe",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-02T09:30:03.591194710Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0410",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "os": [],
+            "functions": [],
+            "arch": [
+              "wasm32"
+            ]
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "2.0.9"
+                },
+                {
+                  "fixed": "2.1.2"
+                }
+              ]
+            }
+          ],
+          "package": "zstd-sys",
+          "informational": null
+        }
+      ],
+      "modified": "2026-10-26T14:00:05.788985783Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0486",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "rustix::fs::fgetxattr",
+              "rustix::fs::flistxattr",
+              "rustix::fs::getxattr",
+              "rustix::fs::lgetxattr",
+              "rustix::fs::listxattr",
+              "rustix::fs::llistxattr"
+            ]
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.1.6"
+                }
+              ]
+            }
+          ],
+          "package": "rustix",
+          "informational": "unsound"
+        }
+      ],
+      "modified": "2026-11-11T08:45:02.466292839Z",
+      "withdrawn": null,
+      "aliases": [
+        "GHSA-jh2m-fhpj-3vr7"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0538",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "0.5.16"
+                },
+                {
+                  "introduced": "0.6.0"
+                },
+                {
+                  "fixed": "0.6.3"
+                }
+              ]
+            }
+          ],
+          "package": "quinn-udp",
+          "informational": null
+        }
+      ],
+      "modified": "2026-12-04T19:11:04.175516377Z",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-145181",
+        "GHSA-6pp4-4cxf-xf88"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "os": [],
+            "functions": [],
+            "arch": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                }
+              ]
+            }
+          ],
+          "package": "chrono",
+          "informational": "unmaintained"
+        }
+      ],
+      "modified": "2026-11-17T10:15:02.344223779Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "url::Url::origin",
+              "url::quirks::origin"
+            ]
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "2.5.9"
+                }
+              ]
+            }
+          ],
+          "package": "url",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-22T10:00:02.260974192Z",
+      "withdrawn": null,
+      "aliases": [
+        "GHSA-hrj5-67jp-wqp9"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0620",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "arch": [
+              "x86_64"
+            ],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.1.0"
+                },
+                {
+                  "fixed": "5.1.0"
+                }
+              ]
+            }
+          ],
+          "package": "curve25519-dalek",
+          "informational": null
+        }
+      ],
+      "modified": "2026-11-29T16:45:02.223195995Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0626",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.0.0-0"
+                },
+                {
+                  "fixed": "0.9.7"
+                },
+                {
+                  "introduced": "0.10.0-0"
+                },
+                {
+                  "fixed": "0.10.2"
+                }
+              ]
+            }
+          ],
+          "package": "snow",
+          "informational": null
+        }
+      ],
+      "modified": "2026-12-01T17:15:02.635820186Z",
+      "withdrawn": null,
+      "aliases": [
+        "GHSA-hxgq-9wwm-g797"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.131"
+                },
+                {
+                  "fixed": "1.0.157"
+                }
+              ]
+            }
+          ],
+          "package": "serde_json",
+          "informational": null
+        }
+      ],
+      "modified": "2026-12-07T09:15:02.493995356Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.29"
+                },
+                {
+                  "fixed": "1.0.157"
+                }
+              ]
+            }
+          ],
+          "package": "serde_json",
+          "informational": null
+        }
+      ],
+      "modified": "2026-12-07T09:45:02.269115236Z",
+      "withdrawn": null,
+      "aliases": []
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "informational": null,
+      "affected": [
+        {
+          "affects": {
+            "functions": [],
+            "arch": [],
+            "os": []
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.105"
+                },
+                {
+                  "fixed": "1.0.156"
+                }
+              ]
+            }
+          ],
+          "package": "serde_json",
+          "informational": null
+        }
+      ],
+      "modified": "2026-12-08T08:30:07.106567580Z",
+      "withdrawn": null,
+      "aliases": []
+    }
+  ]
+}

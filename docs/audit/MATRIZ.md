@@ -1,5 +1,7 @@
 # Matriz de avaliação — notas N/D; revisão documental até P417
 
+P467 atualiza a triagem OSV dos três perfis Linux fixados e registra caminhos de dependência. As correspondências exigem revisão de alcance. As notas permanecem N/D. [Triagem](../analysis/A00-P467-NATIVE-PROFILE-OSV-TRIAGE-2026-12-15.md).
+
 P417 converte o método por papel de P408 em perguntas de evidência para FIPS, Freenet e rust-libp2p. É rascunho; não muda os pesos, gates ou valores. As notas continuam integralmente N/D e sem seleção. [Mapa por papel](../analysis/A00-P417-ROLE-ALIGNED-EVIDENCE-MAP-DRAFT-2026-12-15.md).
 
 P409 rebaseia os bloqueios dos candidatos por papel e reafirma que P35, execução comparativa e revisão humana não fecharam. A matriz permanece integralmente N/D e sem seleção. [Rebaseline](../analysis/A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md).

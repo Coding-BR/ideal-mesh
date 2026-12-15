@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Triagem OSV dos perfis Linux — 15/12/2026 (sem release)
+
+- A00 P467 atualiza os advisories dos SBOMs fixados e registra caminhos por perfil. [Registro](docs/changes/a00-p467-native-profile-osv-refresh-2026-12-15.md).
+
 ## Testes do gerador SBOM — 15/12/2026 (sem release)
 
 - G0 P466 cobre grafos, identidades ambíguas, lockfiles e serialização do gerador existente. [Registro](docs/changes/g0-p466-legacy-sbom-tests-2026-12-15.md).
