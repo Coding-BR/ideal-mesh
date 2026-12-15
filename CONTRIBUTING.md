@@ -24,3 +24,25 @@ Um estado desconhecido deve continuar como N/D ou PENDENTE. Não marque uma capa
 - Peça revisão humana de segurança/licença antes de aceitar a fundação ou publicar uma release.
 
 Use o modelo em .github/PULL_REQUEST_TEMPLATE.md.
+
+## Testes locais offline no Windows
+
+Se o linker MSVC não estiver disponível, os testes do workspace podem ser executados em um contêiner Linux local. O exemplo pressupõe Docker em modo Linux, a imagem `rust:1.100.1-slim` já disponível e um cache Cargo confiável e completo para o alvo Linux. Verifique a origem da imagem e use um cache dedicado sem pacotes privados. O comando não baixa imagens ou dependências.
+
+Na raiz do repositório, em PowerShell, ajuste `$registry` se usar outro cache.
+
+```powershell
+$repo = (Get-Location).Path
+$registry = Join-Path $env:USERPROFILE '.cargo\registry'
+docker run --rm --pull never --network none --read-only --cap-drop ALL `
+  --security-opt no-new-privileges --pids-limit 256 --memory 3g --cpus 2 `
+  --tmpfs /tmp:rw,exec,size=3g `
+  --mount "type=bind,source=$repo,target=/work,readonly" `
+  --mount "type=bind,source=$registry,target=/registry,readonly" `
+  -e RUSTUP_TOOLCHAIN=1.100.1-x86_64-unknown-linux-gnu `
+  -e CARGO_HOME=/tmp/cargo -e CARGO_TARGET_DIR=/tmp/target -e CARGO_NET_OFFLINE=true `
+  -w /work rust:1.100.1-slim sh -c `
+  'mkdir -p /tmp/cargo; ln -s /registry /tmp/cargo/registry; rustc --version; cargo test --workspace --locked --offline'
+```
+
+Os testes marcados como ignorados exigem os ambientes específicos da CI. O contêiner compartilha o kernel do host Docker e não constitui aceite da bancada P35. A formatação pode ser verificada com `cargo fmt --all -- --check` em uma instalação com o componente `rustfmt` da versão fixada em `rust-toolchain.toml`.

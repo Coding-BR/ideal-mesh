@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Testes locais offline — 15/12/2026 (sem release)
+
+- G0 P464 documenta a execução dos testes do workspace em Linux com fontes somente para leitura. [Registro](docs/changes/g0-p464-local-offline-workspace-check-2026-12-15.md).
+
 ## Recibos de rodada P35 — 15/12/2026 (sem release)
 
 - P463 verifica a consistência de recibos offline com planos fixados por hash. [Registro](docs/changes/a00-p463-offline-run-receipt-review-2026-12-15.md).
