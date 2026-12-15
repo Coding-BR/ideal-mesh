@@ -1,0 +1,78 @@
+name: Native package resolution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Resolve pinned native packages without installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/ideal-mesh-apt"
+          evidence="$RUNNER_TEMP/ideal-mesh-apt-evidence"
+          mkdir -p "$root/lists/partial" "$root/archives/partial" "$evidence"
+          : > "$root/status"
+          printf 'Dir::Etc::parts "-";\nDir::Etc::main "/dev/null";\n' > "$root/bootstrap.conf"
+          export APT_CONFIG="$root/bootstrap.conf"
+          for pocket in noble noble-updates noble-security; do
+            printf 'deb [arch=amd64 signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu %s main universe\n' "$pocket"
+          done > "$root/sources.list"
+          options=(
+            -o "Dir::Etc::sourcelist=$root/sources.list"
+            -o Dir::Etc::sourceparts=-
+            -o Dir::Etc::preferencesparts=-
+            -o Dir::Etc::preferences=/dev/null
+            -o "Dir::State::lists=$root/lists"
+            -o "Dir::State::status=$root/status"
+            -o "Dir::Cache::archives=$root/archives"
+            -o Dir::Cache::pkgcache=
+            -o Dir::Cache::srcpkgcache=
+            -o APT::Architecture=amd64
+            -o Acquire::Languages=none
+            -o Acquire::ForceHash=SHA256
+            -o Acquire::AllowInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false
+            -o Debug::NoLocking=1
+          )
+          manifests=(
+            docs/analysis/A00-P444-UBUNTU-NATIVE-PACKAGES-2026-12-15.json
+            docs/analysis/A00-P445-UBUNTU-NATIVE-SUPPLEMENT-2026-12-15.json
+          )
+          jq -se '
+            length == 2 and
+            ([.[].packages[]] | length == 40 and
+              (map(.name) | unique | length == 40) and
+              all(.name | test("^[a-z0-9][a-z0-9+.-]*$")) and
+              all(.version | test("^[A-Za-z0-9.+:~_-]+$")))
+          ' "${manifests[@]}" > /dev/null
+          mapfile -t requested < <(jq -r '.packages[] | "\(.name)=\(.version)"' "${manifests[@]}")
+          apt-get "${options[@]}" update > "$evidence/update.txt" 2>&1
+          apt-get "${options[@]}" --simulate --no-install-recommends install "${requested[@]}" > "$evidence/simulation.txt" 2>&1
+          apt-get "${options[@]}" --yes --download-only --print-uris --no-install-recommends install "${requested[@]}" > "$evidence/uris.txt" 2>&1
+          test ! -s "$root/status"
+          test -z "$(find "$root/archives" -name '*.deb' -print -quit)"
+          grep -q "^'https://archive.ubuntu.com/ubuntu/pool/" "$evidence/uris.txt"
+          cp "$root/lists/"*InRelease "$evidence/"
+          cp "$root/sources.list" "$evidence/"
+          sha256sum /usr/share/keyrings/ubuntu-archive-keyring.gpg > "$evidence/keyring.sha256"
+          apt-get --version > "$evidence/apt-version.txt"
+          printf 'Simulated packages: '
+          grep -c '^Inst ' "$evidence/simulation.txt"
+          printf 'Printed package URIs: '
+          grep -c "^'https://archive.ubuntu.com/ubuntu/pool/" "$evidence/uris.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-apt-resolution-${{ github.sha }}
+          path: ${{ runner.temp }}/ideal-mesh-apt-evidence/
+          if-no-files-found: error
+          retention-days: 7
