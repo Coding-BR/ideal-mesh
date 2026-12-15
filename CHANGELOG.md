@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Observador em guests Linux — 15/12/2026 (sem release)
+
+- A00 P477 executa `observe` e `probe` em dois guests sintéticos, incluindo rejeição de rota padrão. [Registro](docs/changes/a00-p477-real-guest-observer-2026-12-15.md).
+
 ## Topologia sintética em VMs — 15/12/2026 (sem release)
 
 - A00 P476 verifica três VMs em enlaces locais e registra os limites frente ao laboratório dedicado P461. [Registro](docs/changes/a00-p476-isolated-vm-prototype-2026-12-15.md).

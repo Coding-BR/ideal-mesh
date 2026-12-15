@@ -1,0 +1,13 @@
+**
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!tools/
+!tools/mesh-lab-observe/
+!tools/mesh-lab-observe/Cargo.toml
+!tools/mesh-lab-observe/src/
+!tools/mesh-lab-observe/src/**
+!tools/mesh-architecture/
+!tools/mesh-architecture/Cargo.toml
+!tools/mesh-architecture/src/
+!tools/mesh-architecture/src/**

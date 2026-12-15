@@ -1,0 +1,48 @@
+name: P477 real guest observer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build synthetic lab images
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build --platform linux/amd64 -t ideal-mesh-p476-prototype:local tools/mesh-lab-observe/experiments/p476
+          docker build --platform linux/amd64 -f tools/mesh-lab-observe/experiments/p477/Dockerfile \
+            -t ideal-mesh-p477-observer:local .
+      - name: Test the actual observer in isolated guests
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --cap-add NET_ADMIN \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,size=512m \
+            ideal-mesh-p477-observer:local sh -c '
+              set -eu
+              test "$(ls /sys/class/net)" = lo
+              ip link set lo up
+              ip addr add 192.0.2.1/32 dev lo
+              ip addr add 192.0.2.2/32 dev lo
+              cd /opt/p476
+              sha256sum -c SHA256SUMS
+              cd /opt/p477
+              sha256sum -c SHA256SUMS
+              /opt/p476/probe run /opt/p476/vmlinuz /opt/p476/initrd /tmp/p476-logs || {
+                for log in /tmp/p476-logs/*; do echo "--- $log"; tail -70 "$log"; done
+                exit 1
+              }
+              /opt/p476/probe run-observer /opt/p476/vmlinuz /opt/p477/initrd /tmp/p477-logs || {
+                for log in /tmp/p477-logs/*; do echo "--- $log"; tail -70 "$log"; done
+                exit 1
+              }
+            ' | tee "$RUNNER_TEMP/p477-observer.log"
+          grep -F 'P477_OBSERVER_OK guests=2 controls=2' "$RUNNER_TEMP/p477-observer.log"
+          grep -F 'P476_TOPOLOGY_OK guests=3 pairs=3 controls=2' "$RUNNER_TEMP/p477-observer.log"

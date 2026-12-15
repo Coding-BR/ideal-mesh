@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Observador em guests Linux — P477
+
+O [ensaio P477](../../tools/mesh-lab-observe/experiments/p477/README.md) executa o observador P35 com `iproute2` real em dois guests emulados. Os controles são locais ao contêiner. A bancada física e o aceite P35 continuam pendentes. [Registro](../changes/a00-p477-real-guest-observer-2026-12-15.md).
+
 ## Observador do guest — P431
 
 O [observador Rust](../../tools/mesh-lab-observe/README.md) coleta contagens de interfaces, endereços, rotas e regras no guest Linux. A saída não contém endereços ou nomes de interfaces. A coleta auxilia a revisão do P427 e permanece insuficiente para aceitar P35 sem evidências independentes do host e da conectividade. [Registro](../changes/a00-p431-guest-network-observer-2026-12-15.md).

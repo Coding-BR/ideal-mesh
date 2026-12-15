@@ -1,5 +1,7 @@
 # Observador de rede do guest P35
 
+O [ensaio P477](experiments/p477/README.md) exercita `observe` e `probe` em dois guests Linux emulados, com controles locais sintéticos.
+
 ## Capacidade do laboratório dedicado
 
 Em Linux com GNU `df`, execute `mesh-lab-observe capacity build|peer DIRETORIO` usando um perfil por vez. O relatório informa CPU lógica disponível ao processo, memória e espaço livre no diretório. O código 0 indica metas estimadas atingidas, 2 indica metas não atingidas e 1 indica erro. A coleta não identifica a máquina nem comprova isolamento. Consulte o [plano P461](../../docs/analysis/A00-P461-DEDICATED-LAB-PLAN-2026-12-15.md).
