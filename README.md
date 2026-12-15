@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md: confirma que a fixture alcança a sessão Noise por acessores existentes e só precisa de setter de nonce `cfg(test)` dentro de `NoiseSession`.
 - docs/analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md: especifica o cenário loopback que valida recusa de nonce FMP antes do worker e do datagrama.
 - docs/analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md: localiza testes privados para cifra inline/reserva de nonce sem ampliar a API de produção; teste integrado do Node segue separado.
 - docs/analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md: separa os testes de ReplayWindow em `u64::MAX` da lacuna de overflow nos dois caminhos de envio.

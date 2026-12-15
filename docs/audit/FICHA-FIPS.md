@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P387): `Node::get_peer_mut` e `ActivePeer::noise_session_mut` já permitem obter a sessão na fixture. A seam necessária fica em `NoiseSession` sob `cfg(test)`; não é preciso ampliar API do Node/peer. [P387](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).
+
 Atualização de 14/12/2026 (P386): envio FMP direto no Node tem fixture loopback existente com worker UDP; a recusa em `MAX` precede dispatch e não deve aumentar `UdpStats`. P386 define observáveis para `MAX-1`/`MAX` e destaca que o caminho de dados reserva FSP antes do counter FMP. Sem teste ou build. [P386](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md).
 
 Atualização de 14/12/2026 (P385): os campos permitem semear o counter dentro de teste aninhado a `noise/session.rs`, sem API auxiliar. Isso exercita os guards Noise, mas não demonstra que a recusa Node impede job/datagrama; essa fixture fica separada. Nenhum teste executado. [P385](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md).
@@ -191,6 +193,7 @@ Atualização de 14/12/2026 (P290): no `master` `10c95bf`, a conversão de `diff
 - [P278 — gatilho por mensagens e bucket](../analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md): a taxa derivada usa o intervalo temporal, enquanto o contador de mensagens também dispara rekey; modelo condicional de 640 msg1 em 15 s para 224 tokens no cenário alinhado, sem falha observada.
 - [P279 — aplicabilidade ao release v0.5.3](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md): confirma o mesmo desalinhamento e a pressão de P278 na janela inicial do candidato pinado; o release mantém um rung FMP adicional em 31 s, diferente do prazo de tentativa analisado no `master`.
 - [P386 — fixture Node do overflow TX](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md): usa a fixture UDP/worker existente para confirmar que a recusa em `MAX` não chega ao dispatch nem envia datagrama.
+- [P387 — acesso de teste à sessão Node](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md): confirma o caminho pelos acessores existentes e limita a seam a um setter `cfg(test)` em `NoiseSession`.
 - [P385 — ponto de teste interno para nonce](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md): testes sob `noise/session.rs` podem acessar o campo privado sem setter; prova de recusa no Node continua integrada e pendente.
 - [P384 — overflow terminal no envio](../analysis/A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md): separa ReplayWindow RX dos guards TX independentes em cifra inline e reserva de counter para worker.
 - [P383 — seam de relógio e contagem de resultados](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md): TokenBucket permite receber Instant, mas o wrapper FMP não injeta relógio; desenho test-only pendente de implementação e execução.

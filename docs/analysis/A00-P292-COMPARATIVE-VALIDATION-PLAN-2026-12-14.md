@@ -173,6 +173,10 @@ No pin v0.5.3, TokenBucket oferece try_acquire_at(Instant), mas HandshakeRateLim
 
 A busca da árvore `src` completa no pin v0.5.3 confirma guards separados em `CipherState::advance_nonce` (cifra inline) e `NoiseSession::take_send_counter` (reserva para worker). Os testes `u64::MAX` da ReplayWindow exercitam recepção, enquanto `test_cipher_state_nonce_sequence` verifica apenas 0→1→2; a fixture MMP reserva mil counters ordinários. A futura regressão deve semear cada rota em `u64::MAX - 1`, confirmar a última reserva/cifra válida, exigir `NonceOverflow` na chamada seguinte e verificar que o estado não faz wrap. P385 localiza o teste Noise sem setter de produção; P386 define fixture Node/UDP e setter restrito a testes para verificar `SendFailed` antes de dispatch. O caso FSP/FMP é separado, pois o counter FSP avança antes da reserva FMP falhar. Nenhum teste executado. [P384](A00-P384-FIPS-V053-SEND-NONCE-OVERFLOW-COVERAGE-RECHECK-2026-12-14.md) · [P385](A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md) · [P386](A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md).
 
+### Addendum P387 — caminho de acesso à sessão na fixture Node
+
+P387 confirma que `get_peer_mut` e `noise_session_mut` fornecem a sessão Noise promovida usada pelo envio integrado. Não é necessário adicionar accessors a Node ou ActivePeer; o setter `cfg(test)` pode permanecer em `NoiseSession`. [P387](A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).
+
 ## Fontes adicionais
 
 ### Addendum P379 — P292-FIP-04, isolamento de replay window por época

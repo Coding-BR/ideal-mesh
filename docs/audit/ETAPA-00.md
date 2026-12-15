@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Acesso de teste à sessão Noise no Node FIPS — 14/12/2026 (P387)
+
+Na fixture UDP existente, `node.get_peer_mut(&node_addr)?.noise_session_mut()` alcança a sessão promovida. Os dois acessores já existem; o único seam necessário é setter `#[cfg(test)]` dentro de `NoiseSession`, sem nova API de Node/peer. Rechecagem estática, sem teste; A00/P35 pendentes. [Relatório](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md) · [Registro](../changes/a00-p387-fips-v053-node-test-session-access-recheck-2026-12-14.md).
+
 ## Recusa terminal de nonce no Node FIPS — 14/12/2026 (P386)
 
 A fixture `peer_behind_the_encrypt_workers` já envia por worker UDP em loopback. P386 propõe semear TX em `MAX-1`, observar um heartbeat enviado e depois `SendFailed` em `MAX`, sem avanço, aumento em `UdpStats` ou segundo datagrama. A reserva precede o `dispatch`. O teste FSP+FMP fica separado, pois o counter FSP é reservado primeiro. Desenho sem execução; P292-FIP-03, Gate A00 e P35 pendentes. [Relatório](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p386-fips-v053-node-tx-nonce-overflow-integration-design-2026-12-14.md).

@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P386
+# Matriz de avaliação — notas N/D; revisão documental até P387
+
+P387 confirma que a fixture Node pode semear a sessão via acessores já existentes; apenas o setter de nonce em `NoiseSession` é test-only. Rechecagem estática, sem teste, nota ou seleção. [Análise](../analysis/A00-P387-FIPS-V053-NODE-TEST-SESSION-ACCESS-RECHECK-2026-12-14.md).
 
 P386 propõe observar a falha FMP em `MAX` pela fixture Node/UDP existente, antes de worker dispatch, sem segundo datagrama; FSP pipelined tem counter separado e deve ser avaliado à parte. Sem teste, nota ou seleção. [Análise](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md).
 
