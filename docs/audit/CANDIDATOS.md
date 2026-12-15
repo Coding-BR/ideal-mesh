@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P383): há API de TokenBucket para horário explícito e agenda de retry controlável; falta seam no HandshakeRateLimiter e contagem de recusas no handler. O desenho test-only não altera nota ou seleção; sem patch/execução. [P383](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md).
+
 Atualização de 14/12/2026 (P382): o teste de refill com relógio controlado cobre SessionSetup por link, não o bucket FMP compartilhado; a integração de rekey examinada continua em um par. P292-FIP-02 segue pendente, sem mudança de nota ou seleção. [P382](../analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P381): proposta de bancada P35 com peers em bridge Docker `--internal`, `RUN --network=none` e regra de egress direcionada ao backend. O gateway ainda pode alcançar host; regra e peer-to-peer não validados. Sem execução ou mudança de seleção. [P381](../analysis/A00-P381-DOCKER-INTERNAL-NETWORK-P35-CONTAINMENT-REVIEW-2026-12-14.md).

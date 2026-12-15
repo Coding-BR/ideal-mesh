@@ -1,5 +1,7 @@
 # Ficha A00 — FIPS
 
+Atualização de 14/12/2026 (P383): TokenBucket aceita Instant explícito, mas HandshakeRateLimiter chama try_acquire com Instant::now; a escada já aceita now_ms controlado. P383 especifica uma seam cfg(test) que reancora os buckets e observa recusas no handler, ainda sem patch/compilação. [P383](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md).
+
 Atualização de 14/12/2026 (P382): o refill com relógio pausado no release é do SessionSetupRateLimiter por link; o bucket msg1 FMP compartilhado tem refill unitário com espera real e integração de rekey revisada em um par. P292-FIP-02 continua sem teste integrado multi-peer de recusa e retomada. [P382](../analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md).
 
 Atualização de 14/12/2026 (P380): no release v0.5.3, decrypt_forged envia headers com counters 1.000.001–1.000.025 e ciphertext aleatório que falha AEAD; o peer depois autentica heartbeat genuíno. É controle de forged high-counter, não alta autenticada seguida de rekey/drain. [P380](../analysis/A00-P380-FIPS-V053-HIGH-COUNTER-TEST-COVERAGE-RECHECK-2026-12-14.md).
@@ -182,6 +184,7 @@ Atualização de 14/12/2026 (P290): no `master` `10c95bf`, a conversão de `diff
 - [P277 — cobertura da rajada nos testes](../analysis/A00-P277-FIPS-REKEY-LIMITER-TEST-COVERAGE-RECHECK-2026-12-14.md): testes do bucket EstablishedLink e de retries existem em fixtures separadas; não foi encontrado, nas fontes dirigidas, cenário integrado multi-peer de recusa por taxa e retomada após backoff. Sem execução e sem conclusão de defeito.
 - [P278 — gatilho por mensagens e bucket](../analysis/A00-P278-FIPS-MSG-TRIGGER-ESTABLISHED-BUCKET-RECHECK-2026-12-14.md): a taxa derivada usa o intervalo temporal, enquanto o contador de mensagens também dispara rekey; modelo condicional de 640 msg1 em 15 s para 224 tokens no cenário alinhado, sem falha observada.
 - [P279 — aplicabilidade ao release v0.5.3](../analysis/A00-P279-FIPS-V053-MSG-TRIGGER-BUCKET-APPLICABILITY-2026-12-14.md): confirma o mesmo desalinhamento e a pressão de P278 na janela inicial do candidato pinado; o release mantém um rung FMP adicional em 31 s, diferente do prazo de tentativa analisado no `master`.
+- [P383 — seam de relógio e contagem de resultados](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md): TokenBucket permite receber Instant, mas o wrapper FMP não injeta relógio; desenho test-only pendente de implementação e execução.
 - [P382 — relógio controlado e fronteira dos limitadores](../analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md): o refill integrado temporizado é de SessionSetup, não do bucket compartilhado de msg1 FMP; P292-FIP-02 segue sem cenário multi-peer que conte recusa e recuperação.
 - [P280 — cobertura integrada no release v0.5.3](../analysis/A00-P280-FIPS-V053-INTEGRATED-REKEY-LIMITER-COVERAGE-2026-12-14.md): há integração de rekey em um par com perda de msg2 e recuperação por resend; nas fixtures dirigidas, não foi localizada a interação multi-peer de exaustão do bucket EstablishedLink, recusa RateLimit e retomada após refill.
 

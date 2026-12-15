@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P382
+# Matriz de avaliação — notas N/D; revisão documental até P383
+
+P383 identifica que o TokenBucket recebe horário explícito, mas o wrapper FMP não; a fixture multi-peer precisará de seam cfg(test) e contadores de admissão/recusa. Só desenho estático; P292-FIP-02 pendente, notas N/D e sem seleção. [Análise](../analysis/A00-P383-FIPS-V053-FMP-LIMITER-CLOCK-SEAM-DESIGN-2026-12-14.md).
 
 P382 esclarece que a integração com relógio pausado em FIPS cobre o limiter de SessionSetup por link, não o bucket FMP compartilhado. P292-FIP-02 continua pendente; notas N/D e seleção inalterada. [Análise](../analysis/A00-P382-FIPS-V053-REKEY-LIMITER-CLOCK-COVERAGE-RECHECK-2026-12-14.md).
 
