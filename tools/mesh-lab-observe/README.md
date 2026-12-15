@@ -40,7 +40,7 @@ mesh-lab-observe run-review DIRETORIO PLAN_SHA256
 
 O comando confere o plano fixado por hash, os registros de entrada, comandos, logs e artefatos. Código 0 indica consistência dos registros. Verifique `reported_execution_status` para o resultado relatado da rodada. Consulte o [formato P463](../../docs/analysis/A00-P463-OFFLINE-RUN-RECEIPT-FORMAT-2026-12-15.md) para arquivos, campos e limites. Nenhum comando do plano é executado.
 
-Planos e recibos schema 2 incluem `case_steps` com os IDs P292 do candidato e os IDs das etapas correspondentes. O campo `case_coverage` relata o resultado declarado dessas etapas. O schema 1 permanece legível com cobertura `not_assessed`. A correspondência semântica entre comandos e casos exige revisão independente. Veja o [formato P471](../../docs/analysis/A00-P471-P35-CASE-COVERAGE-2026-12-15.md).
+Planos e recibos schema 3 incluem `case_steps` com os casos P292 aplicáveis. Para FIPS, FIP-04 é obrigatório. O schema 2 permanece legível e informa FIP-04 como `not_assessed`, com cobertura agregada incompleta quando os demais casos passam. O schema 1 permanece legível com cobertura `not_assessed`. A correspondência semântica entre comandos e casos exige revisão independente. Veja o [formato P490](../../docs/analysis/A00-P490-FIPS-RECEIPT-CASE-COVERAGE-2026-12-15.md).
 
 Ferramenta Rust de leitura para Linux com `iproute2`. Consulta interfaces, endereços, rotas IPv4/IPv6 e regras de roteamento do namespace atual. Os identificadores e endereços são processados em memória. A saída contém contagens, horário e resultado das verificações de configuração.
 

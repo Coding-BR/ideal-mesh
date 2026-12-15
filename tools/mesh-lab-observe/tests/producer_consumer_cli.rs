@@ -289,8 +289,8 @@ fn real_reports_flow_into_receipt_review_without_executing_the_plan() {
     let steps = json!([{"id": "build", "argv": ["cargo", "build", "--frozen"]},
         {"id": "test", "argv": ["cargo", "test", "--frozen"]}]);
     let cases = json!({"P292-COM-01": ["build"], "P292-COM-02": ["test"],
-        "P292-FIP-01": ["test"], "P292-FIP-02": ["test"], "P292-FIP-03": ["build", "test"]});
-    let plan = json!({"schema": 2, "kind": "p35-run-plan", "profile": profile,
+        "P292-FIP-01": ["test"], "P292-FIP-02": ["test"], "P292-FIP-03": ["build", "test"], "P292-FIP-04": ["test"]});
+    let plan = json!({"schema": 3, "kind": "p35-run-plan", "profile": profile,
         "preflight_sha256": preflight_pin, "lab_review_sha256": lab_pin, "authorization_sha256": auth_pin,
         "environment": environment, "tools": tools, "steps": steps, "case_steps": cases,
         "artifacts": ["output.bin"], "allowed_checkout_changes": ["Cargo.lock"]});
@@ -319,7 +319,7 @@ fn real_reports_flow_into_receipt_review_without_executing_the_plan() {
     let build_log = f.record("build.log", b"synthetic build log");
     let test_log = f.record("test.log", b"synthetic test log");
     let artifact = f.record("output.bin", b"synthetic artifact");
-    let mut receipt = json!({"schema": 2, "kind": "p35-run-receipt", "plan_sha256": plan_pin,
+    let mut receipt = json!({"schema": 3, "kind": "p35-run-receipt", "plan_sha256": plan_pin,
         "profile": profile, "environment": environment, "tools": tools, "case_steps": cases,
         "started_at_unix_seconds": 100, "finished_at_unix_seconds": 101, "checkout_diff_sha256": diff,
         "steps": [{"id": "build", "argv": steps[0]["argv"], "exit_code": 0, "log": build_log},

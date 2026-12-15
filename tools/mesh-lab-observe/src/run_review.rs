@@ -174,7 +174,7 @@ fn valid_command(value: &Value) -> bool {
 }
 
 fn check_plan(plan: &Value) -> R<()> {
-    if !matches!(plan["schema"].as_u64(), Some(1 | 2)) || plan["kind"] != "p35-run-plan" {
+    if !matches!(plan["schema"].as_u64(), Some(1..=3)) || plan["kind"] != "p35-run-plan" {
         return Err("plano inválido".into());
     }
     let p = &plan["profile"];
@@ -529,9 +529,9 @@ mod tests {
         }
         fn with_case_coverage(&self) {
             let cases = json!({"P292-COM-01": ["build"], "P292-COM-02": ["test"],
-                "P292-FIP-01": ["test"], "P292-FIP-02": ["test"], "P292-FIP-03": ["build", "test"]});
+                "P292-FIP-01": ["test"], "P292-FIP-02": ["test"], "P292-FIP-03": ["build", "test"], "P292-FIP-04": ["test"]});
             let mut plan = self.read("plan.json");
-            plan["schema"] = json!(2);
+            plan["schema"] = json!(3);
             plan["case_steps"] = cases.clone();
             plan["steps"]
                 .as_array_mut()
@@ -539,7 +539,7 @@ mod tests {
                 .push(json!({"id": "test", "argv": ["cargo", "test", "--frozen"]}));
             let pin = self.write("plan.json", &plan);
             let mut receipt = self.read("receipt.json");
-            receipt["schema"] = json!(2);
+            receipt["schema"] = json!(3);
             receipt["case_steps"] = cases;
             receipt["plan_sha256"] = json!(pin);
             receipt["steps"]
@@ -607,6 +607,34 @@ mod tests {
         let result = f.run();
         assert_eq!(result["evidence_consistent"], false);
         assert_eq!(result["case_coverage"]["status"], "inconsistent");
+    }
+
+    #[test]
+    fn reads_legacy_fips_receipts_with_epoch_coverage_missing() {
+        let f = Fixture::new();
+        f.with_case_coverage();
+        let mut plan = f.read("plan.json");
+        let mut receipt = f.read("receipt.json");
+        plan["schema"] = json!(2);
+        receipt["schema"] = json!(2);
+        plan["case_steps"]
+            .as_object_mut()
+            .unwrap()
+            .remove("P292-FIP-04");
+        receipt["case_steps"]
+            .as_object_mut()
+            .unwrap()
+            .remove("P292-FIP-04");
+        receipt["plan_sha256"] = json!(f.write("plan.json", &plan));
+        f.write("receipt.json", &receipt);
+        let result = f.run();
+        assert_eq!(result["evidence_consistent"], true);
+        assert_eq!(result["case_coverage"]["status"], "incomplete");
+        assert_eq!(
+            result["case_coverage"]["cases"]["P292-FIP-04"]["status"],
+            "not_assessed"
+        );
+        assert_eq!(result["lab_acceptance"], "not_assessed");
     }
 
     #[test]

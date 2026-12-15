@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Cobertura FIP-04 — 15/12/2026 (sem release)
+
+- A00 P490 exige FIP-04 no schema 3 e identifica a lacuna nos recibos FIPS schema 2. [Registro](docs/changes/a00-p490-fip04-receipt-coverage-2026-12-15.md).
+
 ## Navegação do repositório — 15/12/2026 (sem release)
 
 - G0 P489 reorganiza o README e preserva o índice histórico. [Registro](docs/changes/g0-p489-readme-navigation-2026-12-15.md).
