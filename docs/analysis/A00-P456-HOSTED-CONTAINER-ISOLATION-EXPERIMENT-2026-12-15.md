@@ -9,6 +9,12 @@ O experimento avalia uma topologia de dois contêineres no runner Linux hospedad
 - As duas direções entre peers precisam conectar. Endpoints sintéticos no host precisam aceitar conexões do controle no host e permanecer inacessíveis aos peers.
 - As rotas padrão IPv4 e IPv6 são verificadas em cada namespace. A limpeza remove somente os recursos criados pelo teste.
 
+## Resultado observado
+
+O [run 49605417342](https://github.com/Coding-BR/ideal-mesh/actions/runs/49605417342) passou no commit `fc4607d32c15a85a063c3f497e108d1e6ebf11f6`. O log registra `P35_SYNTHETIC_CONTAINER_CHECKS_PASSED` e um teste executado com sucesso. Os controles positivos do host conectaram, os peers conectaram entre si e as sondas aos controles do host foram negadas.
+
+O controle chamado externo usa um endereço sintético atribuído ao host. A conectividade com a Internet real permanece sem teste. O resultado fornece evidência para revisão de uma alternativa, com as limitações de kernel compartilhado descritas abaixo.
+
 ## Limites
 
 A topologia compartilha o kernel do runner. O teste não demonstra proteção contra escape de contêiner, não testa um destino externo real e não comprova isolamento de builds de candidatos. A imagem `scratch` contém apenas os executáveis sintéticos. Nenhum candidato ou instalação P35 é executado.
