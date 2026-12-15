@@ -2,6 +2,10 @@
 
 Data: 15/12/2026. **Revisão documental; Gate A00 segue pendente e nenhum candidato foi selecionado.**
 
+## Addendum P426 — sem alternativa local identificada para P35
+
+Uma busca read-only por Hyper-V PowerShell, VirtualBox, VMware, QEMU, Multipass e Windows Sandbox não encontrou provedor alternativo; somente Docker Desktop apareceu entre os produtos pesquisados. Isso não exclui VM portátil ou externa, mas nenhuma bancada dedicada ficou disponível nesta consulta. P35 permanece não aceito. P343/P340 referem-se a Hyper-V/WSL sem configuração que prove egress; P424 registra `DefaultOutboundAction=Allow` no Windows Firewall. São camadas distintas, e nenhuma evidência aqui demonstra isolamento efetivo. [P426](A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md).
+
 ## Addendum P424 — host Docker Desktop ainda não aceito
 
 Rechecagem read-only em 15/12: WSL só lista `docker-desktop`; contexto `desktop-linux` tem contêineres ativos de outros projetos; Firewall mantém `DefaultOutboundAction=Allow` nos perfis e logging desativado. Isso não comprova bloqueio de egress nem um daemon descartável dedicado. P35 segue sem aceite; ver [P424](A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md). Nenhum candidato ou teste foi executado.

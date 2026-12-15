@@ -2,6 +2,10 @@
 
 Data: 11/12/2026.
 
+## Alternativas de virtualização — P426, 15/12/2026
+
+O inventário read-only não encontrou comandos Hyper-V/VirtualBox/VMware/QEMU/Multipass nem o executável Windows Sandbox; apenas Docker Desktop apareceu entre os produtos pesquisados. WSL contém somente `docker-desktop`, e P424 constata que o daemon está compartilhado e o egress não provado. P35 continua sem aceite; não alterei o host nem iniciei VM/candidato. [P426](A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md) · [P424](A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md).
+
 ## Estado atual do host — P424, 15/12/2026
 
 O recheck read-only encontra somente WSL `docker-desktop` e o contexto Docker `desktop-linux`, já com contêineres ativos de outros projetos. Os perfis Windows Firewall têm padrão de saída `Allow` e logging desligado. Não há prova de egress bloqueado nem daemon dedicado e descartável; P35 segue não aceito. Nenhuma alteração, build ou execução ocorreu. [P424](A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md).

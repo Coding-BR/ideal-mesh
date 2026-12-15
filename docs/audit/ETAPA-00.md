@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Alternativas locais de VM para P35 — 15/12/2026 (P426)
+
+O inventário read-only não encontrou Hyper-V PowerShell, VirtualBox, VMware, QEMU, Multipass ou Windows Sandbox; somente Docker Desktop apareceu entre os produtos pesquisados. O daemon Docker já é compartilhado e sua saída não está provada como bloqueada. P35 segue não aceito; nenhuma VM/sandbox foi iniciada nem configuração alterada. [Relatório](../analysis/A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md) · [Registro](../changes/a00-p426-p35-alternate-local-lab-inventory-2026-12-15.md).
+
 ## Rechecagem do host P35 — 15/12/2026 (P424)
 
 Só há a distribuição WSL `docker-desktop`; o contexto `desktop-linux` já contém contêineres ativos de outros projetos. Os perfis do Windows Firewall reportam padrão de saída `Allow` e logging desligado. Essa leitura não demonstra bloqueio efetivo de egress nem isolamento do daemon compartilhado. P35 continua não aceito; nenhum ambiente ou candidato foi iniciado. [Relatório](../analysis/A00-P424-P35-DOCKER-DESKTOP-CURRENT-STATE-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p424-p35-docker-desktop-current-state-recheck-2026-12-15.md).
