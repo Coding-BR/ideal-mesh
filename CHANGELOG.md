@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Validação G0 — 15/12/2026 (sem release)
+
+- P428 exige que o nome de cada arquivo de snapshot corresponda à versão interna, protegendo a associação de hashes nos recibos. Sem mudança de arquitetura. [Registro e resultados](docs/changes/g0-p428-snapshot-file-identity-2026-12-15.md).
+
 ## Rechecagem G0 — 15/12/2026 (sem release)
 
 - P425 consulta o Actions automático do P424: o SHA enviado por Coding-BR passou no workflow G0 de formatação, testes do workspace e atlas. O workspace valida somente `mesh-architecture`; A00, candidatos e P35 não são cobertos. [Análise](docs/analysis/G0-P425-GITHUB-ACTIONS-P424-CI-RECHECK-2026-12-15.md) · [Registro](docs/changes/g0-p425-github-actions-p424-ci-recheck-2026-12-15.md).

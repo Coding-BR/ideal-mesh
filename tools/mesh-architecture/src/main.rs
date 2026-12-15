@@ -126,6 +126,16 @@ fn validate(v: &Value) -> R<()> {
     }
     Ok(())
 }
+fn validate_snapshot_filename(path: &Path, version: &str) -> R<()> {
+    let expected = format!("v{version}.json");
+    require(
+        path.file_name().and_then(|name| name.to_str()) == Some(expected.as_str()),
+        &format!(
+            "nome de snapshot inválido: {} (esperado {expected})",
+            path.display()
+        ),
+    )
+}
 fn load(root: &Path) -> R<Vec<Value>> {
     let mut out = Vec::new();
     let mut seen = BTreeSet::new();
@@ -136,7 +146,9 @@ fn load(root: &Path) -> R<Vec<Value>> {
         }
         let v: Value = serde_json::from_slice(&fs::read(&p)?)?;
         validate(&v)?;
-        let key = version(s(&v, "version")?)?;
+        let snapshot_version = s(&v, "version")?;
+        validate_snapshot_filename(&p, snapshot_version)?;
+        let key = version(snapshot_version)?;
         require(seen.insert(key.clone()), "versão duplicada")?;
         out.push((key, v));
     }
@@ -235,6 +247,21 @@ mod tests {
     #[test]
     fn history() {
         assert!(load(&root()).unwrap().len() >= 9)
+    }
+    #[test]
+    fn snapshot_filename_matches_internal_version() {
+        assert!(
+            validate_snapshot_filename(Path::new("architecture/snapshots/v0.9.json"), "0.9")
+                .is_ok()
+        );
+        assert!(
+            validate_snapshot_filename(Path::new("architecture/snapshots/v0.8.json"), "0.9")
+                .is_err()
+        );
+        assert!(
+            validate_snapshot_filename(Path::new("architecture/snapshots/copy.json"), "0.9")
+                .is_err()
+        );
     }
     #[test]
     fn changes() {
