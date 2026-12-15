@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Mídia por perfil P35 — 15/12/2026 (sem release)
+
+- P448 monta e verifica três árvores privadas de mídia, incluindo os pacotes Ubuntu e os pins Git. A toolchain rust-libp2p e o aceite da bancada continuam pendentes. [Evidência](docs/analysis/A00-P448-PROFILE-MEDIA-ASSEMBLY-2026-12-15.md) · [Registro](docs/changes/a00-p448-profile-media-assembly-2026-12-15.md).
+
 ## Resolução APT P35 — 15/12/2026 (sem release)
 
 - P446/P447 registram a simulação APT e a preparação de 140 pacotes Ubuntu verificados. A instalação na bancada continua pendente. [Evidência](docs/analysis/A00-P447-APT-RESOLUTION-AND-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p447-apt-closure-staging-2026-12-15.md).
