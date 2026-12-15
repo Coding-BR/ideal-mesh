@@ -47,3 +47,7 @@ O workspace Ideal Mesh continua contendo apenas `tools/mesh-architecture`; o sna
 ## Limites
 
 Rebaseline feito por leitura dos registros locais e comandos read-only do host. Não consultei branches móveis nem páginas de release nesta etapa; os pins e resultados de upstream são os registrados nos relatórios referenciados. Não rodei builds, testes, scripts, instaladores, benchmarks, tráfego ou candidatos. Não alterei host, firewall, permissões, SPEC, ADR, snapshot ou código. Gate A00 continua **PENDENTE**.
+
+## Addendum P420 — posição dos pins entre releases públicos
+
+Na rechecagem de 15/12/2026, as páginas oficiais dos três upstreams exibiam os pins P292 como seus releases mais recentes: FIPS v0.5.3, Freenet v0.2.177 e rust-libp2p v0.57.1. Os commits descascados/resolvidos das tags coincidem com os SHAs completos registrados no P292. A ressalva deste P409 está, portanto, resolvida somente quanto à posição entre releases publicados; main/master, execução, notas e seleção continuam fora desta verificação. [P420](A00-P420-UPSTREAM-LATEST-RELEASE-PIN-RECHECK-2026-12-15.md).

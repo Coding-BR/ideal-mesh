@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 15/12/2026 (sem release)
 
+- P420 revalida nas páginas oficiais que os pins P292 dos três candidatos continuam nos releases mais recentes e confere os SHAs das tags; branches móveis e validação runtime não foram incluídos. [Análise](docs/analysis/A00-P420-UPSTREAM-LATEST-RELEASE-PIN-RECHECK-2026-12-15.md) · [Registro](docs/changes/a00-p420-upstream-latest-release-pin-recheck-2026-12-15.md).
 - P419 reúne D1–D8 numa folha de revisão do titular, incorporando P416/P418 sem aprovar escopo, alterar SPEC ou liberar execução. [Análise](docs/analysis/A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md) · [Registro](docs/changes/a00-p419-g1-d1-d8-owner-review-packet-2026-12-15.md).
 - P418 detalha uma fixture de autorização sintética para D3 e lista vetores D6 sem resultado esperado até a política anti-replay/downgrade P207 ser decidida. [Análise](docs/analysis/A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md) · [Registro](docs/changes/a00-p418-g1-fixture-trust-and-replay-vectors-draft-2026-12-15.md).
 - P417 mapeia perguntas de evidência por papel para os sete critérios da matriz, sem alterar notas/pesos nem comparar overlay, contratos e transporte num ranking; também corrige um link P271 quebrado na Etapa 00. [Análise](docs/analysis/A00-P417-ROLE-ALIGNED-EVIDENCE-MAP-DRAFT-2026-12-15.md) · [Registro](docs/changes/a00-p417-role-aligned-evidence-map-draft-2026-12-15.md).

@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Rechecagem dos pins de release — 15/12/2026 (P420)
+
+P420 confirma nas páginas oficiais e nas refs das tags que os pins P292 de FIPS v0.5.3, Freenet v0.2.177 e rust-libp2p v0.57.1 continuam sendo os releases mais recentes, com os SHAs esperados. A confirmação cobre releases, não branches móveis ou comportamento executado; nenhum gate de execução, P35, nota ou seleção foi fechado. [Relatório](../analysis/A00-P420-UPSTREAM-LATEST-RELEASE-PIN-RECHECK-2026-12-15.md) · [Registro](../changes/a00-p420-upstream-latest-release-pin-recheck-2026-12-15.md).
+
 ## Revisão do escopo G1 D1–D8 — 15/12/2026 (P419)
 
 P419 resume as propostas de escopo G1 para revisão explícita do titular, com as clarificações P416 sobre socket interno de peer e P418 sobre allowlist sintético/vetores replay. D1–D8 continuam sem aprovação; SPEC, critérios normativos, notas e seleção não mudam. A00 e P35 permanecem pendentes; sem teste, build ou execução. [Relatório](../analysis/A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md) · [Registro](../changes/a00-p419-g1-d1-d8-owner-review-packet-2026-12-15.md).
