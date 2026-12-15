@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Revisão dedicada em guests — 15/12/2026 (sem release)
+
+- A00 P479 integra observações, capacidades e sondas de três pares emulados ao revisor P462. [Registro](docs/changes/a00-p479-dedicated-review-integration-2026-12-15.md).
+
 ## Referência física da bancada — 15/12/2026 (sem release)
 
 - A00 P478 detalha uma configuração cotável e os critérios de verificação do laboratório dedicado. [Registro](docs/changes/a00-p478-dedicated-lab-reference-2026-12-15.md).

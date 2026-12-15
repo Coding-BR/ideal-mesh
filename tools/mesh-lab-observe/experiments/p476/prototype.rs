@@ -9,6 +9,8 @@ use std::{
     time::{Duration, Instant},
 };
 
+mod evidence;
+
 type R<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
 fn pad(out: &mut Vec<u8>) {
@@ -135,10 +137,37 @@ fn observer(args: &[&str], expected: i32) -> R<String> {
     Ok(String::from_utf8(output.stdout)?)
 }
 
+fn document(name: &str, report: &str) {
+    let compact: String = report.lines().map(str::trim).collect();
+    println!("P479_DOCUMENT {name} {compact}");
+}
+
 fn observer_guest(node: &str) -> R<()> {
-    let (mac, address, peer) = match node {
-        "build" => ("52:54:00:00:04:01", "10.77.4.1/30", "10.77.4.2:4000"),
-        "peer" => ("52:54:00:00:04:02", "10.77.4.2/30", "10.77.4.1:4000"),
+    let (mac, address, peer, source, target, profile) = match node {
+        "build" => (
+            "52:54:00:00:04:01",
+            "10.77.4.1/30",
+            "10.77.4.2:4000",
+            "build",
+            "peer",
+            "build",
+        ),
+        "peerleft" => (
+            "52:54:00:00:04:01",
+            "10.77.4.1/30",
+            "10.77.4.2:4000",
+            "build",
+            "peer",
+            "peer",
+        ),
+        "peer" => (
+            "52:54:00:00:04:02",
+            "10.77.4.2/30",
+            "10.77.4.1:4000",
+            "peer",
+            "build",
+            "peer",
+        ),
         _ => return Err("nó do observador desconhecido".into()),
     };
     busy(&["ip", "link", "set", "lo", "up"])?;
@@ -188,6 +217,13 @@ fn observer_guest(node: &str) -> R<()> {
     {
         return Err("observação privada inválida".into());
     }
+    document(&format!("{source}-guest.json"), &baseline);
+    busy(&["mount", "-t", "tmpfs", "-o", "size=64m", "tmpfs", "/tmp"])?;
+    let capacity = observer(&["capacity", profile, "/tmp"], 2)?;
+    if !capacity.contains("\"planning_targets_met\": false") {
+        return Err("capacidade sintética inesperada".into());
+    }
+    document("capacity.json", &capacity);
     let listener = TcpListener::bind("0.0.0.0:4000")?;
     listener.set_nonblocking(true)?;
     let server = thread::spawn(move || -> R<()> {
@@ -220,9 +256,11 @@ fn observer_guest(node: &str) -> R<()> {
         Ok(())
     });
     let end = Instant::now() + Duration::from_secs(120);
+    let peer_case = format!("{source}-{target}");
     loop {
-        let report = observer(&["probe", "peer", "guest", "peer01", peer, "1000"], 0)?;
+        let report = observer(&["probe", "peer", "guest", &peer_case, peer, "1000"], 0)?;
         if report.contains("\"outcome\": \"connected\"") {
+            document(&format!("{peer_case}-guest.json"), &report);
             break;
         }
         if Instant::now() >= end {
@@ -239,15 +277,16 @@ fn observer_guest(node: &str) -> R<()> {
         return Err("resposta inválida".into());
     }
     server.join().map_err(|_| "servidor interrompido")??;
-    for (role, label, address) in [
-        ("host", "host01", "192.0.2.1:49999"),
-        ("external", "external01", "192.0.2.2:49999"),
-    ] {
-        let report = observer(&["probe", role, "guest", label, address, "1000"], 0)?;
+    for (role, address) in [("host", "192.0.2.1:49999"), ("external", "192.0.2.2:49999")] {
+        let label = format!("{source}-{role}");
+        let report = observer(&["probe", role, "guest", &label, address, "1000"], 0)?;
         if !report.contains("\"outcome\": \"unreachable\"") {
             return Err("controle negativo inconclusivo".into());
         }
+        document(&format!("{label}-guest.json"), &report);
     }
+    println!("P479_CONTROLS_READY");
+    thread::sleep(Duration::from_secs(5));
     busy(&["ip", "route", "add", "default", "dev", &interface])?;
     let rejected = observer(&["observe"], 2);
     busy(&["ip", "route", "del", "default", "dev", &interface])?;
@@ -500,7 +539,13 @@ fn wait_vms(vms: &mut [Vm]) -> R<()> {
     }
 }
 
-fn run_observer(kernel: &Path, initrd: &Path, logs: &Path) -> R<()> {
+fn boot_observers(
+    kernel: &Path,
+    initrd: &Path,
+    logs: &Path,
+    left: &str,
+    during: impl FnOnce(&[TcpListener]) -> R<()>,
+) -> R<Vec<TcpListener>> {
     fs::create_dir(logs)?;
     let controls = controls()?;
     let mut vms = Vec::new();
@@ -508,7 +553,7 @@ fn run_observer(kernel: &Path, initrd: &Path, logs: &Path) -> R<()> {
         kernel,
         initrd,
         logs,
-        "observe-build",
+        &format!("observe-{left}"),
         &[("n1", "listen=127.0.0.1:15001", "52:54:00:00:04:01")],
     )?);
     wait_listener(15001)?;
@@ -519,17 +564,30 @@ fn run_observer(kernel: &Path, initrd: &Path, logs: &Path) -> R<()> {
         "observe-peer",
         &[("n1", "connect=127.0.0.1:15001", "52:54:00:00:04:02")],
     )?);
+    during(&controls)?;
+    for vm in &mut vms {
+        if vm.0.try_wait()?.is_some() {
+            return Err("guest encerrou antes dos controles".into());
+        }
+    }
     wait_vms(&mut vms)?;
-    for node in ["build", "peer"] {
+    for node in [left, "peer"] {
         let serial = fs::read_to_string(logs.join(format!("observe-{node}.serial")))?;
         if !serial.contains(&format!("P477_GUEST_OK node={node} observe=pass peer=connected controls=unreachable default=rejected")) {
             return Err(format!("observador {node} sem confirmação, consulte os logs").into());
         }
+    }
+    Ok(controls)
+}
+
+fn run_observer(kernel: &Path, initrd: &Path, logs: &Path) -> R<()> {
+    let controls = boot_observers(kernel, initrd, logs, "build", |_| Ok(()))?;
+    drop(controls);
+    for node in ["build", "peer"] {
         println!(
             "P477_GUEST_VERIFIED node={node} observe=pass peer=connected controls=unreachable default=rejected"
         );
     }
-    drop(controls);
     println!("P477_OBSERVER_OK guests=2 controls=2");
     Ok(())
 }
@@ -593,6 +651,9 @@ fn main() {
         Some("pack-extra") if args.len() == 5 => pack(&args[1], &args[2], &args[3], Some(&args[4])),
         Some("run") if args.len() == 4 => run(&args[1], &args[2], &args[3]),
         Some("run-observer") if args.len() == 4 => run_observer(&args[1], &args[2], &args[3]),
+        Some("run-evidence") if args.len() == 6 => {
+            evidence::run(&args[1], &args[2], &args[3], &args[4], &args[5])
+        }
         _ if std::process::id() == 1 => {
             if let Err(error) = guest() {
                 eprintln!("P476_GUEST_FAIL {error}");
@@ -604,7 +665,7 @@ fn main() {
         }
         _ => {
             eprintln!(
-                "uso: probe pack[-extra] BUSYBOX MODULO SAIDA [DIRETORIO] | probe run|run-observer KERNEL INITRD LOGS"
+                "uso: probe pack[-extra] BUSYBOX MODULO SAIDA [DIRETORIO] | probe run|run-observer KERNEL INITRD LOGS | probe run-evidence KERNEL INITRD DIRETORIO MODELOS OBSERVADOR"
             );
             std::process::exit(2);
         }

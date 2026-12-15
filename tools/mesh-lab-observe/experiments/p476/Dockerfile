@@ -25,9 +25,11 @@ RUN set -eu; \
     dpkg-query -W qemu-system-x86 busybox-static xz-utils zstd iproute2 > /opt/p476/packages.txt; \
     rm -rf /tmp/p476-build /var/lib/apt/lists/*
 
-COPY prototype.rs /opt/p476/prototype.rs
+COPY prototype.rs evidence.rs /opt/p476/
 RUN set -eu; \
     rustc --edition=2024 -C target-feature=+crt-static /opt/p476/prototype.rs -o /opt/p476/probe; \
+    rustc --edition=2024 --test /opt/p476/prototype.rs -o /tmp/p476-tests; \
+    /tmp/p476-tests; rm /tmp/p476-tests; \
     /opt/p476/probe pack /bin/busybox /opt/p476/e1000.ko /opt/p476/initrd; \
     cd /opt/p476; \
     sha256sum vmlinuz e1000.ko probe initrd kernel-package.txt packages.txt > SHA256SUMS

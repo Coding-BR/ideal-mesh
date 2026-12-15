@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Revisão dedicada com guests emulados — P479
+
+O [ensaio P479](../../tools/mesh-lab-observe/experiments/p479/README.md) verifica a integração de relatórios reais com P462. Os controles são locais e as capacidades ficam abaixo das metas. O aceite físico P35 permanece pendente. [Registro](../changes/a00-p479-dedicated-review-integration-2026-12-15.md).
+
 ## Referência de bancada dedicada — P478
 
 O [plano P478](../analysis/A00-P478-DEDICATED-LAB-REFERENCE-BRAZIL-2026-12-15.md) apresenta equipamentos e estimativa para cotação. A bancada física ainda precisa ser definida e verificada. [Registro](../changes/a00-p478-dedicated-lab-reference-2026-12-15.md).

@@ -5,6 +5,8 @@
 !tools/
 !tools/mesh-lab-observe/
 !tools/mesh-lab-observe/Cargo.toml
+!tools/mesh-lab-observe/p35-manifest.example.json
+!tools/mesh-lab-observe/p35-dedicated-manifest.example.json
 !tools/mesh-lab-observe/src/
 !tools/mesh-lab-observe/src/**
 !tools/mesh-architecture/

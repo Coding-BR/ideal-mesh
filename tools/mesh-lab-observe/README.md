@@ -1,5 +1,7 @@
 # Observador de rede do guest P35
 
+O [ensaio P479](experiments/p479/README.md) integra relatórios reais de guests emulados à revisão dedicada com controles sintéticos.
+
 O [ensaio P477](experiments/p477/README.md) exercita `observe` e `probe` em dois guests Linux emulados, com controles locais sintéticos.
 
 ## Capacidade do laboratório dedicado
