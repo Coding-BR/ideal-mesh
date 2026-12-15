@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Sequência espaçada de retry do limiter FMP — 15/12/2026 (P399)
+
+P399 organiza o traço P393: burst 1 admite A e recusa B/C; o primeiro retry de A é perdido antes do handler em T1, B progride em T2, A recupera o msg2 retido em T3 e C progride em T4. Com refill 1 token/s e backoff padrão, deltas esperados são 4 admitidos, 2 `RateLimit`, 0 `PendingLimit`. Uma chamada de resend atrasada emite só um pacote por candidato. Relógios, observador e fixture seguem por implementar; análise estática, sem teste/build/tráfego. P292-FIP-02, Gate A00 e P35 permanecem pendentes. [Relatório](../analysis/A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md) · [Registro](../changes/a00-p399-fips-v053-fmp-retry-spacing-trace-2026-12-15.md).
+
 ## Retry do msg1 após perda do msg2 de rekey — 15/12/2026 (P398)
 
 P398 encontra teste Node de dois peers que descarta o msg2, reenvia o mesmo msg1, confirma bytes idênticos, pending inalterada e cutover com tráfego autenticado. Controle válido do mecanismo de retry; não cobre disputa/refill do limiter entre vários peers. P292-FIP-02 segue pendente. [Relatório](../analysis/A00-P398-FIPS-V053-LOST-REKEY-MSG2-RECOVERY-COVERAGE-2026-12-15.md) · [Registro](../changes/a00-p398-fips-v053-lost-rekey-msg2-recovery-coverage-2026-12-15.md).
