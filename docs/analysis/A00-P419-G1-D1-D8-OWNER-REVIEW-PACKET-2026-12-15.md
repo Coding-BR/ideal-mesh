@@ -33,3 +33,7 @@ As propostas mantêm a sequência da SPEC v0.9, que coloca daemon/SDK/políticas
 [P378 — proposta D1–D8](A00-P378-G1-SCOPE-RECOMMENDATION-DRAFT-2026-12-14.md) · [P293 — rastreabilidade G1](A00-P293-G1-PRODUCT-ACCEPTANCE-TRACEABILITY-2026-12-14.md) · [P416 — escopo de D5](A00-P416-G1-D5-FOREGROUND-AND-PEER-SOCKET-SCOPE-2026-12-15.md) · [P418 — confiança de fixture e vetores D6](A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md) · [P207 — decisões anti-replay](A00-P207-ANTIREPLAY-NORMATIVE-REQUIREMENTS-CROSSWALK-2026-12-13.md) · [P408 — matriz](A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md) · [P409 — gates A00](A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md).
 
 Não houve alteração de código, SPEC, ADR, snapshot, dependência ou pontuação. Nenhum teste, build, benchmark ou candidato foi executado.
+
+### Complemento P435
+
+Para decidir D6, a [proposta anti-replay P435](A00-P435-G1-REPLAY-POLICY-DECISION-DRAFT-2026-12-15.md) apresenta alternativas e observações condicionais. A aprovação de D6 permanece pendente.

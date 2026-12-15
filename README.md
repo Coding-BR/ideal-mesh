@@ -7,6 +7,7 @@
 
 ## Arquivos principais
 
+- [P435 — proposta anti-replay G1](docs/analysis/A00-P435-G1-REPLAY-POLICY-DECISION-DRAFT-2026-12-15.md): opções para revisão de D6 e observações condicionais, ainda sem aprovação.
 - [Observador P35](tools/mesh-lab-observe/README.md) verifica a configuração de rede do guest Linux e gera uma saída sanitizada. O aceite da bancada continua pendente.
 - [P427 — proposta de bancada privada Hyper-V](docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md): duas VMs descartáveis, orçamento, mídia offline e critérios de isolamento para revisão; nada foi configurado.
 - [P426 — busca por VM local para P35](docs/analysis/A00-P426-P35-ALTERNATE-LOCAL-LAB-INVENTORY-2026-12-15.md): não encontrou alternativa instalada ao Docker Desktop; P35 continua sem uma bancada isolada comprovada.

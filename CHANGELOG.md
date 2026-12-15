@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Revisão de produto G1 — 15/12/2026 (sem release)
+
+- P435 propõe decisões anti-replay e observações condicionais para D6, ainda sem aprovação. [Análise](docs/analysis/A00-P435-G1-REPLAY-POLICY-DECISION-DRAFT-2026-12-15.md) · [Registro](docs/changes/a00-p435-g1-replay-policy-decision-draft-2026-12-15.md).
+
 ## Preparação P35 — 15/12/2026 (sem release)
 
 - P434 adiciona teste Linux da coleta, sondas e revisão P35 em namespaces sintéticos na CI. [Registro](docs/changes/a00-p434-synthetic-linux-network-test-2026-12-15.md).
