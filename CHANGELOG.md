@@ -2,6 +2,7 @@
 
 ## Continuidade A00 — 15/12/2026 (sem release)
 
+- P415 atualiza o README como ponto de entrada, inclui P410–P414 e evidencia os próximos gates A00/P35 sem sugerir aprovação ou runtime pronto. [Análise](docs/analysis/A00-P415-REPOSITORY-ENTRYPOINT-AND-NEXT-GATES-2026-12-15.md) · [Registro](docs/changes/a00-p415-repository-entrypoint-and-next-gates-2026-12-15.md).
 - P414 esclarece que o handshake FSP interno viaja em frames FMP externos `PHASE_ESTABLISHED`; o limiter P405 observa o `PHASE_MSG1` externo. Setup FSP continua necessário aos witnesses de dados. Revisão estática, sem fixture. [Análise](docs/analysis/A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md) · [Registro](docs/changes/a00-p414-fips-v053-fmp-outer-vs-inner-fsp-phases-2026-12-15.md).
 
 ## Rechecagem G0 — 14/12/2026

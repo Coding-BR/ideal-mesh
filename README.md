@@ -3,8 +3,16 @@
 
 **Comece aqui.** Este pacote contém a especificação consolidada, histórico, mapas e código-fonte candidato das ferramentas de governança em Rust. Não é VPN, carteira, daemon ou rede funcional. Os snapshots 0.1–0.9 são propostas, não commits nem releases.
 
+**Estado de trabalho:** Gate A00 continua pendente, P35 ainda não foi aceito e nenhum candidato foi selecionado. O runtime Ideal Mesh não foi iniciado. Para entender as decisões, comece por [Etapa 00](docs/audit/ETAPA-00.md), [rebaseline dos candidatos e próximos gates](docs/analysis/A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md) e [plano de validação P292](docs/analysis/A00-P292-COMPARATIVE-VALIDATION-PLAN-2026-12-14.md). Não importar código candidato nem adicionar dependências de produção antes da decisão A00, conforme a [SPEC v0.9](docs/SPEC-v0.9.md).
+
 ## Arquivos principais
 
+- [P415 — ponto de entrada e próximos gates](docs/analysis/A00-P415-REPOSITORY-ENTRYPOINT-AND-NEXT-GATES-2026-12-15.md): registra o contexto atual de início sem alterar a ordem normativa de seleção.
+- [P414 — fases externas FMP e internas FSP](docs/analysis/A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md): esclarece que o handshake FSP é transportado dentro de frames FMP estabelecidos e não aciona o limiter de `PHASE_MSG1` externo.
+- [P413 — ordem do setup FSP na fixture FMP](docs/analysis/A00-P413-FIPS-V053-FMP-FSP-SESSION-SETUP-ORDER-2026-12-15.md): estabelece uma sessão FSP por spoke e valida dados baseline antes do backdate.
+- [P412 — witnesses de tráfego pós-cutover](docs/analysis/A00-P412-FIPS-V053-FMP-POST-CUTOVER-TRAFFIC-OBSERVABILITY-2026-12-15.md): define observações de dados e heartbeat autenticado após rekey.
+- [P411 — observação da pending responder](docs/analysis/A00-P411-FIPS-V053-FMP-PENDING-OBSERVER-ACCESS-2026-12-15.md): mapeia os getters existentes para observar a sessão FMP pending.
+- [P410 — limiter e pending de protocolo](docs/analysis/A00-P410-FIPS-V053-FMP-LIMITER-VS-PROTOCOL-PENDING-2026-12-15.md): separa o slot do handler da sessão responder retida no peer.
 - docs/analysis/A00-P409-PRIORITY-CANDIDATES-GATE-READINESS-REBASELINE-2026-12-15.md: consolida papéis, evidências e gates ainda pendentes de FIPS, Freenet e rust-libp2p.
 - docs/analysis/A00-P408-ROLE-ALIGNED-MATRIX-SCORING-DRAFT-2026-12-15.md: propõe escala de pontuação por papel e critérios de veto, sem atribuir notas ou selecionar candidato.
 - docs/analysis/A00-P407-FIPS-V053-FMP-RETRY-DRIVER-TIMING-RECHECK-2026-12-15.md: confirma os deadlines T0–T4, o envio único por chamada e a perda após sucesso de envio.
