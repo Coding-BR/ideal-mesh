@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P385
+# Matriz de avaliação — notas N/D; revisão documental até P386
+
+P386 propõe observar a falha FMP em `MAX` pela fixture Node/UDP existente, antes de worker dispatch, sem segundo datagrama; FSP pipelined tem counter separado e deve ser avaliado à parte. Sem teste, nota ou seleção. [Análise](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md).
 
 P385 localiza a fixture terminal nos testes privados de `noise/session.rs`, sem ampliar API de produção; a prova de recusa integrada no Node segue pendente. Sem teste, nota, peso ou seleção. [Análise](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md).
 

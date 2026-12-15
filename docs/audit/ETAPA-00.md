@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Recusa terminal de nonce no Node FIPS — 14/12/2026 (P386)
+
+A fixture `peer_behind_the_encrypt_workers` já envia por worker UDP em loopback. P386 propõe semear TX em `MAX-1`, observar um heartbeat enviado e depois `SendFailed` em `MAX`, sem avanço, aumento em `UdpStats` ou segundo datagrama. A reserva precede o `dispatch`. O teste FSP+FMP fica separado, pois o counter FSP é reservado primeiro. Desenho sem execução; P292-FIP-03, Gate A00 e P35 pendentes. [Relatório](../analysis/A00-P386-FIPS-V053-NODE-TX-NONCE-OVERFLOW-INTEGRATION-DESIGN-2026-12-14.md) · [Registro](../changes/a00-p386-fips-v053-node-tx-nonce-overflow-integration-design-2026-12-14.md).
+
 ## Localização de teste terminal de nonce no FIPS — 14/12/2026 (P385)
 
 Um teste em `noise/session.rs` pode semear `NoiseSession.send_cipher.nonce` usando privacidade do módulo, sem setter/API de produção, e exercitar cifra com AAD e reserva para worker em casos separados. Isso não cobre a recusa no despacho Node nem a ausência de datagrama, que exigem fixture integrada. Desenho sem compilação; P292-FIP-03, A00 e P35 pendentes. [Relatório](../analysis/A00-P385-FIPS-V053-NONCE-TEST-SEAM-PLACEMENT-REVIEW-2026-12-14.md) · [Registro](../changes/a00-p385-fips-v053-nonce-test-seam-placement-review-2026-12-14.md).
