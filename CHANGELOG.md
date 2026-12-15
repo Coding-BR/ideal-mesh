@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Toolchain rust-libp2p P35 — 15/12/2026 (sem release)
+
+- P449 propõe Rust 1.93.1 com base no CI upstream e prepara uma mídia verificada. A execução permanece pendente. [Evidência](docs/analysis/A00-P449-RUST-LIBP2P-TOOLCHAIN-SELECTION-2026-12-15.md) · [Registro](docs/changes/a00-p449-rust-libp2p-toolchain-2026-12-15.md).
+
 ## Mídia por perfil P35 — 15/12/2026 (sem release)
 
 - P448 monta e verifica três árvores privadas de mídia, incluindo os pacotes Ubuntu e os pins Git. A toolchain rust-libp2p e o aceite da bancada continuam pendentes. [Evidência](docs/analysis/A00-P448-PROFILE-MEDIA-ASSEMBLY-2026-12-15.md) · [Registro](docs/changes/a00-p448-profile-media-assembly-2026-12-15.md).

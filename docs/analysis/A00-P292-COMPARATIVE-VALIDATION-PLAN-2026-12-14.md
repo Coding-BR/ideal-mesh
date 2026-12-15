@@ -259,3 +259,7 @@ A convergência `run_tree_test_with_configs` estabelece apenas peers FMP; para c
 ### Addendum P414 — fases externas FMP versus internas FSP
 
 Precisão de camada para P413: “`PHASE_ESTABLISHED`, não `PHASE_MSG1`” refere-se às fases externas FMP. O handshake de sessão continua tendo fases `FSP_PHASE_MSG1/2/3`; `initiate_session` leva `SessionSetup` em um `SessionDatagram`, enviado cifrado pelo enlace FMP estabelecido. No recebimento, o dispatcher FMP entrega o frame a `handle_encrypted_frame`, e o parser FSP encaminha sua fase interna ao handler correspondente. Por isso, preparar FSP segue obrigatório para os dados P412, enquanto essas mensagens não acionam o observador de novas mensagens `PHASE_MSG1` externas em `handle_msg1`. Capturar baseline depois do setup. Revisão estática, sem fixture/teste/build; P292-FIP-02, Gate A00 e P35 continuam pendentes. [P414](A00-P414-FIPS-V053-FMP-OUTER-VS-INNER-FSP-PHASES-2026-12-15.md).
+
+## Adendo P449 — toolchain proposta para rust-libp2p
+
+P449 propõe Rust 1.93.1 para o perfil Linux x86_64 de rust-libp2p, com base no CI do pin e na leitura das declarações rust-version. A mídia privada inclui o instalador verificado. A compatibilidade do perfil e a resolução offline continuam pendentes de ensaio autorizado. [Evidência P449](A00-P449-RUST-LIBP2P-TOOLCHAIN-SELECTION-2026-12-15.md).

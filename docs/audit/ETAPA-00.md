@@ -1324,3 +1324,7 @@ No SHA `7105dc9`, o teste native ativa o transporte TLS libp2p e WebRTC. `libp2p
 ## Direção das três falhas QUIC v1 — 14/12/2026 (P354)
 
 O gerador P352 define o primeiro ID como dialer. As três falhas QUIC ocorreram com native iniciando contra Python, JVM e C; cada par correspondente passou quando o peer externo iniciou e native escutou. O harness usa o mesmo `with_quic()` nos dois papéis e só escolhe `dial()`/`listen_on()` depois. Essa assimetria não é explicada por uma configuração QUIC diferente no runner; os logs paralelos não isolam uma extremidade ou causa. P352 é outro SHA upstream e não satisfaz P35. [P354](../analysis/A00-P354-RUST-LIBP2P-QUIC-INTEROP-DIRECTIONAL-RESULTS-2026-12-14.md) · [Registro](../changes/a00-p354-rust-libp2p-quic-interop-directional-results-2026-12-14.md).
+
+## Mídia P35 e toolchain rust-libp2p — 15/12/2026 (P449)
+
+P444–P447 verificam e preparam 140 pacotes Ubuntu a partir de uma resolução APT em estado vazio. P448 monta as árvores privadas por perfil. P449 propõe Rust 1.93.1 para rust-libp2p e verifica o instalador na nova mídia. A instalação offline, a execução dos candidatos e o aceite da bancada continuam pendentes. As decisões D1–D8 e o método P408 aguardam revisão do titular. [P449](../analysis/A00-P449-RUST-LIBP2P-TOOLCHAIN-SELECTION-2026-12-15.md).
