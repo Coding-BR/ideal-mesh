@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Atlas nativo no terminal — 15/12/2026 (sem release)
+
+- G0 P482 adiciona navegação 2D, comparação e exportação SVG em Rust. [Registro](docs/changes/g0-p482-native-terminal-atlas-2026-12-15.md).
+
 ## Análise estática do workspace — 15/12/2026 (sem release)
 
 - G0 P481 incorpora Clippy estrito à CI das ferramentas Rust. [Registro](docs/changes/g0-p481-clippy-quality-gate-2026-12-15.md).

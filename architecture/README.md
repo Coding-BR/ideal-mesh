@@ -4,3 +4,16 @@ schema=1; version=major.minor[.patch]; kind=design or build; commit=null for des
 v0.8: Rust native tooling is the active source candidate; HTML is an offline documentary export. Native interactive viewer remains planned. Eight design snapshots, no builds of the network. The current SVG is a documentary export of v0.8; historical v0.7 remains unchanged.
 
 v0.9: nove snapshots de planejamento; nó audit representa o gate de seleção, não um serviço de runtime. Canvas ampliado para 1200×810; comparação 0.8→0.9. Nenhum nó implementado.
+
+## Atlas nativo no terminal
+
+Na raiz do projeto, execute:
+
+~~~text
+cargo run --locked -p mesh-architecture -- atlas view 0.9 0.8
+cargo run --locked -p mesh-architecture -- atlas svg 0.9 mapa.svg 0.8
+~~~
+
+A versão de comparação é opcional. No visualizador, use `+` e `-` para zoom, `left`, `right`, `up` e `down` para deslocamento e `fit` para ajustar o mapa. `nodes` lista IDs, `select ID` mostra detalhes e evidências, `history` lista versões, `version V` muda a versão e `compare V` ou `compare none` altera a comparação. `export CAMINHO` salva a vista atual e `quit` encerra. Arquivos existentes não são sobrescritos.
+
+O tamanho padrão é 80 × 20 células. As variáveis `COLUMNS` e `LINES` permitem ajustá-lo. As cores distinguem adições, alterações e remoções. As conexões representam dependências lógicas. Uma interface gráfica de desktop continua planejada.

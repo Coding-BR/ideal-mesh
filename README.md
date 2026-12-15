@@ -7,6 +7,8 @@
 
 ## Arquivos principais
 
+- [Atlas nativo no terminal](architecture/README.md#atlas-nativo-no-terminal) consulta snapshots, compara versões e exporta SVG em Rust.
+
 - [ADR-0006 — compatibilidade P35](docs/adr/0006-p35-observation-schema.md): a revisão exige observações de guest no schema 2.
 - [P435 — proposta anti-replay G1](docs/analysis/A00-P435-G1-REPLAY-POLICY-DECISION-DRAFT-2026-12-15.md): opções para revisão de D6 e observações condicionais, ainda sem aprovação.
 - [Observador P35](tools/mesh-lab-observe/README.md) verifica a configuração de rede do guest Linux e gera uma saída sanitizada. O aceite da bancada continua pendente.

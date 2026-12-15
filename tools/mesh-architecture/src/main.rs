@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 mod build_receipt;
 mod dependency_atlas;
+mod native_atlas;
 mod sbom;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -207,6 +208,14 @@ fn run() -> R<()> {
         ["atlas", "cargo-evidence", ..] => dependency_atlas::run_evidence(&args[2..])?,
         ["atlas", "cargo-sourcepins", ..] => dependency_atlas::source_pins::run(&args[2..])?,
         ["atlas", "cargo-sourcecompare", ..] => dependency_atlas::source_compare::run(&args[2..])?,
+        ["atlas", "view", version] => native_atlas::view(&vs, version, None)?,
+        ["atlas", "view", version, compare] => native_atlas::view(&vs, version, Some(compare))?,
+        ["atlas", "svg", version, output] => {
+            native_atlas::export(&vs, version, None, Path::new(output))?
+        }
+        ["atlas", "svg", version, output, compare] => {
+            native_atlas::export(&vs, version, Some(compare), Path::new(output))?
+        }
         ["diff", a, b] => println!(
             "{}",
             serde_json::to_string_pretty(&diff(pick(&vs, a)?, pick(&vs, b)?)?)?
@@ -243,7 +252,7 @@ fn run() -> R<()> {
                 Path::new(report)
             )?)?
         ),
-        _ => return Err("uso: check | diff V1 V2 | atlas | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-evidence OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P220.csv | atlas cargo-sourcepins OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P225_NODES.csv | atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules] [--report-id P233|P234|P235] | receipt V TARGET REPORT | receipt build V TARGET REPORT --artifact FILE [--artifact FILE ...] | receipt verify RECEIPT REPORT --artifact FILE [--artifact FILE ...] | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
+        _ => return Err("uso: check | diff V1 V2 | atlas | atlas view V [COMPARE] | atlas svg V OUTPUT [COMPARE] | atlas cargo OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-svg OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON | atlas cargo-evidence OUT_DIR YYYY-MM-DD PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P220.csv | atlas cargo-sourcepins OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR PROFILE=SBOM_JSON PROFILE=SBOM_JSON PROFILE=SBOM_JSON P219.csv P225_NODES.csv | atlas cargo-sourcecompare OUT_DIR YYYY-MM-DD CARGO_ARCHIVE_DIR P219.csv P225_NODES.csv P231_PINS.csv [--limit N] [--purl PURL ...] [--fetch-submodules] [--report-id P233|P234|P235] | receipt V TARGET REPORT | receipt build V TARGET REPORT --artifact FILE [--artifact FILE ...] | receipt verify RECEIPT REPORT --artifact FILE [--artifact FILE ...] | sbom cargo MANIFEST PACKAGE@VERSION TARGET [--no-default-features] [--features LIST] [--output FILE]".into()),
     }
     Ok(())
 }
