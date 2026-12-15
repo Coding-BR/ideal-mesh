@@ -1,0 +1,17 @@
+# A00 P405 — ponto e correlação do observador test-only do limiter FMP
+
+Data: 15/12/2026. Revisão estática da API `HandshakeRateLimiter` e do harness de pacotes no pin FIPS v0.5.3 `f4a5b4a8e61e340e6be7551608109a5c399f8353`, para transformar o desenho P396 em uma colocação mínima e correlacionável do observador. Nenhum teste, build ou tráfego foi executado.
+
+## Ponto de observação
+
+`Msg1Class` e `Msg1Refusal` são `Copy + Eq` e têm duas classes e duas recusas. `HandshakeRateLimiter::start_handshake(class)` é o ponto que decide `PendingLimit`, `RateLimit` ou admissão; a verificação de `PendingLimit` precede o consumo do bucket. A produção chama esse wrapper no início de `handle_msg1`, depois de classificar o endereço e antes de Noise. Contar ali observa a decisão real do mesmo limiter, sem estimar recusa por ausência de msg2. [Tipos](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L221-L239) · [decisão do wrapper](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L378-L405) · [chamada pelo handler](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/handlers/handshake.rs#L584-L615).
+
+O método recebe `&mut self`, e `handle_msg1` também recebe `&mut self`. No harness multi-peer, `process_available_packets` faz `await` de cada handler em sequência para cada nó. Logo, a fixture não precisa de contador atômico ou lock: um pequeno conjunto de contadores acumulados no limiter, sob `#[cfg(test)]`, pode ser lido como snapshot antes/depois do cenário. [Assinaturas e dispatch sequencial](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/tests/spanning_tree.rs#L339-L380).
+
+## Correlação e limites
+
+No intervalo medido, a fixture deve sempre passar pelo `handle_msg1` real, e não chamar diretamente `start_handshake`. O wrapper também é chamado diretamente por outros testes; portanto, capturar o snapshot somente após a convergência de setup e comparar deltas por fase impede que o tráfego Stranger do setup seja atribuído ao traço EstablishedLink. Para cada chamada manual do handler, a origem/classe do pacote pode ser associada ao delta unitário recém-observado. Um pacote removido da fila antes do handler não altera contador; uma chamada que retorna `RateLimit` ou `PendingLimit` registra a recusa correspondente. Admissão conta somente a decisão pré-Noise e não prova autenticação.
+
+O observador deve permanecer `#[cfg(test)]`, fora de `Node::stats`, logs e APIs de produção. A enumeração de decisões pode usar contadores fixos para cada combinação classe/resultado; a identidade do peer e o ordinal do retry ficam na própria fixture, que já executa entregas serializadas. Isso evita armazenar endereço ou identidade em um canal de telemetria e conserva a correlação suficiente para P393/P399.
+
+P405 fecha a colocação e o modelo de leitura do observador, mas não implementa o seam de relógio nem os contadores. Ainda é necessário integrar ambos no pin candidato e executar a fixture dentro do Gate A00/P35 autorizado. P292-FIP-02 permanece pendente. Sem mudança de código, dependências, notas, seleção, ADR, arquitetura ou snapshot. [P396 — compatibilidade temporal](A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md) · [P399 — correlação T0–T4](A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md) · [P404 — parâmetros do hub](A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md).

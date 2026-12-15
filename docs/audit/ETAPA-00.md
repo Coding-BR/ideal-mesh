@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Ponto do observador do limiter FMP — 15/12/2026 (P405)
+
+`start_handshake` é a decisão real de `PendingLimit`/`RateLimit`/admissão, depois da classificação e antes de Noise. Como o handler e o dispatcher da fixture são serializados por `&mut`, contadores `cfg(test)` podem ser lidos por snapshots/deltas sem lock ou atômico. A fixture deve medir só chamadas ao handler após o setup. Sem implementação ou execução; P292-FIP-02, Gate A00 e P35 pendentes. [Relatório](../analysis/A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md) · [Registro](../changes/a00-p405-fips-v053-fmp-limiter-test-observer-placement-2026-12-15.md).
+
 ## Validade da configuração responder do hub — 15/12/2026 (P404)
 
 O validador do pin permite thresholds grandes; o trigger compara com `>=`, então `u64::MAX` suprime iniciação no cenário curto, mas a fixture ainda deve observar que o hub não emite msg1 local. Configurar explicitamente `established_handshake_burst=1` e `established_handshake_rate=1.0` para manter o bucket previsível. Revisão estática; P292-FIP-02, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md) · [Registro](../changes/a00-p404-fips-v053-hub-responder-config-validity-2026-12-15.md).
