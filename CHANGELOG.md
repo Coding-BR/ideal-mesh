@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Toolchains P35 — 15/12/2026 (sem release)
+
+- P442 prepara os instaladores Rust Linux 1.94.1 e 1.95.0 com assinaturas verificadas. [Evidência](docs/analysis/A00-P442-RUST-LINUX-TOOLCHAIN-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p442-rust-linux-toolchains-2026-12-15.md).
+
 ## Índices P35 — 15/12/2026 (sem release)
 
 - P441 prepara os índices Cargo locais correspondentes aos locks P440 e verifica os inventários da mídia. [Evidência](docs/analysis/A00-P441-CARGO-INDEX-STAGING-2026-12-15.md) · [Registro](docs/changes/a00-p441-cargo-index-staging-2026-12-15.md).
