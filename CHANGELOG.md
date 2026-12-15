@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Mídia P35 — 15/12/2026 (sem release)
+
+- P438 acrescenta inventário e verificação offline de arquivos da mídia P427. [ADR-0007](docs/adr/0007-p35-media-inventory.md) · [Registro](docs/changes/a00-p438-offline-media-inventory-2026-12-15.md).
+
 ## Compatibilidade P35 — 15/12/2026 (sem release)
 
 - P437 exige observações de guest no schema 2 na revisão offline, incluindo a validação de sub-redes P436. [ADR-0006](docs/adr/0006-p35-observation-schema.md) · [Registro](docs/changes/a00-p437-observation-schema-compatibility-2026-12-15.md).

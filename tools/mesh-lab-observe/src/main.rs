@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod bundle;
 #[cfg(any(target_os = "linux", test))]
 mod guest;
 mod probe;
@@ -22,13 +23,18 @@ fn observe() -> R<serde_json::Value> {
 
 fn run() -> R<bool> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
+    if args.first().map(String::as_str) == Some("bundle") {
+        let (result, matches) = bundle::run(&args[1..])?;
+        println!("{}", serde_json::to_string_pretty(&result)?);
+        return Ok(matches);
+    }
     let mut result = match args.first().map(String::as_str) {
         Some("observe") if args.len() == 1 => observe()?,
         Some("probe") => probe::run(&args[1..])?,
         Some("review") if args.len() == 2 => review::run(std::path::Path::new(&args[1]))?,
         _ => {
             return Err(
-                "uso: mesh-lab-observe observe | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS | review MANIFEST".into(),
+                "uso: mesh-lab-observe observe | probe ROLE VANTAGE CASE ADDRESS TIMEOUT_MS | review MANIFEST | bundle ...".into(),
             );
         }
     };

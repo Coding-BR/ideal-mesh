@@ -55,4 +55,17 @@ A CI executa um teste Linux em namespaces e pares `veth` descartáveis no runner
 
 Essa topologia sintética não comprova o isolamento Hyper-V ou a ausência de NAT no host e não aceita P35.
 
+## Inventário da mídia offline
+
+Os comandos abaixo leem arquivos locais e calculam SHA-256. Grave o inventário fora da árvore inventariada e mantenha a mídia estável durante a leitura.
+
+```text
+mesh-lab-observe bundle inventory MEDIA fips f4a5b4a8e61e340e6be7551608109a5c399f8353 x86_64-unknown-linux-gnu 1.94.1 > inventory.json
+mesh-lab-observe bundle verify MEDIA inventory.json fips f4a5b4a8e61e340e6be7551608109a5c399f8353 x86_64-unknown-linux-gnu 1.94.1
+```
+
+Use o perfil esperado obtido de uma referência independente. O código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura. O inventário contém caminhos relativos e deve ficar em local privado. A ferramenta recusa links, nomes de caminho ambíguos e arquivos especiais. O inventário não autentica sua própria origem nem prova que o cache Cargo esteja completo.
+
+O [ADR-0007](../../docs/adr/0007-p35-media-inventory.md) descreve os limites. Verifique separadamente a proveniência das fontes, assinaturas, toolchains, cache, ferramentas de sistema e a integridade do inventário. Nenhum código da mídia é executado.
+
 Consulte o [plano P427](../../docs/analysis/A00-P427-P35-PRIVATE-HYPERV-LAB-PROPOSAL-2026-12-15.md) antes de preparar a bancada.
