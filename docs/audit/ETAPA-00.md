@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Envio de rekey pelo endereço do peer ativo — 14/12/2026 (P395)
+
+P395 segue `check_rekey` até `initiate_rekey`: cada spoke usa o `current_addr` do peer hub para enviar msg1 e o loopback reporta como origem o endereço próprio do spoke. Com P394, fica confirmada estaticamente a classe `EstablishedLink` do hub-spoke no harness; execução, refill e recuperação continuam pendentes. [Relatório](../analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md) · [Registro](../changes/a00-p395-fips-v053-rekey-current-address-send-trace-2026-12-14.md).
+
 ## Origem do peer ativo na fixture loopback FMP — 14/12/2026 (P394)
 
 P394 rastreia `remote_addr` do envio loopback, captura no handshake, promoção e rekey subsequente: o hub compara o mesmo endereço que registrou no `current_addr` do spoke, sustentando classificação `EstablishedLink` em P393. Evidência estática do harness; sem execução e sem extrapolação para UDP real. P292-FIP-02, Gate A00 e P35 seguem pendentes. [Relatório](../analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md) · [Registro](../changes/a00-p394-fips-v053-established-link-source-address-trace-2026-12-14.md).

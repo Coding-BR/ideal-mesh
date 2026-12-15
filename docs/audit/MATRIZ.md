@@ -1,4 +1,6 @@
-# Matriz de avaliação — notas N/D; revisão documental até P394
+# Matriz de avaliação — notas N/D; revisão documental até P395
+
+P395 fecha estaticamente a rota do msg1 de rekey até o envio ao `current_addr` do peer hub; com P394, a origem do spoke classifica como EstablishedLink no harness loopback. Sem execução ou equivalência UDP real; P292-FIP-02 segue pendente. [Análise](../analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md).
 
 P394 confirma a precondição de endereço para P393 no harness loopback: a origem do rekey do spoke coincide com `current_addr` no hub. Não executa o caso nem prova UDP real; P292-FIP-02 segue pendente, sem nota ou seleção. [Análise](../analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md).
 

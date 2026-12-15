@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 14/12/2026 (P395): `check_rekey` lê o `current_addr` do peer e envia msg1 no mesmo transporte; combinado com P394, confirma a classificação EstablishedLink da fixture loopback hub-spoke. Sem execução, UDP real ou mudança de seleção. [P395](../analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md).
+
 Atualização de 14/12/2026 (P394): endereço de origem no harness loopback é preservado até o peer ativo e coincide com a origem dos rekeys seguintes; confirma a classe pretendida da fixture P393. Evidência estática, sem execução, UDP real ou mudança de seleção. [P394](../analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md).
 
 Atualização de 14/12/2026 (P393): traço de fixture com hub e três spokes para provar disputa no bucket FMP, recusa, refill, perda seletiva, retry e cutover. Desenho estático, sem teste ou mudança de seleção. [P393](../analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md).

@@ -5,6 +5,7 @@
 
 ## Arquivos principais
 
+- docs/analysis/A00-P395-FIPS-V053-REKEY-CURRENT-ADDRESS-SEND-TRACE-2026-12-14.md: confirma que check_rekey envia o msg1 pela conexão existente, usando current_addr do peer ativo; completa a cadeia do harness P393/P394.
 - docs/analysis/A00-P394-FIPS-V053-ESTABLISHED-LINK-SOURCE-ADDRESS-TRACE-2026-12-14.md: confirma estaticamente que os rekeys loopback dos spokes chegam ao hub com o endereço associado ao peer ativo, refinando a premissa da fixture P393.
 - docs/analysis/A00-P393-FIPS-V053-MULTIPEER-FMP-LIMITER-FIXTURE-TRACE-2026-12-14.md: define um traço de hub-spoke para saturar o bucket compartilhado, separar perdas de RateLimit e verificar recovery/cutover.
 - docs/analysis/A00-P392-FIPS-V053-ESTABLISHED-LIMITER-INTEGRATION-RECHECK-2026-12-14.md: qualifica os controles UDP existentes de classe do limiter e delimita a falta de rekey multi-peer/refill.
