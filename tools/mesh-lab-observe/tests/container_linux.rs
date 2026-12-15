@@ -4,7 +4,7 @@
 use serde_json::Value;
 use std::{
     fs,
-    net::{IpAddr, Ipv4Addr, SocketAddr, TcpListener, TcpStream},
+    net::{IpAddr, Ipv4Addr, SocketAddr, TcpListener, TcpStream, ToSocketAddrs},
     path::{Path, PathBuf},
     process::{Command, Output},
     thread,
@@ -190,6 +190,41 @@ fn control_listener(ip: Ipv4Addr) -> (TcpListener, SocketAddr) {
     (listener, address)
 }
 
+fn public_control() -> SocketAddr {
+    let addresses = ("github.com", 443)
+        .to_socket_addrs()
+        .expect("resolver controle público");
+    addresses
+        .filter(|address| match address.ip() {
+            IpAddr::V4(ip) => {
+                let [a, b, c, _] = ip.octets();
+                !ip.is_private()
+                    && !ip.is_loopback()
+                    && !ip.is_link_local()
+                    && !ip.is_broadcast()
+                    && !ip.is_unspecified()
+                    && !ip.is_multicast()
+                    && a != 0
+                    && a < 240
+                    && !(a == 100 && (64..=127).contains(&b))
+                    && !(a == 192 && b == 0 && (c == 0 || c == 2))
+                    && !(a == 198 && (b == 18 || b == 19 || (b == 51 && c == 100)))
+                    && !(a == 203 && b == 0 && c == 113)
+            }
+            IpAddr::V6(_) => false,
+        })
+        .take(8)
+        .find(|address| TcpStream::connect_timeout(address, Duration::from_secs(3)).is_ok())
+        .expect("controle público IPv4 precisa ser acessível no runner")
+}
+
+fn confirm_public_control(address: SocketAddr) {
+    assert!(
+        TcpStream::connect_timeout(&address, Duration::from_secs(3)).is_ok(),
+        "controle público deixou de responder ao runner"
+    );
+}
+
 fn assert_no_default(pid: &str) {
     for family in ["-4", "-6"] {
         let routes: Value =
@@ -278,6 +313,7 @@ fn synthetic_container_isolation() {
     sudo(&["ip", "link", "set", "dev", &dummy, "up"]);
     let (_host, host) = control_listener(host_ip);
     let (_external, external) = control_listener(Ipv4Addr::new(198, 51, 100, 1));
+    let public = public_control();
     let ids = lab.containers.clone();
     for (id, peer_ip) in [(&ids[0], "10.77.0.2"), (&ids[1], "10.77.0.1")] {
         let peer = SocketAddr::new(IpAddr::V4(peer_ip.parse().unwrap()), 4000);
@@ -286,7 +322,7 @@ fn synthetic_container_isolation() {
             assert!(Instant::now() < deadline, "peer sintético não iniciou");
             thread::sleep(Duration::from_millis(100));
         }
-        for (role, address) in [("host", host), ("external", external)] {
+        for (role, address) in [("host", host), ("external", external), ("external", public)] {
             let outcome = lab.probe(id, role, address);
             assert!(
                 matches!(outcome.as_str(), "unreachable" | "timed_out"),
@@ -294,6 +330,7 @@ fn synthetic_container_isolation() {
             );
         }
     }
+    confirm_public_control(public);
     lab.close();
     println!("P35_SYNTHETIC_CONTAINER_CHECKS_PASSED");
 }
@@ -399,6 +436,7 @@ fn synthetic_offline_build() {
         ],
     );
     let (_listener, address) = control_listener(host_private_address());
+    let public = public_control();
     let id = text(checked(
         "docker",
         &[
@@ -426,6 +464,8 @@ fn synthetic_offline_build() {
             "/tmp:rw,nosuid,nodev,size=64m,mode=1777",
             "--env",
             &format!("P35_CONTROL_ADDR={address}"),
+            "--env",
+            &format!("P35_PUBLIC_CONTROL_ADDR={public}"),
             "--entrypoint",
             "/bootstrap",
             &lab.tag,
@@ -470,6 +510,7 @@ fn synthetic_offline_build() {
         String::from_utf8_lossy(&result.stderr)
     );
     assert!(String::from_utf8_lossy(&result.stdout).contains("P35_OFFLINE_SYNTHETIC_BUILD_PASSED"));
+    confirm_public_control(public);
     lab.close();
     println!("P35_OFFLINE_SYNTHETIC_BUILD_PASSED");
 }

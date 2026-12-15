@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Controle público P35 — 15/12/2026 (sem release)
+
+- P458 acrescenta um controle TCP público aos ensaios hospedados. [Registro](docs/changes/a00-p458-hosted-public-egress-control-2026-12-15.md).
+
 ## Compilação sintética offline P35 — 15/12/2026 (sem release)
 
 - P457 acrescenta um experimento de compilação Rust em contêiner sem rede. [Registro](docs/changes/a00-p457-hosted-offline-build-experiment-2026-12-15.md).
