@@ -7,6 +7,7 @@
 
 ## Arquivos principais
 
+- [P419 — folha para revisão do titular D1–D8](docs/analysis/A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md): resume a proposta G1 com as clarificações P416/P418; nenhuma decisão foi aprovada.
 - [P418 — confiança sintética e vetores replay](docs/analysis/A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md): delimita o allowlist test-only de D3 e as decisões P207 ainda abertas para D6.
 - [P417 — mapa de evidências por papel](docs/analysis/A00-P417-ROLE-ALIGNED-EVIDENCE-MAP-DRAFT-2026-12-15.md): transforma a proposta P408 em perguntas para FIPS, Freenet e rust-libp2p sem pontuar ou ranquear.
 - [P416 — fronteira G1/G2 e socket de peer em D5](docs/analysis/A00-P416-G1-D5-FOREGROUND-AND-PEER-SOCKET-SCOPE-2026-12-15.md): distingue o socket peer-a-peer restrito de laboratório de um serviço público/IPC e identifica lacunas D3/D6.

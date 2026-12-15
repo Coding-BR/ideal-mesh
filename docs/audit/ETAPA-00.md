@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Revisão do escopo G1 D1–D8 — 15/12/2026 (P419)
+
+P419 resume as propostas de escopo G1 para revisão explícita do titular, com as clarificações P416 sobre socket interno de peer e P418 sobre allowlist sintético/vetores replay. D1–D8 continuam sem aprovação; SPEC, critérios normativos, notas e seleção não mudam. A00 e P35 permanecem pendentes; sem teste, build ou execução. [Relatório](../analysis/A00-P419-G1-D1-D8-OWNER-REVIEW-PACKET-2026-12-15.md) · [Registro](../changes/a00-p419-g1-d1-d8-owner-review-packet-2026-12-15.md).
+
 ## Confiança de fixture e vetores anti-replay — 15/12/2026 (P418)
 
 P418 propõe um allowlist `peer_id → chave pública` com identidades sintéticas apenas para provar autorização positiva/negativa em D3. Isso não aprova onboarding nem usa segredo real. D6 separa entradas replay/downgrade de resultados esperados: janela, reordenação, saltos, autenticação, concorrência, epochs e downgrade seguem dependentes das decisões P207. Revisão documental; sem teste/build, nota ou seleção. [Relatório](../analysis/A00-P418-G1-FIXTURE-TRUST-AND-REPLAY-VECTORS-DRAFT-2026-12-15.md) · [Registro](../changes/a00-p418-g1-fixture-trust-and-replay-vectors-draft-2026-12-15.md).
