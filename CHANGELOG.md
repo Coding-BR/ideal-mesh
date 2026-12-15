@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Atlas desktop — 15/12/2026 (sem release)
+
+- G0 P483 adiciona interface gráfica opcional ao atlas. [Registro](docs/changes/g0-p483-desktop-atlas-2026-12-15.md).
+
 ## Atlas nativo no terminal — 15/12/2026 (sem release)
 
 - G0 P482 adiciona navegação 2D, comparação e exportação SVG em Rust. [Registro](docs/changes/g0-p482-native-terminal-atlas-2026-12-15.md).

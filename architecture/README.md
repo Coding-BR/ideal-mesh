@@ -16,4 +16,12 @@ cargo run --locked -p mesh-architecture -- atlas svg 0.9 mapa.svg 0.8
 
 A versão de comparação é opcional. No visualizador, use `+` e `-` para zoom, `left`, `right`, `up` e `down` para deslocamento e `fit` para ajustar o mapa. `nodes` lista IDs, `select ID` mostra detalhes e evidências, `history` lista versões, `version V` muda a versão e `compare V` ou `compare none` altera a comparação. `export CAMINHO` salva a vista atual e `quit` encerra. Arquivos existentes não são sobrescritos.
 
-O tamanho padrão é 80 × 20 células. As variáveis `COLUMNS` e `LINES` permitem ajustá-lo. As cores distinguem adições, alterações e remoções. As conexões representam dependências lógicas. Uma interface gráfica de desktop continua planejada.
+O tamanho padrão é 80 × 20 células. As variáveis `COLUMNS` e `LINES` permitem ajustá-lo. As cores distinguem adições, alterações e remoções. As conexões representam dependências lógicas.
+
+## Atlas gráfico
+
+~~~text
+cargo run --locked -p mesh-architecture --features desktop -- atlas desktop 0.9 0.8
+~~~
+
+Use a roda para zoom, arraste para mover e selecione componentes no mapa ou na lista. Os seletores permitem trocar e comparar versões. O painel lateral mostra evidências e permite salvar a vista em SVG em um caminho novo. O recurso exige suporte gráfico OpenGL.

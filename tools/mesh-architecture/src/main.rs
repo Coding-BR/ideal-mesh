@@ -210,6 +210,12 @@ fn run() -> R<()> {
         ["atlas", "cargo-sourcecompare", ..] => dependency_atlas::source_compare::run(&args[2..])?,
         ["atlas", "view", version] => native_atlas::view(&vs, version, None)?,
         ["atlas", "view", version, compare] => native_atlas::view(&vs, version, Some(compare))?,
+        #[cfg(feature = "desktop")]
+        ["atlas", "desktop", version] => native_atlas::desktop(&vs, version, None)?,
+        #[cfg(feature = "desktop")]
+        ["atlas", "desktop", version, compare] => native_atlas::desktop(&vs, version, Some(compare))?,
+        #[cfg(not(feature = "desktop"))]
+        ["atlas", "desktop", ..] => return Err("habilite o recurso Cargo desktop para abrir a janela".into()),
         ["atlas", "svg", version, output] => {
             native_atlas::export(&vs, version, None, Path::new(output))?
         }

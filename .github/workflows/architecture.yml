@@ -3,6 +3,42 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  desktop-atlas-windows:
+    runs-on: windows-latest
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install 1.100.1 --profile minimal --component clippy
+      - name: Check desktop atlas on Windows
+        run: |
+          cargo clippy --locked -p mesh-architecture --features desktop --all-targets -- -D warnings
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p mesh-architecture --features desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  desktop-atlas:
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepare native graphics tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev libxkbcommon-x11-0 libx11-dev libxi-dev libxrandr-dev libxcursor-dev xvfb xauth libgl1-mesa-dri libglx-mesa0
+          rustup toolchain install 1.100.1 --profile minimal --component clippy
+      - name: Check desktop atlas
+        run: |
+          cargo clippy --locked -p mesh-architecture --features desktop --all-targets -- -D warnings
+          cargo test --locked -p mesh-architecture --features desktop
+          cargo build --locked -p mesh-architecture --features desktop
+      - name: Render native window on virtual display
+        shell: bash
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 MESH_ATLAS_DESKTOP_SMOKE=1 timeout 60s xvfb-run -a \
+            target/debug/mesh-architecture atlas desktop 0.9 0.8 | tee "$RUNNER_TEMP/desktop-atlas.log"
+          grep -F 'P483_DESKTOP_RENDERED' "$RUNNER_TEMP/desktop-atlas.log"
   synthetic-arm32-replay:
     runs-on: ubuntu-latest
     env:

@@ -7,6 +7,14 @@ use std::{
     path::Path,
 };
 
+#[cfg(feature = "desktop")]
+mod desktop;
+
+#[cfg(feature = "desktop")]
+pub(super) fn desktop(versions: &[Value], version: &str, compare: Option<&str>) -> R<()> {
+    desktop::run(versions, version, compare)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Rect {
     x: f64,

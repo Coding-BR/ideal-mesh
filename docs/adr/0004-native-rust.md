@@ -12,3 +12,6 @@ A expressão “implementação de governança candidata, ainda não compilada�
 ## Rechecagem posterior — 15/12/2026 (P425)
 
 O workflow `Architecture documentation` passou no commit P424 `bcbe2060a8814117fec898dd11999be819ed6e49`, incluindo formatação, `cargo test --locked --workspace`, validação do snapshot, diff e atlas determinístico. O workspace ainda contém somente `tools/mesh-architecture`; isso confirma G0 nesse SHA, não valida candidatos A00, P35 ou o runtime de rede. [P425](../analysis/G0-P425-GITHUB-ACTIONS-P424-CI-RECHECK-2026-12-15.md).
+## Atualização P483
+
+O atlas da ferramenta de governança dispõe de janela Rust opcional com eframe. A escolha e seus limites constam no [ADR-0009](0009-desktop-atlas-toolkit.md). O runtime do protocolo continua sujeito ao gate A00.
