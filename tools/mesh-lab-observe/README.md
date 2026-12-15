@@ -123,3 +123,15 @@ mesh-lab-observe bundle index-compare MEDIA TRUSTED_CARGO_LOCK RAW_INDEX_DIRECTO
 O diretório de referência deve conter `config.json` e os arquivos JSONL do índice público no layout crates.io. O comando compara os objetos JSON completos das versões selecionadas e emite um hash agregado da coleta. Código `0` indica correspondência, `2` indica divergência e `1` indica entrada inválida ou falha de leitura.
 
 A coleta e sua autenticação são responsabilidade do operador. A comparação não valida a autoria dos pacotes nem o isolamento da bancada.
+
+### Pré-verificação integrada
+
+O comando abaixo confere primeiro o hash do inventário e a mídia. Se houver correspondência, confere pacotes nativos, cache Cargo e índice contra a coleta pública fixada.
+
+```text
+mesh-lab-observe bundle preflight MEDIA INVENTORY INVENTORY_SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN NATIVE_MANIFEST CARGO_LOCK RAW_INDEX_DIRECTORY SOURCE_SHA256
+```
+
+`SOURCE_SHA256` é o hash agregado produzido por `index-compare`, conforme [P454](../../docs/analysis/A00-P454-CARGO-INDEX-SOURCE-COMPARISON-2026-12-15.md). Obtenha os hashes e referências por canais confiáveis. Mantenha a mídia e as referências estáveis durante a leitura.
+
+Código `0` indica correspondência das etapas implementadas, `2` indica divergência e `1` indica entrada inválida ou falha de leitura. O relatório identifica a etapa interrompida. O comando não executa candidatos e mantém `lab_acceptance` como `not_assessed`.

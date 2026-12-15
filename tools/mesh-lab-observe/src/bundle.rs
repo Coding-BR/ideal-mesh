@@ -12,6 +12,7 @@ mod cargo;
 mod index;
 mod index_source;
 mod native;
+mod preflight;
 
 const MAX_ENTRIES: usize = 100_000;
 const MAX_DEPTH: usize = 48;
@@ -306,7 +307,21 @@ pub(super) fn run(args: &[String]) -> R<(Value, bool)> {
         [mode, root, lock, source] if mode == "index-compare" => {
             index_source::verify(Path::new(root), Path::new(lock), Path::new(source))
         }
-        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify-pinned ROOT MANIFEST SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST | bundle cargo-verify ROOT LOCK | bundle index-verify ROOT LOCK | bundle index-compare ROOT LOCK SOURCE".into()),
+        [mode, root, inventory, pin, candidate, commit, target, toolchain, native, lock, source, source_pin]
+            if mode == "preflight" =>
+        {
+            preflight::verify(preflight::Request {
+                root: Path::new(root),
+                inventory: Path::new(inventory),
+                inventory_pin: pin,
+                profile: &profile(candidate, commit, target, toolchain)?,
+                native_manifest: Path::new(native),
+                lock: Path::new(lock),
+                source: Path::new(source),
+                source_pin,
+            })
+        }
+        _ => Err("uso: bundle inventory ROOT CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify ROOT MANIFEST CANDIDATE COMMIT TARGET TOOLCHAIN | bundle verify-pinned ROOT MANIFEST SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN | bundle native-verify ROOT MANIFEST | bundle cargo-verify ROOT LOCK | bundle index-verify ROOT LOCK | bundle index-compare ROOT LOCK SOURCE | bundle preflight ROOT INVENTORY SHA256 CANDIDATE COMMIT TARGET TOOLCHAIN NATIVE LOCK SOURCE SOURCE_SHA256".into()),
     }
 }
 

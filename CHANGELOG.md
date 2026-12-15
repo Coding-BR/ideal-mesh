@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Pré-verificação P35 — 15/12/2026 (sem release)
+
+- P455 integra as verificações estáticas de mídia e registra os resultados das três mídias. [Evidência](docs/analysis/A00-P455-P35-PREFLIGHT-RESULTS-2026-12-15.md) · [Registro](docs/changes/a00-p455-p35-preflight-2026-12-15.md).
+
 ## Origem dos índices Cargo P35 — 15/12/2026 (sem release)
 
 - P454 compara os metadados selecionados com uma coleta HTTPS de crates.io. [Evidência](docs/analysis/A00-P454-CARGO-INDEX-SOURCE-COMPARISON-2026-12-15.md) · [Registro](docs/changes/a00-p454-cargo-index-source-comparison-2026-12-15.md).

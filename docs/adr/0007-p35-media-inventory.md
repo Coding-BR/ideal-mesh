@@ -23,3 +23,7 @@ O comando `bundle native-verify` compara os arquivos de `native/deb` e o manifes
 ## Complemento P451 — hash do inventário
 
 O modo `bundle verify-pinned` recebe o SHA-256 esperado do inventário e o compara antes de percorrer a mídia. O hash deve vir de uma referência independente confiável. Em caso de divergência, a mídia permanece sem verificação.
+
+## Complemento P455 — sequência integrada
+
+`bundle preflight` executa a verificação de inventário fixado antes de conferir pacotes nativos, cache Cargo e índice comparado à coleta pública fixada. A primeira divergência interrompe a sequência. O relatório mantém o aceite da bancada como `not_assessed`. A operação depende de referências confiáveis e arquivos estáveis.
