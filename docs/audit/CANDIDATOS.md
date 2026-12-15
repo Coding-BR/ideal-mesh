@@ -1,5 +1,7 @@
 # Inventário de projetos candidatos — v0.9
 
+Atualização de 15/12/2026 (P406): seam instala relógio uma vez, preserva tokens ao reancorar `last_refill`, avança instante monotônico e evita helpers de tempo real enquanto ativa. Sem patch, execução ou mudança de seleção. [P406](../analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md).
+
 Atualização de 15/12/2026 (P405): `start_handshake` é o ponto único para contar decisão por classe/resultado; o handler sequencial permite snapshots/deltas `cfg(test)` sem sincronização extra. Sem patch, execução ou mudança de seleção. [P405](../analysis/A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md).
 
 Atualização de 15/12/2026 (P404): configuração `u64::MAX` passa a validação por ausência de teto; o hub precisa fixar overrides explícitos de burst e taxa, e a fixture deve observar ausência de iniciação local. Revisão estática, sem mudança de seleção. [P404](../analysis/A00-P404-FIPS-V053-HUB-RESPONDER-CONFIG-VALIDITY-2026-12-15.md).

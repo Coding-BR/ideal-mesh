@@ -1,5 +1,9 @@
 # Etapa 00 — auditoria comparativa obrigatória
 
+## Semântica do clock seam do limiter FMP — 15/12/2026 (P406)
+
+Após setup, reancorar uma vez os dois `last_refill` sem alterar tokens; avançar só o instante armazenado no wrapper e encaminhá-lo a `try_acquire_at`. Helpers que usam `Instant::now()` e `reset` ficam fora da fixture durante o domínio fake. `pending_since`, idades de peer e `now_ms` permanecem em relógios separados. Revisão estática; P292-FIP-02, Gate A00 e P35 continuam pendentes. [Relatório](../analysis/A00-P406-FIPS-V053-FMP-FAKE-CLOCK-REANCHOR-AND-ADVANCE-SEMANTICS-2026-12-15.md) · [Registro](../changes/a00-p406-fips-v053-fmp-fake-clock-reanchor-and-advance-semantics-2026-12-15.md).
+
 ## Ponto do observador do limiter FMP — 15/12/2026 (P405)
 
 `start_handshake` é a decisão real de `PendingLimit`/`RateLimit`/admissão, depois da classificação e antes de Noise. Como o handler e o dispatcher da fixture são serializados por `&mut`, contadores `cfg(test)` podem ser lidos por snapshots/deltas sem lock ou atômico. A fixture deve medir só chamadas ao handler após o setup. Sem implementação ou execução; P292-FIP-02, Gate A00 e P35 pendentes. [Relatório](../analysis/A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md) · [Registro](../changes/a00-p405-fips-v053-fmp-limiter-test-observer-placement-2026-12-15.md).

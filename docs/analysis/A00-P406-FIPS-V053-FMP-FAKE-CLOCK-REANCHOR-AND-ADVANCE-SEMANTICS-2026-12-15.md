@@ -1,0 +1,21 @@
+# A00 P406 — reancoragem e avanço do relógio fake FMP
+
+Data: 15/12/2026. Revisão estática de `TokenBucket` e `HandshakeRateLimiter` no pin FIPS v0.5.3 `f4a5b4a8e61e340e6be7551608109a5c399f8353`, para fixar os invariantes temporais da seam proposta em P396. Nenhum teste, build ou tráfego foi executado.
+
+## Estado que a seam deve preservar
+
+Cada `TokenBucket` contém `capacity`, `tokens`, `refill_rate` e `last_refill`. `try_acquire_at(now)` chama `refill_at(now)`, que calcula o tempo desde o último refill, satura no capacity e atualiza `last_refill`. Portanto, ativar o relógio depois da convergência exige mudar somente `last_refill` nos dois buckets e preservar `tokens`, `capacity` e `refill_rate`. Reconstruir o bucket com `with_params_at` o deixaria cheio e apagaria qualquer consumo já ocorrido. [Estado e reancoragem natural do refill](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L63-L76) · [aquisição/refill com instante explícito](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L128-L155) · [construtor que inicia cheio](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L92-L107).
+
+Instalar a seam uma vez, depois da topologia/setup e antes de T0, usando um `std::time::Instant::now()` novo como origem comum para ambos os buckets. Avanços posteriores devem atualizar apenas o `now` guardado no `HandshakeRateLimiter`; não reancorar `last_refill` em cada avanço. A próxima chamada a `start_handshake` encaminha esse instante a `try_acquire_at`. O avanço deve ser monotônico e pequeno, por exemplo base, base + 1 s, +2 s, +3 s e +4 s. `try_acquire_at` atualiza o bucket quando cada msg1 chega, inclusive quando o resultado é `RateLimit`; uma perda removida antes do handler não chama o limiter e não atualiza seu estado.
+
+## Limites temporais e helpers
+
+O seam controla apenas o refill do `HandshakeRateLimiter`. Não deve alterar `ActivePeer` timestamps, `pending_since`, o relógio Tokio ou `Node::now_ms`. A age gate e o hold da pending continuam no relógio real; a agenda de retry continua no `now_ms`; só o refill EstablishedLink recebe o instante fake.
+
+Enquanto o relógio fake estiver ativo, não usar `available`, `tokens`, `time_until_available`, `can_start_handshake` nem `reset`: os helpers atuais usam `Instant::now()` e chamam refill/reset no domínio real. `reset` também zera a contagem pending apesar de guards RAII ainda poderem existir. A fixture deve comprovar refill pelos resultados observados no handler e consultar somente getters que não atualizam tempo, como `capacity`/`pending_count`, se precisar deles. Se uma fixture precisar reutilizar o Node depois de `reset`, deve encerrar o domínio fake e reancorar uma nova origem antes de voltar a adquirir tokens.
+
+Para a sequência P399, o hub começa com um token no bucket EstablishedLink. As três chegadas iniciais em T0 usam o mesmo instante; com refill 1 token/s, burst 1, só a primeira admite. Um resend de A removido antes do handler em T1 não toca o bucket. B em T2, A em T3 e C em T4 acionam refills observáveis ao entrar no mesmo limiter. O schedule `now_ms` dos retries permanece coordenado à parte.
+
+Referências no pin: [helpers de teste e reset do bucket](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L159-L203), [campos e aquisição do HandshakeRateLimiter](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L342-L405), [helpers temporais do wrapper](https://github.com/jmcorgan/fips/blob/f4a5b4a8e61e340e6be7551608109a5c399f8353/src/node/rate_limit.rs#L368-L376), [agenda T0–T4](A00-P399-FIPS-V053-FMP-RETRY-SPACING-TRACE-2026-12-15.md), [hold real da pending](A00-P400-FIPS-V053-RESPONDER-PENDING-HOLD-CLOCK-TRACE-2026-12-15.md).
+
+P406 especifica o domínio e as transições do clock seam; não implementa a seam nem prova refill em runtime. P292-FIP-02, Gate A00 e P35 continuam pendentes. Sem mudança de código, dependências, notas, seleção, ADR, arquitetura ou snapshot. [P396 — compatibilidade temporal](A00-P396-FIPS-V053-TEST-CLOCK-OBSERVER-COMPATIBILITY-2026-12-15.md) · [P405 — observador test-only](A00-P405-FIPS-V053-FMP-LIMITER-TEST-OBSERVER-PLACEMENT-2026-12-15.md).
