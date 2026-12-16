@@ -2,6 +2,10 @@
 
 Data: 14/12/2026. **Plano documental; nenhum teste, build ou benchmark foi executado. Gate A00 continua PENDENTE.**
 
+## Adendo P492 — fixture de sessão
+
+A [fixture](../../tools/mesh-lab-observe/experiments/p492/README.md) prepara o teste de replay autenticado da sessão com e sem AAD. A execução no pin e a cobertura do worker FMP seguem pendentes.
+
 ## Adendo P491 — teste da janela FIPS
 
 A [fonte de integração](../../tools/mesh-lab-observe/experiments/p491/README.md) prepara os testes de estado FIP-01. A CI executa um substituto sintético em ARM32. A execução com o candidato e as verificações autenticadas Noise/FMP continuam pendentes.

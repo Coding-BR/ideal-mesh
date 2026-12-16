@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Sessão autenticada FIPS — 16/12/2026 (sem release)
+
+- P492 prepara a fixture de replay com e sem AAD. [Registro](docs/changes/a00-p492-authenticated-session-fixture-2026-12-16.md).
+
 ## Regressão de estado FIPS — 15/12/2026 (sem release)
 
 - A00 P491 prepara o teste de integração FIP-01 e valida sua sensibilidade com estado sintético. [Registro](docs/changes/a00-p491-fips-replay-integration-2026-12-15.md).
