@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Empacotamento Android — 16/12/2026 (sem release)
+
+- G0 P503 automatiza a geração local do APK não assinado. [Registro](docs/changes/g0-p503-android-package-helper-2026-12-16.md).
+
 ## Revisão de escopo e pontuação — 16/12/2026 (sem release)
 
 - A00 P502 reúne as propostas para revisão independente. [Registro](docs/changes/a00-p502-scope-scoring-review-2026-12-16.md).

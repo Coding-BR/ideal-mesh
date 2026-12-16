@@ -1,3 +1,3 @@
 [workspace]
 resolver = "2"
-members = ["tools/mesh-architecture", "tools/mesh-lab-observe", "tools/mesh-platform-check", "tools/mesh-android-probe"]
+members = ["tools/mesh-architecture", "tools/mesh-lab-observe", "tools/mesh-platform-check", "tools/mesh-android-probe", "tools/mesh-android-package"]
