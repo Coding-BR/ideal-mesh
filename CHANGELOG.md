@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Layout ABI Android — 16/12/2026 (sem release)
+
+- G0 P496 verifica os layouts da FFI da sonda. [Registro](docs/changes/g0-p496-android-abi-layout-2026-12-16.md).
+
 ## Sonda Android — 16/12/2026 (sem release)
 
 - P495 verifica uma atividade Rust em aparelho Android sem transporte de rede. [Registro](docs/changes/g0-p495-android-native-probe-2026-12-16.md).

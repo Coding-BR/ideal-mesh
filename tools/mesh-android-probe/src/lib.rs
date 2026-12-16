@@ -136,6 +136,20 @@ mod android {
         reserved: [u32; 6],
     }
 
+    // Guard the NDK layout assumptions used by the native callbacks.
+    const _: () = {
+        use std::mem::{offset_of, size_of};
+        let pointer = size_of::<*mut c_void>();
+        assert!(size_of::<Callbacks>() == 16 * pointer);
+        assert!(offset_of!(Callbacks, window_created) == 7 * pointer);
+        assert!(offset_of!(Callbacks, window_resized) == 8 * pointer);
+        assert!(offset_of!(Callbacks, window_redraw) == 9 * pointer);
+        assert!(offset_of!(ActivityPrefix, internal_data_path) == 4 * pointer);
+        assert!(offset_of!(WindowBuffer, bits) == 16);
+        assert!(offset_of!(WindowBuffer, reserved) == 16 + pointer);
+        assert!(size_of::<WindowBuffer>() == 40 + pointer);
+    };
+
     #[link(name = "android")]
     unsafe extern "C" {
         fn ANativeWindow_setBuffersGeometry(
