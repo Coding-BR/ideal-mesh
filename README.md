@@ -26,6 +26,8 @@ O titular escolheu priorizar PC–Android após A00 e o aceite P35. A [decisão 
 
 O [guia P498](docs/analysis/A00-P498-OWNER-REVIEW-GUIDE-2026-12-16.md) resume as decisões para revisão do titular.
 
+O [pacote P502](docs/analysis/A00-P502-G1-SCOPE-AND-SCORING-REVIEW-2026-12-16.md) reúne o escopo e a pontuação para revisão independente.
+
 O [inventário Android](tools/mesh-platform-check/README.md) verifica pré-requisitos locais sem acessar aparelhos.
 
 A [sonda Android](tools/mesh-android-probe/README.md) verifica a atividade Rust e o empacotamento em aparelho, sem rede.

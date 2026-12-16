@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Revisão de escopo e pontuação — 16/12/2026 (sem release)
+
+- A00 P502 reúne as propostas para revisão independente. [Registro](docs/changes/a00-p502-scope-scoring-review-2026-12-16.md).
+
 ## Ajuste de sequência — 16/12/2026 (sem release)
 
 - P501 propõe revisar D1 e D2 após a escolha P500. [Registro](docs/changes/a00-p501-mobile-sequence-amendment-2026-12-16.md).
