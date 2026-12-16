@@ -13,4 +13,6 @@ Em 16/12/2026, o titular escolheu a opção A de [P497](../analysis/A00-P497-PC-
 
 A escolha aprova a ordem proposta para o piloto. D1–D8 de P419 e os critérios de P408 ainda requerem decisões explícitas. A bancada P35 continua sem definição e aceite. Nenhuma biblioteca foi selecionada e nenhuma execução de rede foi autorizada.
 
+O [rascunho P501](../analysis/A00-P501-G1-MOBILE-SEQUENCE-AMENDMENT-DRAFT-2026-12-16.md) propõe a redação de D1 e D2 para essa sequência.
+
 O ensaio local da sonda P495 comprova apenas a atividade nativa Android. Ele não comprova conexão pelo protocolo. A SPEC e o ADR-0005 permanecem inalterados.
