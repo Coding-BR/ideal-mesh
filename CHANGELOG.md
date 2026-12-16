@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Guia de revisão — 16/12/2026 (sem release)
+
+- A00 P498 resume as decisões do titular. [Registro](docs/changes/a00-p498-owner-review-guide-2026-12-16.md).
+
 ## Escopo PC–Android — 16/12/2026 (sem release)
 
 - A00 P497 apresenta alternativas para a ordem do piloto móvel. [Registro](docs/changes/a00-p497-pc-android-scope-options-2026-12-16.md).

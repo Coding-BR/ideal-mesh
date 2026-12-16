@@ -24,6 +24,8 @@ O [plano P493](docs/analysis/A00-P493-PC-ANDROID-FIRST-TEST-2026-12-16.md) descr
 
 As [opções P497](docs/analysis/A00-P497-PC-ANDROID-FIRST-SCOPE-OPTIONS-2026-12-16.md) propõem priorizar o par PC–Android para decisão do titular.
 
+O [guia P498](docs/analysis/A00-P498-OWNER-REVIEW-GUIDE-2026-12-16.md) resume as decisões para revisão do titular.
+
 O [inventário Android](tools/mesh-platform-check/README.md) verifica pré-requisitos locais sem acessar aparelhos.
 
 A [sonda Android](tools/mesh-android-probe/README.md) verifica a atividade Rust e o empacotamento em aparelho, sem rede.
