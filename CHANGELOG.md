@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Testes Windows locais — 16/12/2026 (sem release)
+
+- G0 P499 registra testes com Rust GNU LLVM no Windows. [Registro](docs/changes/g0-p499-windows-gnu-llvm-toolchain-2026-12-16.md).
+
 ## Guia de revisão — 16/12/2026 (sem release)
 
 - A00 P498 resume as decisões do titular. [Registro](docs/changes/a00-p498-owner-review-guide-2026-12-16.md).

@@ -17,3 +17,20 @@ rustc --edition=2024 --target aarch64-linux-android --crate-type cdylib -C "link
 ~~~
 
 A versão de NDK e o nível de API são os usados no ensaio P494. Ajuste o caminho para a instalação local. O ensaio não gera APK nem executa em um dispositivo.
+
+## Testes Windows sem linker MSVC
+
+P499 verificou os pacotes sem dependências C usando a toolchain alternativa GNU LLVM. A toolchain padrão do projeto permanece inalterada. Em um terminal PowerShell separado, execute na raiz
+
+~~~powershell
+$tc = '1.100.1-x86_64-pc-windows-gnullvm'
+rustup toolchain install $tc --profile minimal --component rust-mingw
+rustup target add aarch64-linux-android --toolchain $tc
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER = 'rust-lld'
+$env:CARGO_TARGET_DIR = 'target/windows-gnullvm'
+cargo "+$tc" test --locked -p mesh-platform-check -p mesh-android-probe
+cargo "+$tc" run --locked -p mesh-platform-check
+Remove-Item Env:CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER,Env:CARGO_TARGET_DIR
+~~~
+
+Confira o código de saída de cada comando. A toolchain alternativa pode não atender dependências nativas de outros pacotes. O alvo Android instalado nela é separado do alvo da toolchain MSVC.
