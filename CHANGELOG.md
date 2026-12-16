@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Teste PC–Android — 16/12/2026 (sem release)
+
+- P493 registra a proposta de aceite do primeiro teste móvel. [Registro](docs/changes/a00-p493-pc-android-first-test-2026-12-16.md).
+
 ## Sessão autenticada FIPS — 16/12/2026 (sem release)
 
 - P492 prepara a fixture de replay com e sem AAD. [Registro](docs/changes/a00-p492-authenticated-session-fixture-2026-12-16.md).

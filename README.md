@@ -20,6 +20,8 @@ Projeto de protocolo interoperável em Rust. O repositório contém a especifica
 
 A [revisão P488](docs/analysis/A00-P488-FIPS-RX-WORKER-INTERLEAVING-2026-12-15.md) descreve um cenário sintético de intercalamento. A execução no candidato e a validação da bancada seguem pendentes.
 
+O [plano P493](docs/analysis/A00-P493-PC-ANDROID-FIRST-TEST-2026-12-16.md) descreve o primeiro teste PC–Android proposto. A execução depende dos gates e da autorização de rede.
+
 ## Ferramentas
 
 Com Rust 1.100.1 e as dependências do workspace disponíveis, execute na raiz
