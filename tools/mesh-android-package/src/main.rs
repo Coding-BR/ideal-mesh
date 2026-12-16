@@ -53,6 +53,15 @@ fn valid_metadata(badging: &str, permissions: &str) -> bool {
         && badging
             .lines()
             .any(|line| line.trim() == "native-code: 'arm64-v8a'")
+        && badging
+            .lines()
+            .any(|line| line.trim() == "minSdkVersion:'21'")
+        && badging
+            .lines()
+            .any(|line| line.trim() == "targetSdkVersion:'35'")
+        && badging
+            .lines()
+            .any(|line| line.trim() == "application-debuggable")
         && badging.contains("launchable-activity: name='android.app.NativeActivity'")
         && !permissions.contains("uses-permission")
 }
@@ -184,13 +193,21 @@ mod tests {
 
     #[test]
     fn checks_package_abi_and_activity() {
-        let good = "package: name='org.idealmesh.androidprobe'\nnative-code: 'arm64-v8a'\nlaunchable-activity: name='android.app.NativeActivity'";
+        let good = "package: name='org.idealmesh.androidprobe'\nnative-code: 'arm64-v8a'\nminSdkVersion:'21'\ntargetSdkVersion:'35'\napplication-debuggable\nlaunchable-activity: name='android.app.NativeActivity'";
         assert!(valid_metadata(good, "package: org.idealmesh.androidprobe"));
         assert!(!valid_metadata(
             good,
             "uses-permission: name='android.permission.INTERNET'"
         ));
         assert!(!valid_metadata(&good.replace("arm64-v8a", "x86_64"), ""));
+        assert!(!valid_metadata(
+            &good.replace("targetSdkVersion:'35'", "targetSdkVersion:'34'"),
+            ""
+        ));
+        assert!(!valid_metadata(
+            &good.replace("application-debuggable", ""),
+            ""
+        ));
         assert!(!valid_metadata(
             &good.replace("arm64-v8a'", "arm64-v8a' 'x86_64'"),
             ""

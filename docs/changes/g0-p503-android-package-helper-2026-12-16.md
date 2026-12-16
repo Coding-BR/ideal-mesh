@@ -14,6 +14,6 @@ Na raiz do workspace Windows x86_64, execute `cargo run --offline --locked -p me
 
 Sem linker MSVC, use a alternativa GNU LLVM de [P499](g0-p499-windows-gnu-llvm-toolchain-2026-12-16.md). Com o linker `rust-lld` configurado como naquele registro, execute `cargo +1.100.1-x86_64-pc-windows-gnullvm run --offline --locked -p mesh-android-package`. Instale o alvo Android nessa mesma toolchain.
 
-O comando cria uma pasta de saída exclusiva em `target/android-probe-package`, compila a sonda, empacota a biblioteca e verifica alinhamento, pacote, atividade, ABI e ausência de permissões. Ele não assina nem instala o APK.
+O comando cria uma pasta de saída exclusiva em `target/android-probe-package`, compila a sonda, empacota a biblioteca e verifica alinhamento, pacote, atividade, ABI, versões SDK, modo de depuração e ausência de permissões. Ele não assina nem instala o APK.
 
 O empacotamento completo passou no Windows local com a toolchain GNU LLVM de P499. O teste unitário do empacotador e o Clippy com a toolchain padrão passaram. O APK não foi instalado nesta execução. A sonda continua sem rede.
