@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Escopo PC–Android — 16/12/2026 (sem release)
+
+- A00 P497 apresenta alternativas para a ordem do piloto móvel. [Registro](docs/changes/a00-p497-pc-android-scope-options-2026-12-16.md).
+
 ## Layout ABI Android — 16/12/2026 (sem release)
 
 - G0 P496 verifica os layouts da FFI da sonda. [Registro](docs/changes/g0-p496-android-abi-layout-2026-12-16.md).
