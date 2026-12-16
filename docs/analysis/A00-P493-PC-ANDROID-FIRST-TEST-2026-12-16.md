@@ -2,6 +2,8 @@
 
 Proposta para revisão do titular em 16/12/2026. O objetivo é trocar uma mensagem sintética nos dois sentidos entre um PC e um smartphone Android na mesma LAN. O escopo G1 proposto em P419 continua com dois peers Linux. O marco móvel histórico M1 inclui dois PCs e smartphone e permanece por cumprir.
 
+**Atualização P500** — o titular escolheu priorizar o piloto PC–Android após A00 e o aceite P35, antes do aceite completo G1. A revisão de P419 e a autorização do ensaio de rede seguem pendentes. A sequência original abaixo fica preservada como proposta histórica. [Decisão](../changes/a00-p500-owner-pc-android-sequence-2026-12-16.md).
+
 ## Sequência proposta
 
 1. Concluir A00 e obter aceite da bancada P35 e das decisões G1. Registrar a escolha da fundação e a revisão independente.

@@ -22,7 +22,7 @@ A [revisão P488](docs/analysis/A00-P488-FIPS-RX-WORKER-INTERLEAVING-2026-12-15.
 
 O [plano P493](docs/analysis/A00-P493-PC-ANDROID-FIRST-TEST-2026-12-16.md) descreve o primeiro teste PC–Android proposto. A execução depende dos gates e da autorização de rede.
 
-As [opções P497](docs/analysis/A00-P497-PC-ANDROID-FIRST-SCOPE-OPTIONS-2026-12-16.md) propõem priorizar o par PC–Android para decisão do titular.
+O titular escolheu priorizar PC–Android após A00 e o aceite P35. A [decisão P500](docs/changes/a00-p500-owner-pc-android-sequence-2026-12-16.md) registra a ordem e os limites. As [opções P497](docs/analysis/A00-P497-PC-ANDROID-FIRST-SCOPE-OPTIONS-2026-12-16.md) preservam as alternativas avaliadas.
 
 O [guia P498](docs/analysis/A00-P498-OWNER-REVIEW-GUIDE-2026-12-16.md) resume as decisões para revisão do titular.
 

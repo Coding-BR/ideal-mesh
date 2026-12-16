@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Escolha do piloto PC–Android — 16/12/2026 (sem release)
+
+- P500 registra a escolha da sequência após A00 e P35. [Decisão](docs/changes/a00-p500-owner-pc-android-sequence-2026-12-16.md).
+
 ## Testes Windows locais — 16/12/2026 (sem release)
 
 - G0 P499 registra testes com Rust GNU LLVM no Windows. [Registro](docs/changes/g0-p499-windows-gnu-llvm-toolchain-2026-12-16.md).

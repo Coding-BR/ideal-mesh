@@ -2,6 +2,8 @@
 
 Proposta para decisão do titular em 16/12/2026. O titular pediu revisão do escopo P493 e informou que ainda não há bancada P35 definida. Nenhuma opção está aprovada.
 
+**Atualização P500** — o titular escolheu a opção A para a ordem do piloto, condicionada à aprovação A00 e ao aceite P35. Os demais critérios e a autorização de rede continuam pendentes. Consulte o [registro da decisão](../changes/a00-p500-owner-pc-android-sequence-2026-12-16.md).
+
 ## Viabilidade
 
 Um PC e um smartphone Android na mesma LAN podem servir ao primeiro ensaio de troca de mensagens. A sonda P495 confirmou instalação e desenho nativo no Android conectado ao ADB. Ela não abriu sockets nem testou comunicação pelo protocolo.
