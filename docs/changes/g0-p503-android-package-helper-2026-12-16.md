@@ -1,0 +1,17 @@
+# P503 — empacotamento local da sonda Android
+
+- **Objetivo** — reproduzir o APK não assinado de P495 com um comando Rust.
+- **Escopo** — Windows, Android arm64, SDK 35, NDK 27.1.12297006 e build-tools 36.0.0. Sem instalação ou acesso à rede.
+- **Riscos** — o APK de diagnóstico não implementa o protocolo. Ferramentas locais devem ser confiáveis.
+- **Interfaces** — Cargo, NDK, aapt2, jar e zipalign locais.
+- **Aceite** — compilar offline, empacotar, validar alinhamento e conferir manifesto e ABI.
+- **Arquitetura** — sem mudança de runtime, dependências de produção ou gates.
+- **Reversão** — remover a ferramenta e suas referências. Artefatos permanecem em target.
+
+## Uso e evidências
+
+Na raiz do workspace Windows x86_64, execute `cargo run --locked -p mesh-android-package`. Configure `ANDROID_HOME` ou `ANDROID_SDK_ROOT` e disponibilize o JDK com `jar` no PATH. O alvo Rust `aarch64-linux-android` e as versões de SDK, NDK e build-tools acima devem estar instalados. As dependências Cargo precisam estar no cache local.
+
+O comando cria uma pasta de saída exclusiva em `target/android-probe-package`, compila a sonda, empacota a biblioteca e verifica alinhamento, pacote, atividade, ABI e ausência de permissões. Ele não assina nem instala o APK.
+
+O empacotamento completo passou no Windows local com a toolchain GNU LLVM de P499. O teste unitário do empacotador e o Clippy com a toolchain padrão passaram. O APK não foi instalado nesta execução. A sonda continua sem rede.
