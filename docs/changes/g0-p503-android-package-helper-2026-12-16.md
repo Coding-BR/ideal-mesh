@@ -10,7 +10,9 @@
 
 ## Uso e evidências
 
-Na raiz do workspace Windows x86_64, execute `cargo run --locked -p mesh-android-package`. Configure `ANDROID_HOME` ou `ANDROID_SDK_ROOT` e disponibilize o JDK com `jar` no PATH. O alvo Rust `aarch64-linux-android` e as versões de SDK, NDK e build-tools acima devem estar instalados. As dependências Cargo precisam estar no cache local.
+Na raiz do workspace Windows x86_64, execute `cargo run --offline --locked -p mesh-android-package`. Configure `ANDROID_HOME` ou `ANDROID_SDK_ROOT` e disponibilize o JDK com `jar` no PATH. O alvo Rust `aarch64-linux-android` e as versões de SDK, NDK e build-tools acima devem estar instalados. As dependências Cargo precisam estar no cache local.
+
+Sem linker MSVC, use a alternativa GNU LLVM de [P499](g0-p499-windows-gnu-llvm-toolchain-2026-12-16.md). Com o linker `rust-lld` configurado como naquele registro, execute `cargo +1.100.1-x86_64-pc-windows-gnullvm run --offline --locked -p mesh-android-package`. Instale o alvo Android nessa mesma toolchain.
 
 O comando cria uma pasta de saída exclusiva em `target/android-probe-package`, compila a sonda, empacota a biblioteca e verifica alinhamento, pacote, atividade, ABI e ausência de permissões. Ele não assina nem instala o APK.
 

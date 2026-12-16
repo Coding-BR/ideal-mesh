@@ -2,7 +2,7 @@
 
 Atividade nativa Rust para verificar compilação, instalação e desenho em Android. A tela informa que a rede está desligada. A sonda não implementa o protocolo, não pede permissões e não troca mensagens.
 
-No Windows x86_64, o comando `cargo run --locked -p mesh-android-package` gera e verifica um APK não assinado com as versões de SDK indicadas abaixo. Ele usa Cargo offline, não instala o aplicativo e informa o caminho da saída em `target/android-probe-package`. Consulte P503 para os pré-requisitos e limites.
+No Windows x86_64, o comando `cargo run --offline --locked -p mesh-android-package` gera e verifica um APK não assinado com as versões de SDK indicadas abaixo. Ele não instala o aplicativo e informa o caminho da saída em `target/android-probe-package`. Consulte P503 para os pré-requisitos e limites.
 
 ## Compilar e empacotar
 
