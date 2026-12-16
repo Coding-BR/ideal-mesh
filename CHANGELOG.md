@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Sonda Android — 16/12/2026 (sem release)
+
+- P495 verifica uma atividade Rust em aparelho Android sem transporte de rede. [Registro](docs/changes/g0-p495-android-native-probe-2026-12-16.md).
+
 ## Inventário Android — 16/12/2026 (sem release)
 
 - G0 P494 adiciona verificação local de pré-requisitos Android. [Registro](docs/changes/g0-p494-android-host-inventory-2026-12-16.md).

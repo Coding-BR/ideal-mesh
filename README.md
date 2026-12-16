@@ -24,6 +24,8 @@ O [plano P493](docs/analysis/A00-P493-PC-ANDROID-FIRST-TEST-2026-12-16.md) descr
 
 O [inventário Android](tools/mesh-platform-check/README.md) verifica pré-requisitos locais sem acessar aparelhos.
 
+A [sonda Android](tools/mesh-android-probe/README.md) verifica a atividade Rust e o empacotamento em aparelho, sem rede.
+
 ## Ferramentas
 
 Com Rust 1.100.1 e as dependências do workspace disponíveis, execute na raiz

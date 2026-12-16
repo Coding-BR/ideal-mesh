@@ -1,0 +1,8 @@
+[package]
+name = "mesh-android-probe"
+version = "0.9.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
