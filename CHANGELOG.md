@@ -1,5 +1,9 @@
 # Histórico de decisões (propostas; não releases de software)
 
+## Inventário Android — 16/12/2026 (sem release)
+
+- G0 P494 adiciona verificação local de pré-requisitos Android. [Registro](docs/changes/g0-p494-android-host-inventory-2026-12-16.md).
+
 ## Teste PC–Android — 16/12/2026 (sem release)
 
 - P493 registra a proposta de aceite do primeiro teste móvel. [Registro](docs/changes/a00-p493-pc-android-first-test-2026-12-16.md).
